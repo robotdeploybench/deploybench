@@ -1,0 +1,13 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "box-7",
+    "friction": 0.5,
+    "length": 0.185,
+    "mass": 0.1,
+    "thickness": 0.028,
+    "width": 0.045
+  },
+  "units": "m"
+}

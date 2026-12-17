@@ -1,0 +1,96 @@
+<mujoco model="box_folding_jig">
+  <compiler meshdir="."/>
+  <asset>
+    <material name="jig_alu" rgba="0.66 0.67 0.69 1" specular="0.6" shininess="0.7"/>
+    <material name="jig_black" rgba="0.13 0.16 0.2 1" specular="0.45" shininess="0.3"/>
+    <material name="jig_blue" rgba="0.075 0.34 0.54 1" specular="0.45" shininess="0.4"/>
+    <material name="jig_roller" rgba="0.94 0.94 0.92 1" specular="0.4" shininess="0.6"/>
+    <material name="jig_steel" rgba="0.58 0.59 0.61 1" specular="0.8" shininess="0.9"/>
+    <material name="jig_rubber" rgba="0.03 0.03 0.03 1" specular="0.05" shininess="0.05"/>
+    <material name="pile_a" rgba="0.73 0.56 0.36 1" specular="0.03" shininess="0.05"/>
+    <material name="pile_b" rgba="0.62 0.46 0.29 1" specular="0.03" shininess="0.05"/>
+    <mesh name="jig_jig_alu" file="jig_jig_alu.obj"/>
+    <mesh name="jig_jig_black" file="jig_jig_black.obj"/>
+    <mesh name="jig_jig_blue" file="jig_jig_blue.obj"/>
+    <mesh name="jig_jig_roller" file="jig_jig_roller.obj"/>
+    <mesh name="jig_jig_steel" file="jig_jig_steel.obj"/>
+    <mesh name="jig_jig_rubber" file="jig_jig_rubber.obj"/>
+    <mesh name="feeder_jig_alu" file="feeder_jig_alu.obj"/>
+    <mesh name="feeder_jig_black" file="feeder_jig_black.obj"/>
+    <mesh name="feeder_jig_blue" file="feeder_jig_blue.obj"/>
+    <mesh name="feeder_jig_steel" file="feeder_jig_steel.obj"/>
+    <mesh name="feeder_jig_rubber" file="feeder_jig_rubber.obj"/>
+    <mesh name="feeder_pile_a" file="feeder_pile_a.obj"/>
+    <mesh name="feeder_pile_b" file="feeder_pile_b.obj"/>
+  </asset>
+  <worldbody>
+    <body name="jig" pos="0 -0.1 0">
+      <geom name="base" type="box" size="0.1225 0.1 0.015" pos="0 0 0.015" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="roller_front_neg" type="capsule" size="0.008" fromto="-0.0695 -0.071 0.0695 -0.0475 -0.071 0.0695" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_front_neg" type="box" size="0.023 0.0115 0.01975" pos="-0.0585 -0.0755 0.04975" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_front_neg_a" type="box" size="0.002 0.01 0.02275" pos="-0.0795 -0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_front_neg_b" type="box" size="0.002 0.01 0.02275" pos="-0.0375 -0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_front_pos" type="capsule" size="0.008" fromto="0.0475 -0.071 0.0695 0.0695 -0.071 0.0695" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_front_pos" type="box" size="0.023 0.0115 0.01975" pos="0.0585 -0.0755 0.04975" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_front_pos_a" type="box" size="0.002 0.01 0.02275" pos="0.0375 -0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_front_pos_b" type="box" size="0.002 0.01 0.02275" pos="0.0795 -0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_back_neg" type="capsule" size="0.008" fromto="-0.0695 0.071 0.0695 -0.0475 0.071 0.0695" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_back_neg" type="box" size="0.023 0.0115 0.01975" pos="-0.0585 0.0755 0.04975" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_back_neg_a" type="box" size="0.002 0.01 0.02275" pos="-0.0795 0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_back_neg_b" type="box" size="0.002 0.01 0.02275" pos="-0.0375 0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_back_pos" type="capsule" size="0.008" fromto="0.0475 0.071 0.0695 0.0695 0.071 0.0695" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_back_pos" type="box" size="0.023 0.0115 0.01975" pos="0.0585 0.0755 0.04975" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_back_pos_a" type="box" size="0.002 0.01 0.02275" pos="0.0375 0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_back_pos_b" type="box" size="0.002 0.01 0.02275" pos="0.0795 0.077 0.05275" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_end_pos_front" type="capsule" size="0.008" fromto="0.0935 -0.047 0.0575 0.0935 -0.025 0.0575" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_end_pos_front" type="box" size="0.0115 0.023 0.01375" pos="0.098 -0.036 0.04375" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_pos_front_a" type="box" size="0.01 0.002 0.01675" pos="0.0995 -0.057 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_pos_front_b" type="box" size="0.01 0.002 0.01675" pos="0.0995 -0.015 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_end_pos_back" type="capsule" size="0.008" fromto="0.0935 0.025 0.0575 0.0935 0.047 0.0575" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_end_pos_back" type="box" size="0.0115 0.023 0.01375" pos="0.098 0.036 0.04375" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_pos_back_a" type="box" size="0.01 0.002 0.01675" pos="0.0995 0.015 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_pos_back_b" type="box" size="0.01 0.002 0.01675" pos="0.0995 0.057 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_end_neg_front" type="capsule" size="0.008" fromto="-0.0935 -0.047 0.0575 -0.0935 -0.025 0.0575" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_end_neg_front" type="box" size="0.0115 0.023 0.01375" pos="-0.098 -0.036 0.04375" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_neg_front_a" type="box" size="0.01 0.002 0.01675" pos="-0.0995 -0.057 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_neg_front_b" type="box" size="0.01 0.002 0.01675" pos="-0.0995 -0.015 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="roller_end_neg_back" type="capsule" size="0.008" fromto="-0.0935 0.025 0.0575 -0.0935 0.047 0.0575" group="3" rgba="0.5 0.5 0.5 1" friction="0.15 0.005 0.0001"/>
+      <geom name="post_end_neg_back" type="box" size="0.0115 0.023 0.01375" pos="-0.098 0.036 0.04375" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_neg_back_a" type="box" size="0.01 0.002 0.01675" pos="-0.0995 0.015 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="cheek_end_neg_back_b" type="box" size="0.01 0.002 0.01675" pos="-0.0995 0.057 0.04675" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="lid_rail_neg" type="box" size="0.01 0.075 0.01" pos="-0.0585 0.164 0.0665" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="lid_foot_neg" type="box" size="0.008 0.008 0.02825" pos="-0.0585 0.227 0.02825" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="lid_angle_neg" type="box" size="0.008 0.006 0.01325" pos="-0.0585 0.092 0.04325" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="lid_rail_pos" type="box" size="0.01 0.075 0.01" pos="0.0585 0.164 0.0665" group="3" rgba="0.5 0.5 0.5 1" friction="0.3 0.005 0.0001"/>
+      <geom name="lid_foot_pos" type="box" size="0.008 0.008 0.02825" pos="0.0585 0.227 0.02825" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="lid_angle_pos" type="box" size="0.008 0.006 0.01325" pos="0.0585 0.092 0.04325" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="jig_jig_alu_vis" type="mesh" mesh="jig_jig_alu" material="jig_alu" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="jig_jig_black_vis" type="mesh" mesh="jig_jig_black" material="jig_black" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="jig_jig_blue_vis" type="mesh" mesh="jig_jig_blue" material="jig_blue" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="jig_jig_roller_vis" type="mesh" mesh="jig_jig_roller" material="jig_roller" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="jig_jig_steel_vis" type="mesh" mesh="jig_jig_steel" material="jig_steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="jig_jig_rubber_vis" type="mesh" mesh="jig_jig_rubber" material="jig_rubber" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+    <body name="feeder" pos="0 0.29 0">
+      <geom name="tray" type="box" size="0.1945 0.215 0.004" pos="0 0.095 0.03" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="foot_0" type="box" size="0.012 0.012 0.013" pos="-0.1805 -0.105 0.013" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="foot_1" type="box" size="0.012 0.012 0.013" pos="-0.1805 0.045 0.013" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="foot_2" type="box" size="0.012 0.012 0.013" pos="0.1805 -0.105 0.013" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="foot_3" type="box" size="0.012 0.012 0.013" pos="0.1805 0.045 0.013" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="pile_long" type="box" size="0.0825 0.185 0.025" pos="0 0.08 0.059" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="pile_wide" type="box" size="0.1795 0.06 0.025" pos="0 0 0.059" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="fork_neg" type="box" size="0.006 0.1955 0.006" pos="-0.05 0.0955 0.13" group="3" rgba="0.5 0.5 0.5 1" friction="0.4 0.005 0.0001"/>
+      <geom name="fork_post_neg" type="box" size="0.008 0.008 0.051" pos="-0.05 0.291 0.085" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="fork_pos" type="box" size="0.006 0.1955 0.006" pos="0.05 0.0955 0.13" group="3" rgba="0.5 0.5 0.5 1" friction="0.4 0.005 0.0001"/>
+      <geom name="fork_post_pos" type="box" size="0.008 0.008 0.051" pos="0.05 0.291 0.085" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="fork_tie" type="box" size="0.05 0.004 0.01" pos="0 0.303 0.0952" group="3" rgba="0.5 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+      <geom name="feeder_jig_alu_vis" type="mesh" mesh="feeder_jig_alu" material="jig_alu" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_jig_black_vis" type="mesh" mesh="feeder_jig_black" material="jig_black" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_jig_blue_vis" type="mesh" mesh="feeder_jig_blue" material="jig_blue" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_jig_steel_vis" type="mesh" mesh="feeder_jig_steel" material="jig_steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_jig_rubber_vis" type="mesh" mesh="feeder_jig_rubber" material="jig_rubber" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_pile_a_vis" type="mesh" mesh="feeder_pile_a" material="pile_a" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="feeder_pile_b_vis" type="mesh" mesh="feeder_pile_b" material="pile_b" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

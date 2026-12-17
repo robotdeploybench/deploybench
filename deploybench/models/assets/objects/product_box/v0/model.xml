@@ -1,0 +1,15 @@
+<mujoco model="product_box">
+  <compiler texturedir="." meshdir="."/>
+  <asset>
+    <texture name="t_box" type="2d" file="tex_box.png"/>
+    <material name="print" texture="t_box" specular="0.25" shininess="0.35"/>
+    <mesh name="box_look" file="box_look.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <body name="body">
+      <freejoint name="free"/>
+      <geom name="shell" type="box" size="0.02250 0.09250 0.01400" mass="0.10000" friction="0.500 0.005 0.0001" rgba="0.8 0.8 0.8 1" group="3"/>
+      <geom name="vis" type="mesh" mesh="box_look" material="print" contype="0" conaffinity="0" density="0" group="1"/>
+    </body>
+  </worldbody>
+</mujoco>

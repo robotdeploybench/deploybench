@@ -1,0 +1,114 @@
+{"type": "controller", "t": 0.0, "state": "init"}
+{"type": "controller", "t": 0.0, "state": "left:approach right:approach"}
+{"type": "controller", "t": 2.25, "state": "left:approach right:insert"}
+{"type": "controller", "t": 2.3, "state": "left:insert right:insert"}
+{"type": "controller", "t": 3.3, "state": "left:insert right:close"}
+{"type": "controller", "t": 3.35, "state": "left:close right:close"}
+{"type": "controller", "t": 3.9, "state": "left:close right:tilt"}
+{"type": "controller", "t": 3.95, "state": "left:tilt right:tilt"}
+{"type": "picked", "t": 4.5, "part": 22, "rack": 1, "slot": 0}
+{"type": "picked", "t": 4.55, "part": 9, "rack": 0, "slot": 4}
+{"type": "controller", "t": 4.9, "state": "left:lift right:lift"}
+{"type": "slot", "t": 5.07, "carrier": 7, "n": 0, "result": "missed", "part": -1, "period_s": 8.0}
+{"type": "controller", "t": 6.55, "state": "left:pull right:lift"}
+{"type": "controller", "t": 7.5, "state": "left:turn right:lift"}
+{"type": "controller", "t": 8.95, "state": "left:turn right:retreat"}
+{"type": "controller", "t": 9.35, "state": "left:turn right:idle"}
+{"type": "controller", "t": 9.4, "state": "left:turn right:approach"}
+{"type": "controller", "t": 11.95, "state": "left:carry right:approach"}
+{"type": "controller", "t": 12.0, "state": "left:carry right:insert"}
+{"type": "controller", "t": 12.9, "state": "left:lower right:insert"}
+{"type": "controller", "t": 12.95, "state": "left:lower right:close"}
+{"type": "slot", "t": 13.07, "carrier": 6, "n": 0, "result": "missed", "part": -1, "period_s": 8.0}
+{"type": "controller", "t": 13.55, "state": "left:lower right:tilt"}
+{"type": "spilled", "t": 13.7, "part": 22}
+{"type": "controller", "t": 13.8, "state": "left:release right:tilt"}
+{"type": "picked", "t": 14.15, "part": 14, "rack": 1, "slot": 1}
+{"type": "controller", "t": 14.2, "state": "left:retreat right:tilt"}
+{"type": "controller", "t": 14.5, "state": "left:retreat right:lift"}
+{"type": "controller", "t": 14.85, "state": "left:idle right:lift"}
+{"type": "controller", "t": 14.9, "state": "left:approach right:lift"}
+{"type": "controller", "t": 18.0, "state": "left:insert right:lift"}
+{"type": "controller", "t": 18.55, "state": "left:insert right:retreat"}
+{"type": "controller", "t": 18.95, "state": "left:close right:idle"}
+{"type": "controller", "t": 19.0, "state": "left:close right:approach"}
+{"type": "controller", "t": 19.55, "state": "left:tilt right:approach"}
+{"type": "picked", "t": 20.15, "part": 27, "rack": 0, "slot": 3}
+{"type": "controller", "t": 20.5, "state": "left:lift right:approach"}
+{"type": "slot", "t": 21.07, "carrier": 5, "n": 0, "result": "missed", "part": -1, "period_s": 8.0}
+{"type": "controller", "t": 21.1, "state": "left:lift right:insert"}
+{"type": "controller", "t": 21.85, "state": "left:pull right:insert"}
+{"type": "controller", "t": 22.0, "state": "left:pull right:close"}
+{"type": "controller", "t": 22.6, "state": "left:pull right:tilt"}
+{"type": "controller", "t": 22.8, "state": "left:turn right:tilt"}
+{"type": "spilled", "t": 23.2, "part": 14}
+{"type": "picked", "t": 23.2, "part": 17, "rack": 1, "slot": 2}
+{"type": "controller", "t": 23.55, "state": "left:turn right:lift"}
+{"type": "controller", "t": 24.95, "state": "left:turn right:pull"}
+{"type": "controller", "t": 25.9, "state": "left:turn right:turn"}
+{"type": "controller", "t": 27.0, "state": "left:carry right:turn"}
+{"type": "controller", "t": 27.95, "state": "left:lower right:turn"}
+{"type": "controller", "t": 28.8, "state": "left:release right:turn"}
+{"type": "slot", "t": 29.07, "carrier": 4, "n": 1, "result": "loaded", "part": 9, "period_s": 8.0}
+{"type": "controller", "t": 29.2, "state": "left:retreat right:turn"}
+{"type": "controller", "t": 29.8, "state": "left:idle right:turn"}
+{"type": "controller", "t": 29.85, "state": "left:approach right:turn"}
+{"type": "controller", "t": 32.65, "state": "left:insert right:turn"}
+{"type": "controller", "t": 33.55, "state": "left:close right:turn"}
+{"type": "controller", "t": 34.15, "state": "left:tilt right:turn"}
+{"type": "controller", "t": 34.2, "state": "left:tilt right:carry"}
+{"type": "picked", "t": 34.75, "part": 24, "rack": 0, "slot": 2}
+{"type": "controller", "t": 35.1, "state": "left:lift right:carry"}
+{"type": "controller", "t": 35.65, "state": "left:lift right:lower"}
+{"type": "controller", "t": 36.45, "state": "left:pull right:lower"}
+{"type": "controller", "t": 36.55, "state": "left:pull right:release"}
+{"type": "controller", "t": 36.9, "state": "left:pull right:retreat"}
+{"type": "slot", "t": 37.07, "carrier": 3, "n": 0, "result": "missed", "part": -1, "period_s": 8.0}
+{"type": "controller", "t": 37.4, "state": "left:turn right:retreat"}
+{"type": "controller", "t": 37.6, "state": "left:turn right:idle"}
+{"type": "controller", "t": 37.65, "state": "left:turn right:approach"}
+{"type": "controller", "t": 40.8, "state": "left:turn right:insert"}
+{"type": "controller", "t": 41.7, "state": "left:turn right:close"}
+{"type": "controller", "t": 42.0, "state": "left:carry right:close"}
+{"type": "controller", "t": 42.35, "state": "left:carry right:tilt"}
+{"type": "picked", "t": 42.9, "part": 5, "rack": 1, "slot": 3}
+{"type": "controller", "t": 43.35, "state": "left:carry right:lift"}
+{"type": "controller", "t": 43.4, "state": "left:lower right:lift"}
+{"type": "controller", "t": 44.3, "state": "left:release right:lift"}
+{"type": "controller", "t": 44.65, "state": "left:retreat right:lift"}
+{"type": "controller", "t": 44.75, "state": "left:retreat right:pull"}
+{"type": "slot", "t": 45.07, "carrier": 2, "n": 1, "result": "loaded", "part": 27, "period_s": 8.0}
+{"type": "controller", "t": 45.35, "state": "left:idle right:pull"}
+{"type": "controller", "t": 45.4, "state": "left:approach right:pull"}
+{"type": "controller", "t": 45.7, "state": "left:approach right:turn"}
+{"type": "controller", "t": 48.6, "state": "left:insert right:turn"}
+{"type": "controller", "t": 49.5, "state": "left:close right:turn"}
+{"type": "controller", "t": 50.05, "state": "left:close right:carry"}
+{"type": "controller", "t": 50.1, "state": "left:tilt right:carry"}
+{"type": "picked", "t": 50.65, "part": 1, "rack": 0, "slot": 1}
+{"type": "controller", "t": 50.95, "state": "left:tilt right:lower"}
+{"type": "controller", "t": 51.1, "state": "left:lift right:lower"}
+{"type": "controller", "t": 51.85, "state": "left:lift right:release"}
+{"type": "controller", "t": 52.2, "state": "left:lift right:retreat"}
+{"type": "controller", "t": 52.6, "state": "left:pull right:retreat"}
+{"type": "controller", "t": 52.9, "state": "left:pull right:idle"}
+{"type": "controller", "t": 52.95, "state": "left:pull right:approach"}
+{"type": "slot", "t": 53.07, "carrier": 1, "n": 1, "result": "loaded", "part": 17, "period_s": 8.0}
+{"type": "controller", "t": 53.55, "state": "left:turn right:approach"}
+{"type": "controller", "t": 56.6, "state": "left:turn right:insert"}
+{"type": "controller", "t": 57.5, "state": "left:turn right:close"}
+{"type": "controller", "t": 58.0, "state": "left:carry right:close"}
+{"type": "controller", "t": 58.1, "state": "left:carry right:tilt"}
+{"type": "picked", "t": 58.7, "part": 7, "rack": 1, "slot": 4}
+{"type": "controller", "t": 58.9, "state": "left:lower right:tilt"}
+{"type": "controller", "t": 59.1, "state": "left:lower right:lift"}
+{"type": "controller", "t": 59.75, "state": "left:release right:lift"}
+{"type": "controller", "t": 60.1, "state": "left:retreat right:lift"}
+{"type": "controller", "t": 60.5, "state": "left:retreat right:pull"}
+{"type": "controller", "t": 60.7, "state": "left:idle right:pull"}
+{"type": "controller", "t": 60.75, "state": "left:approach right:pull"}
+{"type": "slot", "t": 61.07, "carrier": 0, "n": 1, "result": "loaded", "part": 24, "period_s": 8.0}
+{"type": "controller", "t": 61.45, "state": "left:approach right:turn"}
+{"type": "refill", "t": 63.9, "rack": 1, "n": 5}
+{"type": "controller", "t": 64.45, "state": "left:insert right:turn"}
+{"type": "session_end", "t": 65.0, "sim_s": 65.0, "requested_s": 65.0, "steps": 1300, "wall_s": 124.43838304900419, "rtf": 0.5223468708557778, "controller_latency_ms_mean": 0.6864627337647387, "controller_latency_ms_p95": 0.9097716454562033, "controller_state": "left:insert right:turn", "process_counts": {"loaded": 4, "missed": 4, "misseated": 0, "picked": 9, "refills": 1, "supplied": 15, "spilled": 2, "dropped": 0, "delivered": 0}, "controller_stats": {"grasp_attempts": 10, "grasps": 9, "picks": 7, "placed": 6, "lost": 0, "empty_grasps": 0, "abort_lift": 2, "config": {"speed": 0.45, "carry_speed": 0.25, "reach_speed": 0.1, "lift_speed": 0.08, "joint_speed": 1.5, "joint_speed_loaded": 1.0, "turn_speed": 2.0, "accel": 2.0, "accel_loaded": 0.6, "standoff": 0.08, "grasp_depth": 0.002, "tilt_extra_deg": 7.0, "tilt_s": 1.0, "tilt_rise": 0.006, "pivot_h": 0.011, "foot_r": 0.0115, "lift": 0.05, "foot_clear": 0.035, "pull": 0.1, "front_y": 0.62, "front_z": 0.3, "side_pose": [0.42, 0.5, 0.32], "side_heading_deg": 45.0, "carry_z": 0.09, "hover": 0.045, "hold_y": 0.22, "place_pitch_deg": 85.0, "pitch_limits_deg": [68.0, 96.0], "grasp_half": 0.032, "release_half": 0.03, "squeeze": 0.01, "close_speed": 0.06, "open_speed": 0.08, "close_s": 0.6, "open_s": 0.35, "grasp_tol": 0.004, "seat_tol": 0.004, "seat_xy_tol": 0.006, "min_grip_m": 0.015, "lost_m": 0.06, "window": [-0.37, -0.02], "judge_margin": 0.02, "seat_time_s": 3.5, "sag_gain": 0.15, "sag_max": 0.08, "settled_speed": 0.03, "lower_timeout_s": 6.0, "retry_cooldown_s": 8.0}}}

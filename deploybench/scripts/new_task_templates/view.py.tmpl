@@ -1,0 +1,31 @@
+"""How ``scripts.watch`` shows @@ID@@: the wrists and the top view, a scoreboard of placed items."""
+
+from __future__ import annotations
+
+from deploybench.tasks._view import ViewSpec
+
+
+def _on_event(event: dict, tally: dict[str, int]) -> str | None:
+    if event["type"] == "placed":
+        tally["placed"] += 1
+        return f"t={event['t']:6.1f}s  placed"
+    if event["type"] in ("spilled", "dropped"):
+        tally["assists"] += 1
+    return None
+
+
+VIEW = ViewSpec(
+    env_module="deploybench.tasks.@@SNAKE@@.env",
+    expert="deploybench.tasks.@@SNAKE@@.expert:make_expert",
+    cameras=(
+        ("robot/left/wrist_cam", "left wrist"),
+        ("top", "top (context)"),
+        ("robot/right/wrist_cam", "right wrist"),
+    ),
+    lookat=(0.55, 0.0, 0.05),
+    distance=1.8,
+    azimuth=200.0,
+    elevation=-35.0,
+    tally=("placed", "assists"),
+    on_event=_on_event,
+)

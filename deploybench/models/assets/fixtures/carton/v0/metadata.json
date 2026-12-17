@@ -1,0 +1,14 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "carton-6",
+    "floor_h": 0.004,
+    "height": 0.085,
+    "inner_x": 0.2,
+    "inner_y": 0.22,
+    "notch_height": 0.045,
+    "wall": 0.004
+  },
+  "units": "m"
+}

@@ -1,0 +1,25 @@
+"""@@ID@@ as an RL environment: observation, action, reward, termination (no simulator)."""
+
+from __future__ import annotations
+
+from deploybench.tasks._envspec import ROBOT_FIELDS, EnvSpec, Field, RewardSpec
+from deploybench.tasks.@@SNAKE@@ import TASK_ID
+
+ENV_SPEC = EnvSpec(
+    task_id=TASK_ID,
+    observation=(
+        *ROBOT_FIELDS,
+        Field("source_xy", "(2,)", "float", "m", "world (x, y) of the source spot"),
+        Field("target_xy", "(2,)", "float", "m", "world (x, y) of the target zone"),
+        Field("item_pos", "(pool, 3)", "float", "m", "position of every pool item", privileged=True),
+        Field("item_quat", "(pool, 4)", "float", "-", "orientation (wxyz) of every pool item", privileged=True),
+        Field("item_active", "(pool,)", "bool", "-", "True for items in play (not parked)", privileged=True),
+    ),
+    reward=RewardSpec("Number of items placed in the target zone during the step; no shaping.", plus=("placed",)),
+    symbols=("pool",),
+)
+
+
+def symbols(env) -> dict[str, int]:
+    """Values of the task symbols for a built environment."""
+    return {"pool": env.cfg.item.n_pool}

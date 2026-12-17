@@ -1,0 +1,144 @@
+"""@@PROCESS@@ on a kinematic mock backend: supply, judging, assists, determinism (no simulator)."""
+
+import numpy as np
+import pytest
+
+from deploybench.tasks.@@SNAKE@@.config import SIM_DT, @@CFG@@
+from deploybench.tasks.@@SNAKE@@.metrics import summarize
+from deploybench.tasks.@@SNAKE@@.process import @@PROCESS@@, ProcessBindings, park_grid
+
+UP = np.array([1.0, 0.0, 0.0, 0.0])
+
+
+class MockBackend:
+    """Bodies stay where they are put; no physics."""
+
+    name = "mock"
+
+    def __init__(self, dt: float = SIM_DT) -> None:
+        self.dt = dt
+        self.n_steps = 0
+        self.pos: dict[str, np.ndarray] = {}
+        self.quat: dict[str, np.ndarray] = {}
+        self.visible: dict[str, bool] = {}
+
+    def step(self, n: int = 1) -> None:
+        self.n_steps += n
+
+    def body_poses(self, bodies):
+        return np.array([self.pos.get(b, np.zeros(3)) for b in bodies]), np.array([self.quat.get(b, UP) for b in bodies])
+
+    def set_body_pose(self, body, pos, quat) -> None:
+        self.pos[body] = np.array(pos, dtype=float)
+        self.quat[body] = np.array(quat, dtype=float)
+
+    def set_body_visible(self, body, visible) -> None:
+        self.visible[body] = bool(visible)
+
+
+class Session:
+    def __init__(self, seed: int = 0, **judge) -> None:
+        self.cfg = @@CFG@@()
+        for k, v in judge.items():
+            setattr(self.cfg.judge, k, v)
+        self.cfg.judge.settle_steps = 0
+        self.be = MockBackend()
+        self.events: list[dict] = []
+        n, lay = self.cfg.item.n_pool, self.cfg.layout
+        self.b = ProcessBindings(
+            items=tuple(f"item_{i:03d}" for i in range(n)),
+            source=(lay.source_x, lay.source_y, 0.0),
+            target=(lay.target_x, lay.target_y, 0.0),
+            park_slots=park_grid(n, self.cfg.floor_z),
+        )
+        self.p = @@PROCESS@@(self.cfg, self.be, self.b, self.events.append)
+        self.p.reset(seed)
+
+    def run(self, seconds: float) -> None:
+        for _ in range(round(seconds / SIM_DT)):
+            self.p.physics_step()
+
+    def put(self, i: int, pos) -> None:
+        self.be.set_body_pose(self.b.items[i], pos, UP)
+
+    def active(self) -> list[int]:
+        return [int(i) for i in np.flatnonzero(self.p.active)]
+
+    def kinds(self, kind: str) -> list[dict]:
+        return [e for e in self.events if e["type"] == kind]
+
+
+def test_reset_puts_one_item_at_the_source_and_parks_the_rest():
+    s = Session()
+    assert s.p.active.sum() == 1 and s.p.time == 0.0
+    (i,) = s.active()
+    snap = s.p.snapshot()
+    assert snap.in_source[i] and not snap.in_target[i]
+    assert all(not v for k, v in s.be.visible.items() if k != s.b.items[i])
+
+
+def test_an_item_resting_in_the_target_is_placed_once_and_goes_back_to_the_pool():
+    s = Session()
+    (i,) = s.active()
+    s.put(i, (s.b.target[0], s.b.target[1], s.cfg.item.height / 2))
+    s.run(1.0)
+    assert [e["item"] for e in s.kinds("placed")] == [i]
+    assert not s.p.active[i] and s.p.counts["placed"] == 1
+
+
+def test_an_item_that_keeps_moving_in_the_target_is_not_placed():
+    s = Session()
+    (i,) = s.active()
+    for k in range(40):
+        s.put(i, (s.b.target[0] + 0.001 * (k % 2) * 4, s.b.target[1], s.cfg.item.height / 2))
+        s.run(0.05)
+    assert not s.kinds("placed")
+
+
+def test_spill_and_drop_are_assists_and_remove_the_item():
+    s = Session()
+    (i,) = s.active()
+    s.put(i, (0.45, 0.30, s.cfg.item.height / 2))  # on the bench outside source and target
+    s.run(s.cfg.judge.loose_recycle_s + 0.5)
+    assert [e["item"] for e in s.kinds("spilled")] == [i] and not s.p.active[i]
+    s.run(s.cfg.supply.gap_s + 0.5)  # the operator brings the next one
+    (j,) = s.active()
+    s.put(j, (0.5, 0.0, s.cfg.floor_z))
+    s.run(s.cfg.judge.drop_recycle_s + 0.5)
+    assert [e["item"] for e in s.kinds("dropped")] == [j]
+
+
+def test_the_source_is_refilled_after_the_gap_and_never_beyond_max_in_play():
+    s = Session()
+    (i,) = s.active()
+    s.put(i, (0.45, 0.30, 0.3))  # lifted out of the source
+    s.run(s.cfg.supply.gap_s - 0.5)
+    assert s.p.active.sum() == 1
+    s.run(1.0)
+    assert s.p.active.sum() == 2 and s.p.counts["supplied"] == 2
+    for _ in range(10):
+        for j in s.active():
+            s.put(j, (0.45, 0.30, 0.3))
+        s.run(s.cfg.supply.gap_s + 0.2)
+    assert s.p.active.sum() <= s.cfg.supply.max_in_play
+
+
+def test_same_seed_same_events_and_metrics_derive_from_them():
+    logs = []
+    for _ in range(2):
+        s = Session(seed=3)
+        s.run(2.0)
+        (i,) = s.active()
+        s.put(i, (s.b.target[0], s.b.target[1], s.cfg.item.height / 2))
+        s.run(2.0)
+        logs.append(s.events)
+    assert logs[0] == logs[1]
+    summary = summarize([*logs[0], {"type": "session_end", "t": 4.0, "sim_s": 4.0}])
+    assert summary["counts"]["placed"] == 1
+    assert summary["counts"]["supplied"] == 1
+
+
+def test_a_bad_check_dt_is_rejected():
+    s = Session()
+    with pytest.raises(ValueError):
+        @@PROCESS@@(s.cfg, s.be, s.b, s.events.append, check_dt=0.013)

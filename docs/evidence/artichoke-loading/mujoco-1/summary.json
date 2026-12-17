@@ -1,0 +1,68 @@
+{
+ "schema": "deploybench.run/1",
+ "run_id": "c093eb2564ee",
+ "task_id": "ArtichokeLoading-v0",
+ "metrics_version": "artichoke_loading.metrics/4",
+ "window_s": [
+  0.0,
+  120.0
+ ],
+ "clocks": {
+  "sim_s": 120.0,
+  "wall_s": 348.3134109130042,
+  "rtf": 0.34451731182401,
+  "controller_latency_ms_mean": 133.65126109740837,
+  "controller_latency_ms_p95": 0.1536593033961253
+ },
+ "index_period_s": 2.2,
+ "setup": "batch",
+ "counts": {
+  "batch": 10,
+  "holes_judged": 55,
+  "loaded": 10,
+  "missed": 45,
+  "wrong_orientation": 0,
+  "held_refused": 0,
+  "held_heads": 0,
+  "double": 0,
+  "loaded_upright": 10,
+  "spilled": 0,
+  "dropped": 0,
+  "supplied": 0
+ },
+ "metrics": {
+  "batch_yield": 1.0,
+  "time_to_load_s": {
+   "first": 7.7,
+   "half_batch": 51.7,
+   "full_batch": 97.9,
+   "mean_per_load": 9.790000000000001
+  },
+  "loads_per_min_by_half": [
+   5.0,
+   5.0
+  ],
+  "fill_rate": {
+   "value": 0.18181818181818182,
+   "ci95": [
+    0.10187670387666053,
+    0.30330459744682714
+   ],
+   "method": "wilson"
+  },
+  "loads_per_min": 5.0,
+  "machine_holes_per_min": 27.5,
+  "throughput_vs_human": {
+   "value": 0.10204081632653061,
+   "reference_loads_per_min": 49.0,
+   "reference_range": [
+    43.0,
+    55.0
+   ],
+   "reference_method": "plant video, 25 fps, 9 index events verified frame by frame; 7-9 of 9 holes left filled"
+  },
+  "assists_per_hour": 0.0,
+  "upright_share": 1.0
+ },
+ "backend": "mujoco"
+}

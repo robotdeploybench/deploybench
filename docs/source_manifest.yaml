@@ -1,0 +1,164 @@
+# Direct runtime and optional dependencies. Exact platform-specific versions
+# and transitive dependencies live in uv.lock. Development tools are omitted.
+# License labels describe upstream packages and models, not the raw footage.
+schema_version: 1
+code:
+  - name: numpy
+    license: BSD-3-Clause
+    purpose: simulator-free core and numerical calculations
+    note: see the installed distribution for bundled component licenses
+  - name: mujoco
+    url: https://github.com/google-deepmind/mujoco
+    version: "4.0.1"
+    license: Apache-2.0
+    purpose: physics backend; compiles all MJCF
+  - name: mink
+    url: https://github.com/kevinzakka/mink
+    version: "1.4.0"
+    license: Apache-2.0
+    purpose: inverse kinematics on the robot's MuJoCo model (backend-independent controller)
+  - name: newton
+    url: https://github.com/skild-ai/newton
+    version: "1.9.0.dev0"
+    commit: 06dd39d0aee6036c66aeb5358ba61ad798c594ec
+    license: Apache-2.0
+    purpose: optional Newton collision detection and SolverSteel dynamics
+  - name: trimesh
+    license: MIT
+    purpose: procedural artichoke meshes (convex hulls)
+  - name: Pillow
+    license: MIT-CMU
+    purpose: procedural textures and image processing
+  - name: gymnasium
+    license: MIT
+    purpose: optional Gymnasium adapter
+  - name: imageio
+    license: BSD-2-Clause
+    purpose: images and demonstration video
+  - name: imageio-ffmpeg
+    license: BSD-2-Clause
+    purpose: video encoding adapter
+    note: FFmpeg binary licensing depends on its build
+  - name: pyyaml
+    license: MIT
+    purpose: optional YAML experiment designs
+  - name: pyarrow
+    license: Apache-2.0
+    purpose: optional Parquet export and dataset analysis
+  - name: pandas
+    license: BSD-3-Clause
+    purpose: optional source dataset analysis
+  - name: openai
+    license: Apache-2.0
+    purpose: optional Responses API client
+  - name: python-dotenv
+    license: BSD-3-Clause
+    purpose: local provider settings
+  - name: inspect-robots
+    license: MIT
+    purpose: optional evaluation interface
+  - name: inspect-robots-agent
+    license: MIT
+    purpose: language agent integration
+  - name: inspect-robots-yam
+    license: MIT
+    purpose: bimanual policy client
+  - name: websockets
+    license: BSD-3-Clause
+    purpose: optional LingBot policy connection
+  - name: LingBot-VLA v2
+    url: https://github.com/robbyant/lingbot-vla-v2/tree/be969b8fd117fb70550c5d4bf4bc328211b5b1b6
+    purpose: optional deploy.msgpack_numpy codec from an external checkout
+    distribution: external source only, not redistributed
+  - name: dreamlabs
+    license: Apache-2.0
+    purpose: optional Dream-1 policy interface
+  - name: dreamlabs-client
+    license: Apache-2.0
+    purpose: optional Dream-1 inference client
+assets:
+  - name: robot models and ALOHA frame
+    provided_by: MuJoCo Menagerie (google-deepmind/mujoco_menagerie)
+    url: https://github.com/google-deepmind/mujoco_menagerie
+    commit: 79a68d43c43bf2a2b281495be4c0fe7759506db2
+    distribution: retrieved by reference and cached separately
+    license: per-model upstream LICENSE files, summarized by deploybench/embodiments/catalog.py
+    cards:
+      - id: i2rt_yam_bimanual
+        mjcf: i2rt_yam/yam_linear_4310.xml
+        license: MIT
+      - id: franka_fr3_duo_robotiq2f85
+        mjcf: franka_fr3_duo/fr3_duo_with_spine.xml
+        attachment: robotiq_2f85/2f85.xml
+        license: Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
+      - id: franka_panda_pair_robotiq2f85
+        mjcf: franka_emika_panda/panda_nohand.xml
+        attachment: robotiq_2f85/2f85.xml
+        license: Apache-2.0 AND BSD-2-Clause
+      - id: ur5e_pair_robotiq2f85
+        mjcf: universal_robots_ur5e/ur5e.xml
+        attachment: robotiq_2f85/2f85.xml
+        license: BSD-3-Clause AND BSD-2-Clause
+      - id: kuka_iiwa14_pair_robotiq2f85
+        mjcf: kuka_iiwa_14/iiwa14.xml
+        attachment: robotiq_2f85/2f85.xml
+        license: BSD-3-Clause AND BSD-2-Clause
+      - id: aloha_bimanual
+        mjcf: aloha/aloha.xml
+        license: BSD-3-Clause
+  - name: workcells, fixtures, station geometry and parts for all five tasks
+    provided_by: DeployBench generators under deploybench/models
+    distribution: shipped in deploybench/models/assets with a SHA-256 manifest
+    license: MIT
+  - name: corrugated board texture masters
+    provided_by: deploybench/models/baked/cardboard/bake.py using Blender at build time
+    distribution: procedural PNG files supplied alongside their generator
+    license: MIT
+  - name: Space Grotesk
+    provided_by: The Space Grotesk Project Authors
+    url: https://github.com/google/fonts/tree/main/ofl/spacegrotesk
+    distribution: docs/site/fonts with OFL.txt
+    license: OFL-1.1
+  - name: demonstration videos, stills and site thumbnails
+    provided_by: DeployBench simulation renders with the Menagerie robot models
+    distribution: stills in docs/img and docs/site, short YAM expert GIFs in docs/img/expert, full videos distributed separately
+    note: MuJoCo replays and a Blender illustration of a simulated camshaft grasp, without source footage
+evidence:
+  - name: plant video (user recording, 2026-11-24)
+    use: frame-accurate measurements for ArtichokeLoading-v0
+    distribution: not distributed; publication needs the plant's permission
+  - name: Ferrara TSRP 16M product page (web.archive.org, 2020-11-30)
+    use: hole count, intermittent motion, rated capacity, one operator
+  - name: Ferrara case history (Peruvian canner using TSRP 16M)
+    use: machine identification
+  - name: Festo case study Ref_Ferrara_en (c. 2002)
+    use: older DTRP/20M architecture (154 cm disc, 20 clamps, 5,000/h)
+  - name: Alcachofa de Tudela PGI specification (2023)
+    use: caliber 60-70 mm, mass 110-120 g, canning stem < 5 cm
+  - name: Gomez artichoke peeler dealer listing
+    use: caliber range 55-90 mm
+  - name: Egocentric-10K Actions sample (arete-robotics/egocentric-10k-actions-sample, revision e251c42f13086b9eb3b42e412974d2e87adf25b9)
+    use: BoxPacking-v0 episode 164, cross-checked against 160 and 163. Only measurements and prose are retained.
+    url: https://huggingface.co/datasets/arete-robotics/egocentric-10k-actions-sample
+    license: "Apache-2.0 (video by Build AI, Egocentric-10K; labels by Arete Robotics, automatic, unchecked)"
+    distribution: not distributed; kept in the git-ignored datasets/ folder
+  - name: April Robotics data sample, Hugging Face aprilrobotics/sample (LeRobot v3.0), revision 73574b7088753572a29a7886efd603299daa209a
+    url: https://huggingface.co/datasets/aprilrobotics/sample
+    use: human reference (cycle time, compartment pitch, type shares) and layout of ScrewSorting-v0; numbers only
+    license: CC-BY-4.0
+    distribution: footage and derived pixels stay in the git-ignored datasets/ folder; attribution in docs/tasks/screw-sorting.md
+  - name: ALOHA folding demonstration
+    use: BoxFolding-v0 bench layout, camera fit, approximate robot timing and open-box target
+    license: unknown
+    distribution: excluded, see docs/tasks/box-folding.md
+  - name: FEFCO 0427 mailer dieline and folding photographs supplied by the maintainer
+    use: BoxFolding-v0 panel proportions, folding sequence, kraft colour estimate and jig concept
+    license: unknown
+    distribution: references excluded, only measurements and descriptions retained
+  - name: industrial robot promotional montage
+    use: CamshaftTending-v0 work direction, rack and conveyor layout, and shaft orientation
+    license: unknown
+    distribution: excluded, see docs/tasks/camshaft-tending.md
+  - name: Franka FR3, Robotiq 2F-85 and i2rt YAM manufacturer specifications
+    use: arm and gripper dimensions and motion limits, cross-checked with the pinned robot models
+    distribution: parameter cards only

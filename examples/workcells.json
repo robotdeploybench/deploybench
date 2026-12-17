@@ -1,0 +1,53 @@
+{
+  "workers": 2,
+  "threads": 1,
+  "seeds": {
+    "development": [
+      0
+    ]
+  },
+  "timeout_s": 120,
+  "conditions": {
+    "pile": {
+      "task": "ArtichokeLoading-v0",
+      "controller": "hold",
+      "level": "L2",
+      "seconds": 1
+    },
+    "mailer": {
+      "task": "BoxFolding-v0",
+      "controller": "hold",
+      "seconds": 1
+    },
+    "jig": {
+      "task": "BoxFolding-v0",
+      "controller": "hold",
+      "level": "jig",
+      "seconds": 1
+    },
+    "carton": {
+      "task": "BoxPacking-v0",
+      "policy": "deploybench.policy:Stay",
+      "seconds": 1,
+      "timing": {
+        "mode": "latency_charged",
+        "delay_ms": 50
+      }
+    },
+    "line": {
+      "task": "CamshaftTending-v0",
+      "level": "L2",
+      "controller": "hold",
+      "seconds": 1
+    },
+    "screws": {
+      "task": "ScrewSorting-v0",
+      "policy": "deploybench.policy:Stay",
+      "seconds": 1,
+      "timing": {
+        "mode": "latency_coupled",
+        "delay_ms": 100
+      }
+    }
+  }
+}

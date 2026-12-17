@@ -1,0 +1,242 @@
+{
+  "dt": 0.005,
+  "steps": 7200,
+  "backend": "mujoco",
+  "joint_margin_fraction": {
+    "robot/left/waist": 0.36928685585647797,
+    "robot/left/shoulder": 0.25811258849877566,
+    "robot/left/elbow": 0.13231487198974018,
+    "robot/left/forearm_roll": 0.2132431382967956,
+    "robot/left/wrist_angle": -6.147317893875657e-05,
+    "robot/left/wrist_rotate": 0.030301126288807757,
+    "robot/right/waist": 0.3700020503389293,
+    "robot/right/shoulder": 0.26451756645027885,
+    "robot/right/elbow": 0.13231487198974018,
+    "robot/right/forearm_roll": 0.21981497615068812,
+    "robot/right/wrist_angle": -1.5770630551663702e-05,
+    "robot/right/wrist_rotate": 0.06401701668779483
+  },
+  "contacts": [
+    {
+      "pair": [
+        "blank/fbox_back_flap_neg",
+        "robot/left/left_finger_link"
+      ],
+      "first": 29.975,
+      "last": 30.255,
+      "count": 38,
+      "depth_mm": 0.0358,
+      "peak_contact_n": 0.9666
+    },
+    {
+      "pair": [
+        "blank/fbox_back_flap_pos",
+        "robot/right/right_finger_link"
+      ],
+      "first": 15.32,
+      "last": 15.58,
+      "count": 4,
+      "depth_mm": 0.0815,
+      "peak_contact_n": 0.0345
+    },
+    {
+      "pair": [
+        "blank/fbox_front",
+        "robot/left/left_finger_link"
+      ],
+      "first": 3.39,
+      "last": 17.605,
+      "count": 2816,
+      "depth_mm": 1.3863,
+      "peak_contact_n": 14.7594
+    },
+    {
+      "pair": [
+        "blank/fbox_front",
+        "robot/left/right_finger_link"
+      ],
+      "first": 3.3,
+      "last": 17.605,
+      "count": 2840,
+      "depth_mm": 1.1578,
+      "peak_contact_n": 19.9081
+    },
+    {
+      "pair": [
+        "blank/fbox_front",
+        "robot/right/left_finger_link"
+      ],
+      "first": 16.475,
+      "last": 31.605,
+      "count": 3021,
+      "depth_mm": 1.097,
+      "peak_contact_n": 19.7316
+    },
+    {
+      "pair": [
+        "blank/fbox_front",
+        "robot/right/right_finger_link"
+      ],
+      "first": 16.565,
+      "last": 31.605,
+      "count": 3004,
+      "depth_mm": 1.5067,
+      "peak_contact_n": 16.4897
+    },
+    {
+      "pair": [
+        "blank/fbox_front_flap_neg",
+        "robot/left/left_finger_link"
+      ],
+      "first": 15.115,
+      "last": 17.61,
+      "count": 254,
+      "depth_mm": 1.1437,
+      "peak_contact_n": 16.0797
+    },
+    {
+      "pair": [
+        "blank/fbox_inner_neg",
+        "robot/left/left_finger_link"
+      ],
+      "first": 22.115,
+      "last": 30.355,
+      "count": 713,
+      "depth_mm": 1.0362,
+      "peak_contact_n": 8.2303
+    },
+    {
+      "pair": [
+        "blank/fbox_inner_neg",
+        "robot/left/right_finger_link"
+      ],
+      "first": 22.12,
+      "last": 30.305,
+      "count": 795,
+      "depth_mm": 1.2697,
+      "peak_contact_n": 6.8732
+    },
+    {
+      "pair": [
+        "blank/fbox_inner_pos",
+        "robot/right/left_finger_link"
+      ],
+      "first": 7.41,
+      "last": 15.6,
+      "count": 801,
+      "depth_mm": 0.782,
+      "peak_contact_n": 5.227
+    },
+    {
+      "pair": [
+        "blank/fbox_inner_pos",
+        "robot/right/right_finger_link"
+      ],
+      "first": 7.42,
+      "last": 30.365,
+      "count": 803,
+      "depth_mm": 0.8448,
+      "peak_contact_n": 5.7296
+    },
+    {
+      "pair": [
+        "blank/fbox_ridge_neg",
+        "robot/left/left_finger_link"
+      ],
+      "first": 30.28,
+      "last": 30.305,
+      "count": 6,
+      "depth_mm": 0.0972,
+      "peak_contact_n": 0.2235
+    },
+    {
+      "pair": [
+        "blank/fbox_ridge_neg",
+        "robot/left/right_finger_link"
+      ],
+      "first": 29.71,
+      "last": 29.935,
+      "count": 21,
+      "depth_mm": 0.702,
+      "peak_contact_n": 1.2668
+    },
+    {
+      "pair": [
+        "blank/fbox_ridge_pos",
+        "robot/right/left_finger_link"
+      ],
+      "first": 15.065,
+      "last": 15.585,
+      "count": 8,
+      "depth_mm": 0.1764,
+      "peak_contact_n": 0.0
+    },
+    {
+      "pair": [
+        "blank/fbox_ridge_pos",
+        "robot/right/right_finger_link"
+      ],
+      "first": 15.575,
+      "last": 30.375,
+      "count": 100,
+      "depth_mm": 0.5157,
+      "peak_contact_n": 8.5417
+    },
+    {
+      "pair": [
+        "robot/left/left_finger_link",
+        "robot/left/right_finger_link"
+      ],
+      "first": 27.94,
+      "last": 30.605,
+      "count": 534,
+      "depth_mm": 1.1993,
+      "peak_contact_n": 50.6488
+    },
+    {
+      "pair": [
+        "robot/right/left_finger_link",
+        "robot/right/right_finger_link"
+      ],
+      "first": 13.235,
+      "last": 15.905,
+      "count": 535,
+      "depth_mm": 0.9694,
+      "peak_contact_n": 3.7859
+    }
+  ],
+  "task": "BoxFolding-v0",
+  "seed": 0,
+  "robot": "aloha_bimanual",
+  "simtime": 36.0,
+  "events": {
+    "blank_new": 1,
+    "controller": 17,
+    "locked": 4,
+    "touch": 3,
+    "side_up": 3,
+    "fold_started": 1,
+    "tucked": 2,
+    "folded": 1,
+    "blank_removed": 1,
+    "session_end": 1
+  },
+  "replay": {
+    "source_run_id": "b3995891cf7f",
+    "steps": [
+      720,
+      720
+    ],
+    "events": [
+      17,
+      17
+    ],
+    "events_equal": true,
+    "first_different_event": null,
+    "first_different_step": null,
+    "max_abs_diff": {},
+    "arrays_in_one_only": [],
+    "identical": true,
+    "exact_actions": true
+  }
+}

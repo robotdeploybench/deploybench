@@ -1,0 +1,241 @@
+"""Process of @@ID@@ on any simulation backend (numpy only, no simulator).
+
+The station is pull-driven: nothing moves unless the robot moves it. The process owns the task bookkeeping and
+touches physics only through :class:`deploybench.sim.interface.SimBackend`, so the same rules run on MuJoCo or a
+mock:
+
+- items (blocks from a pool) appear one at a time at the *source spot* on the bench; an emptied source is
+  refilled ``supply.gap_s`` later by the operator, while fewer than ``max_in_play`` items are in play;
+- an item counts as *placed* when it rests inside the *target zone* for ``place_hold_s``; it then goes back to the
+  pool (the operator takes it away);
+- assists (what a human would have to do): an item resting on the bench outside source and target for
+  ``loose_recycle_s`` (*spilled*), an item on the floor for ``drop_recycle_s`` (*dropped*). It goes back to the pool.
+
+Events follow ``docs/guide/development.md``; their times are machine time, 0 at the end of :meth:`reset`. There is
+no termination and no implicit reset: the caller drives the session. Every clock is an integer step count.
+
+TODO: replace by the judging of the real operation. Keep the contract: ``reset(rng)``, ``physics_step()``,
+``finalize()``, ``time``, ``counts``, ``active``, ``snapshot()`` and events through ``emit``.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+
+from deploybench.sim.interface import SimBackend
+from deploybench.tasks._control_utils import yaw_quat
+from deploybench.tasks._pool import PoolBodies, grid_slots
+from deploybench.tasks.@@SNAKE@@.config import SIM_DT, @@CFG@@
+
+__all__ = ["CHECK_DT", "@@PROCESS@@", "ProcessBindings", "Snapshot", "park_grid"]
+
+Emit = Callable[[dict[str, Any]], None]
+
+CHECK_DT = 0.05  # s: judging and assist checks run at the env's 20 Hz control step
+FLOOR_BELOW = -0.15  # m: lower than this (the bench top is z = 0) is the floor
+LOOSE_HIGH = 0.10  # m: an item at rest below this height outside source and target is loose
+_EPS = 1e-9
+
+
+def park_grid(n: int, floor_z: float) -> tuple[tuple[float, float, float], ...]:
+    """Park slots of the hidden pool: a 6-column grid on the floor behind the robot station (world origin)."""
+    return grid_slots(n, floor_z, x0=-0.35, y0=-0.40, dx=0.11, dy=0.11, cols=6, dz=0.06)
+
+
+@dataclass(frozen=True)
+class ProcessBindings:
+    """What the scene builder resolves for the process: names in the compiled scene and world poses."""
+
+    items: tuple[str, ...]  # free body of every pool item
+    source: tuple[float, float, float]  # world centre of the source spot (on the bench top)
+    target: tuple[float, float, float]  # world centre of the target zone
+    park_slots: tuple[tuple[float, float, float], ...]
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    """Where every pool item is, classified (all arrays are in pool order)."""
+
+    pos: np.ndarray  # (N, 3)
+    quat: np.ndarray  # (N, 4)
+    active: np.ndarray  # (N,) in play
+    at_rest: np.ndarray  # (N,) moved less than rest_mm since the previous check
+    in_source: np.ndarray  # (N,) on the bench inside the source footprint
+    in_target: np.ndarray  # (N,) on the bench inside the target footprint
+    loose: np.ndarray  # (N,) at rest on the bench outside both (spill candidate)
+    ground: np.ndarray  # (N,) on the floor (drop candidate)
+    air: np.ndarray  # (N,) in play and none of the above (held, falling)
+
+
+class @@PROCESS@@(PoolBodies):
+    """Supply, judging and assists of one station, on a :class:`SimBackend`.
+
+    The caller applies the robot command, then calls :meth:`physics_step` once per physics step, in blocks of
+    ``check_dt / backend.dt`` steps that start at reset (the env's control step), so the checks run before the
+    physics of each control step.
+    """
+
+    _pool_field = "items"
+
+    def __init__(
+        self,
+        cfg: @@CFG@@,
+        backend: SimBackend,
+        bindings: ProcessBindings,
+        emit: Emit,
+        *,
+        check_dt: float = CHECK_DT,
+    ) -> None:
+        self.cfg, self.backend, self.bindings, self.emit = cfg, backend, bindings, emit
+        self.dt = float(backend.dt)
+        self._check_every = round(check_dt / self.dt)
+        if self._check_every < 1 or abs(self._check_every * self.dt - check_dt) > 1e-9:
+            raise ValueError(f"check_dt {check_dt} s is not a multiple of the physics step {self.dt} s")
+        self._n = len(bindings.items)
+        self._park_pos = np.asarray(bindings.park_slots, dtype=float).reshape(self._n, 3)
+        self._source = np.asarray(bindings.source, dtype=float)
+        self._target = np.asarray(bindings.target, dtype=float)
+        self._init_state(np.random.default_rng(0))
+
+    # ----------------------------------------------------------------- read-only state
+
+    @property
+    def time(self) -> float:
+        """Machine time since the end of reset (s); event times use this clock."""
+        return round(self._steps * self.dt, 9)
+
+    @property
+    def counts(self) -> dict[str, int]:
+        return dict(self._stats)
+
+    @property
+    def active(self) -> np.ndarray:
+        """Items in play (not parked in the pool), in pool order."""
+        return ~self._parked
+
+    def snapshot(self) -> Snapshot:
+        pos, quat = self.backend.body_poses(self.bindings.items)
+        return self._classify(np.asarray(pos, dtype=float), np.asarray(quat, dtype=float))
+
+    # ----------------------------------------------------------------- session
+
+    def reset(self, rng: np.random.Generator | int) -> None:
+        """Explicit reset: pool parked, one item at the source, settled, clock at 0."""
+        self._init_state(np.random.default_rng(rng))
+        for i in range(self._n):
+            self._park(i)
+        self._supply(None)
+        if self.cfg.judge.settle_steps > 0:
+            self.backend.step(self.cfg.judge.settle_steps)
+
+    def physics_step(self) -> None:
+        """Advance one physics step: periodic checks, then physics."""
+        if self._steps % self._check_every == 0:
+            self._checks(self.snapshot(), self.time)
+        self.backend.step(1)
+        self._steps += 1
+
+    def finalize(self) -> list[dict[str, Any]]:
+        """Events still open at the end of the session (none: every judgment is immediate)."""
+        return []
+
+    # ----------------------------------------------------------------- internals
+
+    def _init_state(self, rng: np.random.Generator) -> None:
+        self.rng = rng
+        self._steps = 0
+        self._parked = np.ones(self._n, dtype=bool)
+        self._prev_pos: np.ndarray | None = None
+        self._placed_since = np.full(self._n, np.nan)
+        self._loose_since = np.full(self._n, np.nan)
+        self._ground_since = np.full(self._n, np.nan)
+        self._source_empty_since = -math.inf
+        self._stats = dict.fromkeys(("placed", "spilled", "dropped", "supplied"), 0)
+
+    def _reset_body(self, i: int, parked: bool) -> None:
+        self._placed_since[i] = self._loose_since[i] = self._ground_since[i] = np.nan
+
+    def _classify(self, pos: np.ndarray, quat: np.ndarray) -> Snapshot:
+        c, j = self.cfg, self.cfg.judge
+        act = ~self._parked
+        if self._prev_pos is None:
+            at_rest = np.zeros(self._n, dtype=bool)
+        else:
+            at_rest = np.linalg.norm(pos - self._prev_pos, axis=1) <= j.rest_mm * 1e-3
+        x, y, z = pos[:, 0], pos[:, 1], pos[:, 2]
+        on_bench = act & (z > -0.02) & (z < LOOSE_HIGH)
+        in_source = (
+            on_bench
+            & (np.abs(x - self._source[0]) < c.supply.half_x)
+            & (np.abs(y - self._source[1]) < c.supply.half_y)
+        )
+        in_target = (
+            on_bench
+            & (np.abs(x - self._target[0]) < j.target_half_x)
+            & (np.abs(y - self._target[1]) < j.target_half_y)
+            & ~in_source
+        )
+        ground = act & (z < FLOOR_BELOW)
+        loose = on_bench & at_rest & ~in_source & ~in_target & ~ground
+        air = act & ~in_source & ~in_target & ~ground & ~loose
+        return Snapshot(pos, quat, act, at_rest, in_source, in_target, loose, ground, air)
+
+    def _checks(self, snap: Snapshot, t: float) -> None:
+        j = self.cfg.judge
+        for i in np.flatnonzero(self.active):
+            self._judge(int(i), snap, t, j)
+        self._prev_pos = snap.pos.copy()
+        self._supply(snap, t)
+
+    def _judge(self, i: int, snap: Snapshot, t: float, j) -> None:
+        # assists first: they remove the item
+        for flag, since, delay, kind in (
+            (snap.loose[i], self._loose_since, j.loose_recycle_s, "spilled"),
+            (snap.ground[i], self._ground_since, j.drop_recycle_s, "dropped"),
+        ):
+            if not flag:
+                since[i] = np.nan
+            elif np.isnan(since[i]):
+                since[i] = t
+            elif t - since[i] >= delay - _EPS:
+                self._stats[kind] += 1
+                self.emit({"type": kind, "t": t, "item": i})
+                self._park(i)
+                return
+        if snap.in_target[i] and snap.at_rest[i]:
+            if np.isnan(self._placed_since[i]):
+                self._placed_since[i] = t
+            elif t - self._placed_since[i] >= j.place_hold_s - _EPS:
+                self._stats["placed"] += 1
+                self.emit({"type": "placed", "t": t, "item": i})
+                self._park(i)  # the operator takes it away
+        else:
+            self._placed_since[i] = np.nan
+
+    def _supply(self, snap: Snapshot | None, t: float = 0.0) -> None:
+        """Bring the next item to the source spot when it has been empty for ``gap_s`` (at reset: at once)."""
+        s = self.cfg.supply
+        if snap is not None:
+            if bool(snap.in_source.any()):
+                self._source_empty_since = -math.inf
+                return
+            if self._source_empty_since == -math.inf:
+                self._source_empty_since = t
+            if t - self._source_empty_since < s.gap_s - _EPS:
+                return
+        if int(self.active.sum()) >= s.max_in_play or not self._parked.any():
+            return
+        i = int(np.flatnonzero(self._parked)[0])
+        yaw = self.rng.uniform(-1, 1) * math.radians(s.jitter_yaw_deg)
+        pos = self._source + np.array(
+            [self.rng.uniform(-1, 1) * s.jitter_xy, self.rng.uniform(-1, 1) * s.jitter_xy, self.cfg.item.height / 2 + 0.002]
+        )
+        self._place(i, pos, yaw_quat(yaw))
+        self._stats["supplied"] += 1
+        self._source_empty_since = -math.inf
+        self.emit({"type": "supplied", "t": t, "item": i, "n": 1})

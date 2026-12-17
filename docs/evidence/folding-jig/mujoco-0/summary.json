@@ -1,0 +1,63 @@
+{
+ "schema": "deploybench.run/1",
+ "run_id": "aac817efa402",
+ "task_id": "BoxFolding-v0",
+ "metrics_version": "box_folding.metrics/3",
+ "window_s": [
+  0.0,
+  55.0
+ ],
+ "clocks": {
+  "sim_s": 55.0,
+  "wall_s": 5.927257168004871,
+  "rtf": 9.279165462380828,
+  "controller_latency_ms_mean": 0.1169439207693689,
+  "controller_latency_ms_p95": 0.23295884893741456
+ },
+ "counts": {
+  "blanks": 3,
+  "folded": 2,
+  "fold_lost": 0,
+  "closed": 0,
+  "dropped": 0,
+  "strayed": 0,
+  "timeout": 0,
+  "touches": 16,
+  "side_up": 8,
+  "locked": 8,
+  "fold_started": 2
+ },
+ "metrics": {
+  "folded_per_min": 2.1818181818181817,
+  "fold_rate": {
+   "value": 1.0,
+   "ci95": [
+    0.3423802239546494,
+    1.0
+   ],
+   "method": "wilson",
+   "successes": 2,
+   "ended": 2
+  },
+  "time_to_fold_s": {
+   "mean": 20.65,
+   "median": 20.65,
+   "values": [
+    21.0,
+    20.3
+   ],
+   "vs_human": 1.7956521739130433
+  },
+  "throughput_vs_human": {
+   "value": 0.709090909090909,
+   "reference_folded_per_min": 3.076923076923077,
+   "reference_fold_s": 11.5,
+   "reference_range_s": [
+    8.0,
+    15.0
+   ],
+   "reference_method": "assumed: no human data in the video; 8-15 s for an open mailer-type box, midpoint 11.5 s; low evidence"
+  }
+ },
+ "backend": "mujoco"
+}

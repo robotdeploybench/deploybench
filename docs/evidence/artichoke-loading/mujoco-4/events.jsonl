@@ -1,0 +1,218 @@
+{"type": "batch", "t": 0.0, "n": 10}
+{"type": "controller", "t": 0.0, "state": "init"}
+{"type": "controller", "t": 0.0, "state": "left:gate right:gate"}
+{"type": "controller", "t": 1.0, "state": "left:gate right:mouth"}
+{"type": "hole", "t": 1.1, "hole": 0, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 1.15, "state": "left:gate right:pre"}
+{"type": "controller", "t": 1.4, "state": "left:gate right:reach"}
+{"type": "controller", "t": 2.35, "state": "left:gate right:close"}
+{"type": "controller", "t": 2.7, "state": "left:gate right:pull"}
+{"type": "hole", "t": 3.3, "hole": 15, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 3.5, "state": "left:gate right:retract"}
+{"type": "controller", "t": 3.8, "state": "left:gate right:carry"}
+{"type": "controller", "t": 3.95, "state": "left:gate right:wait"}
+{"type": "controller", "t": 4.0, "state": "left:gate right:hover"}
+{"type": "hole", "t": 5.5, "hole": 14, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 5.95, "state": "left:gate right:drop"}
+{"type": "controller", "t": 6.6, "state": "left:gate right:release"}
+{"type": "placed", "t": 6.75, "art": 9, "hole": 13}
+{"type": "controller", "t": 6.85, "state": "left:gate right:up"}
+{"type": "controller", "t": 7.4, "state": "left:gate right:gate"}
+{"type": "hole", "t": 7.7, "hole": 13, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 7.75, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 8.0, "state": "left:pre right:gate"}
+{"type": "controller", "t": 8.3, "state": "left:reach right:gate"}
+{"type": "controller", "t": 9.25, "state": "left:close right:gate"}
+{"type": "controller", "t": 9.65, "state": "left:pull right:gate"}
+{"type": "hole", "t": 9.9, "hole": 12, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 10.45, "state": "left:retract right:gate"}
+{"type": "controller", "t": 10.8, "state": "left:carry right:gate"}
+{"type": "controller", "t": 10.95, "state": "left:wait right:gate"}
+{"type": "controller", "t": 11.0, "state": "left:hover right:gate"}
+{"type": "hole", "t": 12.1, "hole": 11, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 13.85, "state": "left:drop right:gate"}
+{"type": "hole", "t": 14.3, "hole": 10, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "placed", "t": 14.4, "art": 7, "hole": 9}
+{"type": "controller", "t": 14.5, "state": "left:release right:gate"}
+{"type": "controller", "t": 14.75, "state": "left:up right:gate"}
+{"type": "controller", "t": 15.3, "state": "left:gate right:gate"}
+{"type": "hole", "t": 16.5, "hole": 9, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 16.55, "state": "left:gate right:mouth"}
+{"type": "controller", "t": 16.7, "state": "left:gate right:pre"}
+{"type": "controller", "t": 17.1, "state": "left:gate right:reach"}
+{"type": "controller", "t": 17.7, "state": "left:gate right:close"}
+{"type": "controller", "t": 18.05, "state": "left:gate right:pull"}
+{"type": "hole", "t": 18.7, "hole": 8, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 18.85, "state": "left:gate right:retract"}
+{"type": "controller", "t": 19.65, "state": "left:gate right:carry"}
+{"type": "controller", "t": 19.8, "state": "left:gate right:wait"}
+{"type": "controller", "t": 19.85, "state": "left:gate right:hover"}
+{"type": "hole", "t": 20.9, "hole": 7, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 21.35, "state": "left:gate right:drop"}
+{"type": "controller", "t": 22.0, "state": "left:gate right:release"}
+{"type": "placed", "t": 22.15, "art": 2, "hole": 6}
+{"type": "controller", "t": 22.25, "state": "left:gate right:up"}
+{"type": "controller", "t": 22.8, "state": "left:gate right:gate"}
+{"type": "hole", "t": 23.1, "hole": 6, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 23.15, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 23.35, "state": "left:pre right:gate"}
+{"type": "controller", "t": 23.7, "state": "left:reach right:gate"}
+{"type": "controller", "t": 24.6, "state": "left:close right:gate"}
+{"type": "controller", "t": 25.0, "state": "left:pull right:gate"}
+{"type": "hole", "t": 25.3, "hole": 5, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 25.3, "art": 9, "hole": 13}
+{"type": "controller", "t": 25.8, "state": "left:retract right:gate"}
+{"type": "controller", "t": 26.15, "state": "left:carry right:gate"}
+{"type": "controller", "t": 26.4, "state": "left:wait right:gate"}
+{"type": "controller", "t": 26.45, "state": "left:hover right:gate"}
+{"type": "hole", "t": 27.5, "hole": 4, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 29.25, "state": "left:drop right:gate"}
+{"type": "hole", "t": 29.7, "hole": 3, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "placed", "t": 29.8, "art": 3, "hole": 2}
+{"type": "controller", "t": 29.85, "state": "left:release right:gate"}
+{"type": "controller", "t": 30.1, "state": "left:up right:gate"}
+{"type": "controller", "t": 30.65, "state": "left:gate right:gate"}
+{"type": "hole", "t": 31.9, "hole": 2, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 31.95, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 32.15, "state": "left:pre right:gate"}
+{"type": "controller", "t": 32.35, "state": "left:reach right:gate"}
+{"type": "controller", "t": 33.3, "state": "left:close right:gate"}
+{"type": "controller", "t": 33.65, "state": "left:pull right:gate"}
+{"type": "hole", "t": 34.1, "hole": 1, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 34.1, "art": 7, "hole": 9}
+{"type": "controller", "t": 34.45, "state": "left:retract right:gate"}
+{"type": "controller", "t": 34.9, "state": "left:carry right:gate"}
+{"type": "controller", "t": 35.05, "state": "left:wait right:gate"}
+{"type": "controller", "t": 35.1, "state": "left:hover right:gate"}
+{"type": "hole", "t": 36.3, "hole": 0, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 38.05, "state": "left:drop right:gate"}
+{"type": "hole", "t": 38.5, "hole": 15, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 38.65, "state": "left:release right:gate"}
+{"type": "placed", "t": 38.75, "art": 4, "hole": 14}
+{"type": "controller", "t": 38.9, "state": "left:up right:gate"}
+{"type": "controller", "t": 39.45, "state": "left:gate right:gate"}
+{"type": "hole", "t": 40.7, "hole": 14, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "processed", "t": 40.7, "art": 2, "hole": 6}
+{"type": "controller", "t": 40.75, "state": "left:gate right:mouth"}
+{"type": "controller", "t": 41.15, "state": "left:gate right:pre"}
+{"type": "controller", "t": 41.65, "state": "left:gate right:reach"}
+{"type": "controller", "t": 42.0, "state": "left:gate right:close"}
+{"type": "controller", "t": 42.35, "state": "left:gate right:pull"}
+{"type": "hole", "t": 42.9, "hole": 13, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 43.05, "state": "left:gate right:retract"}
+{"type": "controller", "t": 43.75, "state": "left:gate right:carry"}
+{"type": "controller", "t": 44.3, "state": "left:gate right:wait"}
+{"type": "controller", "t": 44.35, "state": "left:gate right:hover"}
+{"type": "hole", "t": 45.1, "hole": 12, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 45.55, "state": "left:gate right:drop"}
+{"type": "controller", "t": 46.15, "state": "left:gate right:release"}
+{"type": "placed", "t": 46.3, "art": 5, "hole": 11}
+{"type": "controller", "t": 46.4, "state": "left:gate right:up"}
+{"type": "controller", "t": 46.95, "state": "left:gate right:gate"}
+{"type": "hole", "t": 47.3, "hole": 11, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 47.65, "state": "left:gate right:mouth"}
+{"type": "controller", "t": 48.05, "state": "left:gate right:pre"}
+{"type": "controller", "t": 48.2, "state": "left:gate right:reach"}
+{"type": "controller", "t": 49.15, "state": "left:gate right:close"}
+{"type": "controller", "t": 49.5, "state": "left:gate right:pull"}
+{"type": "hole", "t": 49.5, "hole": 10, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 49.5, "art": 3, "hole": 2}
+{"type": "controller", "t": 50.3, "state": "left:gate right:retract"}
+{"type": "controller", "t": 50.7, "state": "left:gate right:carry"}
+{"type": "controller", "t": 51.25, "state": "left:gate right:wait"}
+{"type": "controller", "t": 51.35, "state": "left:gate right:hover"}
+{"type": "hole", "t": 51.7, "hole": 9, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 53.9, "hole": 8, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 54.35, "state": "left:gate right:drop"}
+{"type": "controller", "t": 54.95, "state": "left:gate right:release"}
+{"type": "placed", "t": 55.05, "art": 0, "hole": 7}
+{"type": "controller", "t": 55.2, "state": "left:gate right:up"}
+{"type": "controller", "t": 55.75, "state": "left:gate right:gate"}
+{"type": "hole", "t": 56.1, "hole": 7, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 56.15, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 56.6, "state": "left:pre right:gate"}
+{"type": "controller", "t": 57.05, "state": "left:reach right:gate"}
+{"type": "controller", "t": 57.95, "state": "left:close right:gate"}
+{"type": "hole", "t": 58.3, "hole": 6, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 58.3, "art": 4, "hole": 14}
+{"type": "controller", "t": 58.35, "state": "left:pull right:gate"}
+{"type": "controller", "t": 59.15, "state": "left:retract right:gate"}
+{"type": "controller", "t": 59.5, "state": "left:exit right:gate"}
+{"type": "controller", "t": 59.7, "state": "left:gate right:gate"}
+{"type": "controller", "t": 60.0, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 60.25, "state": "left:pre right:gate"}
+{"type": "hole", "t": 60.5, "hole": 5, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 60.55, "state": "left:reach right:gate"}
+{"type": "controller", "t": 60.9, "state": "left:close right:gate"}
+{"type": "controller", "t": 61.25, "state": "left:pull right:gate"}
+{"type": "controller", "t": 61.95, "state": "left:retract right:gate"}
+{"type": "controller", "t": 62.3, "state": "left:carry right:gate"}
+{"type": "controller", "t": 62.65, "state": "left:wait right:gate"}
+{"type": "controller", "t": 62.7, "state": "left:hover right:gate"}
+{"type": "hole", "t": 62.7, "hole": 4, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 64.45, "state": "left:drop right:gate"}
+{"type": "hole", "t": 64.9, "hole": 3, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 64.9, "art": 5, "hole": 11}
+{"type": "controller", "t": 65.1, "state": "left:release right:gate"}
+{"type": "placed", "t": 65.25, "art": 1, "hole": 2}
+{"type": "controller", "t": 65.35, "state": "left:up right:gate"}
+{"type": "controller", "t": 65.9, "state": "left:gate right:gate"}
+{"type": "hole", "t": 67.1, "hole": 2, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 67.15, "state": "left:mouth right:gate"}
+{"type": "controller", "t": 67.5, "state": "left:pre right:gate"}
+{"type": "controller", "t": 67.8, "state": "left:reach right:gate"}
+{"type": "controller", "t": 68.7, "state": "left:close right:gate"}
+{"type": "controller", "t": 69.1, "state": "left:pull right:gate"}
+{"type": "hole", "t": 69.3, "hole": 1, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 69.9, "state": "left:retract right:gate"}
+{"type": "controller", "t": 70.35, "state": "left:carry right:gate"}
+{"type": "controller", "t": 70.5, "state": "left:wait right:gate"}
+{"type": "controller", "t": 70.55, "state": "left:hover right:gate"}
+{"type": "hole", "t": 71.5, "hole": 0, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 73.25, "state": "left:drop right:gate"}
+{"type": "hole", "t": 73.7, "hole": 15, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 73.7, "art": 0, "hole": 7}
+{"type": "placed", "t": 73.8, "art": 6, "hole": 14}
+{"type": "controller", "t": 73.9, "state": "left:release right:gate"}
+{"type": "controller", "t": 74.15, "state": "left:up right:gate"}
+{"type": "controller", "t": 74.7, "state": "left:gate right:gate"}
+{"type": "hole", "t": 75.9, "hole": 14, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 75.95, "state": "left:gate right:mouth"}
+{"type": "controller", "t": 76.1, "state": "left:gate right:pre"}
+{"type": "controller", "t": 76.35, "state": "left:gate right:reach"}
+{"type": "controller", "t": 77.25, "state": "left:gate right:close"}
+{"type": "controller", "t": 77.65, "state": "left:gate right:pull"}
+{"type": "hole", "t": 78.1, "hole": 13, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 78.45, "state": "left:gate right:retract"}
+{"type": "controller", "t": 78.85, "state": "left:gate right:carry"}
+{"type": "controller", "t": 79.0, "state": "left:gate right:wait"}
+{"type": "controller", "t": 79.05, "state": "left:gate right:hover"}
+{"type": "hole", "t": 80.3, "hole": 12, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "controller", "t": 80.75, "state": "left:gate right:drop"}
+{"type": "placed", "t": 81.35, "art": 8, "hole": 11}
+{"type": "controller", "t": 81.4, "state": "left:gate right:release"}
+{"type": "controller", "t": 81.65, "state": "left:gate right:up"}
+{"type": "controller", "t": 82.2, "state": "left:gate right:gate"}
+{"type": "hole", "t": 82.5, "hole": 11, "n": 1, "result": "loaded", "upright": true, "period_s": 2.2}
+{"type": "controller", "t": 82.55, "state": "hold"}
+{"type": "hole", "t": 84.7, "hole": 10, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 84.7, "art": 1, "hole": 2}
+{"type": "hole", "t": 86.9, "hole": 9, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 89.1, "hole": 8, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 91.3, "hole": 7, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 93.5, "hole": 6, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 93.5, "art": 6, "hole": 14}
+{"type": "hole", "t": 95.7, "hole": 5, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 97.9, "hole": 4, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 100.1, "hole": 3, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "processed", "t": 100.1, "art": 8, "hole": 11}
+{"type": "hole", "t": 102.3, "hole": 2, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 104.5, "hole": 1, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 106.7, "hole": 0, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 108.9, "hole": 15, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 111.1, "hole": 14, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 113.3, "hole": 13, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 115.5, "hole": 12, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 117.7, "hole": 11, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "hole", "t": 119.9, "hole": 10, "n": 0, "result": "missed", "upright": false, "period_s": 2.2}
+{"type": "session_end", "t": 120.0, "sim_s": 120.0, "requested_s": 120.0, "steps": 2400, "wall_s": 133.46455618899927, "rtf": 0.8991151166012038, "controller_latency_ms_mean": 44.3967529683808, "controller_latency_ms_p95": 0.1808897035516565, "controller_state": "hold", "process_counts": {"loaded": 10, "loaded_upright": 10, "missed": 45, "double": 0, "wrong_orientation": 0, "held_refused": 0, "held_heads": 0, "processed": 10, "spilled": 0, "dropped": 0, "supplied": 0, "index_steps": 55}, "controller_stats": {"mode": "lookahead", "trials": 139, "planned_transfers": [5, 5], "repositions": 1}}

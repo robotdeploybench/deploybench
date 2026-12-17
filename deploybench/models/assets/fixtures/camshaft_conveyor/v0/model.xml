@@ -1,0 +1,282 @@
+<mujoco model="camshaft_conveyor">
+  <compiler texturedir="." meshdir="."/>
+  <default><geom friction="0.7 0.005 0.0001"/></default>
+  <asset>
+    <texture name="t_steel" type="2d" file="tex_steel.png"/>
+    <texture name="t_slat" type="2d" file="tex_slat.png"/>
+    <texture name="t_hood" type="2d" file="tex_hood.png"/>
+    <texture name="t_cream" type="2d" file="tex_cream.png"/>
+    <texture name="t_plastic" type="2d" file="tex_plastic.png"/>
+    <material name="steel" texture="t_steel" specular="0.6" shininess="0.55"/>
+    <material name="slat" texture="t_slat" specular="0.3" shininess="0.3"/>
+    <material name="hood" texture="t_hood" specular="0.5" shininess="0.5"/>
+    <material name="cream" texture="t_cream" specular="0.15" shininess="0.2"/>
+    <material name="plastic" texture="t_plastic" specular="0.2" shininess="0.2"/>
+    <material name="blue" rgba="0.08 0.23 0.44 1" specular="0.3" shininess="0.45"/>
+    <material name="dark" rgba="0.06 0.06 0.065 1"/>
+    <material name="bolt" rgba="0.48 0.5 0.53 1" specular="0.7" shininess="0.7"/>
+    <mesh name="trough_steel" file="trough_steel.obj"/>
+    <mesh name="trough_hood" file="trough_hood.obj"/>
+    <mesh name="trough_bolt" file="trough_bolt.obj"/>
+    <mesh name="trough_dark" file="trough_dark.obj"/>
+    <mesh name="trough_blue" file="trough_blue.obj"/>
+    <mesh name="housing_steel" file="housing_steel.obj"/>
+    <mesh name="housing_cream" file="housing_cream.obj"/>
+    <mesh name="housing_dark" file="housing_dark.obj"/>
+    <mesh name="housing_bolt" file="housing_bolt.obj"/>
+    <mesh name="slat_slat" file="slat_slat.obj"/>
+    <mesh name="slat_plastic" file="slat_plastic.obj"/>
+    <mesh name="slat_bolt" file="slat_bolt.obj"/>
+    <mesh name="slat_dark" file="slat_dark.obj"/>
+    <mesh name="pockets_plastic" file="pockets_plastic.obj"/>
+    <mesh name="pockets_slat" file="pockets_slat.obj"/>
+  </asset>
+  <worldbody>
+    <body name="conveyor">
+      <geom name="bed" type="box" size="0.5825 0.2920 0.0040" pos="0.4875 0.0000 0.8345" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="wall0" type="box" size="0.5825 0.0030 0.0625" pos="0.4875 0.2920 0.8610" material="steel" group="3" density="0"/>
+      <geom name="lip0" type="box" size="0.5825 0.0180 0.0030" pos="0.4875 0.3070 0.9235" material="steel" group="3" density="0"/>
+      <geom name="wall1" type="box" size="0.5825 0.0030 0.0625" pos="0.4875 -0.2920 0.8610" material="steel" group="3" density="0"/>
+      <geom name="lip1" type="box" size="0.5825 0.0180 0.0030" pos="0.4875 -0.3070 0.9235" material="steel" group="3" density="0"/>
+      <geom name="hood_far_roof" type="box" size="0.0600 0.3120 0.0040" pos="1.0100 0.0000 0.9175" material="hood" group="3" density="0"/>
+      <geom name="hood_far_side0" type="box" size="0.0600 0.0040 0.0400" pos="1.0100 0.3040 0.8775" material="hood" group="3" density="0"/>
+      <geom name="hood_far_side1" type="box" size="0.0600 0.0040 0.0400" pos="1.0100 -0.3040 0.8775" material="hood" group="3" density="0"/>
+      <geom name="hood_near_roof" type="box" size="0.0475 0.3120 0.0040" pos="-0.0475 0.0000 0.9175" material="hood" group="3" density="0"/>
+      <geom name="hood_near_side0" type="box" size="0.0475 0.0040 0.0400" pos="-0.0475 0.3040 0.8775" material="hood" group="3" density="0"/>
+      <geom name="hood_near_side1" type="box" size="0.0475 0.0040 0.0400" pos="-0.0475 -0.3040 0.8775" material="hood" group="3" density="0"/>
+      <geom name="trough_steel_vis" type="mesh" mesh="trough_steel" material="steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="trough_hood_vis" type="mesh" mesh="trough_hood" material="hood" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="trough_bolt_vis" type="mesh" mesh="trough_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="trough_dark_vis" type="mesh" mesh="trough_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="trough_blue_vis" type="mesh" mesh="trough_blue" material="blue" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="housing_steel_vis" type="mesh" mesh="housing_steel" material="steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="housing_cream_vis" type="mesh" mesh="housing_cream" material="cream" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="housing_dark_vis" type="mesh" mesh="housing_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="housing_bolt_vis" type="mesh" mesh="housing_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+      <body name="carrier00" pos="1.01250 0 0.85350">
+        <joint name="slide00" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat00" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v00p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v00p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base00p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v00n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v00n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base00n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c00_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c00_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c00_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c00_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c00_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c00_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier01" pos="1.01250 0 0.85350">
+        <joint name="slide01" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat01" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v01p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v01p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base01p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v01n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v01n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base01n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c01_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c01_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c01_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c01_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c01_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c01_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier02" pos="1.01250 0 0.85350">
+        <joint name="slide02" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat02" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v02p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v02p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base02p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v02n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v02n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base02n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c02_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c02_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c02_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c02_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c02_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c02_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier03" pos="1.01250 0 0.85350">
+        <joint name="slide03" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat03" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v03p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v03p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base03p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v03n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v03n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base03n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c03_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c03_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c03_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c03_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c03_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c03_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier04" pos="1.01250 0 0.85350">
+        <joint name="slide04" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat04" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v04p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v04p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base04p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v04n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v04n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base04n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c04_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c04_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c04_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c04_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c04_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c04_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier05" pos="1.01250 0 0.85350">
+        <joint name="slide05" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat05" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v05p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v05p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base05p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v05n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v05n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base05n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c05_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c05_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c05_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c05_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c05_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c05_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier06" pos="1.01250 0 0.85350">
+        <joint name="slide06" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat06" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v06p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v06p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base06p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v06n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v06n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base06n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c06_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c06_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c06_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c06_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c06_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c06_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier07" pos="1.01250 0 0.85350">
+        <joint name="slide07" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat07" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v07p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v07p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base07p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v07n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v07n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base07n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c07_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c07_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c07_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c07_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c07_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c07_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier08" pos="1.01250 0 0.85350">
+        <joint name="slide08" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat08" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v08p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v08p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base08p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v08n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v08n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base08n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c08_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c08_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c08_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c08_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c08_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c08_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier09" pos="1.01250 0 0.85350">
+        <joint name="slide09" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat09" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v09p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v09p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base09p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v09n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v09n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base09n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c09_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c09_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c09_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c09_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c09_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c09_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier10" pos="1.01250 0 0.85350">
+        <joint name="slide10" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat10" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v10p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v10p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base10p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v10n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v10n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base10n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c10_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c10_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c10_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c10_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c10_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c10_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier11" pos="1.01250 0 0.85350">
+        <joint name="slide11" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat11" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v11p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v11p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base11p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v11n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v11n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base11n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c11_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c11_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c11_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c11_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c11_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c11_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier12" pos="1.01250 0 0.85350">
+        <joint name="slide12" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat12" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v12p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v12p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base12p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v12n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v12n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base12n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c12_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c12_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c12_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c12_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c12_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c12_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+<body name="carrier13" pos="1.01250 0 0.85350">
+        <joint name="slide13" type="slide" axis="-1 0 0" damping="0" armature="0.5"/>
+        <geom name="slat13" type="box" size="0.0350 0.2700 0.0060" pos="0 0 -0.0060" material="slat" density="2700" group="3"/>
+        <geom name="v13p_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v13p_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base13p" type="box" size="0.012 0.0130 0.0030" pos="0 0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="v13n_r" type="box" size="0.0190 0.0130 0.0050" pos="0.01697 -0.16800 0.01590" euler="0 -45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="v13n_l" type="box" size="0.0190 0.0130 0.0050" pos="-0.01697 -0.16800 0.01590" euler="0 45 0" rgba="1 1 1 1" material="plastic" density="1100" group="3"/>
+        <geom name="base13n" type="box" size="0.012 0.0130 0.0030" pos="0 -0.1680 0.0030" material="plastic" density="1100" group="3"/>
+        <geom name="c13_slat_slat_vis" type="mesh" mesh="slat_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c13_slat_plastic_vis" type="mesh" mesh="slat_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c13_slat_bolt_vis" type="mesh" mesh="slat_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c13_slat_dark_vis" type="mesh" mesh="slat_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c13_pockets_plastic_vis" type="mesh" mesh="pockets_plastic" material="plastic" contype="0" conaffinity="0" group="1" density="0"/>
+        <geom name="c13_pockets_slat_vis" type="mesh" mesh="pockets_slat" material="slat" contype="0" conaffinity="0" group="1" density="0"/>
+      </body>
+  </worldbody>
+</mujoco>

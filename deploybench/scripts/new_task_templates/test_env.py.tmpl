@@ -1,0 +1,105 @@
+"""@@ID@@ end to end on MuJoCo: scene, environment layout, sessions, verification, determinism."""
+
+from __future__ import annotations
+
+import importlib
+import os
+
+import numpy as np
+import pytest
+
+os.environ.setdefault("MUJOCO_GL", "egl")  # headless rendering; must precede the first mujoco import
+pytest.importorskip("mujoco")
+pytest.importorskip("mink")
+
+from deploybench.cli import verify_run  # noqa: E402
+from deploybench.core.results import read_run  # noqa: E402
+from deploybench.embodiments import get  # noqa: E402
+from deploybench.registry import spec  # noqa: E402
+from deploybench.tasks.@@SNAKE@@ import TASK_ID  # noqa: E402
+from deploybench.tasks.@@SNAKE@@.config import @@CFG@@  # noqa: E402
+from deploybench.tasks.@@SNAKE@@.envspec import ENV_SPEC, symbols  # noqa: E402
+from deploybench.tasks.@@SNAKE@@.scene import build_scene, rest_pose, robot_contacts, robot_self_contacts, set_robot_rest  # noqa: E402
+from deploybench.tasks.@@SNAKE@@.session import WALL_CLOCK_FIELDS, run_session, summary_line  # noqa: E402
+
+pytestmark = pytest.mark.mujoco
+
+ROBOT = "i2rt_yam_bimanual"
+
+
+def test_the_task_is_registered_with_every_hook():
+    s = spec(TASK_ID)
+    assert s.status == "in-development" and s.assets and s.env_spec and s.viewer and s.aggregator and s.asset_builder
+    for entry in (s.entry_point, s.runner, s.summarizer, s.aggregator, s.asset_builder):
+        module, _, attr = entry.partition(":")
+        assert hasattr(importlib.import_module(module), attr)
+
+
+@pytest.mark.parametrize("robot", [None, ROBOT])
+def test_scene_builds_and_the_rest_pose_is_collision_free(robot):
+    from deploybench.sim.mujoco_backend import MujocoBackend
+
+    cfg = @@CFG@@()
+    emb = get(robot) if robot else None
+    model, scene = build_scene(cfg, robot=emb, robot_rest=rest_pose(emb) if emb else None)
+    assert len(scene.items) == cfg.item.n_pool and scene.floor_z == cfg.floor_z
+    if emb is not None:
+        sim = MujocoBackend(model)
+        set_robot_rest(sim, scene)
+        sim.step(20)
+        assert robot_contacts(sim, scene) == [] and robot_self_contacts(sim, scene) == []
+        sim.close()
+
+
+@pytest.fixture(scope="module")
+def env():
+    from deploybench.tasks.@@SNAKE@@.env import make_env
+
+    e = make_env()
+    yield e
+    e.close()
+
+
+def test_observation_and_action_follow_the_env_spec(env):
+    obs, info = env.reset(seed=0)
+    shapes = ENV_SPEC.shapes({"n_arms": len(env.arm_names), "n_joints": len(env.robot_joints), **symbols(env)})
+    assert set(obs) == set(ENV_SPEC.names())
+    for name, shape in shapes.items():
+        assert np.asarray(obs[name]).shape == shape, name
+    obs, reward, terminated, truncated, info = env.step(None)
+    assert (reward, terminated, truncated) == (0.0, False, False) and "events" in info
+    assert env.action_dim == ENV_SPEC.action.per_arm * len(env.arm_names)
+
+
+def test_reset_with_a_seed_repeats(env):
+    a, _ = env.reset(seed=4)
+    for _ in range(5):
+        env.step(env.hold_action())
+    b, _ = env.reset(seed=4)
+    assert all(np.array_equal(a[k], b[k]) for k in a)
+
+
+SECONDS = 10.0
+
+
+@pytest.fixture(scope="module")
+def hold_run(tmp_path_factory):
+    return run_session(tmp_path_factory.mktemp("hold") / "run", SECONDS, 0, controller="hold")
+
+
+def test_hold_session_writes_a_verifiable_run(hold_run):
+    ok, problems = verify_run(hold_run)
+    assert ok, problems
+    _, events, summary = read_run(hold_run)
+    assert summary["counts"]["placed"] == 0 and summary["task_id"] == TASK_ID
+    assert summary["clocks"]["sim_s"] == pytest.approx(SECONDS)
+    assert summary_line(summary).startswith("placed 0")
+
+
+def test_random_controller_session_verifies_and_repeats(tmp_path):
+    runs = [run_session(tmp_path / n, 5.0, 2, controller="random") for n in "ab"]
+    for run in runs:
+        ok, problems = verify_run(run)
+        assert ok, problems
+    clean = [[{k: v for k, v in e.items() if k not in WALL_CLOCK_FIELDS} for e in read_run(r)[1]] for r in runs]
+    assert clean[0] == clean[1]

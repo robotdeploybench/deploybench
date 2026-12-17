@@ -1,0 +1,41 @@
+"""Scripted reference controller of @@ID@@: a stub to grow into the real expert (stage 4 of the pipeline).
+
+A code-as-policy controller on privileged state that acts only through the action space (``env.hold_action()``
+layout: per arm TCP position, wxyz orientation, gripper). It is reported honestly on seeds it was not tuned on and
+the task is never changed to inflate its results. The shared helpers are in ``deploybench.tasks._control_utils``
+(``tool_quat``, ``heading_frame``, ``slerp_step``, ``quat_matrix``, ...).
+
+This stub holds the rest pose, so it places nothing; it is here so the whole pipeline (session, verify, viewer)
+runs before the expert exists. TODO: sense ``obs["item_pos"]`` / ``obs["item_active"]``, plan, move.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from deploybench import __version__
+
+
+class ScriptedExpert:
+    """Placeholder expert: keeps the commanded pose of every arm."""
+
+    name = "@@SNAKE@@-expert-stub"
+    kind = "scripted"
+    version = __version__
+    state = "stub"
+
+    def __init__(self) -> None:
+        self.config: dict = {}
+        self._action: np.ndarray | None = None
+
+    def reset(self, env, obs: dict) -> None:
+        self._action = np.asarray(env.hold_action(), dtype=float)
+
+    def act(self, obs: dict) -> np.ndarray:
+        assert self._action is not None, "reset(env, obs) first"
+        return self._action.copy()
+
+
+def make_expert() -> ScriptedExpert:
+    """Registry-style factory: ``"deploybench.tasks.@@SNAKE@@.expert:make_expert"``."""
+    return ScriptedExpert()

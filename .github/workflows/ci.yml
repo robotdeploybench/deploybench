@@ -1,0 +1,143 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Finish every main push. Only supersede older runs of the same pull request.
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/check-tree.py
+      - name: Scan the checkout for secrets
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz -o scanner.tar.gz
+          echo '9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  scanner.tar.gz' | sha256sum -c -
+          tar -xzf scanner.tar.gz gitleaks
+          ./gitleaks dir --redact --no-banner "$GITHUB_WORKSPACE"
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff@0.17.7 check .
+      - run: uvx ruff@0.17.7 format --check .
+
+  core:
+    # The simulator-free core must work on every supported Python without a simulator or torch.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv venv && uv pip install -e ".[dev]"
+      - run: uv run --no-project pytest -m "not mujoco"
+      - run: uv run --no-project deploybench check ArtichokeLoading-v0
+
+  lock:
+    # uv.lock must stay in sync with pyproject.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv lock --check
+
+  distribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: bash .github/scripts/wheel-smoke.sh
+      - run: docker build -t deploybench-local .
+      - run: docker run --rm deploybench-local assets --check
+
+  development-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      MUJOCO_GL: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/deploybench/menagerie
+          key: menagerie-smoke-${{ hashFiles('deploybench/sim/interface.py') }}
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1
+      - run: uv sync --locked --extra dev --extra mujoco --extra experiments
+      - name: Check the development contract and resume the stationary controller
+        run: |
+          source .venv/bin/activate
+          python -m deploybench.scripts.freeze --design examples/development.yaml --write runs/check/contract.json
+          python -m pytest -q tests/integration/test_timing_session.py
+          python -m deploybench.experiments examples/development.yaml --out runs/check/batch
+          python -m deploybench.experiments examples/development.yaml --out runs/check/batch --resume
+          python -m deploybench.report runs/check/batch --design examples/development.yaml \
+            --pair immediate delayed --parquet --out runs/check/report
+          python -m deploybench.scripts.freeze --design examples/development.yaml --check runs/check/contract.json
+
+  yam-5:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [seed_0, seed_1, seed_3, seed_8, seed_9, adapters]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      MUJOCO_GL: egl
+      PYTHON_DOTENV_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1
+      - name: Match expert and stationary controls on all five work orders
+        if: matrix.check != 'adapters'
+        run: |
+          uv sync --locked --extra dev --extra mujoco
+          .venv/bin/python -m pytest -q -s tests/integration/test_preview_orders.py -k "${{ matrix.check }}"
+      - name: Check all registered adapters, then record, replay and export the short calibration
+        if: matrix.check == 'adapters'
+        run: |
+          uv sync --locked --extra dev --extra evaluation
+          source .venv/bin/activate
+          deploybench assets --check
+          deploybench evaluate --dry-run > "$RUNNER_TEMP/preview.json"
+          deploybench evaluate --calibration --dry-run > "$RUNNER_TEMP/calibration.json"
+          python -m deploybench.evaluation.preflight
+          python -m pytest -q tests/unit/test_model_transports.py
+          python -m pytest -q tests/integration/test_evaluation_offline.py::test_calibration_matrix_offline

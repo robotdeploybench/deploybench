@@ -1,0 +1,18 @@
+# One unranked YAM-5 order. Use a private copy for approved live settings.
+profile: calibration
+calibration_case: {task: BoxPacking-v0, seed: 8}
+llm_chunk_steps: 40
+max_attempts: 1
+max_calls: 100  # 90 decisions and at most 10 extra requests for transport retries.
+max_usd: 5
+models:
+  gpt-6.3-astra:
+    revision: gpt-6.3-astra  # Provider alias, not an immutable snapshot.
+    license: https://openai.com/policies/services-agreement/
+    validated: false
+    min_interval_s: 19
+    input_tokens: 2500  # Includes two previous text decisions and the three current views.
+    output_tokens: 100
+    max_calls: 100
+    max_usd: 5
+    reserve_usd: 0.10

@@ -1,0 +1,45 @@
+name: sim
+
+# Backend tests on the pinned simulator stacks (CPU, no GPU needed). Heavy (MuJoCo Menagerie
+# download, scene builds): run nightly and on demand, not on every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  mujoco:
+    # Software EGL is slow on a CPU VM. Keep all 500 replay steps and both renders.
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [physics, ArtichokeLoading, BoxFolding, BoxPacking, CamshaftTending, ScrewSorting]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MUJOCO_GL: egl
+      # Match the x86-v3 CPU path used for the archived mesh hulls and IK.
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: X86_V4,AVX512_ICL,AVX512_SPR
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      DEPLOYBENCH_RENDER_TIMEOUT: 1500
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/deploybench/menagerie
+          key: menagerie-${{ hashFiles('deploybench/sim/interface.py') }}
+      - run: uv sync --frozen --extra mujoco --extra gym --extra dev
+      - run: uv run --no-sync deploybench versions
+      - if: matrix.suite == 'physics'
+        run: uv run --no-sync pytest -m mujoco --ignore=tests/integration/test_determinism_processes.py
+      - if: matrix.suite != 'physics'
+        run: uv run --no-sync pytest tests/integration/test_determinism_processes.py -k "${{ matrix.suite }}"

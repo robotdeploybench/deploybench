@@ -1,0 +1,671 @@
+{"type": "controller", "t": 0.0, "state": "idle"}
+{"type": "controller", "t": 0.0, "state": "idle/idle"}
+{"type": "controller", "t": 0.05, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 1.35, "state": "align/align"}
+{"type": "controller", "t": 1.55, "state": "align/descend"}
+{"type": "controller", "t": 1.6, "state": "descend/descend"}
+{"type": "controller", "t": 2.0, "state": "descend/settle_pick"}
+{"type": "controller", "t": 2.05, "state": "settle_pick/settle_pick"}
+{"type": "controller", "t": 2.1, "state": "settle_pick/close"}
+{"type": "controller", "t": 2.15, "state": "close/close"}
+{"type": "controller", "t": 2.45, "state": "close/lift"}
+{"type": "controller", "t": 2.5, "state": "lift/lift"}
+{"type": "controller", "t": 2.6, "state": "lift/carry"}
+{"type": "controller", "t": 2.65, "state": "carry/carry"}
+{"type": "picked", "t": 2.75, "art": 20, "side": 0}
+{"type": "picked", "t": 2.75, "art": 44, "side": 1}
+{"type": "controller", "t": 3.2, "state": "align_place/align_place"}
+{"type": "controller", "t": 3.55, "state": "align_place/lower"}
+{"type": "controller", "t": 3.6, "state": "lower/lower"}
+{"type": "controller", "t": 4.25, "state": "lower/settle_place"}
+{"type": "controller", "t": 4.3, "state": "settle_place/settle_place"}
+{"type": "controller", "t": 4.35, "state": "settle_place/release"}
+{"type": "controller", "t": 4.4, "state": "release/release"}
+{"type": "controller", "t": 4.55, "state": "release/retreat"}
+{"type": "controller", "t": 4.6, "state": "retreat/retreat"}
+{"type": "packed", "t": 4.95, "art": 44, "layer": 0, "half": 1}
+{"type": "packed", "t": 5.05, "art": 20, "layer": 0, "half": 0}
+{"type": "controller", "t": 5.35, "state": "retreat/idle"}
+{"type": "controller", "t": 5.4, "state": "idle/to_hover"}
+{"type": "controller", "t": 5.45, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 6.0, "state": "to_hover/align"}
+{"type": "controller", "t": 6.05, "state": "align/align"}
+{"type": "controller", "t": 6.4, "state": "descend/descend"}
+{"type": "controller", "t": 6.85, "state": "settle_pick/settle_pick"}
+{"type": "controller", "t": 6.95, "state": "close/close"}
+{"type": "controller", "t": 7.3, "state": "lift/lift"}
+{"type": "controller", "t": 7.45, "state": "carry/carry"}
+{"type": "picked", "t": 7.6, "art": 21, "side": 0}
+{"type": "picked", "t": 7.6, "art": 45, "side": 1}
+{"type": "picked", "t": 7.85, "art": 21, "side": 0}
+{"type": "picked", "t": 7.85, "art": 45, "side": 1}
+{"type": "controller", "t": 8.3, "state": "align_place/align_place"}
+{"type": "controller", "t": 8.7, "state": "lower/lower"}
+{"type": "controller", "t": 9.4, "state": "settle_place/settle_place"}
+{"type": "controller", "t": 9.5, "state": "release/release"}
+{"type": "controller", "t": 9.7, "state": "retreat/retreat"}
+{"type": "controller", "t": 10.1, "state": "idle/idle"}
+{"type": "controller", "t": 10.15, "state": "to_hover/idle"}
+{"type": "packed", "t": 10.45, "art": 21, "layer": 0, "half": 0}
+{"type": "packed", "t": 10.45, "art": 45, "layer": 0, "half": 1}
+{"type": "controller", "t": 11.0, "state": "align/idle"}
+{"type": "controller", "t": 11.35, "state": "descend/idle"}
+{"type": "controller", "t": 11.8, "state": "settle_pick/idle"}
+{"type": "controller", "t": 11.9, "state": "close/idle"}
+{"type": "controller", "t": 12.25, "state": "lift/idle"}
+{"type": "controller", "t": 12.4, "state": "carry/idle"}
+{"type": "picked", "t": 12.55, "art": 22, "side": 0}
+{"type": "picked", "t": 13.0, "art": 22, "side": 0}
+{"type": "controller", "t": 13.6, "state": "align_place/idle"}
+{"type": "controller", "t": 14.0, "state": "lower/idle"}
+{"type": "controller", "t": 14.7, "state": "settle_place/idle"}
+{"type": "controller", "t": 14.8, "state": "release/idle"}
+{"type": "controller", "t": 15.0, "state": "retreat/idle"}
+{"type": "controller", "t": 15.4, "state": "idle/to_hover"}
+{"type": "packed", "t": 15.75, "art": 22, "layer": 0, "half": 0}
+{"type": "controller", "t": 15.9, "state": "idle/align"}
+{"type": "controller", "t": 16.25, "state": "idle/descend"}
+{"type": "controller", "t": 16.7, "state": "idle/settle_pick"}
+{"type": "controller", "t": 16.8, "state": "idle/close"}
+{"type": "controller", "t": 17.15, "state": "idle/lift"}
+{"type": "controller", "t": 17.3, "state": "idle/carry"}
+{"type": "picked", "t": 17.45, "art": 46, "side": 1}
+{"type": "picked", "t": 17.9, "art": 46, "side": 1}
+{"type": "controller", "t": 18.5, "state": "idle/align_place"}
+{"type": "controller", "t": 18.85, "state": "idle/lower"}
+{"type": "controller", "t": 19.55, "state": "idle/settle_place"}
+{"type": "controller", "t": 19.65, "state": "idle/release"}
+{"type": "controller", "t": 19.85, "state": "idle/retreat"}
+{"type": "controller", "t": 20.25, "state": "idle/idle"}
+{"type": "controller", "t": 20.3, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 20.65, "art": 46, "layer": 0, "half": 1}
+{"type": "controller", "t": 20.95, "state": "align/to_hover"}
+{"type": "controller", "t": 21.3, "state": "descend/to_hover"}
+{"type": "controller", "t": 21.4, "state": "descend/align"}
+{"type": "controller", "t": 21.75, "state": "settle_pick/descend"}
+{"type": "controller", "t": 21.85, "state": "close/descend"}
+{"type": "controller", "t": 22.2, "state": "lift/settle_pick"}
+{"type": "controller", "t": 22.3, "state": "lift/close"}
+{"type": "controller", "t": 22.35, "state": "carry/close"}
+{"type": "picked", "t": 22.5, "art": 23, "side": 0}
+{"type": "controller", "t": 22.65, "state": "carry/lift"}
+{"type": "controller", "t": 22.8, "state": "carry/carry"}
+{"type": "picked", "t": 22.95, "art": 47, "side": 1}
+{"type": "picked", "t": 23.15, "art": 23, "side": 0}
+{"type": "controller", "t": 23.4, "state": "align_place/carry"}
+{"type": "picked", "t": 23.6, "art": 47, "side": 1}
+{"type": "controller", "t": 23.8, "state": "lower/carry"}
+{"type": "controller", "t": 23.85, "state": "lower/align_place"}
+{"type": "controller", "t": 24.25, "state": "lower/lower"}
+{"type": "controller", "t": 24.5, "state": "settle_place/lower"}
+{"type": "controller", "t": 24.6, "state": "release/lower"}
+{"type": "controller", "t": 24.8, "state": "retreat/lower"}
+{"type": "controller", "t": 24.95, "state": "retreat/settle_place"}
+{"type": "controller", "t": 25.05, "state": "retreat/release"}
+{"type": "packed", "t": 25.2, "art": 23, "layer": 0, "half": 0}
+{"type": "controller", "t": 25.25, "state": "retreat/retreat"}
+{"type": "controller", "t": 25.6, "state": "idle/retreat"}
+{"type": "controller", "t": 25.65, "state": "to_hover/retreat"}
+{"type": "packed", "t": 25.7, "art": 47, "layer": 0, "half": 1}
+{"type": "controller", "t": 26.05, "state": "to_hover/idle"}
+{"type": "controller", "t": 26.1, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 26.15, "state": "align/to_hover"}
+{"type": "controller", "t": 26.5, "state": "descend/to_hover"}
+{"type": "controller", "t": 26.6, "state": "descend/align"}
+{"type": "controller", "t": 26.95, "state": "settle_pick/descend"}
+{"type": "controller", "t": 27.05, "state": "close/descend"}
+{"type": "controller", "t": 27.4, "state": "lift/settle_pick"}
+{"type": "controller", "t": 27.5, "state": "lift/close"}
+{"type": "controller", "t": 27.55, "state": "carry/close"}
+{"type": "picked", "t": 27.8, "art": 16, "side": 0}
+{"type": "controller", "t": 27.85, "state": "carry/lift"}
+{"type": "controller", "t": 28.0, "state": "carry/carry"}
+{"type": "controller", "t": 28.25, "state": "align_place/carry"}
+{"type": "picked", "t": 28.25, "art": 40, "side": 1}
+{"type": "controller", "t": 28.6, "state": "lower/carry"}
+{"type": "controller", "t": 28.7, "state": "lower/align_place"}
+{"type": "controller", "t": 29.1, "state": "lower/lower"}
+{"type": "controller", "t": 29.3, "state": "settle_place/lower"}
+{"type": "controller", "t": 29.4, "state": "release/lower"}
+{"type": "controller", "t": 29.6, "state": "retreat/lower"}
+{"type": "controller", "t": 29.8, "state": "retreat/settle_place"}
+{"type": "controller", "t": 29.9, "state": "retreat/release"}
+{"type": "controller", "t": 30.0, "state": "idle/release"}
+{"type": "controller", "t": 30.05, "state": "to_hover/release"}
+{"type": "controller", "t": 30.1, "state": "to_hover/retreat"}
+{"type": "packed", "t": 30.35, "art": 16, "layer": 0, "half": 0}
+{"type": "controller", "t": 30.5, "state": "to_hover/idle"}
+{"type": "controller", "t": 30.75, "state": "align/idle"}
+{"type": "packed", "t": 30.85, "art": 40, "layer": 0, "half": 1}
+{"type": "controller", "t": 31.15, "state": "descend/idle"}
+{"type": "controller", "t": 31.6, "state": "settle_pick/idle"}
+{"type": "controller", "t": 31.7, "state": "close/idle"}
+{"type": "controller", "t": 32.05, "state": "lift/idle"}
+{"type": "controller", "t": 32.2, "state": "carry/idle"}
+{"type": "picked", "t": 32.6, "art": 17, "side": 0}
+{"type": "controller", "t": 33.2, "state": "align_place/idle"}
+{"type": "controller", "t": 33.55, "state": "lower/idle"}
+{"type": "controller", "t": 34.25, "state": "settle_place/idle"}
+{"type": "controller", "t": 34.35, "state": "release/idle"}
+{"type": "controller", "t": 34.55, "state": "retreat/idle"}
+{"type": "controller", "t": 34.95, "state": "idle/to_hover"}
+{"type": "controller", "t": 35.0, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 35.3, "state": "to_hover/align"}
+{"type": "packed", "t": 35.35, "art": 17, "layer": 0, "half": 0}
+{"type": "controller", "t": 35.65, "state": "to_hover/descend"}
+{"type": "controller", "t": 35.95, "state": "align/descend"}
+{"type": "controller", "t": 36.1, "state": "align/settle_pick"}
+{"type": "controller", "t": 36.2, "state": "align/close"}
+{"type": "controller", "t": 36.3, "state": "descend/close"}
+{"type": "controller", "t": 36.55, "state": "descend/lift"}
+{"type": "controller", "t": 36.7, "state": "descend/carry"}
+{"type": "controller", "t": 36.75, "state": "settle_pick/carry"}
+{"type": "controller", "t": 36.85, "state": "close/carry"}
+{"type": "picked", "t": 37.15, "art": 41, "side": 1}
+{"type": "controller", "t": 37.2, "state": "lift/carry"}
+{"type": "controller", "t": 37.35, "state": "carry/carry"}
+{"type": "controller", "t": 37.7, "state": "carry/align_place"}
+{"type": "picked", "t": 37.95, "art": 18, "side": 0}
+{"type": "controller", "t": 38.15, "state": "carry/lower"}
+{"type": "controller", "t": 38.25, "state": "align_place/lower"}
+{"type": "controller", "t": 38.65, "state": "lower/lower"}
+{"type": "controller", "t": 38.85, "state": "lower/settle_place"}
+{"type": "controller", "t": 38.95, "state": "lower/release"}
+{"type": "controller", "t": 39.15, "state": "lower/retreat"}
+{"type": "controller", "t": 39.25, "state": "settle_place/retreat"}
+{"type": "controller", "t": 39.35, "state": "release/retreat"}
+{"type": "controller", "t": 39.55, "state": "retreat/idle"}
+{"type": "controller", "t": 39.6, "state": "retreat/to_hover"}
+{"type": "packed", "t": 39.9, "art": 41, "layer": 0, "half": 1}
+{"type": "packed", "t": 40.0, "art": 18, "layer": 1, "half": 0}
+{"type": "controller", "t": 40.05, "state": "idle/to_hover"}
+{"type": "controller", "t": 40.1, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 40.55, "state": "to_hover/align"}
+{"type": "controller", "t": 40.9, "state": "to_hover/descend"}
+{"type": "controller", "t": 40.95, "state": "align/descend"}
+{"type": "controller", "t": 41.3, "state": "descend/descend"}
+{"type": "controller", "t": 41.35, "state": "descend/settle_pick"}
+{"type": "controller", "t": 41.45, "state": "descend/close"}
+{"type": "controller", "t": 41.75, "state": "settle_pick/close"}
+{"type": "controller", "t": 41.8, "state": "settle_pick/lift"}
+{"type": "controller", "t": 41.85, "state": "close/lift"}
+{"type": "controller", "t": 41.95, "state": "close/carry"}
+{"type": "controller", "t": 42.2, "state": "lift/carry"}
+{"type": "controller", "t": 42.35, "state": "carry/carry"}
+{"type": "picked", "t": 42.55, "art": 42, "side": 1}
+{"type": "controller", "t": 42.85, "state": "carry/align_place"}
+{"type": "picked", "t": 43.1, "art": 19, "side": 0}
+{"type": "controller", "t": 43.2, "state": "carry/lower"}
+{"type": "controller", "t": 43.55, "state": "align_place/lower"}
+{"type": "controller", "t": 43.8, "state": "align_place/settle_place"}
+{"type": "controller", "t": 43.9, "state": "lower/release"}
+{"type": "controller", "t": 44.1, "state": "lower/retreat"}
+{"type": "controller", "t": 44.5, "state": "settle_place/retreat"}
+{"type": "packed", "t": 44.55, "art": 42, "layer": 1, "half": 1}
+{"type": "controller", "t": 44.6, "state": "release/retreat"}
+{"type": "controller", "t": 44.65, "state": "release/idle"}
+{"type": "controller", "t": 44.7, "state": "release/to_hover"}
+{"type": "controller", "t": 44.8, "state": "retreat/to_hover"}
+{"type": "controller", "t": 45.1, "state": "idle/to_hover"}
+{"type": "controller", "t": 45.15, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 45.55, "state": "to_hover/align"}
+{"type": "packed", "t": 45.55, "art": 19, "layer": 1, "half": 0}
+{"type": "controller", "t": 45.75, "state": "align/align"}
+{"type": "controller", "t": 45.9, "state": "align/descend"}
+{"type": "controller", "t": 46.1, "state": "descend/descend"}
+{"type": "controller", "t": 46.35, "state": "descend/settle_pick"}
+{"type": "controller", "t": 46.45, "state": "descend/close"}
+{"type": "controller", "t": 46.55, "state": "settle_pick/close"}
+{"type": "controller", "t": 46.65, "state": "close/close"}
+{"type": "controller", "t": 46.8, "state": "close/lift"}
+{"type": "controller", "t": 46.95, "state": "close/carry"}
+{"type": "controller", "t": 47.0, "state": "lift/carry"}
+{"type": "controller", "t": 47.2, "state": "carry/carry"}
+{"type": "picked", "t": 47.45, "art": 12, "side": 0}
+{"type": "picked", "t": 47.75, "art": 43, "side": 1}
+{"type": "controller", "t": 48.05, "state": "align_place/carry"}
+{"type": "controller", "t": 48.15, "state": "align_place/align_place"}
+{"type": "controller", "t": 48.4, "state": "lower/align_place"}
+{"type": "controller", "t": 48.55, "state": "lower/lower"}
+{"type": "controller", "t": 49.0, "state": "settle_place/lower"}
+{"type": "controller", "t": 49.1, "state": "release/lower"}
+{"type": "controller", "t": 49.15, "state": "release/settle_place"}
+{"type": "controller", "t": 49.25, "state": "release/release"}
+{"type": "controller", "t": 49.3, "state": "retreat/release"}
+{"type": "controller", "t": 49.45, "state": "retreat/retreat"}
+{"type": "controller", "t": 49.6, "state": "idle/retreat"}
+{"type": "controller", "t": 49.75, "state": "idle/idle"}
+{"type": "controller", "t": 49.8, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 50.05, "art": 12, "layer": 1, "half": 0}
+{"type": "packed", "t": 50.2, "art": 43, "layer": 1, "half": 1}
+{"type": "controller", "t": 50.35, "state": "to_hover/align"}
+{"type": "controller", "t": 50.45, "state": "align/align"}
+{"type": "controller", "t": 50.75, "state": "align/descend"}
+{"type": "controller", "t": 50.85, "state": "descend/descend"}
+{"type": "controller", "t": 51.2, "state": "descend/settle_pick"}
+{"type": "controller", "t": 51.3, "state": "settle_pick/close"}
+{"type": "controller", "t": 51.4, "state": "close/close"}
+{"type": "controller", "t": 51.65, "state": "close/lift"}
+{"type": "controller", "t": 51.75, "state": "lift/lift"}
+{"type": "controller", "t": 51.85, "state": "lift/carry"}
+{"type": "controller", "t": 51.95, "state": "carry/carry"}
+{"type": "picked", "t": 52.1, "art": 36, "side": 1}
+{"type": "controller", "t": 52.4, "state": "carry/align_place"}
+{"type": "picked", "t": 52.4, "art": 13, "side": 0}
+{"type": "controller", "t": 52.7, "state": "align_place/align_place"}
+{"type": "controller", "t": 52.8, "state": "align_place/lower"}
+{"type": "controller", "t": 53.05, "state": "lower/lower"}
+{"type": "controller", "t": 53.4, "state": "lower/settle_place"}
+{"type": "controller", "t": 53.5, "state": "lower/release"}
+{"type": "controller", "t": 53.65, "state": "settle_place/release"}
+{"type": "controller", "t": 53.7, "state": "settle_place/retreat"}
+{"type": "controller", "t": 53.75, "state": "release/retreat"}
+{"type": "controller", "t": 53.95, "state": "retreat/retreat"}
+{"type": "packed", "t": 54.1, "art": 36, "layer": 1, "half": 1}
+{"type": "controller", "t": 54.2, "state": "retreat/idle"}
+{"type": "controller", "t": 54.25, "state": "retreat/to_hover"}
+{"type": "packed", "t": 54.4, "art": 13, "layer": 1, "half": 0}
+{"type": "controller", "t": 54.5, "state": "idle/to_hover"}
+{"type": "controller", "t": 54.55, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 54.85, "state": "to_hover/align"}
+{"type": "controller", "t": 55.2, "state": "to_hover/descend"}
+{"type": "controller", "t": 55.25, "state": "align/descend"}
+{"type": "controller", "t": 55.6, "state": "descend/descend"}
+{"type": "controller", "t": 55.65, "state": "descend/settle_pick"}
+{"type": "controller", "t": 55.75, "state": "descend/close"}
+{"type": "controller", "t": 56.05, "state": "settle_pick/close"}
+{"type": "controller", "t": 56.1, "state": "settle_pick/lift"}
+{"type": "controller", "t": 56.15, "state": "close/lift"}
+{"type": "controller", "t": 56.3, "state": "close/carry"}
+{"type": "controller", "t": 56.5, "state": "lift/carry"}
+{"type": "controller", "t": 56.7, "state": "carry/carry"}
+{"type": "picked", "t": 56.7, "art": 37, "side": 1}
+{"type": "controller", "t": 57.15, "state": "carry/align_place"}
+{"type": "picked", "t": 57.3, "art": 14, "side": 0}
+{"type": "controller", "t": 57.5, "state": "carry/lower"}
+{"type": "controller", "t": 57.75, "state": "align_place/lower"}
+{"type": "controller", "t": 58.1, "state": "lower/settle_place"}
+{"type": "controller", "t": 58.2, "state": "lower/release"}
+{"type": "controller", "t": 58.4, "state": "lower/retreat"}
+{"type": "controller", "t": 58.7, "state": "settle_place/idle"}
+{"type": "controller", "t": 58.75, "state": "settle_place/to_hover"}
+{"type": "controller", "t": 58.8, "state": "release/to_hover"}
+{"type": "controller", "t": 59.0, "state": "retreat/to_hover"}
+{"type": "packed", "t": 59.15, "art": 37, "layer": 1, "half": 1}
+{"type": "controller", "t": 59.3, "state": "idle/to_hover"}
+{"type": "controller", "t": 59.6, "state": "idle/align"}
+{"type": "packed", "t": 59.75, "art": 14, "layer": 1, "half": 0}
+{"type": "controller", "t": 59.95, "state": "idle/descend"}
+{"type": "controller", "t": 60.4, "state": "idle/settle_pick"}
+{"type": "controller", "t": 60.5, "state": "idle/close"}
+{"type": "controller", "t": 60.85, "state": "idle/lift"}
+{"type": "controller", "t": 61.05, "state": "idle/carry"}
+{"type": "picked", "t": 61.65, "art": 38, "side": 1}
+{"type": "controller", "t": 62.25, "state": "idle/align_place"}
+{"type": "controller", "t": 62.6, "state": "idle/lower"}
+{"type": "controller", "t": 63.2, "state": "idle/settle_place"}
+{"type": "controller", "t": 63.3, "state": "idle/release"}
+{"type": "controller", "t": 63.5, "state": "idle/retreat"}
+{"type": "controller", "t": 63.8, "state": "idle/idle"}
+{"type": "controller", "t": 63.85, "state": "to_hover/idle"}
+{"type": "packed", "t": 64.25, "art": 38, "layer": 1, "half": 1}
+{"type": "controller", "t": 64.45, "state": "align/idle"}
+{"type": "controller", "t": 64.8, "state": "descend/idle"}
+{"type": "controller", "t": 65.25, "state": "settle_pick/idle"}
+{"type": "controller", "t": 65.35, "state": "close/idle"}
+{"type": "controller", "t": 65.7, "state": "lift/idle"}
+{"type": "controller", "t": 65.9, "state": "carry/idle"}
+{"type": "picked", "t": 66.65, "art": 15, "side": 0}
+{"type": "controller", "t": 67.25, "state": "align_place/idle"}
+{"type": "controller", "t": 67.65, "state": "lower/idle"}
+{"type": "controller", "t": 68.25, "state": "settle_place/idle"}
+{"type": "controller", "t": 68.35, "state": "release/idle"}
+{"type": "controller", "t": 68.55, "state": "retreat/idle"}
+{"type": "controller", "t": 68.85, "state": "idle/to_hover"}
+{"type": "controller", "t": 68.9, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 69.3, "art": 15, "layer": 1, "half": 0}
+{"type": "controller", "t": 69.45, "state": "to_hover/align"}
+{"type": "controller", "t": 69.6, "state": "align/align"}
+{"type": "controller", "t": 69.8, "state": "align/descend"}
+{"type": "controller", "t": 69.95, "state": "descend/descend"}
+{"type": "controller", "t": 70.25, "state": "descend/settle_pick"}
+{"type": "controller", "t": 70.35, "state": "descend/close"}
+{"type": "controller", "t": 70.4, "state": "settle_pick/close"}
+{"type": "controller", "t": 70.5, "state": "close/close"}
+{"type": "controller", "t": 70.7, "state": "close/lift"}
+{"type": "controller", "t": 70.85, "state": "lift/lift"}
+{"type": "controller", "t": 70.9, "state": "lift/carry"}
+{"type": "controller", "t": 71.15, "state": "carry/carry"}
+{"type": "picked", "t": 71.4, "art": 8, "side": 0}
+{"type": "picked", "t": 71.65, "art": 39, "side": 1}
+{"type": "controller", "t": 71.7, "state": "align_place/carry"}
+{"type": "controller", "t": 72.1, "state": "lower/carry"}
+{"type": "controller", "t": 72.25, "state": "lower/align_place"}
+{"type": "controller", "t": 72.55, "state": "settle_place/align_place"}
+{"type": "controller", "t": 72.65, "state": "release/lower"}
+{"type": "controller", "t": 72.85, "state": "retreat/lower"}
+{"type": "controller", "t": 73.1, "state": "idle/lower"}
+{"type": "controller", "t": 73.15, "state": "to_hover/lower"}
+{"type": "controller", "t": 73.25, "state": "to_hover/settle_place"}
+{"type": "controller", "t": 73.35, "state": "to_hover/release"}
+{"type": "controller", "t": 73.55, "state": "to_hover/retreat"}
+{"type": "packed", "t": 73.55, "art": 8, "layer": 2, "half": 0}
+{"type": "controller", "t": 73.75, "state": "align/retreat"}
+{"type": "controller", "t": 73.85, "state": "align/idle"}
+{"type": "controller", "t": 73.9, "state": "align/to_hover"}
+{"type": "controller", "t": 74.1, "state": "descend/to_hover"}
+{"type": "packed", "t": 74.35, "art": 39, "layer": 1, "half": 1}
+{"type": "controller", "t": 74.55, "state": "settle_pick/to_hover"}
+{"type": "controller", "t": 74.6, "state": "settle_pick/align"}
+{"type": "controller", "t": 74.65, "state": "close/align"}
+{"type": "controller", "t": 74.95, "state": "close/descend"}
+{"type": "controller", "t": 75.0, "state": "lift/descend"}
+{"type": "controller", "t": 75.3, "state": "carry/descend"}
+{"type": "controller", "t": 75.4, "state": "carry/settle_pick"}
+{"type": "controller", "t": 75.5, "state": "carry/close"}
+{"type": "picked", "t": 75.75, "art": 9, "side": 0}
+{"type": "controller", "t": 75.85, "state": "carry/lift"}
+{"type": "controller", "t": 76.15, "state": "align_place/carry"}
+{"type": "picked", "t": 76.4, "art": 32, "side": 1}
+{"type": "controller", "t": 76.55, "state": "lower/carry"}
+{"type": "controller", "t": 76.7, "state": "lower/align_place"}
+{"type": "controller", "t": 77.0, "state": "settle_place/align_place"}
+{"type": "controller", "t": 77.1, "state": "release/lower"}
+{"type": "controller", "t": 77.3, "state": "retreat/lower"}
+{"type": "controller", "t": 77.55, "state": "idle/settle_place"}
+{"type": "controller", "t": 77.6, "state": "to_hover/settle_place"}
+{"type": "controller", "t": 77.65, "state": "to_hover/release"}
+{"type": "controller", "t": 77.85, "state": "to_hover/retreat"}
+{"type": "packed", "t": 78.0, "art": 9, "layer": 2, "half": 0}
+{"type": "controller", "t": 78.1, "state": "to_hover/idle"}
+{"type": "controller", "t": 78.15, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 78.45, "state": "align/to_hover"}
+{"type": "packed", "t": 78.6, "art": 32, "layer": 2, "half": 1}
+{"type": "controller", "t": 78.75, "state": "align/align"}
+{"type": "controller", "t": 78.8, "state": "descend/align"}
+{"type": "controller", "t": 79.1, "state": "descend/descend"}
+{"type": "controller", "t": 79.25, "state": "settle_pick/descend"}
+{"type": "controller", "t": 79.35, "state": "close/descend"}
+{"type": "controller", "t": 79.55, "state": "close/settle_pick"}
+{"type": "controller", "t": 79.65, "state": "close/close"}
+{"type": "controller", "t": 79.7, "state": "lift/close"}
+{"type": "controller", "t": 80.0, "state": "carry/lift"}
+{"type": "controller", "t": 80.3, "state": "carry/carry"}
+{"type": "picked", "t": 80.6, "art": 10, "side": 0}
+{"type": "picked", "t": 80.75, "art": 33, "side": 1}
+{"type": "controller", "t": 81.15, "state": "carry/align_place"}
+{"type": "controller", "t": 81.2, "state": "align_place/align_place"}
+{"type": "controller", "t": 81.55, "state": "lower/lower"}
+{"type": "controller", "t": 82.0, "state": "settle_place/settle_place"}
+{"type": "controller", "t": 82.1, "state": "release/release"}
+{"type": "controller", "t": 82.3, "state": "retreat/retreat"}
+{"type": "controller", "t": 82.55, "state": "idle/idle"}
+{"type": "controller", "t": 82.6, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 83.0, "art": 10, "layer": 2, "half": 0}
+{"type": "packed", "t": 83.05, "art": 33, "layer": 2, "half": 1}
+{"type": "controller", "t": 83.45, "state": "to_hover/align"}
+{"type": "controller", "t": 83.7, "state": "align/align"}
+{"type": "controller", "t": 83.8, "state": "align/descend"}
+{"type": "controller", "t": 84.05, "state": "descend/descend"}
+{"type": "controller", "t": 84.25, "state": "descend/settle_pick"}
+{"type": "controller", "t": 84.35, "state": "descend/close"}
+{"type": "controller", "t": 84.5, "state": "settle_pick/close"}
+{"type": "controller", "t": 84.6, "state": "close/close"}
+{"type": "controller", "t": 84.7, "state": "close/lift"}
+{"type": "controller", "t": 84.95, "state": "lift/lift"}
+{"type": "controller", "t": 85.0, "state": "lift/carry"}
+{"type": "controller", "t": 85.25, "state": "carry/carry"}
+{"type": "picked", "t": 85.6, "art": 34, "side": 1}
+{"type": "controller", "t": 85.9, "state": "carry/align_place"}
+{"type": "picked", "t": 86.05, "art": 11, "side": 0}
+{"type": "controller", "t": 86.3, "state": "align_place/lower"}
+{"type": "controller", "t": 86.7, "state": "lower/lower"}
+{"type": "controller", "t": 86.75, "state": "lower/settle_place"}
+{"type": "controller", "t": 86.85, "state": "lower/release"}
+{"type": "controller", "t": 87.05, "state": "lower/retreat"}
+{"type": "controller", "t": 87.15, "state": "settle_place/retreat"}
+{"type": "controller", "t": 87.25, "state": "release/retreat"}
+{"type": "controller", "t": 87.3, "state": "release/idle"}
+{"type": "controller", "t": 87.35, "state": "release/to_hover"}
+{"type": "controller", "t": 87.45, "state": "retreat/to_hover"}
+{"type": "controller", "t": 87.7, "state": "idle/to_hover"}
+{"type": "controller", "t": 87.75, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 87.75, "art": 34, "layer": 2, "half": 1}
+{"type": "packed", "t": 88.15, "art": 11, "layer": 2, "half": 0}
+{"type": "controller", "t": 88.2, "state": "align/align"}
+{"type": "controller", "t": 88.55, "state": "descend/descend"}
+{"type": "controller", "t": 89.0, "state": "descend/settle_pick"}
+{"type": "controller", "t": 89.1, "state": "descend/close"}
+{"type": "controller", "t": 89.15, "state": "settle_pick/close"}
+{"type": "controller", "t": 89.25, "state": "close/close"}
+{"type": "controller", "t": 89.45, "state": "close/lift"}
+{"type": "controller", "t": 89.6, "state": "lift/lift"}
+{"type": "controller", "t": 89.75, "state": "lift/carry"}
+{"type": "controller", "t": 89.95, "state": "carry/carry"}
+{"type": "picked", "t": 90.2, "art": 4, "side": 0}
+{"type": "picked", "t": 90.55, "art": 35, "side": 1}
+{"type": "controller", "t": 90.65, "state": "align_place/carry"}
+{"type": "controller", "t": 90.95, "state": "align_place/align_place"}
+{"type": "controller", "t": 91.05, "state": "lower/align_place"}
+{"type": "controller", "t": 91.3, "state": "lower/lower"}
+{"type": "controller", "t": 91.5, "state": "settle_place/lower"}
+{"type": "controller", "t": 91.6, "state": "release/lower"}
+{"type": "controller", "t": 91.75, "state": "release/settle_place"}
+{"type": "controller", "t": 91.8, "state": "retreat/settle_place"}
+{"type": "controller", "t": 91.85, "state": "retreat/release"}
+{"type": "controller", "t": 92.05, "state": "idle/retreat"}
+{"type": "controller", "t": 92.1, "state": "to_hover/retreat"}
+{"type": "controller", "t": 92.3, "state": "to_hover/idle"}
+{"type": "packed", "t": 92.55, "art": 4, "layer": 2, "half": 0}
+{"type": "controller", "t": 92.8, "state": "align/idle"}
+{"type": "packed", "t": 92.8, "art": 35, "layer": 2, "half": 1}
+{"type": "controller", "t": 93.15, "state": "descend/idle"}
+{"type": "controller", "t": 93.75, "state": "settle_pick/idle"}
+{"type": "controller", "t": 93.85, "state": "close/idle"}
+{"type": "controller", "t": 94.2, "state": "lift/idle"}
+{"type": "controller", "t": 94.55, "state": "carry/idle"}
+{"type": "picked", "t": 94.95, "art": 5, "side": 0}
+{"type": "controller", "t": 95.55, "state": "align_place/idle"}
+{"type": "controller", "t": 95.95, "state": "lower/idle"}
+{"type": "controller", "t": 96.4, "state": "settle_place/idle"}
+{"type": "controller", "t": 96.5, "state": "release/idle"}
+{"type": "controller", "t": 96.7, "state": "retreat/idle"}
+{"type": "controller", "t": 96.95, "state": "idle/to_hover"}
+{"type": "controller", "t": 97.0, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 97.2, "state": "to_hover/align"}
+{"type": "packed", "t": 97.45, "art": 5, "layer": 2, "half": 0}
+{"type": "controller", "t": 97.55, "state": "to_hover/descend"}
+{"type": "controller", "t": 97.95, "state": "align/descend"}
+{"type": "controller", "t": 98.15, "state": "align/settle_pick"}
+{"type": "controller", "t": 98.25, "state": "align/close"}
+{"type": "controller", "t": 98.3, "state": "descend/close"}
+{"type": "controller", "t": 98.6, "state": "descend/lift"}
+{"type": "controller", "t": 98.9, "state": "settle_pick/lift"}
+{"type": "controller", "t": 98.95, "state": "settle_pick/carry"}
+{"type": "controller", "t": 99.0, "state": "close/carry"}
+{"type": "picked", "t": 99.2, "art": 28, "side": 1}
+{"type": "controller", "t": 99.35, "state": "lift/carry"}
+{"type": "controller", "t": 99.7, "state": "carry/carry"}
+{"type": "controller", "t": 99.8, "state": "carry/align_place"}
+{"type": "controller", "t": 100.15, "state": "carry/lower"}
+{"type": "picked", "t": 100.3, "art": 6, "side": 0}
+{"type": "controller", "t": 100.6, "state": "align_place/settle_place"}
+{"type": "controller", "t": 100.7, "state": "align_place/release"}
+{"type": "controller", "t": 100.9, "state": "align_place/retreat"}
+{"type": "controller", "t": 100.95, "state": "lower/retreat"}
+{"type": "controller", "t": 101.15, "state": "lower/idle"}
+{"type": "controller", "t": 101.3, "state": "settle_place/idle"}
+{"type": "controller", "t": 101.4, "state": "release/idle"}
+{"type": "controller", "t": 101.6, "state": "retreat/idle"}
+{"type": "packed", "t": 101.7, "art": 28, "layer": 2, "half": 1}
+{"type": "controller", "t": 101.75, "state": "idle/to_hover"}
+{"type": "controller", "t": 101.8, "state": "to_hover/to_hover"}
+{"type": "controller", "t": 102.1, "state": "to_hover/align"}
+{"type": "packed", "t": 102.3, "art": 6, "layer": 3, "half": 0}
+{"type": "controller", "t": 102.45, "state": "to_hover/descend"}
+{"type": "controller", "t": 102.65, "state": "align/descend"}
+{"type": "controller", "t": 103.0, "state": "descend/descend"}
+{"type": "controller", "t": 103.05, "state": "descend/settle_pick"}
+{"type": "controller", "t": 103.15, "state": "descend/close"}
+{"type": "controller", "t": 103.5, "state": "descend/lift"}
+{"type": "controller", "t": 103.6, "state": "settle_pick/lift"}
+{"type": "controller", "t": 103.7, "state": "close/lift"}
+{"type": "controller", "t": 103.85, "state": "close/carry"}
+{"type": "controller", "t": 104.05, "state": "lift/carry"}
+{"type": "picked", "t": 104.3, "art": 29, "side": 1}
+{"type": "controller", "t": 104.4, "state": "carry/carry"}
+{"type": "controller", "t": 104.85, "state": "carry/align_place"}
+{"type": "picked", "t": 105.2, "art": 7, "side": 0}
+{"type": "controller", "t": 105.3, "state": "carry/lower"}
+{"type": "controller", "t": 105.45, "state": "align_place/lower"}
+{"type": "controller", "t": 105.75, "state": "align_place/settle_place"}
+{"type": "controller", "t": 105.85, "state": "lower/release"}
+{"type": "controller", "t": 106.05, "state": "lower/retreat"}
+{"type": "controller", "t": 106.2, "state": "settle_place/retreat"}
+{"type": "controller", "t": 106.3, "state": "release/idle"}
+{"type": "controller", "t": 106.35, "state": "release/to_hover"}
+{"type": "controller", "t": 106.5, "state": "retreat/to_hover"}
+{"type": "controller", "t": 106.65, "state": "idle/to_hover"}
+{"type": "controller", "t": 106.7, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 106.8, "art": 29, "layer": 2, "half": 1}
+{"type": "controller", "t": 107.15, "state": "align/to_hover"}
+{"type": "packed", "t": 107.2, "art": 7, "layer": 3, "half": 0}
+{"type": "controller", "t": 107.3, "state": "align/align"}
+{"type": "controller", "t": 107.55, "state": "descend/align"}
+{"type": "controller", "t": 107.65, "state": "descend/descend"}
+{"type": "controller", "t": 108.25, "state": "settle_pick/settle_pick"}
+{"type": "controller", "t": 108.35, "state": "close/close"}
+{"type": "controller", "t": 108.7, "state": "lift/lift"}
+{"type": "controller", "t": 109.05, "state": "lift/carry"}
+{"type": "controller", "t": 109.1, "state": "carry/carry"}
+{"type": "picked", "t": 109.35, "art": 0, "side": 0}
+{"type": "picked", "t": 109.65, "art": 30, "side": 1}
+{"type": "controller", "t": 109.8, "state": "align_place/carry"}
+{"type": "controller", "t": 109.95, "state": "align_place/align_place"}
+{"type": "controller", "t": 110.15, "state": "lower/align_place"}
+{"type": "controller", "t": 110.3, "state": "lower/lower"}
+{"type": "controller", "t": 110.5, "state": "settle_place/lower"}
+{"type": "controller", "t": 110.6, "state": "release/lower"}
+{"type": "controller", "t": 110.65, "state": "release/settle_place"}
+{"type": "controller", "t": 110.75, "state": "release/release"}
+{"type": "controller", "t": 110.8, "state": "retreat/release"}
+{"type": "controller", "t": 110.95, "state": "idle/retreat"}
+{"type": "controller", "t": 111.0, "state": "to_hover/retreat"}
+{"type": "controller", "t": 111.1, "state": "to_hover/idle"}
+{"type": "controller", "t": 111.15, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 111.4, "art": 30, "layer": 3, "half": 1}
+{"type": "packed", "t": 111.5, "art": 0, "layer": 3, "half": 0}
+{"type": "controller", "t": 111.7, "state": "align/to_hover"}
+{"type": "controller", "t": 112.0, "state": "align/align"}
+{"type": "controller", "t": 112.05, "state": "descend/align"}
+{"type": "controller", "t": 112.35, "state": "descend/descend"}
+{"type": "controller", "t": 112.75, "state": "settle_pick/descend"}
+{"type": "controller", "t": 112.85, "state": "close/descend"}
+{"type": "controller", "t": 112.95, "state": "close/settle_pick"}
+{"type": "controller", "t": 113.05, "state": "close/close"}
+{"type": "controller", "t": 113.2, "state": "lift/close"}
+{"type": "controller", "t": 113.4, "state": "lift/lift"}
+{"type": "controller", "t": 113.6, "state": "carry/lift"}
+{"type": "controller", "t": 113.75, "state": "carry/carry"}
+{"type": "picked", "t": 114.0, "art": 1, "side": 0}
+{"type": "picked", "t": 114.5, "art": 31, "side": 1}
+{"type": "controller", "t": 114.6, "state": "align_place/carry"}
+{"type": "controller", "t": 114.95, "state": "lower/align_place"}
+{"type": "controller", "t": 115.3, "state": "settle_place/align_place"}
+{"type": "controller", "t": 115.35, "state": "settle_place/lower"}
+{"type": "controller", "t": 115.4, "state": "release/lower"}
+{"type": "controller", "t": 115.6, "state": "retreat/lower"}
+{"type": "controller", "t": 115.7, "state": "retreat/settle_place"}
+{"type": "controller", "t": 115.75, "state": "idle/settle_place"}
+{"type": "controller", "t": 115.8, "state": "idle/release"}
+{"type": "controller", "t": 116.0, "state": "idle/retreat"}
+{"type": "controller", "t": 116.15, "state": "idle/idle"}
+{"type": "controller", "t": 116.2, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 116.4, "art": 1, "layer": 3, "half": 0}
+{"type": "packed", "t": 116.7, "art": 31, "layer": 3, "half": 1}
+{"type": "controller", "t": 116.75, "state": "align/align"}
+{"type": "controller", "t": 117.1, "state": "descend/align"}
+{"type": "controller", "t": 117.15, "state": "descend/descend"}
+{"type": "controller", "t": 117.8, "state": "settle_pick/descend"}
+{"type": "controller", "t": 117.85, "state": "settle_pick/settle_pick"}
+{"type": "controller", "t": 117.9, "state": "close/settle_pick"}
+{"type": "controller", "t": 117.95, "state": "close/close"}
+{"type": "controller", "t": 118.25, "state": "lift/close"}
+{"type": "controller", "t": 118.3, "state": "lift/lift"}
+{"type": "controller", "t": 118.65, "state": "carry/lift"}
+{"type": "controller", "t": 118.7, "state": "carry/carry"}
+{"type": "picked", "t": 118.95, "art": 24, "side": 1}
+{"type": "controller", "t": 119.25, "state": "carry/align_place"}
+{"type": "picked", "t": 119.25, "art": 2, "side": 0}
+{"type": "controller", "t": 119.65, "state": "carry/lower"}
+{"type": "controller", "t": 119.7, "state": "align_place/lower"}
+{"type": "controller", "t": 120.0, "state": "align_place/settle_place"}
+{"type": "controller", "t": 120.05, "state": "lower/settle_place"}
+{"type": "controller", "t": 120.1, "state": "lower/release"}
+{"type": "controller", "t": 120.3, "state": "lower/retreat"}
+{"type": "controller", "t": 120.4, "state": "settle_place/retreat"}
+{"type": "controller", "t": 120.45, "state": "settle_place/idle"}
+{"type": "controller", "t": 120.5, "state": "release/to_hover"}
+{"type": "controller", "t": 120.7, "state": "retreat/to_hover"}
+{"type": "controller", "t": 120.85, "state": "idle/to_hover"}
+{"type": "controller", "t": 120.9, "state": "to_hover/to_hover"}
+{"type": "packed", "t": 121.0, "art": 24, "layer": 3, "half": 1}
+{"type": "controller", "t": 121.1, "state": "to_hover/align"}
+{"type": "packed", "t": 121.4, "art": 2, "layer": 3, "half": 0}
+{"type": "controller", "t": 121.45, "state": "to_hover/descend"}
+{"type": "controller", "t": 121.85, "state": "align/descend"}
+{"type": "controller", "t": 122.15, "state": "align/settle_pick"}
+{"type": "controller", "t": 122.25, "state": "descend/close"}
+{"type": "controller", "t": 122.6, "state": "descend/lift"}
+{"type": "controller", "t": 122.95, "state": "settle_pick/lift"}
+{"type": "controller", "t": 123.0, "state": "settle_pick/carry"}
+{"type": "controller", "t": 123.05, "state": "close/carry"}
+{"type": "controller", "t": 123.4, "state": "lift/carry"}
+{"type": "picked", "t": 123.4, "art": 25, "side": 1}
+{"type": "controller", "t": 123.8, "state": "carry/carry"}
+{"type": "controller", "t": 123.85, "state": "carry/align_place"}
+{"type": "controller", "t": 124.25, "state": "carry/lower"}
+{"type": "controller", "t": 124.6, "state": "carry/settle_place"}
+{"type": "picked", "t": 124.6, "art": 3, "side": 0}
+{"type": "controller", "t": 124.7, "state": "carry/release"}
+{"type": "controller", "t": 124.9, "state": "carry/retreat"}
+{"type": "controller", "t": 125.05, "state": "carry/idle"}
+{"type": "controller", "t": 125.15, "state": "align_place/idle"}
+{"type": "controller", "t": 125.55, "state": "lower/idle"}
+{"type": "packed", "t": 125.6, "art": 25, "layer": 3, "half": 1}
+{"type": "controller", "t": 125.9, "state": "settle_place/idle"}
+{"type": "controller", "t": 126.0, "state": "release/idle"}
+{"type": "controller", "t": 126.2, "state": "retreat/idle"}
+{"type": "controller", "t": 126.35, "state": "idle/to_hover"}
+{"type": "controller", "t": 126.85, "state": "idle/align"}
+{"type": "packed", "t": 126.9, "art": 3, "layer": 3, "half": 0}
+{"type": "controller", "t": 127.2, "state": "idle/descend"}
+{"type": "controller", "t": 127.9, "state": "idle/settle_pick"}
+{"type": "controller", "t": 128.0, "state": "idle/close"}
+{"type": "controller", "t": 128.35, "state": "idle/lift"}
+{"type": "controller", "t": 128.75, "state": "idle/carry"}
+{"type": "picked", "t": 129.35, "art": 26, "side": 1}
+{"type": "controller", "t": 129.95, "state": "idle/align_place"}
+{"type": "controller", "t": 130.3, "state": "idle/lower"}
+{"type": "controller", "t": 130.65, "state": "idle/settle_place"}
+{"type": "controller", "t": 130.75, "state": "idle/release"}
+{"type": "controller", "t": 130.95, "state": "idle/retreat"}
+{"type": "controller", "t": 131.1, "state": "idle/idle"}
+{"type": "controller", "t": 131.15, "state": "idle/to_hover"}
+{"type": "packed", "t": 131.75, "art": 26, "layer": 3, "half": 1}
+{"type": "controller", "t": 132.25, "state": "idle/align"}
+{"type": "controller", "t": 132.6, "state": "idle/descend"}
+{"type": "controller", "t": 133.3, "state": "idle/settle_pick"}
+{"type": "controller", "t": 133.4, "state": "idle/close"}
+{"type": "controller", "t": 133.75, "state": "idle/lift"}
+{"type": "controller", "t": 134.15, "state": "idle/carry"}
+{"type": "picked", "t": 134.9, "art": 27, "side": 1}
+{"type": "controller", "t": 135.5, "state": "idle/align_place"}
+{"type": "controller", "t": 135.9, "state": "idle/lower"}
+{"type": "controller", "t": 136.25, "state": "idle/settle_place"}
+{"type": "controller", "t": 136.35, "state": "idle/release"}
+{"type": "controller", "t": 136.55, "state": "idle/retreat"}
+{"type": "controller", "t": 136.7, "state": "idle/idle"}
+{"type": "packed", "t": 137.25, "art": 27, "layer": 3, "half": 1}
+{"type": "carton_complete", "t": 139.25, "n": 48, "duration_s": 139.25}
+{"type": "session_end", "t": 139.3, "sim_s": 139.3, "requested_s": 150.0, "steps": 2786, "wall_s": 31.18470473200432, "rtf": 4.4669334276889545, "controller_latency_ms_mean": 0.6777846880814511, "controller_latency_ms_p95": 1.923778749187477, "controller_state": "idle/idle", "process_counts": {"packed": 48, "unpacked": 0, "cartons": 1, "rework": 0, "spilled": 0, "dropped": 0, "supplied": 0, "picked": 54}, "controller_stats": {"left_picks": 24, "left_grasp_failures": 0, "left_releases": 24, "right_picks": 24, "right_grasp_failures": 0, "right_releases": 24}}

@@ -1,0 +1,17 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "friction": 0.8,
+    "mass": 0.10887705465699322,
+    "shape": {
+      "diameter": 0.0638252999493057,
+      "height": 0.06564594870316333,
+      "n_bracts": 51,
+      "seed": 629159165,
+      "stem_diam": 0.012856774574919103,
+      "stem_len": 0.01732253554091368
+    }
+  },
+  "units": "m"
+}

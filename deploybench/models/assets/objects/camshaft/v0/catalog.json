@@ -1,0 +1,395 @@
+{
+  "shape_seed": 21,
+  "objects": [
+    {
+      "name": "camshaft_000",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_001",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_002",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_003",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_004",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_005",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_006",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_007",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_008",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_009",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_010",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_011",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_012",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_013",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_014",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_015",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_016",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_017",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_018",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_019",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_020",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_021",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_022",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_023",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_024",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_025",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_026",
+      "model": "825679e6aa48fa57a504/model.xml",
+      "shape": {
+        "tail_neg": 0.03724806166694685,
+        "tail_pos": 0.07374799336097526,
+        "journal_r": 0.014675982184921707,
+        "phase_seed": 1916210713
+      },
+      "mass": 1.0926570234015873,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_027",
+      "model": "2fb11297a4cfd2b10b08/model.xml",
+      "shape": {
+        "tail_neg": 0.04844118513053574,
+        "tail_pos": 0.07478224883209779,
+        "journal_r": 0.014209485474006495,
+        "phase_seed": 423468175
+      },
+      "mass": 1.12254617190866,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_028",
+      "model": "0fb6cec634fc3dd9cfb1/model.xml",
+      "shape": {
+        "tail_neg": 0.05062235177634942,
+        "tail_pos": 0.06317541088712904,
+        "journal_r": 0.014709801190408425,
+        "phase_seed": 738845294
+      },
+      "mass": 1.0995056420662808,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    },
+    {
+      "name": "camshaft_029",
+      "model": "9774aec022d50aa5f608/model.xml",
+      "shape": {
+        "tail_neg": 0.04761428831747809,
+        "tail_pos": 0.07442432106673358,
+        "journal_r": 0.014423405172359755,
+        "phase_seed": 191336224
+      },
+      "mass": 1.1196499340502954,
+      "friction": 0.5,
+      "design": "camshaft-6"
+    }
+  ]
+}

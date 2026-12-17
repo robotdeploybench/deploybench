@@ -1,0 +1,131 @@
+{"type": "controller", "t": 0.0, "state": "init"}
+{"type": "controller", "t": 0.0, "state": "start|start"}
+{"type": "batch", "t": 0.0, "n": 15, "per_type": 5}
+{"type": "controller", "t": 0.05, "state": "above|park"}
+{"type": "controller", "t": 1.95, "state": "descend|park"}
+{"type": "controller", "t": 2.8, "state": "close|park"}
+{"type": "controller", "t": 3.25, "state": "lift|park"}
+{"type": "controller", "t": 4.45, "state": "above|park"}
+{"type": "controller", "t": 4.65, "state": "descend|park"}
+{"type": "controller", "t": 5.45, "state": "close|park"}
+{"type": "controller", "t": 5.9, "state": "lift|park"}
+{"type": "picked", "t": 6.55, "screw": 15, "kind": 1}
+{"type": "controller", "t": 6.75, "state": "carry|park"}
+{"type": "controller", "t": 7.4, "state": "lower|above"}
+{"type": "controller", "t": 8.8, "state": "release|above"}
+{"type": "controller", "t": 9.05, "state": "release|descend"}
+{"type": "controller", "t": 9.15, "state": "retreat|descend"}
+{"type": "controller", "t": 9.6, "state": "park|descend"}
+{"type": "controller", "t": 9.9, "state": "park|close"}
+{"type": "controller", "t": 10.35, "state": "park|lift"}
+{"type": "sorted", "t": 10.4, "screw": 15, "kind": 1, "compartment": 1, "compartment_kind": 1, "result": "correct"}
+{"type": "controller", "t": 11.55, "state": "park|above"}
+{"type": "controller", "t": 11.95, "state": "park|descend"}
+{"type": "controller", "t": 12.75, "state": "park|close"}
+{"type": "controller", "t": 13.2, "state": "park|lift"}
+{"type": "picked", "t": 13.85, "screw": 18, "kind": 2}
+{"type": "controller", "t": 14.05, "state": "park|carry"}
+{"type": "controller", "t": 15.35, "state": "above|carry"}
+{"type": "controller", "t": 15.5, "state": "above|lower"}
+{"type": "controller", "t": 16.2, "state": "descend|lower"}
+{"type": "controller", "t": 16.85, "state": "descend|release"}
+{"type": "controller", "t": 17.1, "state": "close|release"}
+{"type": "controller", "t": 17.2, "state": "close|retreat"}
+{"type": "sorted", "t": 17.3, "screw": 18, "kind": 2, "compartment": 0, "compartment_kind": 2, "result": "correct"}
+{"type": "controller", "t": 17.55, "state": "lift|retreat"}
+{"type": "controller", "t": 17.65, "state": "lift|park"}
+{"type": "controller", "t": 18.75, "state": "above|park"}
+{"type": "controller", "t": 20.2, "state": "descend|park"}
+{"type": "controller", "t": 21.0, "state": "close|park"}
+{"type": "controller", "t": 21.45, "state": "lift|park"}
+{"type": "picked", "t": 22.1, "screw": 17, "kind": 2}
+{"type": "controller", "t": 22.3, "state": "carry|park"}
+{"type": "controller", "t": 23.8, "state": "lower|park"}
+{"type": "controller", "t": 25.25, "state": "release|park"}
+{"type": "controller", "t": 25.6, "state": "retreat|park"}
+{"type": "sorted", "t": 25.7, "screw": 17, "kind": 2, "compartment": 0, "compartment_kind": 2, "result": "correct"}
+{"type": "controller", "t": 26.05, "state": "above|park"}
+{"type": "controller", "t": 27.35, "state": "descend|park"}
+{"type": "controller", "t": 28.15, "state": "close|park"}
+{"type": "controller", "t": 28.6, "state": "lift|park"}
+{"type": "controller", "t": 29.8, "state": "above|park"}
+{"type": "controller", "t": 31.5, "state": "descend|park"}
+{"type": "controller", "t": 32.3, "state": "close|park"}
+{"type": "controller", "t": 32.75, "state": "lift|park"}
+{"type": "picked", "t": 33.4, "screw": 20, "kind": 2}
+{"type": "controller", "t": 33.6, "state": "carry|park"}
+{"type": "controller", "t": 34.5, "state": "lower|park"}
+{"type": "controller", "t": 35.95, "state": "release|park"}
+{"type": "controller", "t": 36.3, "state": "retreat|park"}
+{"type": "sorted", "t": 36.4, "screw": 20, "kind": 2, "compartment": 0, "compartment_kind": 2, "result": "correct"}
+{"type": "controller", "t": 36.75, "state": "above|park"}
+{"type": "controller", "t": 38.1, "state": "descend|park"}
+{"type": "controller", "t": 38.9, "state": "close|park"}
+{"type": "controller", "t": 39.35, "state": "lift|park"}
+{"type": "controller", "t": 40.55, "state": "above|park"}
+{"type": "controller", "t": 42.45, "state": "descend|park"}
+{"type": "controller", "t": 43.25, "state": "close|park"}
+{"type": "controller", "t": 43.7, "state": "lift|park"}
+{"type": "picked", "t": 44.4, "screw": 11, "kind": 1}
+{"type": "controller", "t": 44.9, "state": "above|park"}
+{"type": "controller", "t": 45.8, "state": "descend|park"}
+{"type": "controller", "t": 46.6, "state": "close|park"}
+{"type": "controller", "t": 47.05, "state": "lift|park"}
+{"type": "picked", "t": 47.65, "screw": 12, "kind": 1}
+{"type": "picked", "t": 47.75, "screw": 13, "kind": 1}
+{"type": "controller", "t": 47.9, "state": "carry|park"}
+{"type": "controller", "t": 48.75, "state": "lower|park"}
+{"type": "controller", "t": 50.15, "state": "release|park"}
+{"type": "controller", "t": 50.5, "state": "retreat|park"}
+{"type": "sorted", "t": 50.6, "screw": 13, "kind": 1, "compartment": 1, "compartment_kind": 1, "result": "correct"}
+{"type": "sorted", "t": 50.85, "screw": 12, "kind": 1, "compartment": 1, "compartment_kind": 1, "result": "correct"}
+{"type": "controller", "t": 50.95, "state": "above|park"}
+{"type": "controller", "t": 51.65, "state": "descend|park"}
+{"type": "controller", "t": 52.5, "state": "close|park"}
+{"type": "controller", "t": 52.95, "state": "lift|park"}
+{"type": "picked", "t": 53.6, "screw": 11, "kind": 1}
+{"type": "controller", "t": 53.8, "state": "carry|park"}
+{"type": "controller", "t": 54.7, "state": "lower|park"}
+{"type": "controller", "t": 56.15, "state": "release|park"}
+{"type": "controller", "t": 56.5, "state": "retreat|park"}
+{"type": "sorted", "t": 56.6, "screw": 11, "kind": 1, "compartment": 1, "compartment_kind": 1, "result": "correct"}
+{"type": "controller", "t": 56.95, "state": "above|park"}
+{"type": "controller", "t": 58.25, "state": "descend|park"}
+{"type": "controller", "t": 63.25, "state": "close|park"}
+{"type": "controller", "t": 63.7, "state": "lift|park"}
+{"type": "controller", "t": 65.0, "state": "above|park"}
+{"type": "controller", "t": 66.25, "state": "descend|park"}
+{"type": "controller", "t": 67.05, "state": "close|park"}
+{"type": "controller", "t": 67.5, "state": "lift|park"}
+{"type": "picked", "t": 68.15, "screw": 4, "kind": 0}
+{"type": "controller", "t": 68.35, "state": "carry|park"}
+{"type": "controller", "t": 69.55, "state": "lower|park"}
+{"type": "controller", "t": 70.9, "state": "release|park"}
+{"type": "controller", "t": 71.25, "state": "retreat|park"}
+{"type": "controller", "t": 71.7, "state": "above|park"}
+{"type": "controller", "t": 72.15, "state": "descend|park"}
+{"type": "controller", "t": 81.25, "state": "recover|park"}
+{"type": "controller", "t": 82.1, "state": "park|park"}
+{"type": "controller", "t": 93.25, "state": "park|above"}
+{"type": "controller", "t": 94.3, "state": "park|park"}
+{"type": "controller", "t": 95.7, "state": "park|nudge_above"}
+{"type": "controller", "t": 96.75, "state": "park|nudge_down"}
+{"type": "controller", "t": 105.85, "state": "park|recover"}
+{"type": "controller", "t": 106.9, "state": "park|park"}
+{"type": "controller", "t": 111.9, "state": "park|nudge_above"}
+{"type": "controller", "t": 112.95, "state": "park|nudge_down"}
+{"type": "controller", "t": 122.05, "state": "park|recover"}
+{"type": "controller", "t": 123.1, "state": "park|above"}
+{"type": "controller", "t": 123.35, "state": "park|descend"}
+{"type": "controller", "t": 124.15, "state": "park|close"}
+{"type": "controller", "t": 124.6, "state": "park|lift"}
+{"type": "controller", "t": 125.8, "state": "park|park"}
+{"type": "controller", "t": 134.35, "state": "park|nudge_above"}
+{"type": "controller", "t": 135.4, "state": "park|nudge_down"}
+{"type": "controller", "t": 144.5, "state": "park|recover"}
+{"type": "controller", "t": 145.55, "state": "park|park"}
+{"type": "controller", "t": 168.55, "state": "park|nudge_above"}
+{"type": "controller", "t": 169.6, "state": "park|nudge_down"}
+{"type": "controller", "t": 178.7, "state": "park|recover"}
+{"type": "controller", "t": 179.75, "state": "park|above"}
+{"type": "session_end", "t": 180.0, "sim_s": 180.0, "requested_s": 180.0, "steps": 3600, "wall_s": 147.23684529500315, "rtf": 1.2225200807539223, "controller_latency_ms_mean": 5.616039761431845, "controller_latency_ms_p95": 0.29551529078162253, "controller_state": "park|above", "process_counts": {"picked": 9, "correct": 7, "wrong": 0, "removed": 0, "dropped": 0}, "controller_stats": {"grasps": 19, "held": 7, "failed": 10, "placed": 7, "stalls": 5, "nudges": 4, "wait_steps": 0, "config": {"speed": 0.35, "carry_speed": 0.3, "shallow_grip_m": 0.0085, "approach_speed": 0.1, "lift_speed": 0.15, "lower_speed": 0.12, "turn_speed": 1.6, "hover_z": 0.18, "above_z": 0.09, "grasp_z": 0.012, "lift_z": 0.14, "open_gap": 0.024, "release_gap": 0.032, "squeeze_gap": 0.0, "close_s": 0.45, "open_s": 0.35, "bin_approach_back": 0.13, "bin_approach_z": 0.17, "release_z": 0.066, "max_yaw_dev_deg": 40.0, "pick_pitches_deg": [88.0, 75.0], "place_pitches_deg": [60.0, 72.0], "yaw_steps_deg": [0.0, 15.0, -15.0, 30.0, -30.0], "wall_pitches_deg": [88.0, 75.0, 65.0], "wall_yaw_devs_deg": [40.0, 55.0], "ik_steps": 90, "side_margin": 0.015, "arm_spacing": 0.12, "wrist_clearance": 0.0033, "retry_cooldown_s": 6.0, "held_dist": 0.03, "max_lead": 0.04, "nudge": true, "nudge_z": 0.0125, "nudge_behind": 0.04, "nudge_short": [0.015, 0.008, 0.025], "nudge_run": 0.07, "nudge_speed": 0.08, "stall_s": 9.0, "trim_gain": 0.2, "trim_max": 0.02, "ready_side": 0.25, "place_tol": 0.003}}}

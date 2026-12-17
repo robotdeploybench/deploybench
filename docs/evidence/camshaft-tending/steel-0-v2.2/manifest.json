@@ -1,0 +1,201 @@
+{
+ "task_id": "CamshaftTending-v0",
+ "task_fingerprint": "sha256:adc17b8a32517bf4eb3a43c432b6a93b1aef94b96650b33c630de53860e7e56a",
+ "controller": {
+  "name": "camshaft_scripted_expert",
+  "kind": "scripted",
+  "version": "2.2",
+  "config": {
+   "speed": 0.45,
+   "carry_speed": 0.25,
+   "reach_speed": 0.1,
+   "lift_speed": 0.08,
+   "joint_speed": 1.5,
+   "joint_speed_loaded": 1.0,
+   "turn_speed": 2.0,
+   "accel": 2.0,
+   "accel_loaded": 0.6,
+   "standoff": 0.08,
+   "grasp_depth": 0.002,
+   "tilt_extra_deg": 7.0,
+   "tilt_s": 1.0,
+   "tilt_rise": 0.006,
+   "pivot_h": 0.011,
+   "foot_r": 0.0115,
+   "lift": 0.05,
+   "foot_clear": 0.035,
+   "pull": 0.1,
+   "front_y": 0.62,
+   "front_z": 0.3,
+   "side_pose": [
+    0.42,
+    0.5,
+    0.32
+   ],
+   "side_heading_deg": 45.0,
+   "carry_z": 0.09,
+   "hover": 0.045,
+   "hold_y": 0.22,
+   "place_pitch_deg": 85.0,
+   "pitch_limits_deg": [
+    68.0,
+    96.0
+   ],
+   "grasp_half": 0.032,
+   "release_half": 0.03,
+   "squeeze": 0.01,
+   "close_speed": 0.06,
+   "open_speed": 0.08,
+   "close_s": 0.6,
+   "open_s": 0.35,
+   "grasp_tol": 0.004,
+   "seat_tol": 0.004,
+   "seat_xy_tol": 0.006,
+   "min_grip_m": 0.015,
+   "lost_m": 0.06,
+   "window": [
+    -0.37,
+    -0.02
+   ],
+   "judge_margin": 0.02,
+   "seat_time_s": 3.5,
+   "sag_gain": 0.15,
+   "sag_max": 0.08,
+   "settled_speed": 0.03,
+   "lower_timeout_s": 6.0,
+   "retry_cooldown_s": 8.0
+  },
+  "weights": null
+ },
+ "protocol": {
+  "seconds": 65.0,
+  "seed": 0,
+  "latency_mode": "paused_world",
+  "notes": "session length 65 s (protocol 600 s)",
+  "timing": null
+ },
+ "config": {
+  "conveyor": {
+   "n_carriers": 14,
+   "pitch": 0.075,
+   "slat_len": 0.54,
+   "slat_t": 0.012,
+   "slat_top": 0.8535,
+   "groove_above_slat": 0.006,
+   "support_y": 0.168,
+   "support_w": 0.026,
+   "hood_far": 0.1,
+   "hood_near": 0.0,
+   "hood_clear": 0.06,
+   "wall_h": 0.07
+  },
+  "rack": {
+   "n_slots": 5,
+   "slot_pitch": 0.08,
+   "length": 0.64,
+   "depth": 0.5,
+   "height": 1.25,
+   "deck_h": 0.835,
+   "row_y": -0.15,
+   "lean_deg": 8.0,
+   "comb_s": [
+    0.05,
+    0.18
+   ],
+   "lip_h": 0.03,
+   "stop_h": 0.01,
+   "lower_deck_h": 0.16,
+   "side_front": -0.08,
+   "low_side_h": 0.12
+  },
+  "line": {
+   "period_s": 8.0,
+   "judge_x": 0.44,
+   "loose_recycle_s": 3.0,
+   "drop_recycle_s": 1.0,
+   "settle_steps": 300
+  },
+  "part": {
+   "n_pool": 30,
+   "n_types": 4,
+   "tail_neg": [
+    0.035,
+    0.055
+   ],
+   "tail_pos": [
+    0.045,
+    0.075
+   ],
+   "journal_r": [
+    0.014,
+    0.015
+   ],
+   "mass_ref_g": 1100.0,
+   "l_ref": 0.45,
+   "friction": 0.5,
+   "shape_seed": 21
+  },
+  "seat": {
+   "tol_line": 0.015,
+   "tol_axis": 0.03,
+   "tol_z": 0.006,
+   "tol_deg": 8.0,
+   "collar_to_robot": true
+  },
+  "supply": {
+   "refill_below": 2,
+   "restock_s": 15.0,
+   "clearance_m": 0.15,
+   "stand_tol": 0.025,
+   "stand_tol_deg": 6.0,
+   "collar_up": [
+    true,
+    false
+   ]
+  },
+  "layout": {
+   "table_h": 0.9,
+   "table_w": 0.92,
+   "table_d": 0.36,
+   "table_t": 0.04,
+   "table_front": 0.3,
+   "conveyor_x": 0.62,
+   "conveyor_y": 0.5,
+   "conveyor_yaw_deg": -90.0,
+   "rack_x": 0.29,
+   "rack_y": 0.88,
+   "rack_yaw_deg": 0.0
+  }
+ },
+ "embodiment": "i2rt_yam_bimanual",
+ "backend": "steel",
+ "run_id": "7a57af9f6c79",
+ "created_utc": "2026-12-12T21:05:04+00:00",
+ "software": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "packages": {
+   "deploybench": "0.1.0rc1",
+   "mujoco": "4.0.1",
+   "mink": "1.4.0",
+   "newton": "1.9.0.dev0",
+   "warp-lang": "1.20.0",
+   "numpy": "2.5.5",
+   "trimesh": "5.2.2"
+  },
+  "git": {
+   "commit": "f5a53b05ff6a09592054f39fd0f7c78e690b38b9",
+   "dirty": false
+  },
+  "menagerie_commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "assets_version": "deploybench.assets/1",
+  "assets_manifest_sha256": "2016b10df603976769554899966ae52f5e21be6517a94e860f7e23dbbfd47f53"
+ },
+ "hardware": {
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "sim_device": "cuda:0"
+ },
+ "schema": "deploybench.run/1"
+}

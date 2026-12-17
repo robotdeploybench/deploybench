@@ -1,0 +1,711 @@
+{
+  "dt": 0.005,
+  "steps": 36000,
+  "backend": "mujoco",
+  "joint_margin_fraction": {
+    "robot/left/joint1": 0.2650097496409171,
+    "robot/left/joint2": 0.1489733562027562,
+    "robot/left/joint3": 0.18293376578943243,
+    "robot/left/joint4": -0.00048166383086988154,
+    "robot/left/joint5": 0.3472977728685023,
+    "robot/left/joint6": 0.011179005780955301,
+    "robot/right/joint1": 0.36860012903748207,
+    "robot/right/joint2": 0.1500060236214265,
+    "robot/right/joint3": 0.3165466114074898,
+    "robot/right/joint4": 0.027410327941155988,
+    "robot/right/joint5": 0.48014903517449237,
+    "robot/right/joint6": 0.31549754377291556
+  },
+  "contacts": [
+    {
+      "pair": [
+        "bin/bin",
+        "robot/left/left_finger"
+      ],
+      "first": 40.97,
+      "last": 80.98,
+      "count": 73,
+      "depth_mm": 0.7353,
+      "peak_contact_n": 10.9578
+    },
+    {
+      "pair": [
+        "box/carton",
+        "robot/left/left_pad"
+      ],
+      "first": 2.83,
+      "last": 83.905,
+      "count": 128,
+      "depth_mm": 0.4389,
+      "peak_contact_n": 28.8306
+    },
+    {
+      "pair": [
+        "box/carton",
+        "robot/left/right_pad"
+      ],
+      "first": 2.945,
+      "last": 83.475,
+      "count": 463,
+      "depth_mm": 0.3427,
+      "peak_contact_n": 26.3576
+    },
+    {
+      "pair": [
+        "box/carton",
+        "robot/right/left_pad"
+      ],
+      "first": 6.24,
+      "last": 14.26,
+      "count": 12,
+      "depth_mm": 0.1231,
+      "peak_contact_n": 10.8671
+    },
+    {
+      "pair": [
+        "box/carton",
+        "robot/right/right_pad"
+      ],
+      "first": 6.24,
+      "last": 14.26,
+      "count": 42,
+      "depth_mm": 0.0511,
+      "peak_contact_n": 11.65
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_002"
+      ],
+      "first": 70.67,
+      "last": 75.005,
+      "count": 865,
+      "depth_mm": 0.6393,
+      "peak_contact_n": 0.1713
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_004"
+      ],
+      "first": 23.865,
+      "last": 28.21,
+      "count": 869,
+      "depth_mm": 1.278,
+      "peak_contact_n": 0.2791
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_005"
+      ],
+      "first": 56.435,
+      "last": 61.005,
+      "count": 915,
+      "depth_mm": 0.5587,
+      "peak_contact_n": 0.2051
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_007"
+      ],
+      "first": 83.625,
+      "last": 87.505,
+      "count": 777,
+      "depth_mm": 0.5212,
+      "peak_contact_n": 0.1439
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_009"
+      ],
+      "first": 10.19,
+      "last": 13.905,
+      "count": 724,
+      "depth_mm": 0.5225,
+      "peak_contact_n": 0.2464
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_012"
+      ],
+      "first": 17.73,
+      "last": 21.205,
+      "count": 687,
+      "depth_mm": 1.4789,
+      "peak_contact_n": 0.3938
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_013"
+      ],
+      "first": 2.855,
+      "last": 6.005,
+      "count": 621,
+      "depth_mm": 0.5508,
+      "peak_contact_n": 0.2443
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_015"
+      ],
+      "first": 30.535,
+      "last": 33.655,
+      "count": 625,
+      "depth_mm": 1.4464,
+      "peak_contact_n": 0.5412
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_017"
+      ],
+      "first": 77.285,
+      "last": 78.47,
+      "count": 85,
+      "depth_mm": 0.6319,
+      "peak_contact_n": 0.1211
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_018"
+      ],
+      "first": 44.01,
+      "last": 48.255,
+      "count": 847,
+      "depth_mm": 0.3732,
+      "peak_contact_n": 0.3261
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_021"
+      ],
+      "first": 63.715,
+      "last": 64.185,
+      "count": 91,
+      "depth_mm": 0.5952,
+      "peak_contact_n": 0.1521
+    },
+    {
+      "pair": [
+        "robot/left/left_finger",
+        "screw_023"
+      ],
+      "first": 36.68,
+      "last": 39.305,
+      "count": 486,
+      "depth_mm": 1.3557,
+      "peak_contact_n": 5.163
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_001"
+      ],
+      "first": 50.325,
+      "last": 53.705,
+      "count": 677,
+      "depth_mm": 0.7983,
+      "peak_contact_n": 1.915
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_002"
+      ],
+      "first": 70.67,
+      "last": 75.01,
+      "count": 868,
+      "depth_mm": 0.9327,
+      "peak_contact_n": 1.8469
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_004"
+      ],
+      "first": 23.865,
+      "last": 28.21,
+      "count": 869,
+      "depth_mm": 1.2779,
+      "peak_contact_n": 2.662
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_005"
+      ],
+      "first": 56.42,
+      "last": 61.005,
+      "count": 917,
+      "depth_mm": 0.6773,
+      "peak_contact_n": 1.6736
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_007"
+      ],
+      "first": 83.6,
+      "last": 87.51,
+      "count": 783,
+      "depth_mm": 0.9229,
+      "peak_contact_n": 2.0151
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_009"
+      ],
+      "first": 10.19,
+      "last": 13.905,
+      "count": 729,
+      "depth_mm": 0.6387,
+      "peak_contact_n": 2.2343
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_012"
+      ],
+      "first": 17.73,
+      "last": 21.205,
+      "count": 676,
+      "depth_mm": 1.4658,
+      "peak_contact_n": 1.4601
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_013"
+      ],
+      "first": 2.855,
+      "last": 6.005,
+      "count": 620,
+      "depth_mm": 0.5508,
+      "peak_contact_n": 2.1481
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_015"
+      ],
+      "first": 30.44,
+      "last": 33.655,
+      "count": 640,
+      "depth_mm": 1.274,
+      "peak_contact_n": 2.025
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_017"
+      ],
+      "first": 77.29,
+      "last": 80.555,
+      "count": 651,
+      "depth_mm": 0.4408,
+      "peak_contact_n": 1.9291
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_018"
+      ],
+      "first": 44.015,
+      "last": 48.255,
+      "count": 845,
+      "depth_mm": 0.3223,
+      "peak_contact_n": 1.6571
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_021"
+      ],
+      "first": 63.725,
+      "last": 67.355,
+      "count": 717,
+      "depth_mm": 0.4491,
+      "peak_contact_n": 2.1391
+    },
+    {
+      "pair": [
+        "robot/left/left_pad",
+        "screw_023"
+      ],
+      "first": 36.68,
+      "last": 40.855,
+      "count": 819,
+      "depth_mm": 1.8883,
+      "peak_contact_n": 6.7538
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_004"
+      ],
+      "first": 23.79,
+      "last": 28.205,
+      "count": 880,
+      "depth_mm": 0.6912,
+      "peak_contact_n": 0.1878
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_005"
+      ],
+      "first": 56.395,
+      "last": 61.005,
+      "count": 921,
+      "depth_mm": 1.0918,
+      "peak_contact_n": 0.2846
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_012"
+      ],
+      "first": 17.72,
+      "last": 21.205,
+      "count": 681,
+      "depth_mm": 1.5016,
+      "peak_contact_n": 0.411
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_013"
+      ],
+      "first": 2.83,
+      "last": 6.005,
+      "count": 617,
+      "depth_mm": 1.046,
+      "peak_contact_n": 0.2703
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_015"
+      ],
+      "first": 30.375,
+      "last": 33.655,
+      "count": 657,
+      "depth_mm": 1.4828,
+      "peak_contact_n": 0.5268
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_017"
+      ],
+      "first": 77.675,
+      "last": 78.97,
+      "count": 174,
+      "depth_mm": 0.3318,
+      "peak_contact_n": 0.1983
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_018"
+      ],
+      "first": 44.37,
+      "last": 48.255,
+      "count": 778,
+      "depth_mm": 0.2829,
+      "peak_contact_n": 0.3449
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_021"
+      ],
+      "first": 64.205,
+      "last": 64.915,
+      "count": 2,
+      "depth_mm": 0.0802,
+      "peak_contact_n": 0.0023
+    },
+    {
+      "pair": [
+        "robot/left/right_finger",
+        "screw_023"
+      ],
+      "first": 36.67,
+      "last": 40.835,
+      "count": 531,
+      "depth_mm": 0.3778,
+      "peak_contact_n": 0.3201
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_001"
+      ],
+      "first": 50.34,
+      "last": 53.705,
+      "count": 674,
+      "depth_mm": 0.6863,
+      "peak_contact_n": 1.6301
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_002"
+      ],
+      "first": 70.68,
+      "last": 75.005,
+      "count": 866,
+      "depth_mm": 1.0402,
+      "peak_contact_n": 2.6069
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_004"
+      ],
+      "first": 23.815,
+      "last": 28.205,
+      "count": 876,
+      "depth_mm": 0.794,
+      "peak_contact_n": 2.0667
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_005"
+      ],
+      "first": 56.395,
+      "last": 61.005,
+      "count": 921,
+      "depth_mm": 1.0778,
+      "peak_contact_n": 2.1878
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_007"
+      ],
+      "first": 83.585,
+      "last": 87.505,
+      "count": 785,
+      "depth_mm": 0.959,
+      "peak_contact_n": 2.3801
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_009"
+      ],
+      "first": 10.17,
+      "last": 13.905,
+      "count": 733,
+      "depth_mm": 0.8961,
+      "peak_contact_n": 2.6512
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_012"
+      ],
+      "first": 17.72,
+      "last": 21.205,
+      "count": 681,
+      "depth_mm": 1.4703,
+      "peak_contact_n": 1.4598
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_013"
+      ],
+      "first": 2.83,
+      "last": 6.005,
+      "count": 617,
+      "depth_mm": 1.0464,
+      "peak_contact_n": 2.8748
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_015"
+      ],
+      "first": 30.375,
+      "last": 33.655,
+      "count": 652,
+      "depth_mm": 1.4236,
+      "peak_contact_n": 2.0866
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_017"
+      ],
+      "first": 77.3,
+      "last": 80.555,
+      "count": 650,
+      "depth_mm": 0.5075,
+      "peak_contact_n": 2.2362
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_018"
+      ],
+      "first": 44.03,
+      "last": 48.255,
+      "count": 846,
+      "depth_mm": 0.3234,
+      "peak_contact_n": 2.0868
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_021"
+      ],
+      "first": 63.76,
+      "last": 67.355,
+      "count": 718,
+      "depth_mm": 0.4031,
+      "peak_contact_n": 2.3175
+    },
+    {
+      "pair": [
+        "robot/left/right_pad",
+        "screw_023"
+      ],
+      "first": 36.67,
+      "last": 40.855,
+      "count": 817,
+      "depth_mm": 0.4155,
+      "peak_contact_n": 1.3926
+    },
+    {
+      "pair": [
+        "robot/right/left_finger",
+        "screw_014"
+      ],
+      "first": 14.285,
+      "last": 17.605,
+      "count": 665,
+      "depth_mm": 1.7276,
+      "peak_contact_n": 0.2122
+    },
+    {
+      "pair": [
+        "robot/right/left_finger",
+        "screw_020"
+      ],
+      "first": 6.365,
+      "last": 9.755,
+      "count": 679,
+      "depth_mm": 0.3755,
+      "peak_contact_n": 0.2806
+    },
+    {
+      "pair": [
+        "robot/right/left_pad",
+        "screw_014"
+      ],
+      "first": 14.285,
+      "last": 17.605,
+      "count": 665,
+      "depth_mm": 0.5185,
+      "peak_contact_n": 1.9422
+    },
+    {
+      "pair": [
+        "robot/right/left_pad",
+        "screw_020"
+      ],
+      "first": 6.365,
+      "last": 9.755,
+      "count": 679,
+      "depth_mm": 0.3702,
+      "peak_contact_n": 1.2052
+    },
+    {
+      "pair": [
+        "robot/right/right_finger",
+        "screw_014"
+      ],
+      "first": 14.25,
+      "last": 17.605,
+      "count": 671,
+      "depth_mm": 1.5224,
+      "peak_contact_n": 0.4386
+    },
+    {
+      "pair": [
+        "robot/right/right_finger",
+        "screw_020"
+      ],
+      "first": 6.335,
+      "last": 9.755,
+      "count": 677,
+      "depth_mm": 0.2735,
+      "peak_contact_n": 0.389
+    },
+    {
+      "pair": [
+        "robot/right/right_pad",
+        "screw_014"
+      ],
+      "first": 14.25,
+      "last": 17.605,
+      "count": 665,
+      "depth_mm": 0.3598,
+      "peak_contact_n": 0.8365
+    },
+    {
+      "pair": [
+        "robot/right/right_pad",
+        "screw_020"
+      ],
+      "first": 6.335,
+      "last": 9.755,
+      "count": 677,
+      "depth_mm": 0.2676,
+      "peak_contact_n": 0.7494
+    }
+  ],
+  "task": "ScrewSorting-v0",
+  "seed": 101,
+  "robot": "i2rt_yam_bimanual",
+  "simtime": 180.0,
+  "events": {
+    "controller": 125,
+    "batch": 1,
+    "picked": 15,
+    "sorted": 15,
+    "batch_done": 1,
+    "session_end": 1
+  },
+  "replay": {
+    "source_run_id": "bbb1df42197f",
+    "steps": [
+      3600,
+      3600
+    ],
+    "events": [
+      33,
+      33
+    ],
+    "events_equal": true,
+    "first_different_event": null,
+    "first_different_step": null,
+    "max_abs_diff": {},
+    "arrays_in_one_only": [],
+    "identical": true,
+    "exact_actions": true
+  }
+}

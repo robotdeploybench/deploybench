@@ -1,0 +1,27 @@
+# Select one model per process. Independent caps sum to USD 235.
+# Verify live action handling before setting validated in the run copy.
+profile: preview
+llm_chunk_steps: 40
+max_attempts: 1
+max_calls: 11000
+max_usd: 235
+models:
+  claude-fable-5.2:
+    max_tokens: 8192
+    revision: claude-fable-5-2
+    license: https://www.anthropic.com/legal/commercial-terms
+    validated: false
+    input_tokens: 2500
+    output_tokens: 200
+    max_calls: 5500
+    max_usd: 155
+    reserve_usd: 0.40
+  claude-opus-5.5:
+    revision: claude-opus-5-5
+    license: https://www.anthropic.com/legal/commercial-terms
+    validated: false
+    input_tokens: 2500
+    output_tokens: 200
+    max_calls: 5500
+    max_usd: 80
+    reserve_usd: 0.05

@@ -1,0 +1,81 @@
+<mujoco model="robot_table">
+  <compiler meshdir="." texturedir="."/>
+  <default><geom density="2700" friction="0.8 0.005 0.0001"/></default>
+  <asset>
+    <texture name="t_aluminium" type="cube" file="tex_aluminium.png"/>
+    <material name="aluminium" texture="t_aluminium" specular="0.6" shininess="0.5"/>
+    <mesh name="deck_116x40" file="deck_116x40.obj"/>
+    <mesh name="leg_815" file="leg_815.obj"/>
+    <mesh name="profile_40x40_280" file="profile_40x40_280.obj"/>
+    <mesh name="profile_40x40_840" file="profile_40x40_840.obj"/>
+    <mesh name="gusset" file="gusset.obj"/>
+  </asset>
+  <worldbody>
+    <body name="table">
+      <geom name="top" type="box" size="0.1800 0.4600 0.0200" pos="0.1200 0 -0.0200" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="joint1" type="box" size="0.0035 0.4595 0.0015" pos="0.0600 0 -0.0030" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="joint2" type="box" size="0.0035 0.4595 0.0015" pos="0.1800 0 -0.0030" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="deck0_vis" type="mesh" mesh="deck_116x40" pos="0.0000 0 -0.0200" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore0_0a" type="cylinder" size="0.0034 0.0004" pos="-0.0290 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore0_0b" type="cylinder" size="0.0034 0.0004" pos="-0.0290 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore0_1a" type="cylinder" size="0.0034 0.0004" pos="0.0290 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore0_1b" type="cylinder" size="0.0034 0.0004" pos="0.0290 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="deck1_vis" type="mesh" mesh="deck_116x40" pos="0.1200 0 -0.0200" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore1_0a" type="cylinder" size="0.0034 0.0004" pos="0.0910 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore1_0b" type="cylinder" size="0.0034 0.0004" pos="0.0910 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore1_1a" type="cylinder" size="0.0034 0.0004" pos="0.1490 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore1_1b" type="cylinder" size="0.0034 0.0004" pos="0.1490 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="deck2_vis" type="mesh" mesh="deck_116x40" pos="0.2400 0 -0.0200" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore2_0a" type="cylinder" size="0.0034 0.0004" pos="0.2110 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore2_0b" type="cylinder" size="0.0034 0.0004" pos="0.2110 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore2_1a" type="cylinder" size="0.0034 0.0004" pos="0.2690 0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="bore2_1b" type="cylinder" size="0.0034 0.0004" pos="0.2690 -0.4600 -0.0200" quat="0.7071068 -0.7071068 0 0" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="leg0" type="box" size="0.0200 0.0200 0.4300" pos="0.2800 0.4400 -0.4700" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="leg0_vis" type="mesh" mesh="leg_815" pos="0.2800 0.4400 -0.4475" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot0_plate" type="cylinder" size="0.0185 0.004" pos="0.2800 0.4400 -0.8590" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot0_stem" type="cylinder" size="0.007 0.015" pos="0.2800 0.4400 -0.8730" rgba="0.30 0.31 0.33 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot0_pad" type="cylinder" size="0.03 0.007" pos="0.2800 0.4400 -0.8930" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="leg1" type="box" size="0.0200 0.0200 0.4300" pos="0.2800 -0.4400 -0.4700" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="leg1_vis" type="mesh" mesh="leg_815" pos="0.2800 -0.4400 -0.4475" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot1_plate" type="cylinder" size="0.0185 0.004" pos="0.2800 -0.4400 -0.8590" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot1_stem" type="cylinder" size="0.007 0.015" pos="0.2800 -0.4400 -0.8730" rgba="0.30 0.31 0.33 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot1_pad" type="cylinder" size="0.03 0.007" pos="0.2800 -0.4400 -0.8930" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="leg2" type="box" size="0.0200 0.0200 0.4300" pos="-0.0400 0.4400 -0.4700" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="leg2_vis" type="mesh" mesh="leg_815" pos="-0.0400 0.4400 -0.4475" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot2_plate" type="cylinder" size="0.0185 0.004" pos="-0.0400 0.4400 -0.8590" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot2_stem" type="cylinder" size="0.007 0.015" pos="-0.0400 0.4400 -0.8730" rgba="0.30 0.31 0.33 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot2_pad" type="cylinder" size="0.03 0.007" pos="-0.0400 0.4400 -0.8930" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="leg3" type="box" size="0.0200 0.0200 0.4300" pos="-0.0400 -0.4400 -0.4700" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="leg3_vis" type="mesh" mesh="leg_815" pos="-0.0400 -0.4400 -0.4475" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot3_plate" type="cylinder" size="0.0185 0.004" pos="-0.0400 -0.4400 -0.8590" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot3_stem" type="cylinder" size="0.007 0.015" pos="-0.0400 -0.4400 -0.8730" rgba="0.30 0.31 0.33 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="foot3_pad" type="cylinder" size="0.03 0.007" pos="-0.0400 -0.4400 -0.8930" rgba="0.10 0.10 0.11 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_top_side0" type="box" size="0.1400 0.0200 0.0200" pos="0.1200 0.4400 -0.0600" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_top_side0_vis" type="mesh" mesh="profile_40x40_280" pos="0.1200 0.4400 -0.0600" quat="0.5 0.5 0.5 0.5" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_top_side1" type="box" size="0.1400 0.0200 0.0200" pos="0.1200 -0.4400 -0.0600" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_top_side1_vis" type="mesh" mesh="profile_40x40_280" pos="0.1200 -0.4400 -0.0600" quat="0.5 0.5 0.5 0.5" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_top_long0" type="box" size="0.0200 0.4200 0.0200" pos="0.2800 0.0000 -0.0600" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_top_long0_vis" type="mesh" mesh="profile_40x40_840" pos="0.2800 0.0000 -0.0600" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_top_long1" type="box" size="0.0200 0.4200 0.0200" pos="-0.0400 0.0000 -0.0600" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_top_long1_vis" type="mesh" mesh="profile_40x40_840" pos="-0.0400 0.0000 -0.0600" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_low_side0" type="box" size="0.1400 0.0200 0.0200" pos="0.1200 0.4400 -0.7400" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_low_side0_vis" type="mesh" mesh="profile_40x40_280" pos="0.1200 0.4400 -0.7400" quat="0.5 0.5 0.5 0.5" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_low_side1" type="box" size="0.1400 0.0200 0.0200" pos="0.1200 -0.4400 -0.7400" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_low_side1_vis" type="mesh" mesh="profile_40x40_280" pos="0.1200 -0.4400 -0.7400" quat="0.5 0.5 0.5 0.5" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="rail_low_long1" type="box" size="0.0200 0.4200 0.0200" pos="-0.0400 0.0000 -0.7400" group="3" rgba="0.5 0.5 0.5 1"/>
+      <geom name="rail_low_long1_vis" type="mesh" mesh="profile_40x40_840" pos="-0.0400 0.0000 -0.7400" quat="0.7071068 -0.7071068 0 0" material="aluminium" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset0" type="mesh" mesh="gusset" pos="0.2600 0.4400 -0.0800" quat="0.0000000 0.0000000 0.7071068 -0.7071068" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset1" type="mesh" mesh="gusset" pos="0.2600 0.4400 -0.7200" quat="0.0000000 0.0000000 0.7071068 0.7071068" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset2" type="mesh" mesh="gusset" pos="0.2800 0.4200 -0.0800" quat="0.5000000 -0.5000000 0.5000000 -0.5000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset3" type="mesh" mesh="gusset" pos="0.2600 -0.4400 -0.0800" quat="0.0000000 0.0000000 0.7071068 -0.7071068" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset4" type="mesh" mesh="gusset" pos="0.2600 -0.4400 -0.7200" quat="0.0000000 0.0000000 0.7071068 0.7071068" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset5" type="mesh" mesh="gusset" pos="0.2800 -0.4200 -0.0800" quat="0.5000000 -0.5000000 -0.5000000 0.5000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset6" type="mesh" mesh="gusset" pos="-0.0200 0.4400 -0.0800" quat="0.7071068 -0.7071068 0.0000000 0.0000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset7" type="mesh" mesh="gusset" pos="-0.0200 0.4400 -0.7200" quat="0.7071068 0.7071068 0.0000000 0.0000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset8" type="mesh" mesh="gusset" pos="-0.0400 0.4200 -0.0800" quat="0.5000000 -0.5000000 0.5000000 -0.5000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset9" type="mesh" mesh="gusset" pos="-0.0200 -0.4400 -0.0800" quat="0.7071068 -0.7071068 0.0000000 0.0000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset10" type="mesh" mesh="gusset" pos="-0.0200 -0.4400 -0.7200" quat="0.7071068 0.7071068 0.0000000 0.0000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="gusset11" type="mesh" mesh="gusset" pos="-0.0400 -0.4200 -0.0800" quat="0.5000000 -0.5000000 -0.5000000 0.5000000" rgba="0.62 0.64 0.66 1" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

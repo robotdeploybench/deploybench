@@ -1,0 +1,79 @@
+# YAM-5 preview. Seeds 0, 1 and 3. Each task allows 10x its expert median, 3x without progress.
+# Use --calibration for the separate, unranked pilot on seeds 8 and 9.
+# Limits cover short API smoke tests only. Keep credentials in .env.
+profile: preview
+# For a separate CUDA evaluation, set backend: steel here. The default is mujoco.
+# The inference.backend field below applies only to native policy sweeps.
+llm_chunk_steps: 40
+max_attempts: 2
+max_calls: 48
+max_usd: 5
+models:
+  gpt-6.3-astra:
+    validated: false
+    min_interval_s: 19
+    input_tokens: 2500  # Includes two previous text decisions and the three current views.
+    output_tokens: 100
+    max_calls: 30
+    max_usd: 5
+    reserve_usd: 0.10
+  claude-fable-5.2:
+    max_tokens: 8192
+    validated: false
+    max_calls: 30
+    max_usd: 5
+    reserve_usd: 0.40
+  claude-opus-5.5:
+    validated: false
+    max_calls: 30
+    max_usd: 5
+    reserve_usd: 0.05
+  gemini-4-neon:
+    validated: false
+    max_calls: 30
+    max_usd: 5
+    reserve_usd: 0.10
+  grok-4.7:
+    validated: false
+    max_calls: 30
+    max_usd: 5
+    reserve_usd: 0.10
+  dream-1: {validated: false}
+  molmoact2:
+    validated: false
+    hz: 30
+  pi0.5: {validated: false}
+  lingbot-vla-v2-6b:
+    validated: false
+    license: apache-2.0
+    transport: websocket
+    hz: 30
+  gr00t-n1.7: {validated: false}
+  praxis-1-yam-nvfp4:
+    validated: false
+    license: apache-2.0
+
+# deploybench eval <policy> ... uses native tasks and the inference runners.
+# One episode per seed per environment, in the order listed.
+inference:
+  out: runs
+  seconds: 180
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  backend: mujoco
+  save_video: null  # null, top or all
+  prompts:
+    ArtichokeLoading-v0: Load the artichokes into the empty holes.
+    BoxFolding-v0: Fold the box.
+    BoxPacking-v0: Pack the green boxes into the open carton.
+    CamshaftTending-v0: Load the camshafts onto the conveyor.
+    ScrewSorting-v0: Sort the screws by length into the matching bins.
+  # Each local policy can override device and horizon (20 Hz ticks).
+  local: {device: "cuda:0", horizon: 10}
+  # Defaults and pinned sources are in deploybench/policies/checkpoints.toml.
+  policies:
+    molmoact2: {}
+    pi05: {}  # optional openpi_python
+    groot: {}  # optional groot_python, checkpoint, revision, offline
+    lingbot: {}  # optional lingbot_python, lingbot_root, revision, offline
+    praxis: {}  # optional praxis_python, revision, offline
+    dream1: {}

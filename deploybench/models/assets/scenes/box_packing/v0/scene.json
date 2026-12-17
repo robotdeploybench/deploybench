@@ -1,0 +1,169 @@
+{
+  "schema": "deploybench.scene/1",
+  "task_id": "BoxPacking-v0",
+  "units": "m",
+  "frame": "world origin at the robot station (top surface of the table; its deck ends table_front towards +x); +x toward the bench; +z up; floor at z = -table_h; the bench top is flush with the station top (z = 0) and starts bench_front from the origin; the carton and the two product supplies are placed in this frame; a robot card's root at station + Embodiment.mount. The FR3 Duo uses the floor-mounted Menagerie Spine with the Duo block at x=0.12 m, z=floor_z+0.913887 m, without a station table.",
+  "fixtures": {
+    "bench": "fixtures/packing_bench/v0",
+    "carton": "fixtures/shipping_carton/v0",
+    "hall": "fixtures/packing_hall/v0",
+    "station": "fixtures/robot_table/v0"
+  },
+  "objects": {
+    "product_box": "objects/product_box/v0"
+  },
+  "layout": {
+    "table_h": 0.9,
+    "table_w": 0.92,
+    "table_d": 0.36,
+    "table_t": 0.04,
+    "table_front": 0.3,
+    "bench_front": 0.33,
+    "bench_depth": 0.7,
+    "bench_width": 1.3,
+    "bench_t": 0.04,
+    "carton_x": 0.57,
+    "carton_y": 0.0,
+    "supply_y": 0.445
+  },
+  "cameras": {
+    "ego": {
+      "eye": [
+        0.02,
+        0.0,
+        0.62
+      ],
+      "lookat": [
+        0.57,
+        0.0,
+        0.0
+      ],
+      "resolution": [
+        640,
+        360
+      ],
+      "fovy": 78.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "top": {
+      "eye": [
+        0.57,
+        0.0,
+        1.15
+      ],
+      "lookat": [
+        0.57,
+        0.0,
+        0.0
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 58.0,
+      "up": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "carton": {
+      "eye": [
+        0.3,
+        -0.28,
+        0.55
+      ],
+      "lookat": [
+        0.57,
+        0.0,
+        0.03
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "fovy": 55.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "overview": {
+      "eye": [
+        2.2,
+        -1.5,
+        1.0
+      ],
+      "lookat": [
+        0.55,
+        0.05,
+        0.0
+      ],
+      "resolution": [
+        1280,
+        800
+      ],
+      "fovy": 40.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "robot_rest_poses": {
+    "i2rt_yam_bimanual": {
+      "left/joint1": 0.0,
+      "left/joint2": 0.6,
+      "left/joint3": 1.4,
+      "left/joint4": 0.0,
+      "left/joint5": 0.0,
+      "left/joint6": 0.0,
+      "left/left_finger": 0.0475,
+      "left/right_finger": 0.0475,
+      "right/joint1": 0.0,
+      "right/joint2": 0.6,
+      "right/joint3": 1.4,
+      "right/joint4": 0.0,
+      "right/joint5": 0.0,
+      "right/joint6": 0.0,
+      "right/left_finger": 0.0475,
+      "right/right_finger": 0.0475
+    },
+    "franka_fr3_duo_robotiq2f85": {
+      "left_fr3v2_joint1": -0.378,
+      "left_fr3v2_joint2": -0.819,
+      "left_fr3v2_joint3": -0.755,
+      "left_fr3v2_joint4": -2.615,
+      "left_fr3v2_joint5": 0.074,
+      "left_fr3v2_joint6": 1.424,
+      "left_fr3v2_joint7": -0.582,
+      "right_fr3v2_joint1": 0.378,
+      "right_fr3v2_joint2": -0.819,
+      "right_fr3v2_joint3": 0.755,
+      "right_fr3v2_joint4": -2.615,
+      "right_fr3v2_joint5": -0.074,
+      "right_fr3v2_joint6": 1.424,
+      "right_fr3v2_joint7": -0.582
+    },
+    "ur5e_pair_robotiq2f85": {
+      "left/shoulder_pan_joint": 2.868,
+      "left/shoulder_lift_joint": -2.096,
+      "left/elbow_joint": 2.253,
+      "left/wrist_1_joint": -1.727,
+      "left/wrist_2_joint": -1.571,
+      "left/wrist_3_joint": -0.274,
+      "right/shoulder_pan_joint": 2.505,
+      "right/shoulder_lift_joint": -2.096,
+      "right/elbow_joint": 2.253,
+      "right/wrist_1_joint": -1.727,
+      "right/wrist_2_joint": -1.571,
+      "right/wrist_3_joint": 2.505
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "depth": 0.36,
+    "design": "tslot-2",
+    "front": 0.3,
+    "height": 0.9,
+    "top_thickness": 0.04,
+    "width": 0.92
+  },
+  "units": "m"
+}

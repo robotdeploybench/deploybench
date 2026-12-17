@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the version of DeployBench you used and record the task fingerprints and source commit with your results."
+type: software
+title: DeployBench (Factory)
+abstract: >-
+  A simulation benchmark for industrial robot manipulation that measures
+  useful throughput, placement quality and intervention events across
+  five workcells.
+authors:
+  - family-names: Meza
+    given-names: Brik
+  - family-names: Perez
+    given-names: Leonardo
+version: 0.1.0rc1
+url: "https://robotdeploybench.org"
+repository-code: "https://github.com/robotdeploybench/deploybench"
+license: MIT
+keywords:
+  - robotics
+  - manipulation
+  - simulation
+  - benchmarking
+  - industrial automation

@@ -1,0 +1,138 @@
+{
+  "schema": "deploybench.scene/1",
+  "task_id": "ScrewSorting-v0",
+  "units": "m",
+  "frame": "world origin at the robot station (top surface of the table; its deck ends table_front towards +x); +x away from the operator and the robot, towards the bench; +y to the operator's left; +z up; floor at z = -table_h; the bench top is flush with the station deck and abuts it at x = bench_front; fixture frames: origin at the footprint centre on the bench top, same orientation as the world; a robot card's root at station + Embodiment.mount.",
+  "fixtures": {
+    "bin": "fixtures/sorting_bin/v0",
+    "box": "fixtures/carton/v0",
+    "bench": "fixtures/workbench/v0",
+    "station": "fixtures/robot_table/v0",
+    "room": "fixtures/room_workshop/v0"
+  },
+  "objects": {
+    "screws": "objects/screws/v0"
+  },
+  "layout": {
+    "table_h": 0.9,
+    "table_w": 0.92,
+    "table_d": 0.36,
+    "table_t": 0.04,
+    "table_front": 0.3,
+    "bench_front": 0.3,
+    "box_x": 0.46,
+    "box_y": 0.0,
+    "bin_x": 0.68,
+    "bin_y": 0.0
+  },
+  "cameras": {
+    "head": {
+      "eye": [
+        0.42,
+        0.13,
+        0.78
+      ],
+      "lookat": [
+        0.67,
+        0.08,
+        0.0
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 38.0,
+      "up": [
+        1.0,
+        0.15,
+        0.0
+      ]
+    },
+    "top": {
+      "eye": [
+        0.62,
+        0.0,
+        1.05
+      ],
+      "lookat": [
+        0.62,
+        0.0,
+        0.0
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 50.0,
+      "up": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bench": {
+      "eye": [
+        1.05,
+        -0.52,
+        0.34
+      ],
+      "lookat": [
+        0.6,
+        0.0,
+        0.04
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 46.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "overview": {
+      "eye": [
+        1.9,
+        -1.5,
+        0.75
+      ],
+      "lookat": [
+        0.55,
+        0.0,
+        -0.12
+      ],
+      "resolution": [
+        1280,
+        800
+      ],
+      "fovy": 46.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "robot_rest_poses": {
+    "i2rt_yam_bimanual": {
+      "left/joint1": 0.0,
+      "left/joint2": 0.6,
+      "left/joint3": 1.4,
+      "left/joint4": 0.0,
+      "left/joint5": 0.0,
+      "left/joint6": 0.0,
+      "left/left_finger": 0.0475,
+      "left/right_finger": 0.0475,
+      "right/joint1": 0.0,
+      "right/joint2": 0.6,
+      "right/joint3": 1.4,
+      "right/joint4": 0.0,
+      "right/joint5": 0.0,
+      "right/joint6": 0.0,
+      "right/left_finger": 0.0475,
+      "right/right_finger": 0.0475
+    }
+  }
+}

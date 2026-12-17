@@ -1,0 +1,60 @@
+{
+ "schema": "deploybench.run/1",
+ "run_id": "69db0003d522",
+ "task_id": "BoxFolding-v0",
+ "metrics_version": "box_folding.metrics/3",
+ "window_s": [
+  0.0,
+  55.0
+ ],
+ "clocks": {
+  "sim_s": 55.0,
+  "wall_s": 219.03382770699682,
+  "rtf": 0.2511027660694215,
+  "controller_latency_ms_mean": 0.058056733634492215,
+  "controller_latency_ms_p95": 0.12887530829175375
+ },
+ "counts": {
+  "blanks": 1,
+  "folded": 0,
+  "fold_lost": 0,
+  "closed": 0,
+  "dropped": 0,
+  "strayed": 0,
+  "timeout": 0,
+  "touches": 8,
+  "side_up": 2,
+  "locked": 2,
+  "fold_started": 1
+ },
+ "metrics": {
+  "folded_per_min": 0.0,
+  "fold_rate": {
+   "value": null,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "method": "wilson",
+   "successes": 0,
+   "ended": 0
+  },
+  "time_to_fold_s": {
+   "mean": null,
+   "median": null,
+   "values": [],
+   "vs_human": null
+  },
+  "throughput_vs_human": {
+   "value": 0.0,
+   "reference_folded_per_min": 3.076923076923077,
+   "reference_fold_s": 11.5,
+   "reference_range_s": [
+    8.0,
+    15.0
+   ],
+   "reference_method": "assumed: no human data in the video; 8-15 s for an open mailer-type box, midpoint 11.5 s; low evidence"
+  }
+ },
+ "backend": "steel"
+}

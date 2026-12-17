@@ -1,0 +1,206 @@
+{
+ "task_id": "ScrewSorting-v0",
+ "task_fingerprint": "sha256:fe7618d4b592eb3de3e62eb79733ebdf41343b2cce15859b194a16e636591a5e",
+ "controller": {
+  "name": "screw_sorting_scripted_expert",
+  "kind": "scripted",
+  "version": "0.4",
+  "config": {
+   "speed": 0.35,
+   "carry_speed": 0.3,
+   "shallow_grip_m": 0.0085,
+   "approach_speed": 0.1,
+   "lift_speed": 0.15,
+   "lower_speed": 0.12,
+   "turn_speed": 1.6,
+   "hover_z": 0.18,
+   "above_z": 0.09,
+   "grasp_z": 0.012,
+   "lift_z": 0.14,
+   "open_gap": 0.024,
+   "release_gap": 0.032,
+   "squeeze_gap": 0.0,
+   "close_s": 0.45,
+   "open_s": 0.35,
+   "bin_approach_back": 0.13,
+   "bin_approach_z": 0.17,
+   "release_z": 0.066,
+   "max_yaw_dev_deg": 40.0,
+   "pick_pitches_deg": [
+    88.0,
+    75.0
+   ],
+   "place_pitches_deg": [
+    60.0,
+    72.0
+   ],
+   "yaw_steps_deg": [
+    0.0,
+    15.0,
+    -15.0,
+    30.0,
+    -30.0
+   ],
+   "wall_pitches_deg": [
+    88.0,
+    75.0,
+    65.0
+   ],
+   "wall_yaw_devs_deg": [
+    40.0,
+    55.0
+   ],
+   "ik_steps": 90,
+   "side_margin": 0.015,
+   "arm_spacing": 0.12,
+   "wrist_clearance": 0.0033,
+   "retry_cooldown_s": 6.0,
+   "held_dist": 0.03,
+   "max_lead": 0.04,
+   "nudge": true,
+   "nudge_z": 0.0125,
+   "nudge_behind": 0.04,
+   "nudge_short": [
+    0.015,
+    0.008,
+    0.025
+   ],
+   "nudge_run": 0.07,
+   "nudge_speed": 0.08,
+   "stall_s": 9.0,
+   "trim_gain": 0.2,
+   "trim_max": 0.02,
+   "ready_side": 0.25,
+   "place_tol": 0.003
+  },
+  "weights": null
+ },
+ "protocol": {
+  "seconds": 180.0,
+  "seed": 101,
+  "latency_mode": "paused_world",
+  "notes": "",
+  "timing": null
+ },
+ "config": {
+  "screws": {
+   "types": [
+    {
+     "name": "din912_m3x10",
+     "kind": 0,
+     "length": 0.013,
+     "shank_d": 0.003,
+     "head_d": 0.0055,
+     "head_h": 0.003,
+     "socket_af": 0.0025,
+     "socket_depth": 0.0013,
+     "finish": "zinc"
+    },
+    {
+     "name": "din912_m3x20",
+     "kind": 1,
+     "length": 0.023,
+     "shank_d": 0.003,
+     "head_d": 0.0055,
+     "head_h": 0.003,
+     "socket_af": 0.0025,
+     "socket_depth": 0.0013,
+     "finish": "zinc"
+    },
+    {
+     "name": "din912_m3x40",
+     "kind": 2,
+     "length": 0.043,
+     "shank_d": 0.003,
+     "head_d": 0.0055,
+     "head_h": 0.003,
+     "socket_af": 0.0025,
+     "socket_depth": 0.0013,
+     "finish": "zinc"
+    }
+   ],
+   "per_type": 8,
+   "batch_per_type": 5,
+   "spawn_gap": 0.008,
+   "friction": 0.7,
+   "settle_s": 0.8
+  },
+  "judge": {
+   "rest_s": 0.3,
+   "rest_speed": 0.03,
+   "loose_s": 1.5,
+   "fall_z": -0.1
+  },
+  "bin": {
+   "n_compartments": 3,
+   "inner_w": 0.087,
+   "wall": 0.003,
+   "depth": 0.19,
+   "h_back": 0.115,
+   "lip_h": 0.05,
+   "fill_h": 0.04,
+   "kinds": [
+    2,
+    1,
+    0
+   ]
+  },
+  "box": {
+   "inner_x": 0.2,
+   "inner_y": 0.22,
+   "height": 0.085,
+   "notch_height": 0.045,
+   "wall": 0.004,
+   "floor_h": 0.004
+  },
+  "bench": {
+   "depth": 0.8,
+   "width": 1.3,
+   "thickness": 0.035,
+   "height": 0.9
+  },
+  "layout": {
+   "table_h": 0.9,
+   "table_w": 0.92,
+   "table_d": 0.36,
+   "table_t": 0.04,
+   "table_front": 0.3,
+   "bench_front": 0.3,
+   "box_x": 0.46,
+   "box_y": 0.0,
+   "bin_x": 0.68,
+   "bin_y": 0.0
+  }
+ },
+ "embodiment": "i2rt_yam_bimanual",
+ "backend": "mujoco",
+ "run_id": "bbb1df42197f",
+ "created_utc": "2026-12-12T20:39:06+00:00",
+ "software": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "packages": {
+   "deploybench": "0.1.0rc1",
+   "mujoco": "4.0.1",
+   "mink": "1.4.0",
+   "newton": "1.9.0.dev0",
+   "warp-lang": "1.20.0",
+   "numpy": "2.5.5",
+   "trimesh": "5.2.2"
+  },
+  "git": {
+   "commit": "233294468058a7bafb1a4a46cf9331cadf473b70",
+   "dirty": false
+  },
+  "menagerie_commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "assets_version": "deploybench.assets/1",
+  "assets_manifest_sha256": "02bcca9316c76382a4fd3e12ec197e4afe117b514291ec96316f33f460194ef9"
+ },
+ "hardware": {
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "sim_device": "cpu"
+ },
+ "schema": "deploybench.run/1"
+}

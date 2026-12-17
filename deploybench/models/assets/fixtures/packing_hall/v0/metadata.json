@@ -1,0 +1,13 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "hall-3",
+    "floor_depth": 0.9,
+    "height": 3.2,
+    "x_max": 3.0,
+    "x_min": -2.4,
+    "y_half": 3.0
+  },
+  "units": "m"
+}

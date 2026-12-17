@@ -1,0 +1,85 @@
+{"type": "blank_new", "t": 0.0, "n": 0, "x": -0.0015026472837929208, "y": -0.002674489032454779, "yaw": -0.011421677435153405}
+{"type": "controller", "t": 0.0, "state": "idle"}
+{"type": "controller", "t": 0.0, "state": "wait_blank"}
+{"type": "controller", "t": 0.2, "state": "pick"}
+{"type": "touch", "t": 2.5, "n": 0, "arm": "left"}
+{"type": "touch", "t": 2.5, "n": 0, "arm": "right"}
+{"type": "controller", "t": 2.55, "state": "lift"}
+{"type": "controller", "t": 2.8, "state": "carry"}
+{"type": "picked", "t": 3.05, "n": 0, "after_s": 3.05}
+{"type": "controller", "t": 5.4, "state": "lower"}
+{"type": "controller", "t": 5.7, "state": "release"}
+{"type": "controller", "t": 9.3, "state": "push0"}
+{"type": "touch", "t": 11.6, "n": 0, "arm": "left"}
+{"type": "touch", "t": 11.6, "n": 0, "arm": "right"}
+{"type": "fold_started", "t": 11.65, "n": 0}
+{"type": "side_up", "t": 11.7, "n": 0, "panel": "front"}
+{"type": "locked", "t": 11.785, "n": 0, "panel": "front"}
+{"type": "side_up", "t": 11.85, "n": 0, "panel": "end_pos"}
+{"type": "side_up", "t": 12.05, "n": 0, "panel": "end_neg"}
+{"type": "side_up", "t": 12.1, "n": 0, "panel": "back"}
+{"type": "locked", "t": 12.14, "n": 0, "panel": "back"}
+{"type": "locked", "t": 12.14, "n": 0, "panel": "end_pos"}
+{"type": "locked", "t": 12.14, "n": 0, "panel": "end_neg"}
+{"type": "seated", "t": 12.2, "n": 0, "after_s": 12.2}
+{"type": "controller", "t": 12.8, "state": "tuck0"}
+{"type": "touch", "t": 13.65, "n": 0, "arm": "left"}
+{"type": "tucked", "t": 13.95, "n": 0, "panel": "end_pos"}
+{"type": "tucked", "t": 13.95, "n": 0, "panel": "end_neg"}
+{"type": "touch", "t": 13.95, "n": 0, "arm": "right"}
+{"type": "controller", "t": 16.2, "state": "take_out"}
+{"type": "touch", "t": 17.45, "n": 0, "arm": "left"}
+{"type": "extracted", "t": 18.75, "n": 0, "after_s": 18.75}
+{"type": "controller", "t": 19.05, "state": "place"}
+{"type": "controller", "t": 20.1, "state": "retreat"}
+{"type": "folded", "t": 21.0, "n": 0, "after_s": 21.0, "touches": 7}
+{"type": "controller", "t": 22.65, "state": "done_wait"}
+{"type": "blank_removed", "t": 23.0, "n": 0, "result": "folded"}
+{"type": "blank_new", "t": 23.5, "n": 1, "x": -0.0018989513571033914, "y": -0.0016522738167381599, "yaw": 0.033177080346204695}
+{"type": "controller", "t": 24.3, "state": "wait_blank"}
+{"type": "controller", "t": 24.5, "state": "pick"}
+{"type": "touch", "t": 25.15, "n": 1, "arm": "right"}
+{"type": "touch", "t": 25.2, "n": 1, "arm": "left"}
+{"type": "controller", "t": 25.3, "state": "lift"}
+{"type": "controller", "t": 25.55, "state": "carry"}
+{"type": "picked", "t": 25.8, "n": 1, "after_s": 2.3}
+{"type": "controller", "t": 28.15, "state": "lower"}
+{"type": "controller", "t": 28.45, "state": "release"}
+{"type": "controller", "t": 32.1, "state": "push0"}
+{"type": "touch", "t": 34.4, "n": 1, "arm": "left"}
+{"type": "touch", "t": 34.4, "n": 1, "arm": "right"}
+{"type": "fold_started", "t": 34.45, "n": 1}
+{"type": "side_up", "t": 34.5, "n": 1, "panel": "front"}
+{"type": "locked", "t": 34.58, "n": 1, "panel": "front"}
+{"type": "side_up", "t": 34.65, "n": 1, "panel": "end_pos"}
+{"type": "side_up", "t": 34.85, "n": 1, "panel": "end_neg"}
+{"type": "side_up", "t": 34.9, "n": 1, "panel": "back"}
+{"type": "locked", "t": 34.93, "n": 1, "panel": "back"}
+{"type": "locked", "t": 34.93, "n": 1, "panel": "end_pos"}
+{"type": "locked", "t": 34.93, "n": 1, "panel": "end_neg"}
+{"type": "seated", "t": 35.0, "n": 1, "after_s": 11.5}
+{"type": "controller", "t": 35.6, "state": "tuck0"}
+{"type": "touch", "t": 36.45, "n": 1, "arm": "left"}
+{"type": "touch", "t": 36.6, "n": 1, "arm": "right"}
+{"type": "tucked", "t": 36.75, "n": 1, "panel": "end_pos"}
+{"type": "tucked", "t": 36.75, "n": 1, "panel": "end_neg"}
+{"type": "controller", "t": 39.0, "state": "take_out"}
+{"type": "touch", "t": 40.25, "n": 1, "arm": "left"}
+{"type": "extracted", "t": 41.55, "n": 1, "after_s": 18.05}
+{"type": "controller", "t": 41.85, "state": "place"}
+{"type": "controller", "t": 42.9, "state": "retreat"}
+{"type": "folded", "t": 43.8, "n": 1, "after_s": 20.3, "touches": 7}
+{"type": "controller", "t": 45.45, "state": "done_wait"}
+{"type": "blank_removed", "t": 45.8, "n": 1, "result": "folded"}
+{"type": "blank_new", "t": 46.3, "n": 2, "x": 0.0012492977138837316, "y": -0.0018081057845871068, "yaw": 0.025627462081936156}
+{"type": "controller", "t": 47.1, "state": "wait_blank"}
+{"type": "controller", "t": 47.3, "state": "pick"}
+{"type": "touch", "t": 47.95, "n": 2, "arm": "right"}
+{"type": "touch", "t": 48.0, "n": 2, "arm": "left"}
+{"type": "controller", "t": 48.05, "state": "lift"}
+{"type": "controller", "t": 48.3, "state": "carry"}
+{"type": "picked", "t": 48.55, "n": 2, "after_s": 2.25}
+{"type": "controller", "t": 50.9, "state": "lower"}
+{"type": "controller", "t": 51.2, "state": "release"}
+{"type": "controller", "t": 54.85, "state": "push0"}
+{"type": "session_end", "t": 55.0, "sim_s": 55.0, "requested_s": 55.0, "steps": 1100, "wall_s": 5.927257168004871, "rtf": 9.279165462380828, "controller_latency_ms_mean": 0.1169439207693689, "controller_latency_ms_p95": 0.23295884893741456, "controller_state": "push0", "process_counts": {"blanks": 3, "touches": 16, "folded": 2, "closed": 0, "dropped": 0, "strayed": 0, "timeout": 0, "locked": 8, "side_up": 8}, "controller_stats": {"blanks": 3, "pushes": 3, "stands": 0, "tucks": 4}}

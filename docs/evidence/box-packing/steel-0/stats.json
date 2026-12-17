@@ -1,0 +1,2207 @@
+{
+  "dt": 0.005,
+  "steps": 27980,
+  "backend": "steel",
+  "joint_margin_fraction": {
+    "robot/left/joint1": 0.28037885603416707,
+    "robot/left/joint2": 0.14855236284949153,
+    "robot/left/joint3": 0.10388396401981936,
+    "robot/left/joint4": 0.05999399009270289,
+    "robot/left/joint5": 0.3218843749925202,
+    "robot/left/joint6": 0.27669676494015544,
+    "robot/right/joint1": 0.3275774933392828,
+    "robot/right/joint2": 0.14770018258175097,
+    "robot/right/joint3": 0.1053573129592665,
+    "robot/right/joint4": 0.06055939752099781,
+    "robot/right/joint5": 0.3436736899658351,
+    "robot/right/joint6": 0.27668384452918904
+  },
+  "contacts": [
+    {
+      "pair": [
+        "box_000",
+        "robot/left/left_finger"
+      ],
+      "first": 118.77,
+      "last": 120.71,
+      "count": 389,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_000",
+        "robot/left/left_pad"
+      ],
+      "first": 118.77,
+      "last": 120.71,
+      "count": 389,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_000",
+        "robot/left/right_finger"
+      ],
+      "first": 118.72,
+      "last": 120.71,
+      "count": 399,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_000",
+        "robot/left/right_pad"
+      ],
+      "first": 118.72,
+      "last": 120.71,
+      "count": 399,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_001",
+        "robot/left/left_finger"
+      ],
+      "first": 123.12,
+      "last": 125.36,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_001",
+        "robot/left/left_pad"
+      ],
+      "first": 123.12,
+      "last": 125.36,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_001",
+        "robot/left/right_finger"
+      ],
+      "first": 123.08,
+      "last": 125.685,
+      "count": 471,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_001",
+        "robot/left/right_pad"
+      ],
+      "first": 123.08,
+      "last": 125.69,
+      "count": 472,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_002",
+        "robot/left/left_finger"
+      ],
+      "first": 128.87,
+      "last": 131.46,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_002",
+        "robot/left/left_pad"
+      ],
+      "first": 128.87,
+      "last": 131.46,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_002",
+        "robot/left/right_finger"
+      ],
+      "first": 128.84,
+      "last": 131.795,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_002",
+        "robot/left/right_pad"
+      ],
+      "first": 128.84,
+      "last": 131.795,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_003",
+        "robot/left/left_finger"
+      ],
+      "first": 134.315,
+      "last": 137.015,
+      "count": 541,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_003",
+        "robot/left/left_pad"
+      ],
+      "first": 134.32,
+      "last": 137.015,
+      "count": 540,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_003",
+        "robot/left/right_finger"
+      ],
+      "first": 134.305,
+      "last": 137.28,
+      "count": 547,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_003",
+        "robot/left/right_pad"
+      ],
+      "first": 134.305,
+      "last": 137.28,
+      "count": 547,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_004",
+        "robot/left/left_finger"
+      ],
+      "first": 98.82,
+      "last": 101.11,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_004",
+        "robot/left/left_pad"
+      ],
+      "first": 98.82,
+      "last": 101.11,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_004",
+        "robot/left/right_finger"
+      ],
+      "first": 98.765,
+      "last": 101.46,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_004",
+        "robot/left/right_pad"
+      ],
+      "first": 98.765,
+      "last": 101.465,
+      "count": 491,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_005",
+        "robot/left/left_finger"
+      ],
+      "first": 103.87,
+      "last": 106.31,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_005",
+        "robot/left/left_pad"
+      ],
+      "first": 103.87,
+      "last": 106.31,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_005",
+        "robot/left/right_finger"
+      ],
+      "first": 103.825,
+      "last": 106.645,
+      "count": 512,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_005",
+        "robot/left/right_pad"
+      ],
+      "first": 103.825,
+      "last": 106.645,
+      "count": 512,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_006",
+        "robot/left/left_finger"
+      ],
+      "first": 109.07,
+      "last": 111.315,
+      "count": 450,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_006",
+        "robot/left/left_pad"
+      ],
+      "first": 109.07,
+      "last": 111.31,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_006",
+        "robot/left/right_finger"
+      ],
+      "first": 109.04,
+      "last": 111.585,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_006",
+        "robot/left/right_pad"
+      ],
+      "first": 109.04,
+      "last": 111.59,
+      "count": 460,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_007",
+        "robot/left/left_finger"
+      ],
+      "first": 113.815,
+      "last": 116.365,
+      "count": 511,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_007",
+        "robot/left/left_pad"
+      ],
+      "first": 113.82,
+      "last": 116.365,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_007",
+        "robot/left/right_finger"
+      ],
+      "first": 113.8,
+      "last": 116.635,
+      "count": 518,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_007",
+        "robot/left/right_pad"
+      ],
+      "first": 113.8,
+      "last": 116.635,
+      "count": 518,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_008",
+        "robot/left/left_finger"
+      ],
+      "first": 75.82,
+      "last": 77.81,
+      "count": 399,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_008",
+        "robot/left/left_pad"
+      ],
+      "first": 75.82,
+      "last": 77.81,
+      "count": 399,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_008",
+        "robot/left/right_finger"
+      ],
+      "first": 75.765,
+      "last": 78.14,
+      "count": 426,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_008",
+        "robot/left/right_pad"
+      ],
+      "first": 75.765,
+      "last": 78.145,
+      "count": 427,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_009",
+        "robot/left/left_finger"
+      ],
+      "first": 80.07,
+      "last": 82.31,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_009",
+        "robot/left/left_pad"
+      ],
+      "first": 80.07,
+      "last": 82.31,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_009",
+        "robot/left/right_finger"
+      ],
+      "first": 80.025,
+      "last": 82.645,
+      "count": 472,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_009",
+        "robot/left/right_pad"
+      ],
+      "first": 80.025,
+      "last": 82.645,
+      "count": 476,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_010",
+        "robot/left/left_finger"
+      ],
+      "first": 84.77,
+      "last": 87.01,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_010",
+        "robot/left/left_pad"
+      ],
+      "first": 84.77,
+      "last": 87.01,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_010",
+        "robot/left/right_finger"
+      ],
+      "first": 84.735,
+      "last": 87.36,
+      "count": 466,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_010",
+        "robot/left/right_pad"
+      ],
+      "first": 84.735,
+      "last": 87.365,
+      "count": 467,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_011",
+        "robot/left/left_finger"
+      ],
+      "first": 89.52,
+      "last": 92.11,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_011",
+        "robot/left/left_pad"
+      ],
+      "first": 89.52,
+      "last": 92.11,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_011",
+        "robot/left/right_finger"
+      ],
+      "first": 89.49,
+      "last": 92.46,
+      "count": 542,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_011",
+        "robot/left/right_pad"
+      ],
+      "first": 89.49,
+      "last": 92.465,
+      "count": 543,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_012",
+        "robot/left/left_finger"
+      ],
+      "first": 51.415,
+      "last": 53.41,
+      "count": 400,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_012",
+        "robot/left/left_pad"
+      ],
+      "first": 51.42,
+      "last": 53.41,
+      "count": 399,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_012",
+        "robot/left/right_finger"
+      ],
+      "first": 51.37,
+      "last": 53.41,
+      "count": 409,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_012",
+        "robot/left/right_pad"
+      ],
+      "first": 51.37,
+      "last": 53.41,
+      "count": 409,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_013",
+        "robot/left/left_finger"
+      ],
+      "first": 55.92,
+      "last": 58.21,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_013",
+        "robot/left/left_pad"
+      ],
+      "first": 55.92,
+      "last": 58.21,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_013",
+        "robot/left/right_finger"
+      ],
+      "first": 55.875,
+      "last": 58.565,
+      "count": 485,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_013",
+        "robot/left/right_pad"
+      ],
+      "first": 55.875,
+      "last": 58.565,
+      "count": 486,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_014",
+        "robot/left/left_finger"
+      ],
+      "first": 60.715,
+      "last": 63.36,
+      "count": 530,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_014",
+        "robot/left/left_pad"
+      ],
+      "first": 60.72,
+      "last": 101.065,
+      "count": 530,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_014",
+        "robot/left/right_finger"
+      ],
+      "first": 60.69,
+      "last": 63.715,
+      "count": 554,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_014",
+        "robot/left/right_pad"
+      ],
+      "first": 60.695,
+      "last": 63.72,
+      "count": 555,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_015",
+        "robot/left/left_finger"
+      ],
+      "first": 70.665,
+      "last": 73.41,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_015",
+        "robot/left/left_pad"
+      ],
+      "first": 70.665,
+      "last": 73.41,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_015",
+        "robot/left/right_finger"
+      ],
+      "first": 70.655,
+      "last": 73.745,
+      "count": 570,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_015",
+        "robot/left/right_pad"
+      ],
+      "first": 70.655,
+      "last": 73.75,
+      "count": 573,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_016",
+        "robot/left/left_finger"
+      ],
+      "first": 27.115,
+      "last": 29.31,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_016",
+        "robot/left/left_pad"
+      ],
+      "first": 27.115,
+      "last": 29.31,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_016",
+        "robot/left/right_finger"
+      ],
+      "first": 27.065,
+      "last": 29.645,
+      "count": 469,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_016",
+        "robot/left/right_pad"
+      ],
+      "first": 27.065,
+      "last": 29.65,
+      "count": 470,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_017",
+        "robot/left/left_finger"
+      ],
+      "first": 36.265,
+      "last": 38.76,
+      "count": 500,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_017",
+        "robot/left/left_pad"
+      ],
+      "first": 36.265,
+      "last": 38.76,
+      "count": 500,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_017",
+        "robot/left/right_finger"
+      ],
+      "first": 36.225,
+      "last": 39.1,
+      "count": 528,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_017",
+        "robot/left/right_pad"
+      ],
+      "first": 36.225,
+      "last": 39.1,
+      "count": 528,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_018",
+        "robot/left/left_finger"
+      ],
+      "first": 41.465,
+      "last": 43.76,
+      "count": 460,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_018",
+        "robot/left/left_pad"
+      ],
+      "first": 41.47,
+      "last": 43.76,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_018",
+        "robot/left/right_finger"
+      ],
+      "first": 41.435,
+      "last": 43.76,
+      "count": 466,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_018",
+        "robot/left/right_pad"
+      ],
+      "first": 21.905,
+      "last": 43.76,
+      "count": 469,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_019",
+        "robot/left/left_finger"
+      ],
+      "first": 46.515,
+      "last": 49.11,
+      "count": 520,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_019",
+        "robot/left/left_pad"
+      ],
+      "first": 46.515,
+      "last": 49.11,
+      "count": 520,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_019",
+        "robot/left/right_finger"
+      ],
+      "first": 46.505,
+      "last": 49.445,
+      "count": 541,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_019",
+        "robot/left/right_pad"
+      ],
+      "first": 46.505,
+      "last": 49.445,
+      "count": 541,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_020",
+        "robot/left/left_finger"
+      ],
+      "first": 7.765,
+      "last": 9.96,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_020",
+        "robot/left/left_pad"
+      ],
+      "first": 7.765,
+      "last": 9.96,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_020",
+        "robot/left/right_finger"
+      ],
+      "first": 7.705,
+      "last": 10.315,
+      "count": 469,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_020",
+        "robot/left/right_pad"
+      ],
+      "first": 7.71,
+      "last": 10.32,
+      "count": 470,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_021",
+        "robot/left/left_finger"
+      ],
+      "first": 16.815,
+      "last": 19.365,
+      "count": 511,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_021",
+        "robot/left/left_pad"
+      ],
+      "first": 16.815,
+      "last": 19.36,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_021",
+        "robot/left/right_finger"
+      ],
+      "first": 16.77,
+      "last": 19.715,
+      "count": 538,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_021",
+        "robot/left/right_pad"
+      ],
+      "first": 16.77,
+      "last": 19.72,
+      "count": 540,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_022",
+        "robot/left/left_finger"
+      ],
+      "first": 22.065,
+      "last": 24.46,
+      "count": 480,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_022",
+        "robot/left/left_pad"
+      ],
+      "first": 22.07,
+      "last": 24.46,
+      "count": 479,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_022",
+        "robot/left/right_finger"
+      ],
+      "first": 22.04,
+      "last": 24.46,
+      "count": 485,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_022",
+        "robot/left/right_pad"
+      ],
+      "first": 22.04,
+      "last": 24.46,
+      "count": 485,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_023",
+        "robot/left/left_finger"
+      ],
+      "first": 2.52,
+      "last": 5.11,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_023",
+        "robot/left/left_pad"
+      ],
+      "first": 2.52,
+      "last": 5.11,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_023",
+        "robot/left/right_finger"
+      ],
+      "first": 2.565,
+      "last": 5.11,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_023",
+        "robot/left/right_pad"
+      ],
+      "first": 2.565,
+      "last": 5.11,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_024",
+        "robot/right/left_finger"
+      ],
+      "first": 108.92,
+      "last": 111.39,
+      "count": 443,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_024",
+        "robot/right/left_pad"
+      ],
+      "first": 108.92,
+      "last": 111.395,
+      "count": 444,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_024",
+        "robot/right/right_finger"
+      ],
+      "first": 108.97,
+      "last": 111.06,
+      "count": 419,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_024",
+        "robot/right/right_pad"
+      ],
+      "first": 108.97,
+      "last": 111.06,
+      "count": 419,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/left/right_finger"
+      ],
+      "first": 131.27,
+      "last": 131.285,
+      "count": 4,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/left/right_pad"
+      ],
+      "first": 131.265,
+      "last": 131.29,
+      "count": 6,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/right/left_finger"
+      ],
+      "first": 113.535,
+      "last": 116.345,
+      "count": 520,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/right/left_pad"
+      ],
+      "first": 113.535,
+      "last": 116.35,
+      "count": 521,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/right/right_finger"
+      ],
+      "first": 113.57,
+      "last": 116.01,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_025",
+        "robot/right/right_pad"
+      ],
+      "first": 113.57,
+      "last": 116.01,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_026",
+        "robot/right/left_finger"
+      ],
+      "first": 118.745,
+      "last": 121.44,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_026",
+        "robot/right/left_pad"
+      ],
+      "first": 118.745,
+      "last": 121.44,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_026",
+        "robot/right/right_finger"
+      ],
+      "first": 118.77,
+      "last": 121.165,
+      "count": 480,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_026",
+        "robot/right/right_pad"
+      ],
+      "first": 118.77,
+      "last": 121.16,
+      "count": 479,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_027",
+        "robot/right/left_finger"
+      ],
+      "first": 123.905,
+      "last": 126.88,
+      "count": 547,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_027",
+        "robot/right/left_pad"
+      ],
+      "first": 123.905,
+      "last": 126.895,
+      "count": 551,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_027",
+        "robot/right/right_finger"
+      ],
+      "first": 123.915,
+      "last": 126.615,
+      "count": 541,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_027",
+        "robot/right/right_pad"
+      ],
+      "first": 123.92,
+      "last": 126.615,
+      "count": 540,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_028",
+        "robot/right/left_finger"
+      ],
+      "first": 89.67,
+      "last": 92.195,
+      "count": 457,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_028",
+        "robot/right/left_pad"
+      ],
+      "first": 89.67,
+      "last": 92.195,
+      "count": 457,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_028",
+        "robot/right/right_finger"
+      ],
+      "first": 89.72,
+      "last": 91.86,
+      "count": 429,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_028",
+        "robot/right/right_pad"
+      ],
+      "first": 89.72,
+      "last": 91.86,
+      "count": 429,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_029",
+        "robot/right/left_finger"
+      ],
+      "first": 94.325,
+      "last": 97.145,
+      "count": 512,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_029",
+        "robot/right/left_pad"
+      ],
+      "first": 94.325,
+      "last": 97.15,
+      "count": 516,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_029",
+        "robot/right/right_finger"
+      ],
+      "first": 94.37,
+      "last": 96.81,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_029",
+        "robot/right/right_pad"
+      ],
+      "first": 94.37,
+      "last": 96.81,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_030",
+        "robot/right/left_finger"
+      ],
+      "first": 99.535,
+      "last": 102.1,
+      "count": 463,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_030",
+        "robot/right/left_pad"
+      ],
+      "first": 99.535,
+      "last": 102.1,
+      "count": 463,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_030",
+        "robot/right/right_finger"
+      ],
+      "first": 99.57,
+      "last": 101.815,
+      "count": 450,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_030",
+        "robot/right/right_pad"
+      ],
+      "first": 99.57,
+      "last": 101.81,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_031",
+        "robot/right/left_finger"
+      ],
+      "first": 104.3,
+      "last": 107.025,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_031",
+        "robot/right/left_pad"
+      ],
+      "first": 104.3,
+      "last": 107.025,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_031",
+        "robot/right/right_finger"
+      ],
+      "first": 104.315,
+      "last": 106.71,
+      "count": 480,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_031",
+        "robot/right/right_pad"
+      ],
+      "first": 104.32,
+      "last": 106.71,
+      "count": 479,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_032",
+        "robot/right/left_finger"
+      ],
+      "first": 70.72,
+      "last": 73.06,
+      "count": 409,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_032",
+        "robot/right/left_pad"
+      ],
+      "first": 70.72,
+      "last": 73.065,
+      "count": 410,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_032",
+        "robot/right/right_finger"
+      ],
+      "first": 70.77,
+      "last": 72.71,
+      "count": 389,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_032",
+        "robot/right/right_pad"
+      ],
+      "first": 70.77,
+      "last": 72.71,
+      "count": 389,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_033",
+        "robot/right/left_finger"
+      ],
+      "first": 74.925,
+      "last": 77.56,
+      "count": 475,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_033",
+        "robot/right/left_pad"
+      ],
+      "first": 74.925,
+      "last": 77.565,
+      "count": 476,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_033",
+        "robot/right/right_finger"
+      ],
+      "first": 74.97,
+      "last": 77.21,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_033",
+        "robot/right/right_pad"
+      ],
+      "first": 74.97,
+      "last": 77.21,
+      "count": 449,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/left/right_finger"
+      ],
+      "first": 100.89,
+      "last": 100.895,
+      "count": 2,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/left/right_pad"
+      ],
+      "first": 100.89,
+      "last": 100.9,
+      "count": 3,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/right/left_finger"
+      ],
+      "first": 79.635,
+      "last": 82.61,
+      "count": 545,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/right/left_pad"
+      ],
+      "first": 79.635,
+      "last": 82.615,
+      "count": 547,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/right/right_finger"
+      ],
+      "first": 79.67,
+      "last": 82.26,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_034",
+        "robot/right/right_pad"
+      ],
+      "first": 79.67,
+      "last": 82.26,
+      "count": 519,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_035",
+        "robot/right/left_finger"
+      ],
+      "first": 84.94,
+      "last": 87.79,
+      "count": 522,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_035",
+        "robot/right/left_pad"
+      ],
+      "first": 84.94,
+      "last": 87.795,
+      "count": 523,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_035",
+        "robot/right/right_finger"
+      ],
+      "first": 84.97,
+      "last": 87.46,
+      "count": 499,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_035",
+        "robot/right/right_pad"
+      ],
+      "first": 84.97,
+      "last": 87.46,
+      "count": 499,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_036",
+        "robot/right/left_finger"
+      ],
+      "first": 46.72,
+      "last": 49.415,
+      "count": 488,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_036",
+        "robot/right/left_pad"
+      ],
+      "first": 46.72,
+      "last": 49.415,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_036",
+        "robot/right/right_finger"
+      ],
+      "first": 46.765,
+      "last": 49.06,
+      "count": 460,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_036",
+        "robot/right/right_pad"
+      ],
+      "first": 46.77,
+      "last": 49.06,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_037",
+        "robot/right/left_finger"
+      ],
+      "first": 51.525,
+      "last": 53.76,
+      "count": 448,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_037",
+        "robot/right/left_pad"
+      ],
+      "first": 51.525,
+      "last": 53.76,
+      "count": 448,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_037",
+        "robot/right/right_finger"
+      ],
+      "first": 51.565,
+      "last": 53.76,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_037",
+        "robot/right/right_pad"
+      ],
+      "first": 51.565,
+      "last": 53.76,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_038",
+        "robot/right/left_finger"
+      ],
+      "first": 56.285,
+      "last": 59.095,
+      "count": 516,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_038",
+        "robot/right/left_pad"
+      ],
+      "first": 56.285,
+      "last": 59.095,
+      "count": 516,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_038",
+        "robot/right/right_finger"
+      ],
+      "first": 56.315,
+      "last": 58.76,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_038",
+        "robot/right/right_pad"
+      ],
+      "first": 56.32,
+      "last": 58.76,
+      "count": 489,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_039",
+        "robot/right/left_finger"
+      ],
+      "first": 65.6,
+      "last": 68.695,
+      "count": 571,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_039",
+        "robot/right/left_pad"
+      ],
+      "first": 65.6,
+      "last": 68.7,
+      "count": 574,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_039",
+        "robot/right/right_finger"
+      ],
+      "first": 65.615,
+      "last": 68.36,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_039",
+        "robot/right/right_pad"
+      ],
+      "first": 65.615,
+      "last": 68.36,
+      "count": 550,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_040",
+        "robot/right/left_finger"
+      ],
+      "first": 26.815,
+      "last": 29.415,
+      "count": 466,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_040",
+        "robot/right/left_pad"
+      ],
+      "first": 26.815,
+      "last": 29.42,
+      "count": 469,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_040",
+        "robot/right/right_finger"
+      ],
+      "first": 26.865,
+      "last": 29.06,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_040",
+        "robot/right/right_pad"
+      ],
+      "first": 26.865,
+      "last": 29.06,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_041",
+        "robot/right/left_finger"
+      ],
+      "first": 31.53,
+      "last": 34.465,
+      "count": 536,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_041",
+        "robot/right/left_pad"
+      ],
+      "first": 31.53,
+      "last": 34.47,
+      "count": 538,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_041",
+        "robot/right/right_finger"
+      ],
+      "first": 31.565,
+      "last": 34.11,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_041",
+        "robot/right/right_pad"
+      ],
+      "first": 31.565,
+      "last": 34.11,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_042",
+        "robot/right/left_finger"
+      ],
+      "first": 36.84,
+      "last": 39.16,
+      "count": 465,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_042",
+        "robot/right/left_pad"
+      ],
+      "first": 36.84,
+      "last": 39.16,
+      "count": 465,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_042",
+        "robot/right/right_finger"
+      ],
+      "first": 36.865,
+      "last": 39.16,
+      "count": 460,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_042",
+        "robot/right/right_pad"
+      ],
+      "first": 36.87,
+      "last": 39.16,
+      "count": 459,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_043",
+        "robot/right/left_finger"
+      ],
+      "first": 41.895,
+      "last": 44.865,
+      "count": 542,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_043",
+        "robot/right/left_pad"
+      ],
+      "first": 41.895,
+      "last": 44.87,
+      "count": 544,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_043",
+        "robot/right/right_finger"
+      ],
+      "first": 41.915,
+      "last": 44.51,
+      "count": 520,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_043",
+        "robot/right/right_pad"
+      ],
+      "first": 41.915,
+      "last": 77.115,
+      "count": 530,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_044",
+        "robot/right/left_finger"
+      ],
+      "first": 7.515,
+      "last": 10.095,
+      "count": 469,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_044",
+        "robot/right/left_pad"
+      ],
+      "first": 7.515,
+      "last": 10.1,
+      "count": 470,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_044",
+        "robot/right/right_finger"
+      ],
+      "first": 7.565,
+      "last": 9.76,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_044",
+        "robot/right/right_pad"
+      ],
+      "first": 7.565,
+      "last": 9.76,
+      "count": 440,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_045",
+        "robot/right/left_finger"
+      ],
+      "first": 12.175,
+      "last": 15.05,
+      "count": 526,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_045",
+        "robot/right/left_pad"
+      ],
+      "first": 12.175,
+      "last": 15.05,
+      "count": 528,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_045",
+        "robot/right/right_finger"
+      ],
+      "first": 12.215,
+      "last": 14.71,
+      "count": 500,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_045",
+        "robot/right/right_pad"
+      ],
+      "first": 12.215,
+      "last": 14.71,
+      "count": 500,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_046",
+        "robot/right/left_finger"
+      ],
+      "first": 2.515,
+      "last": 4.91,
+      "count": 480,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_046",
+        "robot/right/left_pad"
+      ],
+      "first": 2.515,
+      "last": 4.91,
+      "count": 480,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_046",
+        "robot/right/right_finger"
+      ],
+      "first": 2.465,
+      "last": 4.91,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_046",
+        "robot/right/right_pad"
+      ],
+      "first": 2.465,
+      "last": 4.91,
+      "count": 490,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_047",
+        "robot/right/left_finger"
+      ],
+      "first": 21.695,
+      "last": 24.26,
+      "count": 514,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_047",
+        "robot/right/left_pad"
+      ],
+      "first": 21.695,
+      "last": 24.26,
+      "count": 514,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_047",
+        "robot/right/right_finger"
+      ],
+      "first": 21.715,
+      "last": 24.265,
+      "count": 511,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "box_047",
+        "robot/right/right_pad"
+      ],
+      "first": 21.715,
+      "last": 24.26,
+      "count": 510,
+      "depth_mm": null,
+      "peak_contact_n": null
+    }
+  ],
+  "task": "BoxPacking-v0",
+  "seed": 0,
+  "robot": "i2rt_yam_bimanual",
+  "simtime": 139.9,
+  "events": {
+    "controller": 579,
+    "picked": 53,
+    "packed": 50,
+    "unpacked": 2,
+    "carton_complete": 1,
+    "session_end": 1
+  },
+  "replay": {
+    "source_run_id": "4eeaef1a9c30",
+    "steps": [
+      2798,
+      2798
+    ],
+    "events": [
+      107,
+      107
+    ],
+    "events_equal": true,
+    "first_different_event": null,
+    "first_different_step": null,
+    "max_abs_diff": {},
+    "arrays_in_one_only": [],
+    "identical": true,
+    "exact_actions": true
+  }
+}

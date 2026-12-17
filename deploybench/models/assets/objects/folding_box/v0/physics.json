@@ -1,0 +1,20 @@
+{
+  "sleep_length": 0.10201868701370352,
+  "mass_kg": 0.05138,
+  "hinge_lengths": {
+    "fbox_j_end_pos": 0.06292356581735134,
+    "fbox_jf_ridge_pos": 0.05852527291281982,
+    "fbox_jf_inner_pos": 0.062258258002438435,
+    "fbox_j_end_neg": 0.06292356581735134,
+    "fbox_jf_ridge_neg": 0.05852527291281982,
+    "fbox_jf_inner_neg": 0.062258258002438435,
+    "fbox_j_front": 0.07994187252630822,
+    "fbox_jf_front_flap_pos": 0.03710121291817829,
+    "fbox_jf_front_flap_neg": 0.03710121291817829,
+    "fbox_j_back": 0.07994187252630822,
+    "fbox_j_lid": 0.1602765478938009,
+    "fbox_j_tuck": 0.13628395025378845,
+    "fbox_jf_back_flap_pos": 0.03710121291817829,
+    "fbox_jf_back_flap_neg": 0.03710121291817829
+  }
+}

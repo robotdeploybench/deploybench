@@ -1,0 +1,44 @@
+# @@ID@@
+
+> Scaffolded page: every `TODO` is for the person adding the task. Sections follow `docs/guide/development.md#add-a-task`;
+> keep them, replace the text. Only measured numbers and prose written in your own words belong here (never
+> footage, frames, brands or identities).
+
+@@SOURCE@@
+
+## Source and licence
+
+- Source: TODO dataset or footage, its pinned revision and its licence (`python -m deploybench.scripts.intake_dataset`
+  prints them).
+- Evidence level of every dimension: `python -m deploybench.tasks.@@SNAKE@@.params --markdown`.
+
+## The real operation
+
+TODO what the operator does, the cycle, what makes it industrial (pace, losses, assists).
+
+## What is simulated
+
+TODO fixtures, objects and the process (supply, judging, assists) in the benchmark. Placeholder: blocks appear at a
+source spot on a bench and are carried to a target zone (`process.py`).
+
+## RL environment
+
+PLACEHOLDER_ENVSPEC
+
+## Metrics and protocol
+
+`deploybench protocol @@ID@@` prints the frozen protocol; metrics are in `tasks/@@SNAKE@@/metrics.py`; sessions are
+pooled with `deploybench aggregate <run-dir>...`.
+
+## Scripted expert
+
+A stub that holds the rest pose (`expert.py`). TODO: the real reference controller, reported on seeds it was not
+tuned on.
+
+## Appearance
+
+Artistic, not measured. TODO.
+
+## Known limitations and open questions
+
+TODO

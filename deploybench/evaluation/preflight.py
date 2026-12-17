@@ -1,0 +1,195 @@
+"""Check a synthetic decision on both calibration seeds for every configured YAM system."""
+
+import argparse
+import base64
+import json
+import sys
+from contextlib import ExitStack, closing, redirect_stdout
+from io import BytesIO
+from pathlib import Path
+
+import numpy as np
+
+from deploybench import registry
+from deploybench.agents.tools import pose_from_sensors
+from deploybench.observations import YAM_CAMERAS
+
+from . import adapters
+from .cli import DEFAULT_SETTINGS, read_settings
+from .design import CALIBRATION_SEEDS, design
+from .orders import preview_config
+from .scene import scene_hash
+
+
+def _decode(frame, fmt):
+    from PIL import Image
+
+    with Image.open(BytesIO(base64.b64decode(frame, validate=True)), formats=[fmt]) as image:
+        return np.asarray(image)
+
+
+def _check_views(images, size):
+    width, height = size
+    if any(im.shape != (height, width, 3) or im.dtype != np.uint8 for im in images):
+        raise ValueError("incorrect RGB frame size or type")
+    if len(images) != 3 or len({im.tobytes() for im in images}) != 3:
+        raise ValueError("missing or duplicated camera image")
+
+
+class OfflineClient:
+    """Echo measured poses and joints through the adapters. Never construct an inference client."""
+
+    def __init__(self, row, goal):
+        self.row = row
+        self.goal = goal
+        self.calls = 0
+
+    def complete(self, messages, **kwargs):
+        self.calls += 1
+        if kwargs["model"] != self.row["checkpoint"] or messages[1]["content"] != self.goal:
+            raise ValueError("incorrect chat checkpoint or instruction")
+        parts = messages[-1]["content"]
+        labels = [p["text"] for p in parts[1:] if p["type"] == "text"]
+        if labels != [f"camera {key!r}:" for key in YAM_CAMERAS]:
+            raise ValueError("incorrect camera labels")
+        images = [p["image_url"]["url"] for p in parts if p["type"] == "image_url"]
+        _check_views(
+            [_decode(url.removeprefix("data:image/png;base64,"), "PNG") for url in images], self.row["input_wh"]
+        )
+        # Exercise an actual pose tool call rather than a hold that bypasses the action layout.
+        pose = pose_from_sensors(json.loads(parts[0]["text"])["observation"], 2)
+        args = dict(zip(("x", "y", "z", "qw", "qx", "qy", "qz", "gripper"), pose[:8].tolist(), strict=True))
+        call = {"id": "offline", "type": "function", "function": {"name": "set_pose", "arguments": json.dumps(args)}}
+        return {"choices": [{"message": {"tool_calls": [call]}}]}
+
+    def __call__(self, url, payload, timeout):
+        self.calls += 1
+        if payload["instruction"] != self.goal:
+            raise ValueError("incorrect YAM instruction")
+        _check_views([payload[name] for name in ("top_cam", "left_cam", "right_cam")], self.row["input_wh"])
+        state = payload["state"]
+        if state.shape != (14,) or not np.isfinite(state).all() or not np.all((0 <= state[6::7]) & (state[6::7] <= 1)):
+            raise ValueError("invalid YAM joint state")
+        hz = self.row["options"].get("hz", self.row["hz"])
+        ticks = self.row["options"].get("chunk_ticks", self.row["chunk_ticks"])
+        return {"actions": np.tile(state, (round(hz * ticks / 20), 1)), "control_hz": hz, "dt_ms": 130}
+
+    def predict(self, inputs, prompt, seed):
+        from deploybench.policies.praxis.controller import SIDES, VIEWS
+        from deploybench.tasks._control_utils import quat_matrix
+
+        if prompt != self.goal:
+            raise ValueError("incorrect Praxis instruction")
+        _check_views([inputs[key][0] for key in VIEWS.values()], self.row["input_wh"])
+        self.calls += 1
+        reply = {}
+        for side in SIDES:
+            pose = inputs[f"robot_state.{side}.ee_pose"][0].astype(float)
+            xyz_rot = np.r_[pose[:3], quat_matrix(pose[3:]).ravel()]
+            reply[side] = (np.tile(xyz_rot, (21, 1)), np.repeat(inputs[f"grip.{side}"], 21))
+        return reply
+
+    def policy(self, config):
+        if (
+            config["checkpoint"] != self.row["checkpoint"]
+            or config["ik"] != {"arm": "yam", "head": "joint"}
+            or config["action_hz"] != self.row["hz"]
+            or config["_record"] is not False
+        ):
+            raise ValueError("incorrect Dream checkpoint, control frequency or output head")
+
+    def set_observation(self, frames, state, *, timestamp):
+        if state["prompt"] != self.goal:
+            raise ValueError("incorrect Dream instruction")
+        _check_views([_decode(frames[f"video.{key}"], "JPEG") for key in YAM_CAMERAS], self.row["input_wh"])
+        self.state = state
+
+    def get_action(self):
+        self.calls += 1
+        return {
+            f"q_{s[0]}_chunk": [self.state[f"state.{s}_arm"] + self.state[f"state.{s}_gripper"]] * 48
+            for s in ("left", "right")
+        }
+
+
+def _check_chunk(row, policy, obs, action):
+    ticks = row["options"].get("chunk_ticks", row["chunk_ticks"])
+    if row["adapter"] == "praxis":
+        chunk = np.asarray([action, *policy.rows]).reshape(ticks, 2, 8)
+        if (
+            not np.allclose(chunk[:, :, :3], obs["tcp_pos"], atol=1e-6)
+            or not np.allclose(abs((chunk[:, :, 3:7] * obs["tcp_quat"]).sum(axis=2)), 1, atol=1e-6)
+            or not np.all(abs(chunk[:, :, 7]) <= 1)
+        ):
+            raise ValueError("Praxis pose echo mismatch")
+    elif row["control_mode"] == "joint_pos":
+        pending = policy.rows if row["adapter"] == "dream" else policy.queue
+        chunk = np.asarray([action, *pending])
+        if chunk.shape != (ticks, 14) or not np.isfinite(chunk).all() or np.any(abs(chunk[:, 6::7]) > 1):
+            raise ValueError("incorrect joint action or horizon")
+        if not np.allclose(chunk.reshape(ticks, 2, 7)[:, :, :6].reshape(ticks, 12), obs["robot_qpos"]):
+            raise ValueError("joint echo mismatch")
+    else:
+        chunk = np.asarray([action, *(policy.act(obs) for _ in range(ticks - 1))])
+        # The prompt rounds measurements to four decimals, and the tool normalizes the quaternion.
+        if chunk.shape != (ticks, 16) or not np.allclose(chunk, pose_from_sensors(obs, 2), atol=2e-4):
+            raise ValueError("pose echo mismatch")
+        if not policy.agent.needs_decision or policy.agent.stats()["fallback_holds"]:
+            raise ValueError("incorrect pose horizon or tool fallback")
+
+
+def check_task(plan, task, seed):
+    goal = plan["agent"]["goals"][task]
+    expected_scene = None
+    cfg = preview_config(task, plan["tasks"][task]["seconds"])
+    backend = plan["tasks"][task].get("backend", "mujoco")
+    with closing(registry.build(task, robot=plan["robot"], task_cfg=cfg, backend=backend)) as env:
+        if not np.isclose(env.ik.dt * plan["control_hz"], 1):
+            raise ValueError("controller frequency differs from the plan")
+        for name, row in plan["models"].items():
+            if row["adapter"] == "yam-act":
+                opt = row["options"]
+                row = {**row, "options": {**opt, "server": "http://offline.invalid", "hz": opt.get("hz", row["hz"])}}
+            env.set_control_mode("eef_abs_pose")
+            obs, _ = env.reset(seed=seed)
+            current = scene_hash(env)
+            if expected_scene is not None and current != expected_scene:
+                raise ValueError(f"{name} initial scene differs on {task} seed {seed}")
+            expected_scene = current
+            client = OfflineClient(row, goal)
+            with ExitStack() as stack:
+                policy = adapters.build(task, row, lambda fn, *a, **kw: fn(*a, **kw), stack, client, instruction=goal)
+                policy.reset(env, obs)
+                action = policy.act(obs)
+                _check_chunk(row, policy, obs, action)
+                if env.control_mode != row["control_mode"] or client.calls != 1:
+                    raise ValueError(f"{name} interface or decision count mismatch")
+                env.step(action)
+    return expected_scene
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
+    args = parser.parse_args()
+    settings = read_settings(args.settings)
+    isolated = "calibration_case" in settings
+    if isolated or "calibration_seconds" in settings:
+        from .design import CALIBRATION_MODELS
+
+        names = list(settings["models"]) if isolated else [n for n in settings["models"] if n in CALIBRATION_MODELS]
+        plan = design(names, settings)
+    else:
+        plan = design(list(settings["models"]), {**settings, "profile": "preview"})
+    for seed in plan["seeds"] if isolated else CALIBRATION_SEEDS:
+        for task in plan["tasks"]:
+            with redirect_stdout(sys.stderr):
+                scene = check_task(plan, task, seed)
+            evidence = dict(
+                task=task, seed=seed, checked=list(plan["models"]), synthetic_replies=True, scene_hash=scene
+            )
+            print(json.dumps(evidence), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,22 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "friction": 0.7,
+    "look": 7,
+    "rolling": 0.0003,
+    "screw": {
+      "finish": "zinc",
+      "head_d": 0.0055,
+      "head_h": 0.003,
+      "kind": 2,
+      "length": 0.043,
+      "name": "din912_m3x40",
+      "shank_d": 0.003,
+      "socket_af": 0.0025,
+      "socket_depth": 0.0013
+    },
+    "segments": 16
+  },
+  "units": "m"
+}

@@ -1,0 +1,32 @@
+<mujoco model="room_plant">
+  <compiler texturedir="."/>
+  <asset>
+    <texture name="t_lo" type="2d" file="tex_wall_lo.png"/>
+    <texture name="t_hi" type="2d" file="tex_wall_hi.png"/>
+    <texture name="t_carton" type="cube" file="tex_carton.png"/>
+    <material name="wall_lo" texture="t_lo" texrepeat="1 1" texuniform="true" specular="0.1" shininess="0.2"/>
+    <material name="wall_hi" texture="t_hi" texrepeat="1 1" texuniform="true" specular="0.05" shininess="0.1"/>
+    <material name="carton" texture="t_carton" specular="0.05" shininess="0.1"/>
+    <material name="crate" rgba="0.12 0.36 0.78 1" specular="0.35" shininess="0.4"/>
+    <material name="post" rgba="0.72 0.74 0.76 1" specular="0.4" shininess="0.4"/>
+    <material name="beam" rgba="0.78 0.80 0.82 1" specular="0.4" shininess="0.4"/>
+    <material name="steel" rgba="0.60 0.62 0.63 1" specular="0.4" shininess="0.3"/>
+    <material name="hazard" rgba="0.92 0.74 0.10 1"/>
+  </asset>
+  <worldbody>
+    <body name="room">
+      <geom name="wall_front_lo" type="box" size="0.0400 3.0800 0.5500" pos="3.0400 0.0000 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_front_hi" type="box" size="0.0400 3.0800 1.0500" pos="3.0400 0.0000 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_front" type="box" size="0.0440 3.0790 0.0500" pos="3.0400 0.0000 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_back_lo" type="box" size="0.0400 3.0800 0.5500" pos="-2.4400 0.0000 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_back_hi" type="box" size="0.0400 3.0800 1.0500" pos="-2.4400 0.0000 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_back" type="box" size="0.0440 3.0790 0.0500" pos="-2.4400 0.0000 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_left_lo" type="box" size="2.7000 0.0400 0.5500" pos="0.3000 3.0400 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_left_hi" type="box" size="2.7000 0.0400 1.0500" pos="0.3000 3.0400 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_left" type="box" size="2.6990 0.0440 0.0500" pos="0.3000 3.0400 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_right_lo" type="box" size="2.7000 0.0400 0.5500" pos="0.3000 -3.0400 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_right_hi" type="box" size="2.7000 0.0400 1.0500" pos="0.3000 -3.0400 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_right" type="box" size="2.6990 0.0440 0.0500" pos="0.3000 -3.0400 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+    </body>
+  </worldbody>
+</mujoco>

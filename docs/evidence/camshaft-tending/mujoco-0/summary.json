@@ -1,0 +1,44 @@
+{
+ "schema": "deploybench.run/1",
+ "run_id": "4942e54a19b6",
+ "task_id": "CamshaftTending-v0",
+ "metrics_version": "camshaft_tending.metrics/3",
+ "window_s": [
+  21.5,
+  65.0
+ ],
+ "clocks": {
+  "sim_s": 65.0,
+  "wall_s": 10.727095253001607,
+  "rtf": 6.0594222822634105,
+  "controller_latency_ms_mean": 0.39216982455959976,
+  "controller_latency_ms_p95": 0.5225710032391361
+ },
+ "line_period_s": 8.0,
+ "counts": {
+  "slots_judged": 5,
+  "loaded": 5,
+  "missed": 0,
+  "misseated": 0,
+  "picked": 5,
+  "rack_refills": 0,
+  "refilled_parts": 0,
+  "spilled": 0,
+  "dropped": 0
+ },
+ "metrics": {
+  "fill_rate": {
+   "value": 1.0,
+   "ci95": [
+    0.5655175313406071,
+    1.0
+   ],
+   "method": "wilson"
+  },
+  "loaded_per_min": 6.896551724137931,
+  "line_slats_per_min": 6.896551724137931,
+  "throughput_vs_line": 1.0,
+  "assists_per_hour": 0.0
+ },
+ "backend": "mujoco"
+}

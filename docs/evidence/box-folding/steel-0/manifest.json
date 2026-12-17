@@ -1,0 +1,163 @@
+{
+ "task_id": "BoxFolding-v0",
+ "task_fingerprint": "sha256:b105402d0d088e4cd3438e0e5eb3adce162f545889833124ea9ebc6be0315be9",
+ "controller": {
+  "name": "box_folding-expert",
+  "kind": "scripted",
+  "version": "0.1.0rc1",
+  "config": {
+   "pace": 2.7,
+   "wall_depth_m": 0.03,
+   "wall_pitch_deg": 80.0,
+   "tuck_back_m": 0.025,
+   "tuck_pitch_deg": 75.0,
+   "tuck_s_m": 0.03,
+   "tuck_gap_m": 0.006,
+   "tuck_end_deg": 90.0,
+   "tuck_move_s": 1.0,
+   "tuck_press_m": 0.02,
+   "hold_x_m": 0.04,
+   "hold_z_m": 0.13,
+   "hold_shift_m": [
+    0.02,
+    0.02
+   ],
+   "tilt_deg": 55.0,
+   "pinch_s_m": 0.085,
+   "standoff_m": 0.09,
+   "hover_up_m": 0.05,
+   "slide_speed": 0.12,
+   "fold_s": 6.0,
+   "fold_goal_rad": 1.55,
+   "attempts_per_wall": 3,
+   "servo_gain": 1.0,
+   "roll_sign": [
+    1.0,
+    -1.0
+   ],
+   "ease": {
+    "accel": 0.0,
+    "speed": 0.0,
+    "turn_accel": 0.0,
+    "turn_speed": 0.0
+   }
+  },
+  "weights": null
+ },
+ "protocol": {
+  "seconds": 36.0,
+  "seed": 0,
+  "latency_mode": "paused_world",
+  "notes": "session length 36 s (protocol 300 s)",
+  "timing": null
+ },
+ "config": {
+  "box": {
+   "floor_l": 0.165,
+   "floor_w": 0.12,
+   "wall_h": 0.045,
+   "tuck_len": 0.045,
+   "board_t": 0.0025,
+   "areal_density": 0.5,
+   "friction": 0.6,
+   "crease_stiffness": 0.003,
+   "crease_frictionloss": 0.005,
+   "crease_damping": 0.0005,
+   "crease_armature": 5e-05,
+   "lock_tol": 0.14,
+   "judge_tol": 0.2,
+   "memory_lift": 0.1,
+   "corner_len": 0.059,
+   "ridge_w": 0.0087,
+   "tab_len": 0.039,
+   "lid_flap_w": 0.04,
+   "ear_len": 0.04,
+   "liner": "kraft",
+   "outer": "kraft"
+  },
+  "blank": {
+   "video_start": true,
+   "jitter_xy": 0.02,
+   "jitter_yaw_deg": 10.0,
+   "gap_s": 8.0,
+   "timeout_s": 90.0,
+   "settle_steps": 100
+  },
+  "judge": {
+   "target": "open",
+   "hold_s": 1.0,
+   "floor_tilt_deg": 20.0,
+   "floor_z_tol": 0.01,
+   "start_rad": 0.35,
+   "down_rad": 1.05,
+   "touch_gap_s": 1.0,
+   "drop_recycle_s": 1.0,
+   "stray_half_x": 0.4,
+   "stray_half_y": 0.34,
+   "stray_s": 3.0,
+   "remove_s": 2.0
+  },
+  "layout": {
+   "table_h": 0.9,
+   "table_w": 0.92,
+   "table_d": 0.36,
+   "table_t": 0.04,
+   "table_front": 0.3,
+   "station_x": -0.8,
+   "bench_length": 1.21,
+   "bench_width": 0.76,
+   "bench_t": 0.04,
+   "blank_x": 0.0,
+   "blank_y": -0.17,
+   "jig_x": 0.0,
+   "jig_y": -0.1,
+   "feed_x": 0.0,
+   "feed_y": 0.29,
+   "out_x": 0.0,
+   "out_y": -0.29
+  },
+  "jig": {
+   "enabled": false,
+   "clearance": 0.003,
+   "roller_r": 0.008,
+   "side_drop": 0.012,
+   "base_h": 0.03,
+   "feed_jitter_xy": 0.003,
+   "feed_jitter_yaw_deg": 2.0,
+   "feed_s": 0.5,
+   "seat_tol": 0.006,
+   "out_margin": 0.03
+  }
+ },
+ "embodiment": "aloha_bimanual",
+ "backend": "steel",
+ "run_id": "38b249a1c7e7",
+ "created_utc": "2026-12-12T20:46:41+00:00",
+ "software": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "packages": {
+   "deploybench": "0.1.0rc1",
+   "mujoco": "4.0.1",
+   "mink": "1.4.0",
+   "newton": "1.9.0.dev0",
+   "warp-lang": "1.20.0",
+   "numpy": "2.5.5",
+   "trimesh": "5.2.2"
+  },
+  "git": {
+   "commit": "3ec00c2416d85f41697aaedbfa65738e9503681c",
+   "dirty": false
+  },
+  "menagerie_commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+  "assets_version": "deploybench.assets/1",
+  "assets_manifest_sha256": "2016b10df603976769554899966ae52f5e21be6517a94e860f7e23dbbfd47f53"
+ },
+ "hardware": {
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "sim_device": "cuda:0"
+ },
+ "schema": "deploybench.run/1"
+}

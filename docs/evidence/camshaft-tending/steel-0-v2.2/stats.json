@@ -1,0 +1,260 @@
+{
+  "dt": 0.005,
+  "steps": 13000,
+  "backend": "steel",
+  "joint_margin_fraction": {
+    "robot/left/joint1": 0.18607668982139305,
+    "robot/left/joint2": 0.16042878172112235,
+    "robot/left/joint3": 0.04309772846728427,
+    "robot/left/joint4": -1.1477624667955426e-08,
+    "robot/left/joint5": 0.1738789993477499,
+    "robot/left/joint6": 0.38702307273815206,
+    "robot/right/joint1": 0.09509032968080122,
+    "robot/right/joint2": 0.15595684371713064,
+    "robot/right/joint3": 0.07959098096531482,
+    "robot/right/joint4": -1.1477624667955426e-08,
+    "robot/right/joint5": 0.18158848145428824,
+    "robot/right/joint6": 0.38614609272904393
+  },
+  "contacts": [
+    {
+      "pair": [
+        "camshaft_001",
+        "robot/left/left_pad"
+      ],
+      "first": 49.885,
+      "last": 59.81,
+      "count": 1986,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_001",
+        "robot/left/right_pad"
+      ],
+      "first": 49.86,
+      "last": 59.81,
+      "count": 1991,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_005",
+        "robot/right/left_pad"
+      ],
+      "first": 42.06,
+      "last": 51.91,
+      "count": 1971,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_005",
+        "robot/right/right_pad"
+      ],
+      "first": 42.085,
+      "last": 51.91,
+      "count": 1966,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_007",
+        "robot/right/left_pad"
+      ],
+      "first": 57.89,
+      "last": 65.0,
+      "count": 1423,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_007",
+        "robot/right/right_pad"
+      ],
+      "first": 57.86,
+      "last": 65.0,
+      "count": 1429,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_009",
+        "robot/left/left_pad"
+      ],
+      "first": 3.74,
+      "last": 13.86,
+      "count": 2025,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_009",
+        "robot/left/right_pad"
+      ],
+      "first": 3.685,
+      "last": 13.86,
+      "count": 2036,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_014",
+        "robot/right/left_pad"
+      ],
+      "first": 12.985,
+      "last": 18.565,
+      "count": 1075,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_014",
+        "robot/right/right_pad"
+      ],
+      "first": 13.03,
+      "last": 18.305,
+      "count": 1056,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_017",
+        "robot/right/left_pad"
+      ],
+      "first": 21.805,
+      "last": 36.61,
+      "count": 2962,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_017",
+        "robot/right/right_pad"
+      ],
+      "first": 21.835,
+      "last": 36.61,
+      "count": 2956,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_022",
+        "robot/right/left_finger"
+      ],
+      "first": 9.38,
+      "last": 9.41,
+      "count": 7,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_022",
+        "robot/right/left_pad"
+      ],
+      "first": 3.63,
+      "last": 9.235,
+      "count": 1083,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_022",
+        "robot/right/right_pad"
+      ],
+      "first": 3.685,
+      "last": 8.955,
+      "count": 1055,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_024",
+        "robot/left/left_pad"
+      ],
+      "first": 33.93,
+      "last": 44.36,
+      "count": 2087,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_024",
+        "robot/left/right_pad"
+      ],
+      "first": 33.895,
+      "last": 44.36,
+      "count": 2094,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_027",
+        "robot/left/left_pad"
+      ],
+      "first": 19.34,
+      "last": 28.86,
+      "count": 1905,
+      "depth_mm": null,
+      "peak_contact_n": null
+    },
+    {
+      "pair": [
+        "camshaft_027",
+        "robot/left/right_pad"
+      ],
+      "first": 19.295,
+      "last": 28.86,
+      "count": 1914,
+      "depth_mm": null,
+      "peak_contact_n": null
+    }
+  ],
+  "task": "CamshaftTending-v0",
+  "seed": 0,
+  "robot": "i2rt_yam_bimanual",
+  "simtime": 65.0,
+  "events": {
+    "controller": 94,
+    "picked": 9,
+    "slot": 8,
+    "spilled": 2,
+    "refill": 1,
+    "session_end": 1
+  },
+  "replay": {
+    "source_run_id": "7a57af9f6c79",
+    "steps": [
+      1300,
+      1300
+    ],
+    "events": [
+      21,
+      21
+    ],
+    "events_equal": true,
+    "first_different_event": null,
+    "first_different_step": null,
+    "max_abs_diff": {},
+    "arrays_in_one_only": [],
+    "identical": true,
+    "exact_actions": true
+  }
+}

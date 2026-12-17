@@ -1,0 +1,25 @@
+"""Load and validate the artichoke work-cell blueprint; no simulator dependency."""
+
+from pathlib import Path
+
+from deploybench.models.library import ASSET_ROOT
+from deploybench.models.scenes.blueprint import camera_table, read_blueprint
+
+SCENE_PATH = ASSET_ROOT / "scenes" / "artichoke_loading" / "v0" / "scene.json"
+
+
+def load_blueprint(path: Path = SCENE_PATH, *, asset_root: Path = ASSET_ROOT) -> dict:
+    """Read scene data and fail early on missing models or invalid camera/layout values."""
+    return read_blueprint(
+        path,
+        fixtures=("machine", "station"),
+        objects=("artichoke",),
+        layout=("station_x_local", "station_y_local", "table_h", "table_w", "table_d", "table_t", "table_front"),
+        asset_root=asset_root,
+    )
+
+
+SCENE = load_blueprint()
+LAYOUT = SCENE["layout"]
+CAMERAS = camera_table(SCENE)
+REST_POSES = SCENE["robot_rest_poses"]

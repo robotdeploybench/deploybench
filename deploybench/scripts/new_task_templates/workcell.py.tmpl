@@ -1,0 +1,146 @@
+"""@@ID@@ work cell, composed with ``mujoco.MjSpec`` on the shared pieces of ``workcell_common``.
+
+The scene holds only what the task needs: the floor, the bench
+(``models/assets/fixtures/@@SNAKE@@_bench``), the generic robot station (``robot_table``), the pool of items
+(``objects/@@SNAKE@@_item``) and the robot. Layout, cameras and rest poses come from the JSON scene blueprint
+``models/assets/scenes/@@SNAKE@@``. Process logic (supply, judging, assists) lives in
+:mod:`deploybench.tasks.@@SNAKE@@.process`; this module only builds the model and resolves the names and poses the
+process needs.
+
+World frame: origin at the robot station (on its top surface), ``+x`` towards the bench, ``z`` up; the floor is at
+``cfg.floor_z`` = -table_h; the bench top is flush with the station top (z = 0).
+
+Physics: dt = 0.01 s, the shared solver family (implicitfast, elliptic cones, impratio 10) with noslip iterations so
+a block pinched by a parallel jaw does not creep, and sleep islands for blocks at rest.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+import mujoco
+import numpy as np
+
+from deploybench.models.fixtures.@@SNAKE@@_fixture import fixture_asset
+from deploybench.models.objects.@@SNAKE@@_item import item_asset
+from deploybench.models.scenes.@@SNAKE@@ import CAMERAS, REST_POSES, SCENE
+from deploybench.models.scenes.robot_workcell import (
+    prefixed_rest_pose,
+    robot_contacts,
+    robot_self_contacts,
+    set_robot_rest,
+)
+from deploybench.models.scenes.workcell_common import (
+    BASE_SOLVER,
+    BaseSceneModel,
+    add_cameras,
+    attach_file,
+    attach_pool_body,
+    attach_station,
+    base_fields,
+    check_park,
+    compile_with_robot,
+    pin_dof_lengths,
+    setup_world,
+    sleep_length_of,
+    station_pose,
+)
+from deploybench.sim.interface import Embodiment
+
+if TYPE_CHECKING:
+    from deploybench.tasks.@@SNAKE@@.config import @@CFG@@
+
+__all__ = [
+    "CAMERAS",
+    "REST_POSES",
+    "SOLVER",
+    "SceneModel",
+    "build_model",
+    "rest_pose",
+    "robot_contacts",
+    "robot_mount_pose",
+    "robot_self_contacts",
+    "set_robot_rest",
+]
+
+SOLVER = {**BASE_SOLVER, "noslip_iterations": 10, "sleep": True, "sleep_tolerance": 5e-3}
+
+
+@dataclass(frozen=True, eq=False)
+class SceneModel(BaseSceneModel):
+    """Names and poses of the compiled scene (fully qualified names; see ``sim.interface``)."""
+
+    items: tuple[str, ...]
+    source_pos: np.ndarray  # world centre of the source spot, on the bench top
+    target_pos: np.ndarray  # world centre of the target zone
+    item_mass: float
+
+
+def robot_mount_pose(task_cfg: @@CFG@@) -> tuple[np.ndarray, np.ndarray]:
+    """World pose of the robot station that robots mount on: the world origin, +x towards the bench."""
+    del task_cfg
+    return station_pose()
+
+
+def rest_pose(emb: Embodiment) -> dict[str, float]:
+    """The task's rest pose for an embodiment (prefixed joint names): REST_POSES, else Menagerie home."""
+    return prefixed_rest_pose(emb, REST_POSES)
+
+
+def zones(task_cfg: @@CFG@@) -> dict[str, list[float]]:
+    """Footprints the bench marks (station frame): ``[x, y, half_x, half_y]``."""
+    lay, s, j = task_cfg.layout, task_cfg.supply, task_cfg.judge
+    return {
+        "source": [lay.source_x, lay.source_y, s.half_x, s.half_y],
+        "target": [lay.target_x, lay.target_y, j.target_half_x, j.target_half_y],
+    }
+
+
+def build_model(
+    task_cfg: @@CFG@@,
+    seed: int = 0,
+    robot: Embodiment | None = None,
+    robot_rest: Mapping[str, float] | None = None,
+    *,
+    park: np.ndarray,
+    timestep: float,
+) -> tuple[mujoco.MjModel, SceneModel]:
+    """Compile the scene: floor, bench, station, item pool (parked), cameras, robot.
+
+    The model is deterministic given ``task_cfg``; episode randomness belongs to the task process. The caller
+    supplies the parked positions.
+    """
+    lay, ic = task_cfg.layout, task_cfg.item
+    station_pos, station_quat = robot_mount_pose(task_cfg)
+    park = check_park(park, ic.n_pool, "item")
+
+    spec = mujoco.MjSpec()
+    spec.modelname = "@@SNAKE@@"
+    setup_world(spec, task_cfg.floor_z, timestep, SOLVER)
+    bench = fixture_asset(
+        lay.bench_front, lay.bench_depth, lay.bench_width, lay.bench_t, zones(task_cfg), model_dir=SCENE["fixtures"]["bench"]
+    )
+    attach_file(spec, bench, "bench/", station_pos, station_quat)
+    item_path = item_asset(ic.width, ic.length, ic.height, ic.mass_kg, ic.friction, model_dir=SCENE["objects"]["item"])
+    for i in range(ic.n_pool):
+        attach_pool_body(spec, item_path, f"item_{i:03d}", park[i])
+    camera_res = add_cameras(spec, CAMERAS)
+    station_top_half = attach_station(spec, lay, station_pos, station_quat, SCENE["fixtures"]["station"])
+    model, mounted, servo_joints, rest = compile_with_robot(
+        spec, robot, robot_rest, station_pos, station_quat, timestep, SOLVER, camera_res
+    )
+    names = [f"item_{i:03d}" for i in range(ic.n_pool)]
+    pin_dof_lengths(model, names, [sleep_length_of(item_path)] * ic.n_pool)
+    info = SceneModel(
+        **base_fields(
+            model, task_cfg.floor_z, station_pos, station_quat, station_top_half, mounted, servo_joints, rest,
+            camera_res, seed,
+        ),  # fmt: skip
+        items=tuple(names),
+        source_pos=np.array([lay.source_x, lay.source_y, 0.0]),
+        target_pos=np.array([lay.target_x, lay.target_y, 0.0]),
+        item_mass=ic.mass_kg,
+    )
+    return model, info

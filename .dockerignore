@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!deploybench/
+!deploybench/**
+!docs/site/fonts/
+!docs/site/fonts/**
+**/__pycache__/
+**/*.pyc
