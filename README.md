@@ -6,7 +6,6 @@
   <a href="https://robotdeploybench.github.io/deploybench/"><img src="https://img.shields.io/badge/Docs-GitHub_Pages-AF0000.svg" alt="DeployBench documentation on GitHub Pages"></a>
   <a href="https://robotdeploybench.org/"><img src="https://img.shields.io/badge/Project-Website-222222.svg" alt="DeployBench website, results and videos"></a>
   <a href="https://huggingface.co/collections/murobotics/deploybench-expert-dataset-v1-6b22dada06fe4207fd9f5344"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Datasets-FFD21E.svg" alt="Expert datasets on Hugging Face"></a>
-  <a href="https://robotdeploybench.github.io/deploybench/inference/#presets-and-checkpoints"><img src="https://img.shields.io/badge/Models-Checkpoints-FFD21E.svg" alt="Policy presets and checkpoints"></a>
 </p>
 
 **How much work can a robot finish within a task-specific deadline?** In DeployBench (Factory), a
