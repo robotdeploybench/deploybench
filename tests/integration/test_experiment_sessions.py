@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from deploybench.experiments import run
+from deploybench.evaluation.experiments import run
 
 pytestmark = pytest.mark.mujoco
 

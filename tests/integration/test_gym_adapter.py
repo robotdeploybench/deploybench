@@ -10,9 +10,9 @@ pytest.importorskip("mujoco")
 
 from gymnasium.utils.env_checker import check_env  # noqa: E402
 
-from deploybench.gym import DeployBenchEnv, register_envs  # noqa: E402
-from deploybench.gym import make as _make  # noqa: E402
-from deploybench.registry import _resolve, registered_tasks, spec  # noqa: E402
+from deploybench.core.registry import _resolve, registered_tasks, spec  # noqa: E402
+from deploybench.integrations.gymnasium import DeployBenchEnv, register_envs  # noqa: E402
+from deploybench.integrations.gymnasium import make as _make  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

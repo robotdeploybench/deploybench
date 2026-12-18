@@ -9,8 +9,9 @@ from pathlib import Path
 import numpy as np
 
 from deploybench.cli import check_robot_choice, verify_run
+from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import read_run
-from deploybench.registry import _resolve, spec
+from deploybench.sim.registry import BACKENDS
 from deploybench.tasks.common.demos import manifest_config
 
 
@@ -91,7 +92,7 @@ def main(argv=None):
     parser.add_argument("source", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--robot", required=True)
-    parser.add_argument("--backend", choices=("mujoco", "steel"), default="mujoco")
+    parser.add_argument("--backend", choices=BACKENDS, default="mujoco")
     args = parser.parse_args(argv)
     manifest, _, _ = read_run(args.source)
     check_robot_choice(manifest["task_id"], args.robot)

@@ -16,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from deploybench.paths import cache_dir
+from deploybench.core.paths import cache_dir
 from deploybench.sim.interface import MENAGERIE_COMMIT
 
 REPO_URL = "https://github.com/google-deepmind/mujoco_menagerie.git"

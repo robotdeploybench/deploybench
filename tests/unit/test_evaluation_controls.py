@@ -5,8 +5,8 @@ from unittest.mock import Mock
 
 import pytest
 
+from deploybench.core.fingerprint import digest
 from deploybench.evaluation import batch
-from deploybench.fingerprint import digest
 
 
 def test_controls_hash_each_plan_once_and_recheck_evidence(tmp_path, monkeypatch):

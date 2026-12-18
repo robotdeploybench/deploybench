@@ -17,8 +17,8 @@ import mujoco  # noqa: E402
 
 import deploybench  # noqa: E402
 from deploybench.cli import verify_run  # noqa: E402
+from deploybench.core.fingerprint import fingerprint, recorded_fingerprints  # noqa: E402
 from deploybench.core.results import SCHEMA, read_run  # noqa: E402
-from deploybench.fingerprint import fingerprint, recorded_fingerprints  # noqa: E402
 from deploybench.tasks.camshaft import TASK_ID  # noqa: E402
 from deploybench.tasks.camshaft.config import CamshaftTaskConfig  # noqa: E402
 from deploybench.tasks.camshaft.env import CONTROL_DT, make_env  # noqa: E402

@@ -9,8 +9,8 @@ from types import SimpleNamespace
 import numpy as np
 
 from deploybench.agents.prompts import task_brief
+from deploybench.core.observations import YAM_CAMERAS, proprio
 from deploybench.embodiments.yam import at_20hz
-from deploybench.observations import YAM_CAMERAS, proprio
 from deploybench.policies import InvalidCommand
 
 
@@ -72,7 +72,7 @@ class Vision:
             parts = _image_parts(Observation(images=frames))
         action = self.agent.act(proprio(self.task, obs), image_parts=parts)
         if parts is not None and self.decision_dir is not None:
-            from deploybench.experiments import _atomic
+            from deploybench.evaluation.experiments import _atomic
 
             # Save the exact PNGs sent by Inspect and the agent's public turn.
             # Raw SDK responses can contain private reasoning or signed context.

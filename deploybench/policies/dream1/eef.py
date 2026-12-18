@@ -4,7 +4,7 @@ import numpy as np
 from dream_ik.decode import mat_to_rot6d, rot6d_to_mat
 from scipy.spatial.transform import Rotation
 
-from deploybench.observations import YAM_CAMERAS
+from deploybench.core.observations import YAM_CAMERAS
 from deploybench.tasks.common.control import quat_matrix
 
 # Columns of the Dream TCP expressed in DeployBench TCP coordinates.

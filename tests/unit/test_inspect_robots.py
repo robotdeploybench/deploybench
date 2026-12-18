@@ -14,11 +14,11 @@ from inspect_robots.types import Action, Observation
 
 from deploybench.agents.openrouter import LLMAgent
 from deploybench.agents.tools import TOOLS
+from deploybench.core.registry import _resolve, spec
 from deploybench.integrations.inspect_robots import __main__ as cli
 from deploybench.integrations.inspect_robots import bridge
 from deploybench.integrations.inspect_robots.bridge import DEFAULT_TASK, METRICS, NativeEmbodiment, NativeScore
 from deploybench.integrations.inspect_robots.policy import AgentPolicy, PoseAdapter, decode, encode
-from deploybench.registry import _resolve, spec
 
 
 def sensors():
@@ -158,6 +158,8 @@ def test_scoring_requires_verified_native_evidence(tmp_path, monkeypatch):
 
 
 def test_check_no_requests_or_outputs(fake, tmp_path, monkeypatch, capsys):
+    # CI disables dotenv globally. This test reads only the synthetic file in tmp_path.
+    monkeypatch.delenv("PYTHON_DOTENV_DISABLED", raising=False)
     monkeypatch.chdir(tmp_path)
     for key in ("DEPLOYBENCH_AGENT_MODEL", "DEPLOYBENCH_AGENT_PROVIDER", "OPENAI_API_KEY"):
         monkeypatch.delenv(key, raising=False)
@@ -269,7 +271,7 @@ def test_pose_adapter_preserves_the_other_arm(fake, tmp_path):
 
 
 def test_required_cameras_and_freshness(fake, tmp_path):
-    from deploybench.observations import YAM_CAMERAS
+    from deploybench.core.observations import YAM_CAMERAS
 
     fake.scene = SimpleNamespace(cameras=["top"])
     client = Mock()

@@ -209,7 +209,7 @@ def _canonical(value: Any) -> Any:
 
 def manifest_config(task_id: str, values: Mapping[str, Any]) -> Any:
     """The config of ``task_id`` with the values a run's manifest recorded; refuses a config it cannot restore."""
-    from deploybench.registry import _resolve, spec
+    from deploybench.core.registry import _resolve, spec
 
     cfg = restore_config(_resolve(spec(task_id).config)(), values)
     restored = _canonical(cfg.to_dict())
@@ -318,8 +318,8 @@ def replay_demo(
     actions only. The run directory gets ``demo.npz``, ``frames/`` and ``replay.json`` (the returned report of
     :func:`compare_runs`, plus ``exact_actions``: False for a source recorded before actions were kept exactly).
     """
-    from deploybench.fingerprint import fingerprint
-    from deploybench.registry import _resolve, spec
+    from deploybench.core.fingerprint import fingerprint
+    from deploybench.core.registry import _resolve, spec
 
     source, out_dir = Path(source), Path(out_dir)
     if out_dir.resolve() == source.resolve():

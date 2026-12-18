@@ -6,8 +6,8 @@ from html import escape
 from pathlib import Path
 
 from deploybench.evaluation.design import SEEDS, TASKS
+from deploybench.evaluation.experiments import _atomic
 from deploybench.evaluation.export import metrics
-from deploybench.experiments import _atomic
 
 from . import copy_assets
 from .overview import ANNOUNCED, BRANDS, overview

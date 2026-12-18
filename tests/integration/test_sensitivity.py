@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from deploybench.analysis.sensitivity import HORIZONS, _configure, _Telemetry
-from deploybench.fingerprint import fingerprint
-from deploybench.registry import make
+from deploybench.core.fingerprint import fingerprint
+from deploybench.core.registry import make
 
 mj = pytest.importorskip("mujoco")
 pytest.importorskip("mink")

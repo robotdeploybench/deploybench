@@ -25,7 +25,8 @@ from pathlib import Path
 from typing import Any
 
 from deploybench import __version__
-from deploybench.registry import BACKENDS, ensure_available, missing_requirements, registered_tasks, spec
+from deploybench.core.registry import ensure_available, missing_requirements, registered_tasks, spec
+from deploybench.sim.registry import BACKENDS, SOLVERS
 
 
 def check_robot_choice(task_id: str, robot: str | None) -> None:
@@ -68,7 +69,7 @@ def verify_run(run_dir: str | Path, *, archive_fingerprints: Path | None = None)
 
 def verify_loaded_run(manifest, events, summary, *, archive_fingerprints: Path | None = None) -> tuple[bool, list[str]]:
     """Verify exactly the records the caller will use for aggregation or reporting."""
-    from deploybench.fingerprint import fingerprint
+    from deploybench.core.fingerprint import fingerprint
 
     problems: list[str] = []
     task_id = manifest["task_id"]
@@ -126,7 +127,7 @@ def verify_loaded_run(manifest, events, summary, *, archive_fingerprints: Path |
 
 def _run_seed(seed: int, *, args: argparse.Namespace, runner: str, chosen: dict) -> Path:
     if args.policy:
-        from deploybench.policy import Inputs, load_policy
+        from deploybench.policies.interface import Inputs, load_policy
 
         chosen = {
             **chosen,
@@ -217,7 +218,7 @@ def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
         policy.add_argument("--seconds", type=float, help="simulation duration (default: until stopped)")
         policy.add_argument("--seed", type=int, default=0)
         policy.add_argument("--out", type=Path, required=True)
-        policy.add_argument("--backend", choices=("mujoco", "steel"), default="mujoco")
+        policy.add_argument("--backend", choices=BACKENDS, default="mujoco")
         policy.add_argument(
             "--nvidia", action=argparse.BooleanOptionalAction, help="NVIDIA PRIME (auto-detect by default)"
         )
@@ -357,6 +358,8 @@ def main(argv: list[str] | None = None) -> int:
 
         if a.task not in registered_tasks():
             ap.error(f"unknown task {a.task!r}")
+        if a.backend not in spec(a.task).backends:
+            ap.error(f"{a.task} does not support {a.backend}")
         check_robot_choice(a.task, a.robot)
         a.robot = a.robot or ids_for_task(a.task)[0]
         if a.seconds is not None and (not math.isfinite(a.seconds) or a.seconds <= 0):
@@ -426,8 +429,10 @@ def main(argv: list[str] | None = None) -> int:
         missing = missing_requirements(s)
         print(f"{s.id}\n  {s.description}\n  entry point: {s.entry_point}")
         print(f"  requires: {', '.join(s.requires) or '-'}  (extra: {s.extra or '-'})")
-        note = " (Steel requires the steel extra and CUDA)" if "steel" in s.backends else ""
-        print(f"  physics choices: {', '.join(s.backends)}{note}")
+        print(f"  physics choices: {', '.join(s.backends)}")
+        for name in s.backends:
+            if SOLVERS[name].cuda:
+                print(f"  {name} requires the {SOLVERS[name].extra} extra and CUDA")
         robots = ids_for_task(s.id)
         print(f"  robots (reference first): {', '.join(robots)}")
         print(f"  status: {s.status}")
@@ -439,7 +444,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "check":
         return 1 if _card_module(a.task_id).check() else 0
     if a.cmd == "fingerprint":
-        from deploybench.fingerprint import fingerprint, recorded_fingerprints
+        from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
 
         cur, rec = fingerprint(a.task_id), recorded_fingerprints().get(a.task_id)
         print(f"current  {cur}\nrecorded {rec}")

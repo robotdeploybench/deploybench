@@ -8,7 +8,7 @@ import tomllib
 from hashlib import sha256
 from pathlib import Path
 
-from deploybench.paths import cache_dir
+from deploybench.core.paths import cache_dir
 
 project = Path(__file__).resolve().parents[1] / "pyproject.toml"
 if not project.is_file():

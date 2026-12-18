@@ -8,6 +8,7 @@ from urllib.parse import unquote
 tracked = set(subprocess.check_output(["git", "ls-files", "-z"], text=True).rstrip("\0").split("\0"))
 private_dirs = ("runs/", "datasets/", "paper/", "cad_references/", "tools/trailer/", ".local-notes/")
 private_types = {
+    ".gif",
     ".mp4",
     ".mov",
     ".m4v",
@@ -39,12 +40,16 @@ for name in sorted(tracked):
     env = path.name == ".env" or (path.name.startswith(".env.") and name != ".env.example")
     if env or name == "PLAN.md" or name.startswith(private_dirs) or path.suffix.lower() in private_types:
         errors.append(f"Local file in Git: {name}")
-    if path.suffix != ".md" and name != "docs/index.html":
+    if name.startswith(("docs/media/", "docs/evidence/")) or (
+        name.startswith("docs/") and path.suffix.lower() in {".csv", ".log", ".jsonl", ".npz", ".parquet"}
+    ):
+        errors.append(f"Run output belongs in runs/: {name}")
+    if name.startswith("docs/") and path.suffix in {".py", ".sh"}:
+        errors.append(f"Executable guide tools belong in tools/: {name}")
+    if path.suffix != ".md":
         continue
     source = path.read_text()
     urls = re.findall(r"\]\(([^\s)]+)\)", source)
-    if name == "docs/index.html":
-        urls += re.findall(r'href="(' + re.escape(github) + r'[^"]+)"', source)
     for url in urls:
         base = path.parent
         if url.startswith(github):

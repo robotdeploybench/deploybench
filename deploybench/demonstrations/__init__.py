@@ -17,6 +17,8 @@ TASKS = {
 def station(task, *, fps=FPS, backend="mujoco"):
     jig = task == "box_folding_jig"
     module = "deploybench.tasks." + task.removesuffix("_jig")
+    if backend not in import_module(module).SPEC.backends:
+        raise ValueError(f"{task} does not support {backend}")
     config = None
     if task == "artichoke":
         from deploybench.evaluation.orders import preview_config

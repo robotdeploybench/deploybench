@@ -23,7 +23,7 @@ from deploybench.sim.mujoco_backend import MujocoBackend
 from deploybench.sim.steel_state import FreeJointMap
 
 START, STEP, SOLVED, PROBE, STOP, SAVE, LOAD_SAVED, LOAD_LIVE = range(8)
-LIVE, PREVIEW = range(2)
+LIVE = 0
 _REQUEST = struct.Struct("iii")
 _OK = b"\0"
 # Rows a lane can change before its next request, in upload order.
@@ -549,3 +549,13 @@ class Engine:
         for i in done:
             del group.waiting[i]
             self._reply(i, error="Steel dropped contacts or constraint rows in this world" if flags[i] else None)
+
+
+def make_steel(model, *, take_ownership=False):
+    """A batched worker needs neither Newton nor a CUDA context of its own."""
+    factory = active_factory()
+    if factory is None:
+        from deploybench.sim.steel_backend import SteelBackend
+
+        factory = SteelBackend
+    return factory(model, take_ownership=take_ownership)

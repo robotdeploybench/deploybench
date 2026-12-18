@@ -6,11 +6,11 @@ timeout_s: 180
 conditions:
   immediate:
     task: BoxPacking-v0
-    policy: deploybench.policy:Stay
+    policy: deploybench.policies.interface:Stay
     seconds: 2
     timing: {mode: latency_coupled, delay_ms: 0}
   delayed:
     task: BoxPacking-v0
-    policy: deploybench.policy:Stay
+    policy: deploybench.policies.interface:Stay
     seconds: 2
     timing: {mode: latency_coupled, delay_ms: 100}

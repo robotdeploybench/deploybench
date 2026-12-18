@@ -5,7 +5,9 @@
 
 # Environments, generated data and model checkpoints
 .venv/
+.venv-*/
 datasets/
+/site/
 runs/
 *.pth
 *.ckpt
@@ -37,7 +39,15 @@ cad_references/
 # Private manuscript and build artifacts
 /paper/
 
-# Local video renders and source footage. Keep lightweight site posters in Git.
+# Local recordings and run logs belong under runs/.
+*.gif
+/docs/media/
+/docs/evidence/
+/docs/**/*.log
+/docs/**/*.jsonl
+/docs/**/*.csv
+/docs/**/*.npz
+/docs/**/*.parquet
 *.mp4
 *.mov
 *.m4v

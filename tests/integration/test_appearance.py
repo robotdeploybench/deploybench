@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from deploybench.appearance import LIGHTS, PALETTES, Appearance
-from deploybench.registry import build
+from deploybench.core.registry import build
 
 pytestmark = pytest.mark.mujoco
 pytest.importorskip("mujoco")

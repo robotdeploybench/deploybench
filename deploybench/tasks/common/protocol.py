@@ -1,7 +1,7 @@
 """The frozen evaluation protocol every task shares, with the few fields that differ as arguments.
 
 A task's ``config.py`` calls :func:`standard_protocol`; the dict it returns is part of the task version and its
-fingerprint (``deploybench.fingerprint``), so changing a default here changes every task's fingerprint.
+fingerprint (``deploybench.core.fingerprint``), so changing a default here changes every task's fingerprint.
 """
 
 from __future__ import annotations

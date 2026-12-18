@@ -4,8 +4,8 @@ from collections import deque
 
 import numpy as np
 
+from deploybench.core.observations import render_views
 from deploybench.embodiments.yam import YamControl
-from deploybench.observations import render_views
 from deploybench.policies import CHECKPOINTS, InvalidCommand
 from deploybench.policies.chunked import ChunkedController
 from deploybench.tasks.common.control import quat_matrix

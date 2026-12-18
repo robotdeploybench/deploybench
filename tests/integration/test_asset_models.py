@@ -18,7 +18,7 @@ from deploybench.assets.fixtures.robot_table import model as robot_table  # noqa
 from deploybench.assets.library import ASSET_ROOT, check_assets  # noqa: E402
 from deploybench.assets.objects.artichoke import model as artichoke  # noqa: E402
 from deploybench.assets.scenes.artichoke_loading.blueprint import SCENE  # noqa: E402
-from deploybench.registry import registered_tasks, spec  # noqa: E402
+from deploybench.core.registry import registered_tasks, spec  # noqa: E402
 from deploybench.tasks.artichoke.config import ArtichokeTaskConfig  # noqa: E402
 from deploybench.tasks.artichoke.scene import build_scene  # noqa: E402
 

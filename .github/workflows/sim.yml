@@ -1,11 +1,9 @@
 name: sim
 
 # Backend tests on the pinned simulator stacks (CPU, no GPU needed). Heavy (MuJoCo Menagerie
-# download, scene builds): run nightly and on demand, not on every push.
+# download, scene builds): run on demand only.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 3 * * *"
 
 permissions:
   contents: read

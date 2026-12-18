@@ -6,13 +6,13 @@ from contextlib import ExitStack
 
 import numpy as np
 
-from deploybench import experiments as exp
+from deploybench.core.fingerprint import digest
+from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import read_run
 from deploybench.core.timing import Timing
-from deploybench.fingerprint import digest
+from deploybench.evaluation import experiments as exp
+from deploybench.evaluation.cohort import production
 from deploybench.policies import InvalidCommand
-from deploybench.registry import _resolve, spec
-from deploybench.report import production
 from deploybench.tasks.common.demos import DemoRecorder
 from deploybench.tasks.common.runner import make_controller
 

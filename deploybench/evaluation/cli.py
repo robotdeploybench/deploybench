@@ -8,7 +8,7 @@ DEFAULT_SETTINGS = Path("configs/benchmark.yaml")
 
 def read_settings(path: Path) -> dict:
     """Reuse the experiment loader's safe YAML and duplicate-key checks."""
-    from deploybench.experiments import load
+    from deploybench.evaluation.experiments import load
 
     if path.parent == Path("calibration") and not path.suffix:
         return calibration_settings(path.name)

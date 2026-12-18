@@ -7,9 +7,6 @@ WORKDIR /opt/deploybench
 COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY deploybench ./deploybench
 COPY configs/policies ./configs/policies
-COPY docs/site/logos ./docs/site/logos
-COPY docs/site/overview.css ./docs/site/overview.css
-COPY docs/site/fonts ./docs/site/fonts
 RUN uv sync --locked --no-editable --no-dev --extra mujoco --extra gym --extra viz && uv cache clean
 ENV PATH="/opt/deploybench/.venv/bin:$PATH" MUJOCO_GL=egl DEPLOYBENCH_CACHE=/cache OPENBLAS_NUM_THREADS=1
 WORKDIR /work

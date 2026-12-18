@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from deploybench.core.timing import Schedule, Timing
-from deploybench.policy import Policy, Stay
+from deploybench.policies.interface import Policy, Stay
 
 
 class Counter:

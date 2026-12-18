@@ -12,9 +12,9 @@ from dream.client import PolicyClient
 from dream.transport import encode
 from dream_ik.decode import rot6d_to_mat
 
+from deploybench.core.registry import build
 from deploybench.embodiments.catalog import ids_for_task
 from deploybench.policies.dream1.controller import DreamController
-from deploybench.registry import build
 from deploybench.tasks.common.control import quat_matrix
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]

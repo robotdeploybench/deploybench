@@ -9,7 +9,7 @@ import pytest
 from deploybench.cli import main
 from deploybench.evaluation import batch, report
 from deploybench.evaluation.design import design, preview_rules
-from deploybench.experiments import load
+from deploybench.evaluation.experiments import load
 from deploybench.policies.open_track.local import LOCAL
 from deploybench.policies.open_track.snapshots import SNAPSHOTS
 from deploybench.reporting.overview import BRANDS, CHECKPOINTS, PARAMETERS, SIZE_NOTES, overview

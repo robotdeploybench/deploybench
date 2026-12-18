@@ -7,12 +7,12 @@ from unittest.mock import Mock
 import pytest
 
 from deploybench.cli import main
+from deploybench.core.fingerprint import fingerprint
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.evaluation.cli import DEFAULT_SETTINGS
-from deploybench.experiments import load
-from deploybench.fingerprint import fingerprint
+from deploybench.evaluation.experiments import load
 from deploybench.policies import session
 from deploybench.policies.pi05 import runner
-from deploybench.registry import _resolve, registered_tasks, spec
 
 pytest.importorskip("yaml")
 

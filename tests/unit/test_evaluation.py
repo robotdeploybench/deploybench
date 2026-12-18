@@ -181,9 +181,9 @@ def test_resource_estimates_and_blockers(monkeypatch):
 
 
 def test_reject_unaudited_conditions(plan, tmp_path):
+    from deploybench.core.fingerprint import digest
     from deploybench.evaluation.batch import controls, scan
-    from deploybench.experiments import _atomic
-    from deploybench.fingerprint import digest
+    from deploybench.evaluation.experiments import _atomic
 
     path = tmp_path / "controls" / "ArtichokeLoading-v0-0-idle.json"
     path.parent.mkdir()
@@ -278,7 +278,7 @@ def test_pacing_and_accounting(monkeypatch, tmp_path):
 def test_pilot_isolated(monkeypatch, tmp_path, name):
     from deploybench.evaluation import pilot
     from deploybench.evaluation.cli import DEFAULT_SETTINGS, read_settings
-    from deploybench.experiments import _atomic, load
+    from deploybench.evaluation.experiments import _atomic, load
 
     settings = read_settings(DEFAULT_SETTINGS)
     monkeypatch.setenv("OPENAI_API_KEY", "test")

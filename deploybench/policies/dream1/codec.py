@@ -5,8 +5,8 @@ import base64
 import cv2
 import numpy as np
 
+from deploybench.core.observations import YAM_CAMERAS
 from deploybench.embodiments.yam import at_20hz
-from deploybench.observations import YAM_CAMERAS
 from deploybench.policies import InvalidCommand
 
 CAMERAS = YAM_CAMERAS

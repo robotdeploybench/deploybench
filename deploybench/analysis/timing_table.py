@@ -145,7 +145,7 @@ def _loop(env: Any, ctrl: Any, render: str, budget_s: float, seed: int) -> dict[
 
 def measure_cell(task_id: str, robot: str, budget_s: float, resets: int) -> dict[str, Any]:
     """Build the env for one (task, robot) and measure it. Runs in its own process."""
-    from deploybench.registry import spec
+    from deploybench.core.registry import spec
     from deploybench.tasks.common.runner import make_controller
 
     task = spec(task_id)
@@ -179,8 +179,8 @@ def measure_cell(task_id: str, robot: str, budget_s: float, resets: int) -> dict
 
 
 def _task_robots(tasks: list[str] | None, robots: list[str] | None) -> list[tuple[str, str]]:
+    from deploybench.core.registry import registered_tasks
     from deploybench.embodiments import catalog
-    from deploybench.registry import registered_tasks
 
     pairs = [
         (t, r) for t in (tasks or registered_tasks()) for r in catalog.ids_for_task(t) if not robots or r in robots

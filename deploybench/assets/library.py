@@ -16,7 +16,7 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from typing import Any
 
-from deploybench.paths import cache_dir
+from deploybench.core.paths import cache_dir
 
 ASSET_ROOT = Path(__file__).resolve().parent
 ASSET_VERSION = "deploybench.assets/1"

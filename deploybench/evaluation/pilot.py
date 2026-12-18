@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from deploybench.experiments import _atomic, load
+from deploybench.evaluation.experiments import _atomic, load
 
 from .cli import DEFAULT_SETTINGS, read_settings
 from .design import CHAT, TASKS, design

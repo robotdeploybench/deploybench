@@ -1,6 +1,6 @@
 """The video-faithful BoxFolding-v0 controller ``expert_video``: recipe order, action space, determinism, verify.
 
-It is a development controller that plateaus low (see ``docs/tasks/box_folding``): the tests check what it must do,
+It is a development controller that plateaus low (see ``deploybench/tasks/box_folding/README.md``): the tests check what it must do,
 not a fold rate. Seed 202 is one of the tuning seeds on which it folds.
 """
 

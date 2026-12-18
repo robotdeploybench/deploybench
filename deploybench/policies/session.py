@@ -9,9 +9,9 @@ from contextlib import ExitStack
 from pathlib import Path
 from tempfile import mkdtemp
 
+from deploybench.core.observations import ALOHA_CAMERAS, YAM_CAMERAS
+from deploybench.core.registry import _resolve, spec
 from deploybench.embodiments.catalog import ALOHA_BIMANUAL
-from deploybench.observations import ALOHA_CAMERAS, YAM_CAMERAS
-from deploybench.registry import _resolve, spec
 
 
 def configure_graphics(nvidia):

@@ -83,7 +83,7 @@ from deploybench.agents.tools import (
     fixed_tools,
     pose_from_sensors,
 )
-from deploybench.observations import proprio
+from deploybench.core.observations import proprio
 
 
 def _env_int(name: str, default: int) -> int:

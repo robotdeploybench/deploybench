@@ -9,9 +9,9 @@ import pytest
 mujoco = pytest.importorskip("mujoco")
 
 from deploybench.cli import verify_run  # noqa: E402
+from deploybench.core.registry import registered_tasks, spec  # noqa: E402
 from deploybench.core.results import read_run  # noqa: E402
 from deploybench.embodiments.catalog import ids_for_task  # noqa: E402
-from deploybench.registry import registered_tasks, spec  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 
@@ -66,7 +66,7 @@ def test_fixed_station_and_arm_only_actions(task_id):
 def test_alternate_expert_uses_physical_tcp_commands(task_id, card, seconds, event_key, event_value):
     import numpy as np
 
-    from deploybench.registry import _resolve
+    from deploybench.core.registry import _resolve
     from deploybench.tasks.common.runner import make_controller
 
     task = spec(task_id)
@@ -108,7 +108,7 @@ def test_alternate_expert_uses_physical_tcp_commands(task_id, card, seconds, eve
 def test_franka_and_kuka_mounts_are_seated_on_their_supports(task_id, card):
     import numpy as np
 
-    from deploybench.registry import _resolve
+    from deploybench.core.registry import _resolve
 
     env = _resolve(spec(task_id).entry_point)(robot=ids_for_task(task_id)[card])
     try:
@@ -155,7 +155,7 @@ def test_franka_and_kuka_mounts_are_seated_on_their_supports(task_id, card):
 @pytest.mark.parametrize("task_id", ["ArtichokeLoading-v0", "ScrewSorting-v0"])
 @pytest.mark.parametrize("robot", ["franka_fr3_duo_robotiq2f85", "franka_panda_pair_robotiq2f85", "aloha_bimanual"])
 def test_yam_only_workcells_reject_unsupported_robots(task_id, robot):
-    from deploybench.registry import _resolve
+    from deploybench.core.registry import _resolve
 
     assert ids_for_task(task_id) == ("i2rt_yam_bimanual",)
     with pytest.raises(ValueError, match="supports only i2rt_yam_bimanual"):
@@ -184,7 +184,7 @@ def _mesh_vertices(m, d, mesh_name):
 def test_base_screws_seat_on_visible_flange_bores(task_id, robot, mesh, bore):
     import numpy as np
 
-    from deploybench.registry import _resolve
+    from deploybench.core.registry import _resolve
 
     env = _resolve(spec(task_id).entry_point)(robot=robot)
     try:

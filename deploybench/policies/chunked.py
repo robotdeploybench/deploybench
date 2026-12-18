@@ -2,8 +2,8 @@
 
 from collections import deque
 
+from deploybench.core.observations import render_views
 from deploybench.embodiments.control import JointControl
-from deploybench.observations import render_views
 
 
 class ChunkedController:

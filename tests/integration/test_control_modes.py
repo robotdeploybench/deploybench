@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.registry import build
+from deploybench.core.registry import build
 from deploybench.tasks.common.control import quat_matrix
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
@@ -60,7 +60,7 @@ def test_gym_and_inspect(mode, tmp_path, robot):
 
     from deploybench.agents.openrouter import LLMAgent
     from deploybench.cli import verify_run
-    from deploybench.gym import make
+    from deploybench.integrations.gymnasium import make
     from deploybench.integrations.inspect_robots.bridge import NativeEmbodiment
 
     task = "BoxFolding-v0"

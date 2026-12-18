@@ -154,7 +154,7 @@ class EnvSpec:
 
 def main(argv: list[str] | None = None) -> int:
     """``python -m deploybench.tasks.common.envspec <task_id>``: print the markdown of a task's environment spec."""
-    from deploybench.registry import _resolve, registered_tasks, spec
+    from deploybench.core.registry import _resolve, registered_tasks, spec
 
     args = list(sys.argv[1:] if argv is None else argv)
     if len(args) != 1 or args[0] not in registered_tasks():

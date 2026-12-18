@@ -107,21 +107,26 @@ assets:
         mjcf: aloha/aloha.xml
         license: BSD-3-Clause
   - name: workcells, fixtures, station geometry and parts for all five tasks
-    provided_by: DeployBench generators under deploybench/assets
+    provided_by: DeployBench generators under deploybench/tasks/*/assets
     distribution: shipped in deploybench/assets with a SHA-256 manifest
     license: MIT
   - name: corrugated board texture masters
-    provided_by: deploybench/assets/materials/cardboard/bake.py using Blender at build time
+    provided_by: deploybench/tasks/box_folding/assets/baked/cardboard/bake.py using Blender at build time
     distribution: procedural PNG files supplied alongside their generator
     license: MIT
   - name: Space Grotesk
     provided_by: The Space Grotesk Project Authors
     url: https://github.com/google/fonts/tree/main/ofl/spacegrotesk
-    distribution: docs/site/fonts with OFL.txt
+    distribution: deploybench/fonts with OFL.txt
     license: OFL-1.1
+  - name: model provider marks
+    distribution: deploybench/reporting/assets/logos
+    sources: deploybench/reporting/assets/logos/README.md
+    license: respective owners, excluded from the project MIT grant
+    use: identify providers in local comparison reports
   - name: demonstration videos, stills and site thumbnails
     provided_by: DeployBench simulation renders with the Menagerie robot models
-    distribution: stills in docs/img and docs/site, short YAM expert GIFs in docs/img/expert, full videos distributed separately
+    distribution: stills in docs/assets, recordings stored locally under runs/
     note: MuJoCo replays and a Blender illustration of a simulated camshaft grasp, without source footage
 evidence:
   - name: plant video (user recording, 2026-11-24)
@@ -146,11 +151,11 @@ evidence:
     url: https://huggingface.co/datasets/aprilrobotics/sample
     use: human reference (cycle time, compartment pitch, type shares) and layout of ScrewSorting-v0; numbers only
     license: CC-BY-4.0
-    distribution: footage and derived pixels stay in the git-ignored datasets/ folder; attribution in docs/tasks/screw-sorting.md
+    distribution: footage and derived pixels stay in the git-ignored datasets/ folder; attribution in deploybench/tasks/screw_sorting/README.md
   - name: ALOHA folding demonstration
     use: BoxFolding-v0 bench layout, camera fit, approximate robot timing and open-box target
     license: unknown
-    distribution: excluded, see docs/tasks/box-folding.md
+    distribution: excluded, see deploybench/tasks/box_folding/README.md
   - name: FEFCO 0427 mailer dieline and folding photographs supplied by the maintainer
     use: BoxFolding-v0 panel proportions, folding sequence, kraft colour estimate and jig concept
     license: unknown
@@ -158,7 +163,7 @@ evidence:
   - name: industrial robot promotional montage
     use: CamshaftTending-v0 work direction, rack and conveyor layout, and shaft orientation
     license: unknown
-    distribution: excluded, see docs/tasks/camshaft-tending.md
+    distribution: excluded, see deploybench/tasks/camshaft/README.md
   - name: Franka FR3, Robotiq 2F-85 and i2rt YAM manufacturer specifications
     use: arm and gripper dimensions and motion limits, cross-checked with the pinned robot models
     distribution: parameter cards only

@@ -20,7 +20,7 @@ the usual parts follow from the package name:
 
 from __future__ import annotations
 
-from deploybench.registry import BACKENDS, TaskSpec
+from deploybench.core.registry import BACKENDS, TaskSpec
 
 
 def task_spec(
@@ -35,7 +35,7 @@ def task_spec(
     status: str = "in-development",
     backends: tuple[str, ...] = BACKENDS,
 ) -> TaskSpec:
-    """The :class:`~deploybench.registry.TaskSpec` of the task in ``package`` (a dotted package path).
+    """The :class:`~deploybench.core.registry.TaskSpec` of the task in ``package`` (a dotted package path).
 
     ``config`` is the default-config class name in ``<package>.config``; ``asset_builder`` is a function name in
     ``<package>.assets`` or a full ``module:callable``; ``assets`` are the model-library directories the task

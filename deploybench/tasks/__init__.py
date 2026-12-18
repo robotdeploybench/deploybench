@@ -12,7 +12,7 @@ from __future__ import annotations
 import importlib
 import pkgutil
 
-from deploybench.registry import register
+from deploybench.core.registry import register
 
 
 def _discover() -> None:

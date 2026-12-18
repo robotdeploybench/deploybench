@@ -1,4 +1,4 @@
-"""Shared, offline YAM overview for the recorded report and the public index."""
+"""Offline YAM overview and recording export."""
 
 import filecmp
 import json
@@ -341,7 +341,7 @@ which the models cannot do. It completes the full order in all three attempts. I
 {_sizes(models)}{_checkpoints(models)}</div>"""
 
 
-def _site_replays(report, docs, results):
+def _export_replays(report, output, results):
     """Stage only matched MP4s and public measurements, never raw episode folders."""
     trials = []
     labels = {}
@@ -373,7 +373,7 @@ def _site_replays(report, docs, results):
                 src = (report / model / episode["video"]).resolve(strict=True)
                 if src.name != "video.mp4" or Path(owner).name != owner or owner in ("", ".", ".."):
                     raise ValueError("Invalid replay path")
-                path = f"media/replays/{owner}/{key[0][:-3]}-{key[1]}.mp4"
+                path = f"replays/{owner}/{key[0][:-3]}-{key[1]}.mp4"
                 if exports.setdefault(path, src) != src:
                     raise ValueError("Conflicting reference recordings")
                 trial[field] = path
@@ -381,11 +381,12 @@ def _site_replays(report, docs, results):
         if expected:
             raise ValueError("Missing replay episodes")
     for path, src in exports.items():
-        dest = docs / path
-        if dest.exists() and filecmp.cmp(src, dest, shallow=False):
+        dest = output / path
+        if dest.exists():
+            if not filecmp.cmp(src, dest, shallow=False):
+                raise FileExistsError(f"Refusing to replace a different recording: {dest}")
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
-        # Another checkout may hardlink these files, so replace them instead of writing in place.
         part = dest.with_suffix(".part")
         shutil.copyfile(src, part)
         part.replace(dest)
@@ -397,7 +398,7 @@ def _api_costs(report, results):
     costs = {}
     for result in results:
         model = result["summary"]["model"]
-        if result["summary"]["adapter"] == "yam-act":
+        if result["summary"]["adapter"] in ("yam-act", "praxis"):
             continue
         calls = []
         for row in result["episodes"]:
@@ -409,8 +410,11 @@ def _api_costs(report, results):
     return costs
 
 
-def update_site(report, docs):
-    """Refresh the summary and local replay library without publishing files."""
+def export_recordings(report: Path) -> Path:
+    """Collect matched videos and a standalone viewer under the local runs directory."""
+    from .views import _page
+
+    output = Path("runs/recordings")
     data = json.loads((report / "leaderboard.json").read_text())
     table = data["rows"]
     if data["version"] != "deploybench.yam/9" or not table or any(r["status"] != "complete" for r in table):
@@ -423,16 +427,15 @@ def update_site(report, docs):
             raise ValueError("Inconsistent report summary")
         tasks.extend(result["tasks"])
         results.append(result)
-    index = docs / "index.html"
-    start, end = "<!-- YAM results -->", "<!-- End YAM results -->"
-    before, rest = index.read_text().split(start)
-    _, after = rest.split(end)
     episodes = [e for r in results for e in r["episodes"]]
-    replays = _site_replays(report, docs, results)
-    content = overview(table, tasks, episodes, "site/", _api_costs(report, results), replays)
-    copy_assets(docs / "site")
-    index.write_text(f"{before}{start}\n{content}\n{end}{after}")
+    costs = _api_costs(report, results)
+    replays = _export_replays(report, output, results)
+    content = overview(table, tasks, episodes, costs=costs, replays=replays)
+    copy_assets(output)
+    index = output / "overview.html"
+    _page(index, data["version"], "Recorded episodes", content, overview_page=True)
+    return index
 
 
 if __name__ == "__main__":
-    update_site(Path(sys.argv[1]), Path("docs"))
+    print(export_recordings(Path(sys.argv[1])))

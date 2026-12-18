@@ -520,6 +520,27 @@ def test_heads_out_of_reach_do_not_stop_the_chute():
     assert s.of("supplied")
 
 
+def test_seating_audit_matches_discharge_in_a_closed_batch():
+    from deploybench.evaluation.audit_cycle import _seating
+
+    session = Session(plate_motion="continuous", pile_init=10)
+    seats = []
+    _seating(SimpleNamespace(process=session.proc, cfg=session.cfg), seats)
+    for item in range(10):
+        session.seat(item, session.proc.loading_hole, ride=True)
+        session.run_until((item + 1) * session.cfg.machine.index_period_s)
+    session.run_until(20.0)
+    loads = [row for row in seats if row["event"] == "hole"]
+    exits = [row for row in seats if row["event"] == "processed"]
+    assert [row["art"] for row in loads] == list(range(10))
+    assert [(row["art"], row["hole"]) for row in exits] == [(row["art"], row["hole"]) for row in loads]
+    assert [(row["art"], row["t"]) for row in exits] == [(e["art"], e["t"]) for e in session.of("processed")]
+    assert all(row["tilt_deg"] == 0 and row["inserted_pct"] > 35 for row in seats)
+    counts = summarize([*session.events, {"type": "session_end", "sim_s": session.proc.time}])["counts"]
+    assert counts["batch"] == counts["loaded"] == counts["loaded_upright"] == 10
+    assert not any(counts[k] for k in ("supplied", "dropped", "spilled", "double", "held_heads"))
+
+
 def test_default_batch_is_ten_at_the_front_and_is_not_resupplied():
     s = Session(pile_sector_deg=55.0, pile_r_min=0.13, pile_init=10)
     assert s.of("batch") == [{"type": "batch", "t": 0.0, "n": 10}]

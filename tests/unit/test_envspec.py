@@ -1,4 +1,4 @@
-"""EnvSpec: simulator-free, consistent with the code, shown on every task page."""
+"""EnvSpec: simulator-free, consistent with the code, shown in each task README."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from deploybench.registry import _resolve, registered_tasks, spec
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.tasks.common.envspec import ROBOT_FIELDS, Field, RewardSpec
 
-DOCS = Path(__file__).resolve().parents[2] / "docs" / "tasks"
+TASKS = Path(__file__).resolve().parents[2] / "deploybench" / "tasks"
 
 
 def test_shape_expressions_resolve_and_reject_code():
@@ -51,6 +51,6 @@ def test_every_task_declares_a_complete_spec(task_id):
 @pytest.mark.parametrize("task_id", registered_tasks())
 def test_the_task_page_shows_the_spec(task_id):
     """The page embeds exactly what the code declares (regenerate with ``python -m deploybench.tasks.common.envspec``)."""
-    slug = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", spec(task_id).name).lower()
-    page = (DOCS / f"{slug}.md").read_text()
+    package = spec(task_id).entry_point.split(".env:")[0].split(".")[-1]
+    page = (TASKS / package / "README.md").read_text()
     assert _resolve(spec(task_id).env_spec).markdown() in page

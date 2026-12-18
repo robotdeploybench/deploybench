@@ -12,7 +12,7 @@ import argparse
 from pathlib import Path
 
 from deploybench.cli import check_robot_choice
-from deploybench.registry import _resolve, registered_tasks, spec
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.sim import BACKENDS
 from deploybench.tasks.common.demos import DemoRecorder
 from deploybench.tasks.common.runner import level_config, make_controller

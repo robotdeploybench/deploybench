@@ -1,6 +1,6 @@
 import pytest
 
-from deploybench.experiments import load, prepare
+from deploybench.evaluation.experiments import load, prepare
 
 
 def design():

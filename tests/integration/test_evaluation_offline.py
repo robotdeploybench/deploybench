@@ -157,7 +157,7 @@ def test_resume_export_cli(tmp_path, monkeypatch):
 def test_short_calibration_with_native_simulator(tmp_path, monkeypatch):
     from deploybench.evaluation import pilot
     from deploybench.evaluation.cli import DEFAULT_SETTINGS, read_settings
-    from deploybench.experiments import load
+    from deploybench.evaluation.experiments import load
 
     monkeypatch.setenv("MUJOCO_GL", "egl")
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-only")
@@ -243,8 +243,8 @@ def test_astra_box_packing_decisions(tmp_path, monkeypatch):
 
     openai = pytest.importorskip("openai")
     from deploybench.evaluation.cli import read_settings
+    from deploybench.evaluation.experiments import load
     from deploybench.evaluation.export import write
-    from deploybench.experiments import load
 
     monkeypatch.setenv("MUJOCO_GL", "egl")
     monkeypatch.setenv("OPENAI_API_KEY", "offline-only")
@@ -259,7 +259,7 @@ def test_astra_box_packing_decisions(tmp_path, monkeypatch):
         ],
         "usage": {"input_tokens": 2500, "output_tokens": 100, "total_tokens": 2600},
     }
-    settings = read_settings(Path("configs/astra-box-packing.yaml"))
+    settings = read_settings(Path("examples/astra-box-packing.yaml"))
     name = "gpt-6.3-astra"
     settings["models"][name].pop("min_interval_s")
     plan = design([name], settings)
@@ -308,7 +308,7 @@ def test_preview_astra_seed_three_no_progress_replay(tmp_path, monkeypatch):
     """An arm moving in empty space cannot renew the progress window."""
     import json
 
-    from deploybench.experiments import load
+    from deploybench.evaluation.experiments import load
 
     monkeypatch.setenv("MUJOCO_GL", "egl")
     name = "gpt-6.3-astra"

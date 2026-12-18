@@ -263,3 +263,30 @@ def test_infer_prepares_selected_profile(model, monkeypatch):
     else:
         install.assert_called_once_with(model, local.runtime_root())
         auxiliary.assert_called_once_with(model, download=True)
+
+
+def test_published_preview_profile():
+    cfg = read_settings(Path(__file__).resolve().parents[2] / "configs/yam5.yaml")
+    plan = design(list(cfg["models"]), cfg)
+    assert plan["version"] == "deploybench.yam/9"
+    assert len(plan["jobs"]) == 180 and not plan["ready_models"]
+    local = {m["checkpoint"] for m in plan["models"].values() if m["options"].get("transport") == "local"}
+    assert local == {spec["checkpoint"] for spec in SNAPSHOTS.values()}
+    for name in ("gemini-4-neon", "grok-4.7", "claude-fable-5.2"):
+        assert plan["models"][name]["options"]["max_tokens"] == 8192
+
+
+def test_check_selects_one_local_model(monkeypatch):
+    from deploybench.cli import main
+    from deploybench.evaluation import preflight
+
+    calls = []
+    monkeypatch.setattr(preflight, "run_local_checks", lambda settings, model: calls.append((settings, model)))
+    assert main(["yam", "check"]) == 0
+    assert main(["yam", "check", "--model", "g0.5"]) == 0
+    assert main(["yam", "check", "--settings", "private.yaml"]) == 0
+    assert calls == [
+        (Path("configs/yam5.yaml"), "molmoact2"),
+        (Path("configs/yam5.yaml"), "g0.5"),
+        (Path("private.yaml"), None),
+    ]

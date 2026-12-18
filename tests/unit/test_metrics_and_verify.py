@@ -5,8 +5,8 @@ import json
 import pytest
 
 from deploybench.cli import verify_run
+from deploybench.core.fingerprint import fingerprint
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter
-from deploybench.fingerprint import fingerprint
 from deploybench.metrics import rate_per_min, wilson_interval
 from deploybench.tasks.artichoke.config import ArtichokeTaskConfig
 from deploybench.tasks.artichoke.metrics import summarize
@@ -168,7 +168,7 @@ def test_artichoke_time_metrics_and_sustained_levels():
 
 
 def test_protocol_is_frozen_and_part_of_the_fingerprint():
-    from deploybench.fingerprint import task_payload
+    from deploybench.core.fingerprint import task_payload
     from deploybench.tasks.artichoke.config import PROTOCOL
 
     assert PROTOCOL["public_seeds"] == list(range(10)) and PROTOCOL["session_s"] == 120.0

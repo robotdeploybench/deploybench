@@ -13,9 +13,9 @@ pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
 from deploybench.cli import verify_run  # noqa: E402
+from deploybench.core.registry import spec  # noqa: E402
 from deploybench.core.results import read_run  # noqa: E402
 from deploybench.embodiments import get  # noqa: E402
-from deploybench.registry import spec  # noqa: E402
 from deploybench.tasks.box_folding import TASK_ID  # noqa: E402
 from deploybench.tasks.box_folding.config import BoxFoldingConfig  # noqa: E402
 from deploybench.tasks.box_folding.envspec import ENV_SPEC, symbols  # noqa: E402

@@ -9,7 +9,7 @@ recorded fingerprint of a released version.
 import pytest
 
 import deploybench
-from deploybench.fingerprint import digest, fingerprint, recorded_fingerprints
+from deploybench.core.fingerprint import digest, fingerprint, recorded_fingerprints
 
 
 @pytest.mark.parametrize("task_id", deploybench.registered_tasks())

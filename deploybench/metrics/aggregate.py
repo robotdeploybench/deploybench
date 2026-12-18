@@ -65,7 +65,7 @@ def session_rate(values: Sequence[float | None], *, mean_key: str = "mean") -> d
 
 def aggregate_sessions(summaries: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Combine verified sessions of one task with the aggregator its ``TaskSpec`` names."""
-    from deploybench.registry import _resolve, spec
+    from deploybench.core.registry import _resolve, spec
 
     task_id = single_task(summaries)
     try:

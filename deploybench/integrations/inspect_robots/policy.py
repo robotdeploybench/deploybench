@@ -12,7 +12,7 @@ from inspect_robots_agent.policy import _image_parts
 
 from deploybench.agents.prompts import observation_message, system_prompt, task_brief
 from deploybench.agents.tools import TOOLS, chunk_from_tool_calls, pose_from_sensors
-from deploybench.observations import proprio
+from deploybench.core.observations import proprio
 
 
 def encode(command, dim: int) -> Action:

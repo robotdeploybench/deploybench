@@ -27,7 +27,7 @@
     },
     "carton": {
       "task": "BoxPacking-v0",
-      "policy": "deploybench.policy:Stay",
+      "policy": "deploybench.policies.interface:Stay",
       "seconds": 1,
       "timing": {
         "mode": "latency_charged",
@@ -42,7 +42,7 @@
     },
     "screws": {
       "task": "ScrewSorting-v0",
-      "policy": "deploybench.policy:Stay",
+      "policy": "deploybench.policies.interface:Stay",
       "seconds": 1,
       "timing": {
         "mode": "latency_coupled",

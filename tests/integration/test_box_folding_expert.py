@@ -1,6 +1,6 @@
 """The scripted BoxFolding-v0 expert on the reference robot: it folds a blank, repeats exactly, verifies, stays in bounds.
 
-Seed 202 is one of the four tuning seeds (200-203); the unseen-seed numbers are in ``docs/tasks/box-folding.md``.
+Seed 202 is one of the four tuning seeds (200-203); the unseen-seed numbers are in ``deploybench/tasks/box_folding/README.md``.
 """
 
 from __future__ import annotations

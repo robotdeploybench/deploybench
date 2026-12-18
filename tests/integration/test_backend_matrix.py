@@ -7,11 +7,11 @@ import numpy as np
 import pytest
 
 from deploybench.cli import verify_run
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.core.results import read_run
 from deploybench.demonstrations import record_demos, replay_demos
 from deploybench.embodiments.catalog import ids_for_task
 from deploybench.evaluation.audit_cycle import Audit
-from deploybench.registry import _resolve, registered_tasks, spec
 from deploybench.tasks.common.runner import HoldController
 
 pytest.importorskip("mujoco")
@@ -90,7 +90,7 @@ def test_hold_cameras_and_contacts(tmp_path, task, robot, backend):
 @pytest.mark.parametrize("task,robot", PAIRS)
 def test_gym_reset_and_step(task, robot, backend):
     pytest.importorskip("gymnasium")
-    from deploybench.gym import make
+    from deploybench.integrations.gymnasium import make
 
     env = make(task, robot=robot, backend=backend, render_mode="rgb_array", episode_s=0.05, allow_development=True)
     try:

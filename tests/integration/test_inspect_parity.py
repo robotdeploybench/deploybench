@@ -12,12 +12,12 @@ from inspect_robots.eval import eval as inspect_eval
 
 from deploybench.agents.openrouter import LLMAgent
 from deploybench.cli import verify_run
+from deploybench.core.observations import proprio
+from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import read_run
 from deploybench.integrations.inspect_robots.__main__ import HoldClient
 from deploybench.integrations.inspect_robots.bridge import DEFAULT_TASK, METRICS, NativeEmbodiment
 from deploybench.integrations.inspect_robots.policy import AgentPolicy
-from deploybench.observations import proprio
-from deploybench.registry import _resolve, spec
 from deploybench.tasks.box_folding.expert import make_expert
 from deploybench.tasks.common.runner import WALL_CLOCK_FIELDS, HoldController
 

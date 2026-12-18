@@ -1,7 +1,7 @@
 import pytest
 
 import deploybench
-from deploybench.registry import TaskSpec, register, spec
+from deploybench.core.registry import TaskSpec, register, spec
 
 
 def test_builtin_task_is_registered():
@@ -54,7 +54,7 @@ def test_in_development_task_explains_itself():
 
 
 def test_allow_development_is_the_one_explicit_opt_in():
-    from deploybench.registry import ensure_available
+    from deploybench.core.registry import ensure_available
 
     with pytest.raises(NotImplementedError, match="allow_development"):
         ensure_available("BoxPacking-v0")
@@ -66,3 +66,43 @@ def test_allow_development_is_the_one_explicit_opt_in():
     with pytest.raises(NotImplementedError, match="allow_development"):
         deploybench.make("DevOnly-v0")
     assert deploybench.make("DevOnly-v0", allow_development=True, a=1) == {"a": 1}
+
+
+def test_extra_task_package_preserves_builtin_fingerprints(tmp_path, monkeypatch):
+    import deploybench.tasks as tasks
+    from deploybench.core import registry
+    from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
+
+    expected = recorded_fingerprints()
+    package = tmp_path / "sample"
+    package.mkdir()
+    (package / "__init__.py").write_text(
+        "from deploybench import TaskSpec\n"
+        "SPEC = TaskSpec(id='Sample-v0', entry_point='builtins:dict', "
+        "description='test', backends=('mujoco',))\n"
+    )
+    monkeypatch.setattr(tasks, "__path__", [*tasks.__path__, str(tmp_path)])
+    monkeypatch.setattr(registry, "_REGISTRY", registry._REGISTRY.copy())
+    tasks._discover()
+    assert deploybench.make("Sample-v0") == {}
+    with pytest.raises(NotImplementedError, match="does not support steel"):
+        deploybench.make("Sample-v0", backend="steel")
+    assert {name: fingerprint(name) for name in expected} == expected
+
+
+def test_solver_imports_are_lazy_and_report_the_required_extra(monkeypatch):
+    from deploybench.sim import registry
+
+    def missing(name):
+        raise ImportError(name)
+
+    monkeypatch.setattr(registry, "import_module", missing)
+    for name, solver in registry.SOLVERS.items():
+        with pytest.raises(ImportError, match=f"uv sync --extra {solver.extra}"):
+            registry.make_backend(name, None)
+
+
+def test_saved_policy_reference_still_resolves():
+    from deploybench.policies.interface import Stay, load_policy
+
+    assert isinstance(load_policy("deploybench.policy:Stay").client, Stay)

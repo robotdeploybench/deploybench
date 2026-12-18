@@ -4,6 +4,8 @@ import json
 
 import pytest
 
+from deploybench.core.observations import YAM_CAMERAS
+from deploybench.core.registry import make
 from deploybench.evaluation.design import (
     CALIBRATION_SECONDS,
     CALIBRATION_SEEDS,
@@ -18,8 +20,6 @@ from deploybench.evaluation.export import score
 from deploybench.evaluation.orders import check_stock, preview_config, preview_expert, progress, target
 from deploybench.evaluation.protocol import OrderMonitor, outcome
 from deploybench.evaluation.scene import scene_hash
-from deploybench.observations import YAM_CAMERAS
-from deploybench.registry import make
 from deploybench.tasks.common.runner import HoldController
 
 pytest.importorskip("mujoco")

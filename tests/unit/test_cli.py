@@ -79,9 +79,9 @@ def test_list_does_not_load_simulation_or_inference_dependencies():
 import sys
 from deploybench.cli import main
 assert main(["list"]) == 0
-assert not {"numpy", "mujoco", "deploybench.experiments", "deploybench.policy"}.intersection(sys.modules)
+assert not {"numpy", "mujoco", "deploybench.evaluation.experiments", "deploybench.policies.interface"}.intersection(sys.modules)
 from deploybench.sim import BACKENDS
-from deploybench.registry import registered_tasks, spec
+from deploybench.core.registry import registered_tasks, spec
 assert all(set(spec(name).backends) <= set(BACKENDS) for name in registered_tasks())
 """,
         ],

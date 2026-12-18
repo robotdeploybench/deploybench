@@ -6,10 +6,11 @@ from xml.etree import ElementTree
 
 import pytest
 
+from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter
-from deploybench.experiments import checksums, prepare
-from deploybench.registry import _resolve, spec
-from deploybench.report import TASKS, export, main, production, report
+from deploybench.evaluation.cohort import TASKS, production, report
+from deploybench.evaluation.experiments import checksums, prepare
+from deploybench.reporting.experiments import export, main
 from deploybench.tasks.box_packing.metrics import summarize
 
 
@@ -215,15 +216,15 @@ def test_short_camshaft_run_has_no_scored_throughput_or_nan():
 
 
 def _resume(root, cfg, monkeypatch):
-    from deploybench.experiments import run
+    from deploybench.evaluation.experiments import run
 
     plan = json.loads((root / "design.json").read_text())
-    monkeypatch.setattr("deploybench.experiments.software", lambda: plan["software"])
+    monkeypatch.setattr("deploybench.evaluation.experiments.software", lambda: plan["software"])
 
     def no_launch(*args, **kwargs):
         pytest.fail("resume launched a child before checking all existing sessions")
 
-    monkeypatch.setattr("deploybench.experiments.subprocess.run", no_launch)
+    monkeypatch.setattr("deploybench.evaluation.experiments.subprocess.run", no_launch)
     return run(cfg, "development", root, resume=True)
 
 
@@ -289,7 +290,7 @@ def test_synced_resume_without_child_launch(tmp_path, monkeypatch):
 
 
 def test_policy_identity_includes_observation_options(tmp_path):
-    from deploybench.experiments import checked
+    from deploybench.evaluation.experiments import checked
 
     cfg = _batch(tmp_path)
     cfg["conditions"]["a_1"].update(policy="control:Factory", state=True)
@@ -310,7 +311,7 @@ def test_policy_identity_includes_observation_options(tmp_path):
 
 
 def test_coupled_delay_requires_waiting_ticks(tmp_path):
-    from deploybench.experiments import checked
+    from deploybench.evaluation.experiments import checked
 
     cfg = _batch(tmp_path)
     cfg["conditions"]["a_1"].update(timing={"mode": "latency_coupled", "delay_ms": 100})
@@ -345,7 +346,7 @@ def test_verified_counts_cannot_include_events_after_horizon(tmp_path):
     records = [json.loads(line) for line in log.read_text().splitlines()]
     records[0]["t"] = 65
     log.write_text("".join(json.dumps(e) + "\n" for e in records))
-    from deploybench.experiments import checked
+    from deploybench.evaluation.experiments import checked
 
     condition = json.loads((tmp_path / "design.json").read_text())["conditions"]["b"]
     with pytest.raises(ValueError, match="timestamp"):

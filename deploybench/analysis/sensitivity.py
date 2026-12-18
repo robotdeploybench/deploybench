@@ -10,8 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from deploybench.fingerprint import digest, fingerprint
-from deploybench.registry import _resolve, make, spec
+from deploybench.core.fingerprint import digest, fingerprint
+from deploybench.core.registry import _resolve, make, spec
 from deploybench.tasks.common.runner import make_controller
 
 # Short fixed horizons, long enough to reach first judgments (line warm-up is 21.5 s).

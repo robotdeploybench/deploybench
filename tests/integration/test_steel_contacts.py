@@ -102,9 +102,9 @@ def test_only_the_loaded_funnel_can_support_a_head(monkeypatch):
 
 
 def test_two_handed_lift_keeps_the_board_between_the_jaws():
+    from deploybench.core.registry import make
     from deploybench.evaluation.design import ROBOT
     from deploybench.evaluation.orders import preview_config, preview_expert
-    from deploybench.registry import make
 
     task = "BoxFolding-v0"
     env = make(task, robot=ROBOT, backend="steel", task_cfg=preview_config(task), allow_development=True)

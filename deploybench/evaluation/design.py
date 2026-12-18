@@ -8,20 +8,22 @@ import statistics
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from deploybench import experiments
 from deploybench.agents.client import OPENROUTER_OPTIONS
 from deploybench.agents.prompts import FIXED_HISTORY_TURNS, system_prompt, task_brief
 from deploybench.agents.tools import TOOLS, fixed_tools
 from deploybench.assets.library import asset_identity
+from deploybench.core.fingerprint import digest
+from deploybench.core.observations import YAM_CAMERAS
 from deploybench.core.provenance import package_versions
+from deploybench.core.registry import spec
 from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
-from deploybench.fingerprint import digest
-from deploybench.observations import YAM_CAMERAS
+from deploybench.evaluation import experiments
 from deploybench.policies import CHECKPOINTS
 from deploybench.policies.molmoact2 import NORM_TAG
 from deploybench.policies.open_track.local import AUX, LOCAL, auxiliary, interpreter
 from deploybench.policies.open_track.setup import worker_spec
 from deploybench.policies.open_track.snapshots import SNAPSHOTS, location
+from deploybench.sim.registry import BACKENDS
 
 from .protocol import progress_timeout
 
@@ -402,7 +404,7 @@ def design(names, settings):
     }:
         raise ValueError("unknown evaluation setting")
     backend = settings.get("backend", "mujoco")
-    if backend not in ("mujoco", "steel"):
+    if backend not in BACKENDS:
         raise ValueError("unknown evaluation backend")
     profile = settings.get("profile", "native")
     if profile not in ("native", "launch", "full", *ORDER_PROFILES):
@@ -484,6 +486,8 @@ def design(names, settings):
             }
     if (set(settings.get("models", {})) | set(names)) - rows.keys() or not names or len(set(names)) != len(names):
         raise ValueError("unknown or duplicate model")
+    if any(backend not in spec(task_id).backends for task_id in durations):
+        raise ValueError(f"{backend} is not supported by every selected task")
     for k in set(settings) - {"models", "profile", "calibration_case", "preview_seed", "preview_task", "backend"}:
         number(settings[k], integer=k != "max_usd")
     dependencies = package_versions(

@@ -8,7 +8,7 @@ import pytest
 
 import deploybench
 from deploybench.assets.objects.camshaft import model as camshaft
-from deploybench.fingerprint import fingerprint, recorded_fingerprints
+from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
 from deploybench.tasks.camshaft import TASK_ID, params
 from deploybench.tasks.camshaft.config import PROTOCOL, CamshaftTaskConfig, LineConfig
 from deploybench.tasks.camshaft.metrics import summarize

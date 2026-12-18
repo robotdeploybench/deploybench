@@ -9,8 +9,8 @@ The core package is simulator-free. Simulated tasks live behind optional extras,
 Importing ``deploybench`` never imports a simulator, torch or a third-party benchmark.
 """
 
-from deploybench.registry import TaskSpec, make, register, registered_tasks, spec
+from deploybench.core.registry import TaskSpec, make, register, registered_tasks, spec
 
-__version__ = "0.1.0rc1"
+__version__ = "0.1.0"
 
 __all__ = ["TaskSpec", "__version__", "make", "register", "registered_tasks", "spec"]

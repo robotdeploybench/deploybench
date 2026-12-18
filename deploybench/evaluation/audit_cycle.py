@@ -10,8 +10,9 @@ from pathlib import Path
 import numpy as np
 
 from deploybench.cli import check_robot_choice, verify_run
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.core.results import read_run
-from deploybench.registry import _resolve, registered_tasks, spec
+from deploybench.sim.registry import BACKENDS
 from deploybench.tasks.common.demos import DemoRecorder, replay_demo
 from deploybench.tasks.common.runner import level_config, make_controller
 
@@ -143,7 +144,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seconds", type=float, required=True)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--backend", choices=("mujoco", "steel"), default="mujoco")
+    parser.add_argument("--backend", choices=BACKENDS, default="mujoco")
     parser.add_argument("--level")
     parser.add_argument("--robot")
     parser.add_argument("--hold", action="store_true")

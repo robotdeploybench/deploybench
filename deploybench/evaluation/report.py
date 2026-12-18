@@ -5,8 +5,8 @@ import os
 import tempfile
 from pathlib import Path
 
-from deploybench.experiments import _atomic, load
-from deploybench.fingerprint import digest
+from deploybench.core.fingerprint import digest
+from deploybench.evaluation.experiments import _atomic, load
 from deploybench.reporting.views import render
 
 from .batch import controls, scan
@@ -20,7 +20,7 @@ FOLD = "BoxFolding-v0"
 
 def _replay_fold(folder, row, current):
     """Recover the secondary diagnostic for legacy recordings without inference."""
-    from deploybench.registry import make
+    from deploybench.core.registry import make
     from deploybench.tasks.common.demos import ReplayController
 
     from .orders import preview_config

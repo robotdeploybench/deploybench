@@ -14,8 +14,8 @@ pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
 from deploybench.cli import verify_run  # noqa: E402
+from deploybench.core.fingerprint import fingerprint, recorded_fingerprints  # noqa: E402
 from deploybench.core.results import SCHEMA, read_run  # noqa: E402
-from deploybench.fingerprint import fingerprint, recorded_fingerprints  # noqa: E402
 from deploybench.sim.interface import MENAGERIE_COMMIT  # noqa: E402
 from deploybench.tasks.box_packing import TASK_ID  # noqa: E402
 from deploybench.tasks.box_packing.config import BoxPackingTaskConfig  # noqa: E402

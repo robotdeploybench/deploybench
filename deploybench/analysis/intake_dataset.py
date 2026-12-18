@@ -19,7 +19,7 @@ What it does:
   with ffmpeg (``--sheet-frames`` tiles) into a scratch directory (default: the system temp folder). That directory
   is NEVER inside the repository: footage and frames are never committed. Numbers and prose measured from them may be.
 
-Record the source, its pinned revision and its licence in the task page (docs/guide/development.md#add-a-task).
+Record the source, its pinned revision and its licence in the task page (docs/contributing.md#add-a-task).
 """
 
 from __future__ import annotations

@@ -5,7 +5,7 @@ import importlib
 import pytest
 
 from deploybench import registered_tasks
-from deploybench.registry import _resolve, spec
+from deploybench.core.registry import _resolve, spec
 from deploybench.sim import make_backend
 
 mujoco = pytest.importorskip("mujoco")

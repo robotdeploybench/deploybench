@@ -8,7 +8,7 @@ import pytest
 
 import deploybench
 from deploybench.assets.scenes.screw_sorting.blueprint import CAMERAS, LAYOUT, REST_POSES, SCENE
-from deploybench.fingerprint import fingerprint, recorded_fingerprints
+from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
 from deploybench.tasks.screw_sorting import TASK_ID, params
 from deploybench.tasks.screw_sorting.config import PROTOCOL, ScrewSortingConfig
 from deploybench.tasks.screw_sorting.metrics import summarize

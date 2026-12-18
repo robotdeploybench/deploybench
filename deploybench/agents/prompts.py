@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from deploybench.registry import spec
+from deploybench.core.registry import spec
 
 FIXED_HISTORY_TURNS = 2
 

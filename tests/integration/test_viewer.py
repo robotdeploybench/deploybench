@@ -13,7 +13,7 @@ pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
 from deploybench.cli import verify_run  # noqa: E402
-from deploybench.registry import _resolve, registered_tasks, spec  # noqa: E402
+from deploybench.core.registry import _resolve, registered_tasks, spec  # noqa: E402
 from deploybench.sim import viewer  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
@@ -48,7 +48,7 @@ def test_insets_render_for_every_task_with_cameras(task_id):
     view = _resolve(spec(task_id).viewer)
     if not view.cameras:
         pytest.skip("this task's view has no insets")
-    from deploybench.registry import build
+    from deploybench.core.registry import build
 
     env = build(task_id)
     try:

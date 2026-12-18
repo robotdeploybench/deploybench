@@ -10,7 +10,7 @@ from deploybench.demonstrations import FPS, TASKS, station
 from deploybench.demonstrations.checkpoint import assemble, staging, workspace, write_json
 from deploybench.demonstrations.record import Recorder
 from deploybench.demonstrations.rollout import INDEXED_TASKS, rollout
-from deploybench.registry import BACKENDS
+from deploybench.sim.registry import BACKENDS, SOLVERS
 
 
 def seeds(value):
@@ -58,7 +58,7 @@ def run(args, *, episode_runner=None):
     if parallel:
         from deploybench.demonstrations.parallel import episodes, settings
 
-        if episode_runner or (args.backend == "steel" and not getattr(args, "worlds", None)):
+        if episode_runner or (SOLVERS[args.backend].batched and not getattr(args, "worlds", None)):
             raise ValueError("Parallel runs require the built-in expert, and Steel also needs --worlds")
         if args.command == "collect":
             args.renderer = args.renderer or "mujoco"
@@ -200,10 +200,10 @@ def execute(args, parser):
         parser.error("probabilities must be between 0 and 1")
     if any(v is not None and v < 1 for v in (args.workers, args.batch_size, args.renderers)):
         parser.error("workers, renderers and batch size must be positive")
-    if args.worlds and args.backend != "steel":
+    if args.worlds and not SOLVERS[args.backend].batched:
         parser.error("--worlds requires --backend steel. Native MuJoCo uses --workers")
     if (
-        args.backend == "steel"
+        SOLVERS[args.backend].batched
         and not args.worlds
         and (args.workers or args.trajectories or args.renderer or args.renderers)
     ):

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from deploybench.experiments import _atomic, load
-from deploybench.fingerprint import digest
+from deploybench.core.fingerprint import digest
+from deploybench.evaluation.experiments import _atomic, load
 
 from .batch import controls, scan
 from .design import SEEDS, TASKS, design, number

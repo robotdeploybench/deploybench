@@ -5,9 +5,9 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 
+from deploybench.core.registry import build, registered_tasks
 from deploybench.embodiments.catalog import ids_for_task
 from deploybench.policies.molmoact2.controller import MolmoController
-from deploybench.registry import build, registered_tasks
 
 YAM = "i2rt_yam_bimanual"
 

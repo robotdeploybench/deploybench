@@ -3,8 +3,8 @@ import json
 import numpy as np
 import pytest
 
+from deploybench.core.registry import _resolve, registered_tasks, spec
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter
-from deploybench.registry import _resolve, registered_tasks, spec
 from deploybench.tasks.common.demos import ReplayController, compare_runs, manifest_config
 from deploybench.tasks.common.runner import level_config
 

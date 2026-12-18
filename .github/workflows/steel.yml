@@ -8,8 +8,6 @@ on:
         description: Run 50 audited orders and the offline YAM protocol with negative controls
         type: boolean
         default: false
-  schedule:
-    - cron: "37 4 * * *"
 
 permissions:
   contents: read

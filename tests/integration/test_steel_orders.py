@@ -6,6 +6,7 @@ import os
 import pytest
 
 from deploybench.cli import verify_run
+from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import read_run
 from deploybench.core.timing import Timing
 from deploybench.evaluation.audit_cycle import Audit
@@ -14,7 +15,6 @@ from deploybench.evaluation.orders import preview_config, preview_expert, target
 from deploybench.evaluation.protocol import outcome
 from deploybench.evaluation.review_contacts import review
 from deploybench.evaluation.session import Tracked
-from deploybench.registry import _resolve, spec
 from deploybench.tasks.common.demos import replay_demo
 
 pytestmark = [

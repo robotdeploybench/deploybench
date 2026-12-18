@@ -23,11 +23,11 @@ from typing import Any
 import numpy as np
 
 from deploybench import __version__
+from deploybench.core.fingerprint import fingerprint
+from deploybench.core.registry import TaskSpec, _resolve
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter, read_run
 from deploybench.core.timing import Schedule, Timing
-from deploybench.fingerprint import fingerprint
-from deploybench.policy import Policy
-from deploybench.registry import TaskSpec, _resolve
+from deploybench.policies.interface import Policy
 from deploybench.tasks.common.controllers import Controller as Controller
 from deploybench.tasks.common.controllers import HoldController as HoldController
 
@@ -104,7 +104,7 @@ def _diff_paths(a: Any, b: Any, prefix: str = "") -> list[str]:
 
 def level_config(task_id: str, level: str) -> Any:
     """The task config of one of the levels of a task's protocol (e.g. a line pace)."""
-    from deploybench.registry import spec
+    from deploybench.core.registry import spec
 
     task = spec(task_id)
     levels = (_resolve(task.protocol) if task.protocol else {}).get("levels", {})

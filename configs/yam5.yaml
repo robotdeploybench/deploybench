@@ -1,0 +1,20 @@
+# Published YAM-5 preview, deploybench.yam/9. Select one model with --model.
+# These limits are for planning. Use reviewed, private budgets for live runs.
+profile: preview
+llm_chunk_steps: 40
+max_attempts: 1
+max_calls: 21000
+max_usd: 1
+models:
+  gpt-6.3-astra: {validated: false, revision: gpt-6.3-astra, min_interval_s: 4}
+  claude-fable-5.2: {validated: false, revision: claude-fable-5-2, max_tokens: 8192}
+  claude-opus-5.5: {validated: false, revision: claude-opus-5-5}
+  gemini-4-neon: {validated: false, revision: google/gemini-4-neon, max_tokens: 8192}
+  grok-4.7: {validated: false, revision: x-ai/grok-4.7, max_tokens: 8192}
+  dream-1: {validated: false, revision: dreamlabs/dream-1-beta}
+  # Open Track weights and revisions are pinned in configs/policies/hub.lock.json.
+  molmoact2: {transport: local, validated: false, hz: 30, gpu_usd_hour: 0, max_calls: 11000, max_usd: 1, reserve_usd: 0.01}
+  pi0.5: {transport: local, validated: false, hz: 30, gpu_usd_hour: 0, max_calls: 11000, max_usd: 1, reserve_usd: 0.01}
+  gr00t-n1.7: {transport: local, validated: false, hz: 30, gpu_usd_hour: 0, max_calls: 21000, max_usd: 1, reserve_usd: 0.01}
+  lingbot-vla-v2-6b: {transport: local, validated: false, hz: 30, gpu_usd_hour: 0, max_calls: 11000, max_usd: 1, reserve_usd: 0.01}
+  g0.5: {transport: local, validated: false, hz: 30, gpu_usd_hour: 0, max_calls: 11000, max_usd: 1, reserve_usd: 0.01}

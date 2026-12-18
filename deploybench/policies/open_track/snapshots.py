@@ -67,7 +67,8 @@ def parser(sub):
     assets = actions.add_parser("assets", help="download and verify additional local policy assets")
     assets.add_argument("model", choices=["pi05", "groot", "lingbot", "g05"])
     check = actions.add_parser("check", help="run ten unscored local YAM chunks on calibration seeds")
-    check.add_argument("--settings", type=Path, default=Path("calibration/molmoact2"))
+    check.add_argument("--settings", type=Path, help="custom preview settings, defaults to configs/yam5.yaml")
+    check.add_argument("--model", help="local evaluation ID, e.g. molmoact2 or pi0.5")
 
 
 def run(args):
@@ -99,7 +100,10 @@ def run(args):
     if args.action == "check":
         from deploybench.evaluation.preflight import run_local_checks
 
-        run_local_checks(args.settings)
+        if args.settings is None:
+            run_local_checks(Path("configs/yam5.yaml"), args.model or "molmoact2")
+        else:
+            run_local_checks(args.settings, args.model)
         return
     for name in SNAPSHOTS if args.model == "all" else [args.model]:
         directory = snapshot(name, download=args.action == "download")

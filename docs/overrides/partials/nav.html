@@ -1,0 +1,16 @@
+{% import "partials/nav-item.html" as item with context %}
+<nav class="md-nav md-nav--primary" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <a class="md-nav__title docs-brand" href="{{ nav.homepage.url | url }}">
+    DeployBench
+    <span>Documentation</span>
+  </a>
+  {{ search_button() }}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for section in nav.items %}
+      <li class="docs-section">{{ section.title }}</li>
+      {% for guide in section.children %}
+        {{ item.render(guide, "__nav_" ~ guide.url, 1, section) }}
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</nav>

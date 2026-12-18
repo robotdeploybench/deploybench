@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from deploybench.policy import Inputs, Policy, Stay, actions
+from deploybench.policies.interface import Inputs, Policy, Stay, actions
 
 
 def test_detached_public_view_and_state_opt_in():
@@ -49,7 +49,7 @@ def test_remote_protocol():
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer
 
-    from deploybench.policy import Remote
+    from deploybench.policies.interface import Remote
 
     seen = []
 

@@ -10,12 +10,14 @@ from functools import partial
 from pathlib import Path
 
 from deploybench.cli import add_policy_parsers, verify_loaded_run
+from deploybench.core.registry import registered_tasks
+from deploybench.core.registry import spec as task_spec
 from deploybench.core.results import read_run
-from deploybench.experiments import load
+from deploybench.evaluation.experiments import load
 from deploybench.metrics import aggregate_sessions
 from deploybench.policies import CHECKPOINTS
 from deploybench.policies.registry import POLICIES, load_runner
-from deploybench.registry import registered_tasks
+from deploybench.sim.registry import BACKENDS
 
 
 def _mapping(value, allowed, label):
@@ -51,8 +53,10 @@ def _plan(args, parsers):
     out = cfg.get("out", "runs")
     video = cfg.get("save_video")
     backend = cfg.get("backend", "mujoco")
-    if not _string(out) or video not in (None, "top", "all") or backend not in ("mujoco", "steel"):
+    if not _string(out) or video not in (None, "top", "all") or backend not in BACKENDS:
         raise ValueError("invalid out, save_video or backend")
+    if any(backend not in task_spec(task).backends for task in tasks):
+        raise ValueError(f"{backend} is not supported by every task in this sweep")
     local = _mapping(cfg.get("local", {}), ("device", "horizon"), "local")
     policies = _mapping(cfg.get("policies"), POLICIES, "policies")
     plans = []

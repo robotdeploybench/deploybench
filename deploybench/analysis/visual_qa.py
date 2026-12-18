@@ -2,7 +2,7 @@
 
     MUJOCO_GL=egl python -m deploybench.analysis.visual_qa --out runs/visual-qa --seed 0
 
-See docs/validation/demos.md for framing, measurements and limitations.
+See docs/simulation.md#cameras-and-replay for workcell views and the reset check.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from deploybench.registry import build
+from deploybench.core.registry import build
 
 # World-space targets (m). Only translation changes between the diagnostic views.
 TARGETS = {
@@ -82,8 +82,6 @@ def space_grotesk(size: int, weight: int = 500):
 
     package = Path(__file__).resolve().parents[1]
     fonts = package / "fonts"
-    if not fonts.is_dir():
-        fonts = package.parent / "docs/site/fonts"
     font = ImageFont.truetype(fonts / "SpaceGrotesk.ttf", size)
     font.set_variation_by_axes([weight])
     return font

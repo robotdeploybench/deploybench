@@ -9,7 +9,7 @@ import pytest
 
 pytest.importorskip("mujoco")
 
-from deploybench.registry import _resolve, build, registered_tasks, spec  # noqa: E402
+from deploybench.core.registry import _resolve, build, registered_tasks, spec  # noqa: E402
 from deploybench.tasks.common.runner import make_controller  # noqa: E402
 
 pytestmark = pytest.mark.mujoco

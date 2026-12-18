@@ -80,8 +80,8 @@ def _level(task_id: str, args: argparse.Namespace) -> dict:
 
 def _run_session_view(task_id: str, args: argparse.Namespace, controller: str) -> int:
     """No insets: a normal session with MuJoCo's passive viewer (or headless), recorded under runs/watch."""
+    from deploybench.core.registry import spec
     from deploybench.core.results import read_run
-    from deploybench.registry import spec
 
     session = importlib.import_module(spec(task_id).runner.partition(":")[0])
     out = Path("runs/watch") / f"{time.strftime('%Y%m%d-%H%M%S')}_{spec(task_id).name.lower()}_seed{args.seed}"
@@ -105,7 +105,7 @@ def _run_session_view(task_id: str, args: argparse.Namespace, controller: str) -
 def watch(task_id: str, args: argparse.Namespace) -> int:
     """Show ``task_id`` as ``args`` ask (``seconds``, ``seed``, ``controller``, ``robot``, ``headless``)."""
     from deploybench.cli import check_robot_choice
-    from deploybench.registry import _resolve, spec
+    from deploybench.core.registry import _resolve, spec
 
     task = spec(task_id)
     check_robot_choice(task.id, args.robot)
@@ -237,7 +237,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from deploybench.registry import registered_tasks
+    from deploybench.core.registry import registered_tasks
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("task_id", choices=registered_tasks())

@@ -8,10 +8,10 @@ import pytest
 
 from deploybench.assets.scenes.camshaft_tending import blueprint as camshaft_tending
 from deploybench.assets.scenes.screw_sorting import blueprint as screw_sorting
+from deploybench.core.observations import YAM_CAMERAS
+from deploybench.core.registry import _resolve, spec
 from deploybench.evaluation.design import PREVIEW_GOALS, TASKS, design, preview_seconds
 from deploybench.evaluation.orders import Progress, preview_config, progress, target
-from deploybench.observations import YAM_CAMERAS
-from deploybench.registry import _resolve, spec
 from deploybench.tasks.common.demos import manifest_config
 
 
@@ -112,7 +112,7 @@ def test_order_prompts_match_judge_thresholds():
 
 
 def test_extended_calibration_keeps_stock_and_updates_every_clock():
-    from deploybench.fingerprint import digest
+    from deploybench.core.fingerprint import digest
 
     name = "gpt-6.3-astra"
     plan = design([name], dict(profile="calibration", calibration_seconds=600))

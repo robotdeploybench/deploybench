@@ -21,7 +21,7 @@ from deploybench.sim import viewer
 
 
 def main(argv: list[str] | None = None) -> int:
-    from deploybench.registry import registered_tasks, spec
+    from deploybench.core.registry import registered_tasks, spec
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     viewable = [t for t in registered_tasks() if spec(t).viewer]

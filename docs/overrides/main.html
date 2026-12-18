@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% macro search_button() %}
+  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
+    {% include ".icons/material/magnify.svg" %}
+    {{ lang.t('search.placeholder') }}
+    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
+  </button>
+{% endmacro %}
+
+{% block header %}
+  <div class="docs-topbar">
+    <div class="md-grid">{{ search_button() }}</div>
+  </div>
+  {{ super() }}
+{% endblock %}

@@ -138,7 +138,7 @@ def test_isolated_astra_calibration(capsys, monkeypatch):
     name = "gpt-6.3-astra"
     task = "BoxPacking-v0"
     monkeypatch.setenv("OPENAI_API_KEY", "offline-sentinel")
-    settings = str(ROOT / "configs/astra-box-packing.yaml")
+    settings = str(ROOT / "examples/astra-box-packing.yaml")
     p = dry_run(capsys, "--settings", settings)
     assert p == dry_run(capsys, "--calibration", "--settings", settings, "--model", name)
     assert p["jobs"] == [{"model": name, "task": task, "seed": 8}]
@@ -183,7 +183,7 @@ def test_calibration_case_cannot_select_scored_or_multiple_models():
 
 def test_extended_astra_dry_run_retains_budget_limits(tmp_path, capsys):
     pytest.importorskip("yaml")
-    settings = read_settings(ROOT / "configs/astra-box-packing.yaml")
+    settings = read_settings(ROOT / "examples/astra-box-packing.yaml")
     path = tmp_path / "extended.json"
     path.write_text(json.dumps(dict(settings, calibration_seconds=600)))
     plan = dry_run(capsys, "--settings", str(path))

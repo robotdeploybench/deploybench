@@ -2,10 +2,10 @@
 
 import numpy as np
 
+from deploybench.core.observations import YAM_CAMERAS
 from deploybench.embodiments.bimanual import GripperOpenings
 from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
 from deploybench.embodiments.control import InvalidCommand, JointControl
-from deploybench.observations import YAM_CAMERAS
 
 
 def at_20hz(rows, hz, *, continuous_grippers=False):

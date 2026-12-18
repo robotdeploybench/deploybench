@@ -157,9 +157,9 @@ def test_warp_projection_and_tail():
     wp = pytest.importorskip("warp")
     if not wp.get_device().is_cuda:
         pytest.skip("requires a CUDA device")
+    from deploybench.core.observations import YAM_CAMERAS
     from deploybench.demonstrations.trajectory import Trajectory
     from deploybench.demonstrations.warp_render import WarpPlayback
-    from deploybench.observations import YAM_CAMERAS
 
     env, _ = station("box_folding")
     try:

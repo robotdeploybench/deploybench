@@ -20,7 +20,7 @@ def test_detached_coupled_and_charged_sessions(tmp_path):
                     "--seconds",
                     "0.4",
                     "--policy",
-                    "deploybench.policy:Stay",
+                    "deploybench.policies.interface:Stay",
                     "--latency",
                     mode,
                     "--delay-ms",
@@ -50,7 +50,7 @@ def test_remote_async_queries_receive_detached_observations(tmp_path):
     from http.server import BaseHTTPRequestHandler, HTTPServer
 
     from deploybench.core.timing import Timing
-    from deploybench.policy import Policy, Remote
+    from deploybench.policies.interface import Policy, Remote
     from deploybench.tasks.box_packing.session import run_session
 
     seen = []

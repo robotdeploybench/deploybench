@@ -6,9 +6,9 @@ from contextlib import ExitStack
 from itertools import groupby
 from pathlib import Path
 
-from deploybench import experiments as exp
+from deploybench.core.fingerprint import digest
 from deploybench.core.results import _json_default
-from deploybench.fingerprint import digest
+from deploybench.evaluation import experiments as exp
 
 from .design import ORDER_PROFILES
 from .meter import Budget

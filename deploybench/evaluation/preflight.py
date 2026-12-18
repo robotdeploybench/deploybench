@@ -11,9 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-from deploybench import registry
 from deploybench.agents.tools import pose_from_sensors
-from deploybench.observations import YAM_CAMERAS
+from deploybench.core import registry
+from deploybench.core.observations import YAM_CAMERAS
 
 from . import adapters
 from .cli import DEFAULT_SETTINGS, read_settings
@@ -237,11 +237,13 @@ def check_local(plan, client, task, seed):
         )
 
 
-def run_local_checks(settings):
+def run_local_checks(settings, model=None):
     from deploybench.policies.open_track.local import local_client
 
     cfg = read_settings(settings)
-    names = list(cfg.get("models", {}))
+    if model is not None and model not in cfg.get("models", {}):
+        raise ValueError("select a model listed in the settings file")
+    names = [model] if model is not None else list(cfg.get("models", {}))
     if len(names) != 1 or cfg["profile"] != "preview" or cfg["models"][names[0]].get("transport") != "local":
         raise ValueError("requires one local YAM preview profile")
     plan = design(names, cfg)

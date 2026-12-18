@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 from deploybench.core import MODES
-from deploybench.policy import Policy
+from deploybench.policies.interface import Policy
 
 
 @dataclass(frozen=True)

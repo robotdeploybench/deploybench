@@ -1,0 +1,104 @@
+site_name: DeployBench
+site_url: https://robotdeploybench.github.io/deploybench/
+site_description: Simulate industrial workcells, collect expert demonstrations and evaluate robot policies.
+repo_url: https://github.com/robotdeploybench/deploybench
+edit_uri: edit/main/docs/
+strict: true
+exclude_docs: |
+  overrides/
+extra_css:
+  - stylesheets/docs.css
+extra_javascript:
+  - javascripts/search.js
+theme:
+  name: material
+  custom_dir: docs/overrides
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  features: [navigation.sections, content.code.copy]
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+markdown_extensions:
+  - toc:
+      title: Contents
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - fenced_code
+  - pymdownx.superfences
+  - pymdownx.highlight
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        guide/setup.md: index.md#quickstart
+        getting-started/index.md: index.md#quickstart
+        guide/workflows.md: collection.md
+        getting-started/workflows.md: collection.md
+        guide/expert-dataset.md: collection.md
+        datasets/index.md: collection.md
+        datasets/performance.md: collection.md#parallel-collection
+        datasets/steel.md: collection.md#parallel-collection
+        performance/collection.md: collection.md#parallel-collection
+        performance/steel-worlds.md: collection.md#parallel-collection
+        tasks/index.md: simulation.md#tasks-and-robots
+        tasks/artichoke-loading.md: simulation.md#tasks-and-robots
+        tasks/box-folding.md: simulation.md#tasks-and-robots
+        tasks/box-packing.md: simulation.md#tasks-and-robots
+        tasks/camshaft-tending.md: simulation.md#tasks-and-robots
+        tasks/screw-sorting.md: simulation.md#tasks-and-robots
+        robots/index.md: simulation.md#tasks-and-robots
+        validation/robots.md: simulation.md#tasks-and-robots
+        simulation/cameras.md: simulation.md#cameras-and-replay
+        validation/demos.md: simulation.md#cameras-and-replay
+        simulation/performance.md: simulation.md#inspect-a-development-cycle
+        performance/index.md: simulation.md#inspect-a-development-cycle
+        robots/control.md: evaluation.md#work-orders
+        validation/yam-control.md: evaluation.md#work-orders
+        experiment.md: evaluation.md
+        evaluation/protocol.md: evaluation.md
+        inference/native.md: evaluation.md#native-sweeps
+        guide/policies/index.md: api.md
+        inference/policy.md: api.md
+        inference/yam-open.md: inference.md#presets-and-checkpoints
+        guide/yam-open.md: inference.md#presets-and-checkpoints
+        guide/policies/groot.md: inference.md#presets-and-checkpoints
+        guide/policies/lingbot.md: inference.md#presets-and-checkpoints
+        guide/policies/molmoact2.md: inference.md#presets-and-checkpoints
+        guide/policies/pi05.md: inference.md#presets-and-checkpoints
+        guide/policies/praxis.md: inference.md#presets-and-checkpoints
+        inference/groot.md: inference.md#presets-and-checkpoints
+        inference/lingbot.md: inference.md#presets-and-checkpoints
+        inference/molmoact2.md: inference.md#presets-and-checkpoints
+        inference/pi05.md: inference.md#presets-and-checkpoints
+        inference/praxis.md: inference.md#presets-and-checkpoints
+        guide/development.md: contributing.md#add-a-task
+        contributing/task.md: contributing.md#add-a-task
+        contributing/robot.md: contributing.md#add-a-robot
+        contributing/simulator.md: contributing.md#add-a-simulator
+        contributing/policy.md: contributing.md#add-a-policy
+nav:
+  - Getting Started:
+      - Introduction & Quickstart: index.md
+  - Workflows:
+      - Simulation: simulation.md
+      - Data Collection: collection.md
+      - Inference: inference.md
+      - Evaluation: evaluation.md
+  - Developers:
+      - API Reference: api.md
+      - Contributing: contributing.md

@@ -9,7 +9,7 @@ import argparse
 from pathlib import Path
 
 from deploybench.assets.library import ASSET_ROOT, write_manifest
-from deploybench.registry import _resolve, registered_tasks, spec
+from deploybench.core.registry import _resolve, registered_tasks, spec
 
 
 def build_assets(root: Path) -> None:

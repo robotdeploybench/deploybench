@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "deploybench"
-version = "0.1.0rc1"
+version = "0.1.0"
 description = "DeployBench: real tasks brought into simulation to test how ready robot policies are for deployment."
 readme = "README.md"
 license = "MIT"
@@ -65,6 +65,7 @@ dev = ["pyyaml>=6.0", "pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7"]
 
 [project.urls]
 Homepage = "https://robotdeploybench.org"
+Documentation = "https://robotdeploybench.github.io/deploybench/"
 Repository = "https://github.com/robotdeploybench/deploybench"
 
 [project.scripts]
@@ -80,13 +81,12 @@ newton = { git = "https://github.com/skild-ai/newton.git", rev = "06dd39d0aee603
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/deploybench", "/tests", "/examples", "/configs/benchmark.yaml", "/configs/astra-box-packing.yaml", "/configs/claude-preview.yaml",
-    "/configs/policies",
-    "/docs/*.md", "/docs/guide", "/docs/validation", "/docs/performance", "/docs/tasks",
-    "/docs/source_manifest.yaml", "/docs/evidence", "/docs/img", "/docs/index.html", "/docs/protocol.html",
-    "/docs/site/fonts", "/docs/site/logos", "/docs/site/*.webp", "/docs/site/*.css", "/docs/site/*.js", "/docs/site/*.svg",
+    "/deploybench", "/tests", "/examples", "/configs/benchmark.yaml", "/configs/yam5.yaml", "/configs/policies",
+    "/docs", "/mkdocs.yml", "/tools/collection", "/tools/performance", "/tools/validation",
     "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/README.md", "/LICENSE", "/pyproject.toml", "/uv.lock",
 ]
+
+exclude = ["/docs/media/**", "/docs/evidence/**", "/docs/**/*.gif", "/docs/**/*.mp4", "/docs/**/*.log", "/docs/**/*.jsonl"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["deploybench"]
@@ -94,9 +94,6 @@ packages = ["deploybench"]
 [tool.hatch.build.targets.wheel.force-include]
 "pyproject.toml" = "deploybench/pyproject.toml"
 "configs/policies" = "deploybench/configs/policies"
-"docs/site/fonts" = "deploybench/fonts"
-"docs/site/logos" = "deploybench/reporting/assets/logos"
-"docs/site/overview.css" = "deploybench/reporting/assets/overview.css"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

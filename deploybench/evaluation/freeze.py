@@ -9,9 +9,9 @@ from pathlib import Path
 
 from deploybench import __version__, registered_tasks, spec
 from deploybench.assets.library import asset_identity, check_assets
+from deploybench.core.fingerprint import digest, fingerprint, recorded_fingerprints
 from deploybench.core.provenance import software
-from deploybench.fingerprint import digest, fingerprint, recorded_fingerprints
-from deploybench.registry import _resolve
+from deploybench.core.registry import _resolve
 from deploybench.sim.interface import MENAGERIE_COMMIT
 
 
@@ -55,7 +55,7 @@ def freeze(design=None):
     if data["software"]["git"].get("dirty") is not False:
         raise ValueError("freeze requires a clean Git checkout")
     if design:
-        from deploybench.experiments import load, prepare
+        from deploybench.evaluation.experiments import load, prepare
 
         config = load(design)
         for part in config["seeds"]:
