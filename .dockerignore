@@ -1,0 +1,9 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!deploybench/
+!deploybench/**
+**/__pycache__/
+**/*.pyc

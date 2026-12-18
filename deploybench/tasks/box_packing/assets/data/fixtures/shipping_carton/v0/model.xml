@@ -1,0 +1,79 @@
+<mujoco model="shipping_carton">
+  <compiler texturedir="." meshdir="."/>
+  <default><geom density="400" friction="0.6 0.005 0.0001"/></default>
+  <asset>
+    <texture name="t_base" type="cube" filefront="tex_floor.png" fileback="tex_kraft.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" fileup="tex_kraft.png" filedown="tex_kraft.png"/>
+    <texture name="t_wx0" type="cube" fileright="tex_wall_px_out.png" fileleft="tex_wall_px_in.png" fileup="tex_kraft.png" filedown="tex_kraft.png" filefront="tex_kraft.png" fileback="tex_kraft.png"/>
+    <texture name="t_wx1" type="cube" fileright="tex_wall_nx_in.png" fileleft="tex_wall_nx_out.png" fileup="tex_kraft.png" filedown="tex_kraft.png" filefront="tex_kraft.png" fileback="tex_kraft.png"/>
+    <texture name="t_wy0" type="cube" fileup="tex_wall_y0_out.png" filedown="tex_wall_y_in.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" filefront="tex_kraft.png" fileback="tex_kraft.png"/>
+    <texture name="t_wy1" type="cube" fileup="tex_wall_y_in.png" filedown="tex_wall_y1_out.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" filefront="tex_kraft.png" fileback="tex_kraft.png"/>
+    <texture name="t_fx0" type="cube" filefront="tex_flap_far.png" fileback="tex_flap_outer.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" fileup="tex_kraft.png" filedown="tex_kraft.png"/>
+    <texture name="t_fx1" type="cube" filefront="tex_flap_near.png" fileback="tex_flap_back.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" fileup="tex_kraft.png" filedown="tex_kraft.png"/>
+    <texture name="t_fy0" type="cube" filefront="tex_flap_side0.png" fileback="tex_flap_back.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" fileup="tex_kraft.png" filedown="tex_kraft.png"/>
+    <texture name="t_fy1" type="cube" filefront="tex_flap_side1.png" fileback="tex_flap_back.png" fileright="tex_kraft.png" fileleft="tex_kraft.png" fileup="tex_kraft.png" filedown="tex_kraft.png"/>
+    <texture name="t_edge" type="2d" file="tex_edge.png"/>
+    <texture name="t_fold" type="2d" file="tex_fold.png"/>
+    <texture name="t_kraft" type="2d" file="tex_kraft.png"/>
+    <mesh name="corner" file="corner.obj" inertia="shell"/>
+    <mesh name="score_x0" file="score_x0.obj" inertia="shell"/>
+    <mesh name="score_x1" file="score_x1.obj" inertia="shell"/>
+    <mesh name="score_y0" file="score_y0.obj" inertia="shell"/>
+    <mesh name="score_y1" file="score_y1.obj" inertia="shell"/>
+    <material name="base" texture="t_base" specular="0.08" shininess="0.15"/>
+    <material name="wall_x0" texture="t_wx0" specular="0.06" shininess="0.1"/>
+    <material name="wall_x1" texture="t_wx1" specular="0.06" shininess="0.1"/>
+    <material name="wall_y0" texture="t_wy0" specular="0.06" shininess="0.1"/>
+    <material name="wall_y1" texture="t_wy1" specular="0.06" shininess="0.1"/>
+    <material name="flap_x0" texture="t_fx0" specular="0.06" shininess="0.1"/>
+    <material name="flap_x1" texture="t_fx1" specular="0.06" shininess="0.1"/>
+    <material name="flap_y0" texture="t_fy0" specular="0.06" shininess="0.1"/>
+    <material name="flap_y1" texture="t_fy1" specular="0.06" shininess="0.1"/>
+    <material name="corner" texture="t_kraft" specular="0.06" shininess="0.1"/>
+    <material name="edge3" texture="t_edge" texrepeat="3 1" texuniform="false" specular="0.04" shininess="0.1"/>
+    <material name="edge10" texture="t_edge" texrepeat="10 1" texuniform="false" specular="0.04" shininess="0.1"/>
+    <material name="edge11" texture="t_edge" texrepeat="11 1" texuniform="false" specular="0.04" shininess="0.1"/>
+    <material name="fold10" texture="t_fold" texrepeat="10 1" texuniform="false" specular="0.04" shininess="0.1"/>
+    <material name="fold11" texture="t_fold" texrepeat="11 1" texuniform="false" specular="0.04" shininess="0.1"/>
+  </asset>
+  <worldbody>
+    <body name="carton">
+      <geom name="base" type="box" size="0.2240 0.2090 0.0020" pos="0 0 0.0020" material="base"/>
+      <geom name="wall_x0" type="box" size="0.0020 0.2090 0.0600" pos="0.2220 0 0.0640" group="3" rgba="0.8 0.6 0.4 1"/>
+      <geom name="wall_x1" type="box" size="0.0020 0.2090 0.0600" pos="-0.2220 0 0.0640" group="3" rgba="0.8 0.6 0.4 1"/>
+      <geom name="wall_y0" type="box" size="0.2200 0.0020 0.0600" pos="0 0.2070 0.0640" group="3" rgba="0.8 0.6 0.4 1"/>
+      <geom name="wall_y1" type="box" size="0.2200 0.0020 0.0600" pos="0 -0.2070 0.0640" group="3" rgba="0.8 0.6 0.4 1"/>
+      <geom name="board_x0" type="box" size="0.0035 0.2050 0.06190" pos="0.2235 0 0.06190" material="wall_x0" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="board_x1" type="box" size="0.0035 0.2050 0.06190" pos="-0.2235 0 0.06190" material="wall_x1" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="board_y0" type="box" size="0.2200 0.0035 0.06190" pos="0 0.2085 0.06190" material="wall_y0" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="board_y1" type="box" size="0.2200 0.0035 0.06190" pos="0 -0.2085 0.06190" material="wall_y1" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="corner0" type="mesh" mesh="corner" pos="0.2200 0.2050 0" quat="1.000000 0 0 0.000000" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="corner1" type="mesh" mesh="corner" pos="-0.2200 0.2050 0" quat="0.707107 0 0 0.707107" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="corner2" type="mesh" mesh="corner" pos="-0.2200 -0.2050 0" quat="0.000000 0 0 1.000000" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="corner3" type="mesh" mesh="corner" pos="0.2200 -0.2050 0" quat="-0.707107 0 0 0.707107" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="score_x0" type="mesh" mesh="score_x0" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="score_x1" type="mesh" mesh="score_x1" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="score_y0" type="mesh" mesh="score_y0" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="score_y1" type="mesh" mesh="score_y1" material="corner" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x0" type="box" size="0.0675 0.2085 0.0035" pos="0.2494 0 0.1892" quat="0.793353 0.000000 -0.608761 0.000000" material="flap_x0" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x1" type="box" size="0.0675 0.2085 0.0035" pos="-0.2679 0 0.0578" quat="0.884037 0.000000 -0.467416 0.000000" material="flap_x1" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y0" type="box" size="0.2200 0.0665 0.0035" pos="0 0.2514 0.0575" quat="0.879838 -0.475274 0.000000 0.000000" material="flap_y0" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y1" type="box" size="0.2200 0.0665 0.0035" pos="0 -0.2514 0.0575" quat="0.879838 0.475274 0.000000 0.000000" material="flap_y1" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="edge_x0" type="box" size="0.20500 0.00350 0.00010" pos="0.22350 0.00000 0.12390" quat="0.707107 -0.000000 0.000000 0.707107" material="fold10" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="edge_x1" type="box" size="0.20500 0.00350 0.00010" pos="-0.22350 0.00000 0.12390" quat="0.707107 0.000000 0.000000 -0.707107" material="fold10" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="edge_y0" type="box" size="0.22000 0.00350 0.00010" pos="0.00000 0.20850 0.12390" quat="0.000000 0.000000 0.000000 1.000000" material="fold11" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="edge_y1" type="box" size="0.22000 0.00350 0.00010" pos="0.00000 -0.20850 0.12390" quat="1.000000 0.000000 0.000000 0.000000" material="fold11" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x0_edge" type="box" size="0.20850 0.00350 0.00010" pos="0.26687 0.00000 0.25450" quat="0.701057 0.092296 0.092296 0.701057" material="edge10" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x0_end0" type="box" size="0.06750 0.00350 0.00010" pos="0.24937 0.20860 0.18920" quat="0.560986 -0.560986 -0.430459 -0.430459" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x0_end1" type="box" size="0.06750 0.00350 0.00010" pos="0.24937 -0.20860 0.18920" quat="0.560986 0.560986 -0.430459 0.430459" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x1_edge" type="box" size="0.20850 0.00350 0.00010" pos="-0.30596 0.00000 0.00189" quat="0.208311 -0.675727 -0.675727 0.208311" material="edge10" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x1_end0" type="box" size="0.06750 0.00350 0.00010" pos="-0.26790 0.20860 0.05775" quat="0.625109 -0.625109 -0.330513 -0.330513" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_x1_end1" type="box" size="0.06750 0.00350 0.00010" pos="-0.26790 -0.20860 0.05775" quat="0.625109 0.625109 -0.330513 0.330513" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y0_edge" type="box" size="0.22000 0.00350 0.00010" pos="0.00000 0.28790 0.00184" quat="0.286070 -0.958209 -0.000000 -0.000000" material="edge11" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y0_end0" type="box" size="0.06650 0.00350 0.00010" pos="0.22010 0.25138 0.05753" quat="0.677556 0.202282 0.677556 0.202282" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y0_end1" type="box" size="0.06650 0.00350 0.00010" pos="-0.22010 0.25138 0.05753" quat="0.202282 -0.677556 -0.202282 0.677556" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y1_edge" type="box" size="0.22000 0.00350 0.00010" pos="0.00000 -0.28790 0.00184" quat="0.286070 0.958209 0.000000 0.000000" material="edge11" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y1_end0" type="box" size="0.06650 0.00350 0.00010" pos="0.22010 -0.25138 0.05753" quat="0.202282 0.677556 0.202282 0.677556" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="flap_y1_end1" type="box" size="0.06650 0.00350 0.00010" pos="-0.22010 -0.25138 0.05753" quat="0.677556 -0.202282 -0.677556 0.202282" material="edge3" contype="0" conaffinity="0" density="0" group="1"/>
+    </body>
+  </worldbody>
+</mujoco>

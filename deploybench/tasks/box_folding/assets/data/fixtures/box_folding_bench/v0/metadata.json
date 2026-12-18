@@ -1,0 +1,12 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "box_folding-bench-4",
+    "height": 0.9,
+    "length": 1.21,
+    "thickness": 0.04,
+    "width": 0.76
+  },
+  "units": "m"
+}

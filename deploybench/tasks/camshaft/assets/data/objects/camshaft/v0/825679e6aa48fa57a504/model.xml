@@ -1,0 +1,34 @@
+<mujoco model="camshaft">
+  <compiler meshdir="." texturedir="."/>
+  <asset>
+    <texture name="t_steel" type="2d" file="tex_core.png"/>
+    <texture name="t_cam" type="2d" file="tex_cam.png"/>
+    <material name="steel" texture="t_steel" specular="0.45" shininess="0.55"/>
+    <material name="cam" texture="t_cam" specular="0.4" shininess="0.5"/>
+    <mesh name="core" file="visual_core.obj"/>
+    <mesh name="lobes" file="visual_lobes.obj"/>
+  </asset>
+  <worldbody>
+    <body name="body">
+      <freejoint name="free"/>
+      <inertial pos="0 0 0" mass="1.0926570234015873" diaginertia="0.000218531405 0.0183025035 0.0183025035"/>
+      <geom name="core" type="cylinder" size="0.0115 0.2235" pos="0.01825 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="journal0" type="cylinder" size="0.0147 0.0100" pos="-0.1680 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="journal1" type="cylinder" size="0.0147 0.0100" pos="-0.0840 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="journal2" type="cylinder" size="0.0147 0.0210" pos="0.0000 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="journal3" type="cylinder" size="0.0147 0.0100" pos="0.0840 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="journal4" type="cylinder" size="0.0147 0.0100" pos="0.1680 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe0" type="cylinder" size="0.0200 0.0060" pos="-0.1428 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe1" type="cylinder" size="0.0200 0.0060" pos="-0.1218 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe2" type="cylinder" size="0.0200 0.0060" pos="-0.0672 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe3" type="cylinder" size="0.0200 0.0060" pos="-0.0462 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe4" type="cylinder" size="0.0200 0.0060" pos="0.0462 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe5" type="cylinder" size="0.0200 0.0060" pos="0.0672 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe6" type="cylinder" size="0.0200 0.0060" pos="0.1218 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="lobe7" type="cylinder" size="0.0200 0.0060" pos="0.1428 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="collar" type="cylinder" size="0.0185 0.0060" pos="0.2197 0 0" quat="0.7071068 0 0.7071068 0" friction="0.5 0.1 0.0001" condim="4" group="3" rgba="0.3 0.3 0.35 1" density="0" contype="2" conaffinity="1"/>
+      <geom name="visual_core" type="mesh" mesh="core" material="steel" contype="0" conaffinity="0" density="0" group="2"/>
+      <geom name="visual_lobes" type="mesh" mesh="lobes" material="cam" contype="0" conaffinity="0" density="0" group="2"/>
+    </body>
+  </worldbody>
+</mujoco>

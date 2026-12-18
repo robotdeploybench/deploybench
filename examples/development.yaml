@@ -1,0 +1,16 @@
+seeds:
+  development: [0, 1]
+workers: 2
+threads: 1
+timeout_s: 180
+conditions:
+  immediate:
+    task: BoxPacking-v0
+    policy: deploybench.policies.interface:Stay
+    seconds: 2
+    timing: {mode: latency_coupled, delay_ms: 0}
+  delayed:
+    task: BoxPacking-v0
+    policy: deploybench.policies.interface:Stay
+    seconds: 2
+    timing: {mode: latency_coupled, delay_ms: 100}

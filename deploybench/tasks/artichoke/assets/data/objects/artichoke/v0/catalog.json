@@ -1,0 +1,1125 @@
+{
+  "shape_seed": 11,
+  "objects": [
+    {
+      "name": "artichoke_000",
+      "model": "b95d000df850493eadb2/model.xml",
+      "shape": {
+        "diameter": 0.06827354213802547,
+        "height": 0.07338666236500875,
+        "stem_len": 0.030037458940583937,
+        "stem_diam": 0.013811404445363506,
+        "n_bracts": 52,
+        "seed": 317668847
+      },
+      "mass": 0.13326468477859832,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_001",
+      "model": "6180cde41b45c7443b34/model.xml",
+      "shape": {
+        "diameter": 0.0637809264557326,
+        "height": 0.06445464989403177,
+        "stem_len": 0.01824434873498245,
+        "stem_diam": 0.01759500667796903,
+        "n_bracts": 59,
+        "seed": 1335484845
+      },
+      "mass": 0.10865012753485201,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_002",
+      "model": "1cdf8e9c59461c370a96/model.xml",
+      "shape": {
+        "diameter": 0.08053239019759617,
+        "height": 0.0867099093144488,
+        "stem_len": 0.031571073812919986,
+        "stem_diam": 0.017880180197576305,
+        "n_bracts": 57,
+        "seed": 296284179
+      },
+      "mass": 0.21871045183479176,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_003",
+      "model": "4141691ea9f71ca8f0a2/model.xml",
+      "shape": {
+        "diameter": 0.0717048812687807,
+        "height": 0.07891510018233157,
+        "stem_len": 0.02780955783707901,
+        "stem_diam": 0.01902609538728346,
+        "n_bracts": 57,
+        "seed": 1179130160
+      },
+      "mass": 0.15438458456850992,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_004",
+      "model": "86547c15c13067c558a9/model.xml",
+      "shape": {
+        "diameter": 0.06103727486442263,
+        "height": 0.06290967989495919,
+        "stem_len": 0.028843259071630697,
+        "stem_diam": 0.0145689856574714,
+        "n_bracts": 59,
+        "seed": 758651973
+      },
+      "mass": 0.09522328872838846,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_005",
+      "model": "1b62407d2b4784a0c20d/model.xml",
+      "shape": {
+        "diameter": 0.06148757068843713,
+        "height": 0.06365778585572263,
+        "stem_len": 0.035055067094462086,
+        "stem_diam": 0.016563932784036527,
+        "n_bracts": 59,
+        "seed": 276509287
+      },
+      "mass": 0.09734637301469835,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_006",
+      "model": "c24c1b555f4c9fedc06f/model.xml",
+      "shape": {
+        "diameter": 0.07517799405382199,
+        "height": 0.07830327361626388,
+        "stem_len": 0.01707792494338106,
+        "stem_diam": 0.02042402248102054,
+        "n_bracts": 50,
+        "seed": 923307785
+      },
+      "mass": 0.17792213064335907,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_007",
+      "model": "70bec9184594cdcb640b/model.xml",
+      "shape": {
+        "diameter": 0.06559991521209219,
+        "height": 0.07222579224373932,
+        "stem_len": 0.020055400694700954,
+        "stem_diam": 0.017850687228937578,
+        "n_bracts": 59,
+        "seed": 466322331
+      },
+      "mass": 0.11821364391084319,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_008",
+      "model": "48f2726683009cd4c8f9/model.xml",
+      "shape": {
+        "diameter": 0.07078120478812408,
+        "height": 0.0729128050570615,
+        "stem_len": 0.02364369684389099,
+        "stem_diam": 0.01681143173698722,
+        "n_bracts": 50,
+        "seed": 1945908674
+      },
+      "mass": 0.1484949287403515,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_009",
+      "model": "a61ecd0eafd823eb6f63/model.xml",
+      "shape": {
+        "diameter": 0.061294664314274605,
+        "height": 0.0644144462135405,
+        "stem_len": 0.015421930377437446,
+        "stem_diam": 0.013042640037225491,
+        "n_bracts": 46,
+        "seed": 2139829748
+      },
+      "mass": 0.09643302342402331,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_010",
+      "model": "a5b9c43287e9fe4f5579/model.xml",
+      "shape": {
+        "diameter": 0.07908517659596928,
+        "height": 0.08728282866850921,
+        "stem_len": 0.01636670153504595,
+        "stem_diam": 0.016032465105087337,
+        "n_bracts": 48,
+        "seed": 1816535170
+      },
+      "mass": 0.20713001499954356,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_011",
+      "model": "0b1e737310473038e5cf/model.xml",
+      "shape": {
+        "diameter": 0.05734416128365519,
+        "height": 0.05999956647927891,
+        "stem_len": 0.02293441595703344,
+        "stem_diam": 0.011878211097518394,
+        "n_bracts": 56,
+        "seed": 370805144
+      },
+      "mass": 0.07896331743889773,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_012",
+      "model": "eb433bf18be4c6da6f4b/model.xml",
+      "shape": {
+        "diameter": 0.06599662922632026,
+        "height": 0.07430354095021785,
+        "stem_len": 0.02665757993007913,
+        "stem_diam": 0.013870922940273776,
+        "n_bracts": 55,
+        "seed": 1587520572
+      },
+      "mass": 0.1203713230500121,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_013",
+      "model": "e8610227dc4fa1d8c295/model.xml",
+      "shape": {
+        "diameter": 0.07638344124336907,
+        "height": 0.0770928933398547,
+        "stem_len": 0.02995980268310095,
+        "stem_diam": 0.02075037301654762,
+        "n_bracts": 56,
+        "seed": 57860534
+      },
+      "mass": 0.18661881682514575,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_014",
+      "model": "9a53917f088ef813b2dd/model.xml",
+      "shape": {
+        "diameter": 0.0638252999493057,
+        "height": 0.06564594870316333,
+        "stem_len": 0.01732253554091368,
+        "stem_diam": 0.012856774574919103,
+        "n_bracts": 51,
+        "seed": 629159165
+      },
+      "mass": 0.10887705465699322,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_015",
+      "model": "28ed6781859eadbe1d74/model.xml",
+      "shape": {
+        "diameter": 0.07807804129086901,
+        "height": 0.08385400826595889,
+        "stem_len": 0.0363229998613632,
+        "stem_diam": 0.016972362908189355,
+        "n_bracts": 49,
+        "seed": 676849795
+      },
+      "mass": 0.1993170725796695,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_016",
+      "model": "5ba90f78d621a783d7a5/model.xml",
+      "shape": {
+        "diameter": 0.06724911375850925,
+        "height": 0.07711759642950766,
+        "stem_len": 0.03852514986628587,
+        "stem_diam": 0.015282690223391921,
+        "n_bracts": 59,
+        "seed": 936306098
+      },
+      "mass": 0.12735543000136257,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_017",
+      "model": "f4dd7fd1861c342a3066/model.xml",
+      "shape": {
+        "diameter": 0.07841494396962152,
+        "height": 0.08719556220812051,
+        "stem_len": 0.016000327563829755,
+        "stem_diam": 0.01610604640670689,
+        "n_bracts": 53,
+        "seed": 867664111
+      },
+      "mass": 0.20190835005132357,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_018",
+      "model": "1644a9648f3593df4024/model.xml",
+      "shape": {
+        "diameter": 0.08011500104539725,
+        "height": 0.0902722810892857,
+        "stem_len": 0.03354517741188225,
+        "stem_diam": 0.019521103047511305,
+        "n_bracts": 47,
+        "seed": 1420507849
+      },
+      "mass": 0.21532740100055975,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_019",
+      "model": "f2f92341f7dd3570f5bd/model.xml",
+      "shape": {
+        "diameter": 0.08063498121674578,
+        "height": 0.09008203236884188,
+        "stem_len": 0.03818756492789207,
+        "stem_diam": 0.01709290767741796,
+        "n_bracts": 53,
+        "seed": 1344604274
+      },
+      "mass": 0.2195473693985854,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_020",
+      "model": "aa2e645da414abc680fb/model.xml",
+      "shape": {
+        "diameter": 0.06637007422089465,
+        "height": 0.07078166924029068,
+        "stem_len": 0.0346571197155933,
+        "stem_diam": 0.018024507561956546,
+        "n_bracts": 48,
+        "seed": 1630430045
+      },
+      "mass": 0.12242628760301776,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_021",
+      "model": "a2b2c9645fe512ca740c/model.xml",
+      "shape": {
+        "diameter": 0.06622649648239465,
+        "height": 0.0697968868747454,
+        "stem_len": 0.019076420810538224,
+        "stem_diam": 0.018537074451182474,
+        "n_bracts": 47,
+        "seed": 309270625
+      },
+      "mass": 0.12163347435905242,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_022",
+      "model": "32cf3571bf8eab527268/model.xml",
+      "shape": {
+        "diameter": 0.056482421465295,
+        "height": 0.05950891662123373,
+        "stem_len": 0.016522167572729698,
+        "stem_diam": 0.015229400110777195,
+        "n_bracts": 50,
+        "seed": 1366575746
+      },
+      "mass": 0.07545667982137773,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_023",
+      "model": "baf0f8c2d728c98cedcc/model.xml",
+      "shape": {
+        "diameter": 0.06430892336758647,
+        "height": 0.06911539054174859,
+        "stem_len": 0.01696674396587394,
+        "stem_diam": 0.016005100859475038,
+        "n_bracts": 51,
+        "seed": 497492993
+      },
+      "mass": 0.1113708378862961,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_024",
+      "model": "41bafecf3aaaf6e22bfd/model.xml",
+      "shape": {
+        "diameter": 0.06282329887820642,
+        "height": 0.06390923889868749,
+        "stem_len": 0.02888156556550553,
+        "stem_diam": 0.01576603763978916,
+        "n_bracts": 48,
+        "seed": 697504078
+      },
+      "mass": 0.10382931369713778,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_025",
+      "model": "4c4813f42dd80c0b0a00/model.xml",
+      "shape": {
+        "diameter": 0.06953567109833646,
+        "height": 0.07320784397755437,
+        "stem_len": 0.018266475169755818,
+        "stem_diam": 0.015660602898918265,
+        "n_bracts": 58,
+        "seed": 848832051
+      },
+      "mass": 0.1407928893989602,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_026",
+      "model": "8623617e42bba91810c5/model.xml",
+      "shape": {
+        "diameter": 0.07062238828578724,
+        "height": 0.07184762005910462,
+        "stem_len": 0.017154097264181337,
+        "stem_diam": 0.01729684679148666,
+        "n_bracts": 55,
+        "seed": 2068870258
+      },
+      "mass": 0.14749760597232675,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_027",
+      "model": "b310f3693315c5b35c83/model.xml",
+      "shape": {
+        "diameter": 0.07263931938778126,
+        "height": 0.0802691071522027,
+        "stem_len": 0.016668768666141382,
+        "stem_diam": 0.01921397992660435,
+        "n_bracts": 59,
+        "seed": 1467536072
+      },
+      "mass": 0.16049927291560376,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_028",
+      "model": "cb0667ae53f72f747f27/model.xml",
+      "shape": {
+        "diameter": 0.06710662935468632,
+        "height": 0.07178675029868217,
+        "stem_len": 0.016233066384488352,
+        "stem_diam": 0.01772622132620033,
+        "n_bracts": 54,
+        "seed": 1543255229
+      },
+      "mass": 0.12654763902610158,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_029",
+      "model": "1a372e6902a653e44c45/model.xml",
+      "shape": {
+        "diameter": 0.06362045134303713,
+        "height": 0.0708771492827212,
+        "stem_len": 0.021681439424067434,
+        "stem_diam": 0.01674358210668419,
+        "n_bracts": 50,
+        "seed": 535089887
+      },
+      "mass": 0.10783208628730682,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_030",
+      "model": "fb2ee876d4bd0d69aa50/model.xml",
+      "shape": {
+        "diameter": 0.06742173636397661,
+        "height": 0.0713698524527446,
+        "stem_len": 0.027446008822275703,
+        "stem_diam": 0.015025997311592558,
+        "n_bracts": 53,
+        "seed": 1300908880
+      },
+      "mass": 0.12833868042522378,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_031",
+      "model": "691ae9a6e8957f8877f9/model.xml",
+      "shape": {
+        "diameter": 0.06220978751900226,
+        "height": 0.06444763835312486,
+        "stem_len": 0.03056418719581622,
+        "stem_diam": 0.01421992775112757,
+        "n_bracts": 59,
+        "seed": 1577733898
+      },
+      "mass": 0.10081703583000393,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_032",
+      "model": "3bb22e16aa1fa10f6dbe/model.xml",
+      "shape": {
+        "diameter": 0.06145533066715686,
+        "height": 0.0688188478127774,
+        "stem_len": 0.025377762022135236,
+        "stem_diam": 0.015011031057035221,
+        "n_bracts": 53,
+        "seed": 1446000214
+      },
+      "mass": 0.0971933272627885,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_033",
+      "model": "1bfe1a585c1e6be36172/model.xml",
+      "shape": {
+        "diameter": 0.06961643709529265,
+        "height": 0.07230660591661593,
+        "stem_len": 0.0394845396623854,
+        "stem_diam": 0.014458250234357373,
+        "n_bracts": 54,
+        "seed": 697768280
+      },
+      "mass": 0.14128405418394582,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_034",
+      "model": "b0d333a83a5f68cfcdc9/model.xml",
+      "shape": {
+        "diameter": 0.06201904239185974,
+        "height": 0.06228603876275127,
+        "stem_len": 0.018872827152300643,
+        "stem_diam": 0.01636937758693314,
+        "n_bracts": 57,
+        "seed": 1683228567
+      },
+      "mass": 0.0998925130498535,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_035",
+      "model": "9c0c9e63b64e81a28239/model.xml",
+      "shape": {
+        "diameter": 0.07046953892006826,
+        "height": 0.08000194985683712,
+        "stem_len": 0.03388808508342639,
+        "stem_diam": 0.01577832407380316,
+        "n_bracts": 51,
+        "seed": 1384840319
+      },
+      "mass": 0.14654198169166802,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_036",
+      "model": "b39709c5678bc1995e76/model.xml",
+      "shape": {
+        "diameter": 0.06403483149354285,
+        "height": 0.07123725577984347,
+        "stem_len": 0.024619842721111646,
+        "stem_diam": 0.013591999311154892,
+        "n_bracts": 55,
+        "seed": 1882176233
+      },
+      "mass": 0.10995287345725403,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_037",
+      "model": "a122a74b98bfc3202f7c/model.xml",
+      "shape": {
+        "diameter": 0.07265032958887081,
+        "height": 0.08076550296447865,
+        "stem_len": 0.02898994786258733,
+        "stem_diam": 0.019080543244317745,
+        "n_bracts": 48,
+        "seed": 961800794
+      },
+      "mass": 0.16057226632253757,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_038",
+      "model": "21eab27d7b434abb157f/model.xml",
+      "shape": {
+        "diameter": 0.0664204561211061,
+        "height": 0.06704378336558184,
+        "stem_len": 0.028876717853460708,
+        "stem_diam": 0.01761259863737608,
+        "n_bracts": 48,
+        "seed": 1515147474
+      },
+      "mass": 0.12270530276815234,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_039",
+      "model": "67aff8fd657335e95c73/model.xml",
+      "shape": {
+        "diameter": 0.061233577532967896,
+        "height": 0.06579026611909333,
+        "stem_len": 0.03703337840281846,
+        "stem_diam": 0.012777254676304951,
+        "n_bracts": 53,
+        "seed": 1880552567
+      },
+      "mass": 0.09614499276631921,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_040",
+      "model": "ef3c24514d940dee3248/model.xml",
+      "shape": {
+        "diameter": 0.055552428682356735,
+        "height": 0.05631040711574423,
+        "stem_len": 0.03048332546225503,
+        "stem_diam": 0.013132116856615812,
+        "n_bracts": 51,
+        "seed": 919923158
+      },
+      "mass": 0.0717904907179983,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_041",
+      "model": "b333296a3962780d6f2a/model.xml",
+      "shape": {
+        "diameter": 0.05639993796927577,
+        "height": 0.05756565165572358,
+        "stem_len": 0.030423370232824203,
+        "stem_diam": 0.013146826210315092,
+        "n_bracts": 49,
+        "seed": 1134427037
+      },
+      "mass": 0.0751265852912981,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_042",
+      "model": "bbf01f0b246415651baa/model.xml",
+      "shape": {
+        "diameter": 0.07559277345168805,
+        "height": 0.08139847286827957,
+        "stem_len": 0.036552637261852705,
+        "stem_diam": 0.01615408041105052,
+        "n_bracts": 58,
+        "seed": 24629256
+      },
+      "mass": 0.1808833569407615,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_043",
+      "model": "07cd71c0dbc2f9a85307/model.xml",
+      "shape": {
+        "diameter": 0.07305444580812381,
+        "height": 0.07809296384974752,
+        "stem_len": 0.039361301342289934,
+        "stem_diam": 0.01486942533280904,
+        "n_bracts": 56,
+        "seed": 2128004925
+      },
+      "mass": 0.1632667403407549,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_044",
+      "model": "fac69f4bc9aa988f8ba9/model.xml",
+      "shape": {
+        "diameter": 0.07092199164617576,
+        "height": 0.0722000797506469,
+        "stem_len": 0.025463484375443275,
+        "stem_diam": 0.015360909463939108,
+        "n_bracts": 58,
+        "seed": 1533628598
+      },
+      "mass": 0.14938278076067668,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_045",
+      "model": "62b6ba2211271b367ad6/model.xml",
+      "shape": {
+        "diameter": 0.06436632704222905,
+        "height": 0.06714656571070482,
+        "stem_len": 0.021385565917586027,
+        "stem_diam": 0.017337594764279967,
+        "n_bracts": 47,
+        "seed": 1645492216
+      },
+      "mass": 0.11166934095560027,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_046",
+      "model": "776f1797006620d213cc/model.xml",
+      "shape": {
+        "diameter": 0.05976312648945596,
+        "height": 0.06339831935966815,
+        "stem_len": 0.03343682265914094,
+        "stem_diam": 0.016593756211329597,
+        "n_bracts": 57,
+        "seed": 170923874
+      },
+      "mass": 0.0893835704288029,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_047",
+      "model": "74bc89fbfbf9fdc3920b/model.xml",
+      "shape": {
+        "diameter": 0.07460477836238866,
+        "height": 0.07865947383265734,
+        "stem_len": 0.027692869843545992,
+        "stem_diam": 0.01534715037156648,
+        "n_bracts": 56,
+        "seed": 114868067
+      },
+      "mass": 0.1738832320030354,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_048",
+      "model": "687a42e60fb28df7586b/model.xml",
+      "shape": {
+        "diameter": 0.06919933292817144,
+        "height": 0.07687300529636243,
+        "stem_len": 0.030247857859901882,
+        "stem_diam": 0.014001538899546593,
+        "n_bracts": 55,
+        "seed": 96664366
+      },
+      "mass": 0.13875974537665312,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_049",
+      "model": "5335f4f6b3de1a829552/model.xml",
+      "shape": {
+        "diameter": 0.061092739458930435,
+        "height": 0.06910979291341247,
+        "stem_len": 0.037874927940189776,
+        "stem_diam": 0.014002971156326868,
+        "n_bracts": 53,
+        "seed": 1905618274
+      },
+      "mass": 0.09548311300212974,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_050",
+      "model": "30bb0a0d11bcce725441/model.xml",
+      "shape": {
+        "diameter": 0.06631151567783694,
+        "height": 0.07035599441031637,
+        "stem_len": 0.03365182904252561,
+        "stem_diam": 0.015200415514112667,
+        "n_bracts": 46,
+        "seed": 329804122
+      },
+      "mass": 0.12210252203611793,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_051",
+      "model": "658eda8cf83bf7008a1a/model.xml",
+      "shape": {
+        "diameter": 0.07359109362530201,
+        "height": 0.07454508049640822,
+        "stem_len": 0.03158382894854248,
+        "stem_diam": 0.019482211210013912,
+        "n_bracts": 54,
+        "seed": 1965819292
+      },
+      "mass": 0.1668912399273895,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_052",
+      "model": "937384498999074705ef/model.xml",
+      "shape": {
+        "diameter": 0.07391845087610652,
+        "height": 0.07521998625353075,
+        "stem_len": 0.037562287848060184,
+        "stem_diam": 0.019930601871082303,
+        "n_bracts": 55,
+        "seed": 2077927119
+      },
+      "mass": 0.1691283221954251,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_053",
+      "model": "f1ed1f9d9e250099bad9/model.xml",
+      "shape": {
+        "diameter": 0.06304085064866433,
+        "height": 0.06940864058108827,
+        "stem_len": 0.02433198694869454,
+        "stem_diam": 0.013531773954495297,
+        "n_bracts": 53,
+        "seed": 626453219
+      },
+      "mass": 0.10491170969920556,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_054",
+      "model": "e120a616bc137aeda9f5/model.xml",
+      "shape": {
+        "diameter": 0.08034464466417263,
+        "height": 0.08426124885747359,
+        "stem_len": 0.03228966199047215,
+        "stem_diam": 0.019296593190812873,
+        "n_bracts": 47,
+        "seed": 964211764
+      },
+      "mass": 0.21718437306400745,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_055",
+      "model": "06964a360cbd347f2a76/model.xml",
+      "shape": {
+        "diameter": 0.07775559746866359,
+        "height": 0.07969276757144345,
+        "stem_len": 0.027179019844906657,
+        "stem_diam": 0.016544616078351632,
+        "n_bracts": 49,
+        "seed": 2013173515
+      },
+      "mass": 0.19685785962715602,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_056",
+      "model": "35fcb5ae5b66833d6996/model.xml",
+      "shape": {
+        "diameter": 0.062488758996800384,
+        "height": 0.0640664779322115,
+        "stem_len": 0.029852517482713368,
+        "stem_diam": 0.01449218765107897,
+        "n_bracts": 52,
+        "seed": 273117260
+      },
+      "mass": 0.10217942864363846,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_057",
+      "model": "9f5da155aa0c1a9455b7/model.xml",
+      "shape": {
+        "diameter": 0.0717599200571461,
+        "height": 0.0759718965503625,
+        "stem_len": 0.029579210661931456,
+        "stem_diam": 0.0173304518652858,
+        "n_bracts": 54,
+        "seed": 1932794869
+      },
+      "mass": 0.15474036220223533,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_058",
+      "model": "19ef8ae0a898aa04abe9/model.xml",
+      "shape": {
+        "diameter": 0.07232639193236598,
+        "height": 0.08248424423156568,
+        "stem_len": 0.03499231624035207,
+        "stem_diam": 0.017228816475204255,
+        "n_bracts": 59,
+        "seed": 1124841449
+      },
+      "mass": 0.1584339214898119,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_059",
+      "model": "02c4c88c7dfcb6240134/model.xml",
+      "shape": {
+        "diameter": 0.06573907137107858,
+        "height": 0.06967891705352491,
+        "stem_len": 0.016039491859083342,
+        "stem_diam": 0.017348922068694348,
+        "n_bracts": 58,
+        "seed": 528324586
+      },
+      "mass": 0.11896753559174511,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_060",
+      "model": "82660c0774be252bc220/model.xml",
+      "shape": {
+        "diameter": 0.0702081505387133,
+        "height": 0.07512074843300098,
+        "stem_len": 0.03294640500603811,
+        "stem_diam": 0.016490668952494316,
+        "n_bracts": 47,
+        "seed": 781970279
+      },
+      "mass": 0.1449173449661819,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_061",
+      "model": "1d074bd49cc6d9b5d3dc/model.xml",
+      "shape": {
+        "diameter": 0.06620926644330358,
+        "height": 0.06782664052714771,
+        "stem_len": 0.015283296962952334,
+        "stem_diam": 0.01637976474740822,
+        "n_bracts": 56,
+        "seed": 1139133851
+      },
+      "mass": 0.1215385635108795,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_062",
+      "model": "f98bbb655969757c7e9f/model.xml",
+      "shape": {
+        "diameter": 0.05777065823405368,
+        "height": 0.06458281798004897,
+        "stem_len": 0.015448146295086507,
+        "stem_diam": 0.011680200395135794,
+        "n_bracts": 57,
+        "seed": 1285409509
+      },
+      "mass": 0.08073832180224079,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_063",
+      "model": "d197196d885c76802a55/model.xml",
+      "shape": {
+        "diameter": 0.05879192489617324,
+        "height": 0.059385124925554984,
+        "stem_len": 0.018193739188090568,
+        "stem_diam": 0.013520934307922956,
+        "n_bracts": 46,
+        "seed": 723996048
+      },
+      "mass": 0.08509632583788244,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_064",
+      "model": "d2080547a5468a6465bd/model.xml",
+      "shape": {
+        "diameter": 0.06236162086182907,
+        "height": 0.07066440308309742,
+        "stem_len": 0.02414193923353468,
+        "stem_diam": 0.013391068803718983,
+        "n_bracts": 50,
+        "seed": 1241310504
+      },
+      "mass": 0.10155702123092858,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_065",
+      "model": "a7cfe5576d38fd162c4f/model.xml",
+      "shape": {
+        "diameter": 0.0677189593208393,
+        "height": 0.07162788421539618,
+        "stem_len": 0.02293092218995585,
+        "stem_diam": 0.01564249053940838,
+        "n_bracts": 54,
+        "seed": 109094382
+      },
+      "mass": 0.1300434841476541,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_066",
+      "model": "5c0787c5d5a56a9c34fa/model.xml",
+      "shape": {
+        "diameter": 0.06969137241606062,
+        "height": 0.0762162381131661,
+        "stem_len": 0.03373663669545328,
+        "stem_diam": 0.01927637535391423,
+        "n_bracts": 56,
+        "seed": 761803979
+      },
+      "mass": 0.14174078106504354,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_067",
+      "model": "771c40e7cb4fb673cef8/model.xml",
+      "shape": {
+        "diameter": 0.06686386469124557,
+        "height": 0.07129736235272545,
+        "stem_len": 0.020376192851741894,
+        "stem_diam": 0.018129710133874693,
+        "n_bracts": 58,
+        "seed": 1601821757
+      },
+      "mass": 0.1251792067827072,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_068",
+      "model": "78886e2b461dd7076d61/model.xml",
+      "shape": {
+        "diameter": 0.07544988450895126,
+        "height": 0.08474767215946172,
+        "stem_len": 0.037936700364602755,
+        "stem_diam": 0.01586287292029354,
+        "n_bracts": 46,
+        "seed": 33746708
+      },
+      "mass": 0.17985955246186414,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_069",
+      "model": "c244da9b1ffb0f80fdc3/model.xml",
+      "shape": {
+        "diameter": 0.0783622383313502,
+        "height": 0.08320649506053139,
+        "stem_len": 0.032191075393101676,
+        "stem_diam": 0.018421151646184665,
+        "n_bracts": 55,
+        "seed": 1102402741
+      },
+      "mass": 0.20150149300981832,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_070",
+      "model": "fd498120f94b9b39831c/model.xml",
+      "shape": {
+        "diameter": 0.06737907949222702,
+        "height": 0.0680926586737909,
+        "stem_len": 0.03195750545008194,
+        "stem_diam": 0.013738479270172427,
+        "n_bracts": 51,
+        "seed": 533968655
+      },
+      "mass": 0.1280952397786089,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_071",
+      "model": "b97fec3b91098e146b2d/model.xml",
+      "shape": {
+        "diameter": 0.08439252274749974,
+        "height": 0.09303940079682003,
+        "stem_len": 0.02513216224142334,
+        "stem_diam": 0.0188671817697053,
+        "n_bracts": 51,
+        "seed": 1778347876
+      },
+      "mass": 0.25169215474645906,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_072",
+      "model": "61c9decc6264757ffd39/model.xml",
+      "shape": {
+        "diameter": 0.07150390223626714,
+        "height": 0.07183866221473002,
+        "stem_len": 0.02118168226546423,
+        "stem_diam": 0.014422013206935543,
+        "n_bracts": 49,
+        "seed": 1740945338
+      },
+      "mass": 0.15309006272978776,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_073",
+      "model": "f438bfe304cc23f4f605/model.xml",
+      "shape": {
+        "diameter": 0.08087749465430591,
+        "height": 0.09269333317342104,
+        "stem_len": 0.02032459215987751,
+        "stem_diam": 0.01815584206928589,
+        "n_bracts": 50,
+        "seed": 1256690864
+      },
+      "mass": 0.22153422962989214,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_074",
+      "model": "c21eb6fda09a10e0e31f/model.xml",
+      "shape": {
+        "diameter": 0.07256375659765546,
+        "height": 0.07669220497345419,
+        "stem_len": 0.01760525484703889,
+        "stem_diam": 0.01677134751386419,
+        "n_bracts": 54,
+        "seed": 54187325
+      },
+      "mass": 0.1599989173996394,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_075",
+      "model": "5226464948431060e7ff/model.xml",
+      "shape": {
+        "diameter": 0.05600008789554691,
+        "height": 0.06363965065458209,
+        "stem_len": 0.022019411851105494,
+        "stem_diam": 0.012413644069496249,
+        "n_bracts": 49,
+        "seed": 1458704981
+      },
+      "mass": 0.073540045866543,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_076",
+      "model": "d6e099a520915e335256/model.xml",
+      "shape": {
+        "diameter": 0.06706222284095284,
+        "height": 0.07003821974098064,
+        "stem_len": 0.024408220330505527,
+        "stem_diam": 0.017246645904974427,
+        "n_bracts": 52,
+        "seed": 1701120528
+      },
+      "mass": 0.1262965838744839,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_077",
+      "model": "e4cda6c1d6aedf00216d/model.xml",
+      "shape": {
+        "diameter": 0.06362226904770235,
+        "height": 0.06533050222263588,
+        "stem_len": 0.019518383005958935,
+        "stem_diam": 0.016582267390003583,
+        "n_bracts": 46,
+        "seed": 1517905306
+      },
+      "mass": 0.10784132918714551,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_078",
+      "model": "94538821e6c9d51d4fa6/model.xml",
+      "shape": {
+        "diameter": 0.07114708584226995,
+        "height": 0.07946916136183656,
+        "stem_len": 0.025530416399215945,
+        "stem_diam": 0.014987984394235855,
+        "n_bracts": 58,
+        "seed": 1912274205
+      },
+      "mass": 0.15080964553091028,
+      "friction": 0.8
+    },
+    {
+      "name": "artichoke_079",
+      "model": "44d957e40e4847011a12/model.xml",
+      "shape": {
+        "diameter": 0.07291490975568043,
+        "height": 0.07921886366606382,
+        "stem_len": 0.03204673058143223,
+        "stem_diam": 0.016829606930055672,
+        "n_bracts": 49,
+        "seed": 737188467
+      },
+      "mass": 0.1623329938560741,
+      "friction": 0.8
+    }
+  ]
+}

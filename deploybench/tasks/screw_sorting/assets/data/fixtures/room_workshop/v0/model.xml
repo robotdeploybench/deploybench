@@ -1,0 +1,48 @@
+<mujoco model="room_workshop">
+  <compiler meshdir="." texturedir="."/>
+  <asset>
+    <texture name="t_lo" type="2d" file="tex_wall_lo.png"/>
+    <texture name="t_hi" type="2d" file="tex_wall_hi.png"/>
+    <texture name="t_carton" type="2d" file="tex_carton.png"/>
+    <material name="wall_lo" texture="t_lo" texrepeat="1 1" texuniform="true" specular="0.1" shininess="0.2"/>
+    <material name="wall_hi" texture="t_hi" texrepeat="1 1" texuniform="true" specular="0.05" shininess="0.1"/>
+    <material name="hazard" rgba="0.92 0.74 0.10 1"/>
+    <material name="post" rgba="0.22 0.27 0.36 1" specular="0.4" shininess="0.4"/>
+    <mesh name="props_post" file="props_post.obj" inertia="shell"/>
+    <material name="beam" rgba="0.82 0.42 0.08 1" specular="0.4" shininess="0.4"/>
+    <mesh name="props_beam" file="props_beam.obj" inertia="shell"/>
+    <material name="deck" rgba="0.6 0.62 0.63 1" specular="0.4" shininess="0.3"/>
+    <mesh name="props_deck" file="props_deck.obj" inertia="shell"/>
+    <material name="carton" texture="t_carton" specular="0.05" shininess="0.1"/>
+    <mesh name="props_carton" file="props_carton.obj" inertia="shell"/>
+    <material name="tape" rgba="0.78 0.68 0.48 1" specular="0.5" shininess="0.6"/>
+    <mesh name="props_tape" file="props_tape.obj" inertia="shell"/>
+    <material name="tote" rgba="0.2 0.32 0.5 1" specular="0.35" shininess="0.4"/>
+    <mesh name="props_tote" file="props_tote.obj" inertia="shell"/>
+    <material name="wood" rgba="0.72 0.6 0.43 1" specular="0.03" shininess="0.05"/>
+    <mesh name="props_wood" file="props_wood.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <body name="room">
+      <geom name="wall_front_lo" type="box" size="0.0400 3.0800 0.5500" pos="3.0400 0.0000 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_front_hi" type="box" size="0.0400 3.0800 1.0500" pos="3.0400 0.0000 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_front" type="box" size="0.0440 3.0790 0.0500" pos="3.0400 0.0000 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_back_lo" type="box" size="0.0400 3.0800 0.5500" pos="-2.4400 0.0000 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_back_hi" type="box" size="0.0400 3.0800 1.0500" pos="-2.4400 0.0000 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_back" type="box" size="0.0440 3.0790 0.0500" pos="-2.4400 0.0000 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_left_lo" type="box" size="2.7000 0.0400 0.5500" pos="0.3000 3.0400 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_left_hi" type="box" size="2.7000 0.0400 1.0500" pos="0.3000 3.0400 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_left" type="box" size="2.6990 0.0440 0.0500" pos="0.3000 3.0400 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_right_lo" type="box" size="2.7000 0.0400 0.5500" pos="0.3000 -3.0400 0.5500" material="wall_lo" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="wall_right_hi" type="box" size="2.7000 0.0400 1.0500" pos="0.3000 -3.0400 2.1500" material="wall_hi" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="kick_right" type="box" size="2.6990 0.0440 0.0500" pos="0.3000 -3.0400 0.0500" material="hazard" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_post" type="mesh" mesh="props_post" material="post" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_beam" type="mesh" mesh="props_beam" material="beam" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_deck" type="mesh" mesh="props_deck" material="deck" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_carton" type="mesh" mesh="props_carton" material="carton" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_tape" type="mesh" mesh="props_tape" material="tape" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_tote" type="mesh" mesh="props_tote" material="tote" contype="0" conaffinity="0" density="0" group="1"/>
+      <geom name="props_wood" type="mesh" mesh="props_wood" material="wood" contype="0" conaffinity="0" density="0" group="1"/>
+    </body>
+  </worldbody>
+</mujoco>

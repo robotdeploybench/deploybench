@@ -1,0 +1,20 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "conveyor-trough-3",
+    "groove_above_slat": 0.006,
+    "hood_clear": 0.06,
+    "hood_far": 0.1,
+    "hood_near": 0.0,
+    "n_carriers": 14,
+    "pitch": 0.075,
+    "slat_len": 0.54,
+    "slat_t": 0.012,
+    "slat_top": 0.8535,
+    "support_w": 0.026,
+    "support_y": 0.168,
+    "wall_h": 0.07
+  },
+  "units": "m"
+}

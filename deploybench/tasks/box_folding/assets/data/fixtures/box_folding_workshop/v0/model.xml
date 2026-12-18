@@ -1,0 +1,72 @@
+<mujoco model="box_folding_workshop">
+  <compiler meshdir="." texturedir="."/>
+  <asset>
+    <mesh name="m_steel" file="aloha_steel.obj"/>
+    <texture name="t_steel" type="2d" file="aloha_painted_steel.png"/>
+    <material name="steel" texture="t_steel" specular="0.10" shininess="0.15"/>
+    <mesh name="m_drums" file="aloha_drums.obj"/>
+    <material name="drums" rgba="0.42 0.4 0.35 1" specular="0.15" shininess="0.2"/>
+    <mesh name="m_dark_iron" file="aloha_dark_iron.obj"/>
+    <material name="dark_iron" rgba="0.12 0.13 0.12 1" specular="0.15" shininess="0.2"/>
+    <mesh name="m_maple_top" file="aloha_maple_top.obj"/>
+    <texture name="t_maple_top" type="2d" file="aloha_maple.png"/>
+    <material name="maple_top" texture="t_maple_top" specular="0.10" shininess="0.15"/>
+    <mesh name="m_cartons" file="aloha_cartons.obj"/>
+    <texture name="t_cartons" type="2d" file="aloha_kraft_outer.png"/>
+    <material name="cartons" texture="t_cartons" specular="0.10" shininess="0.15"/>
+    <mesh name="m_carton_tape" file="aloha_carton_tape.obj"/>
+    <material name="carton_tape" rgba="0.6 0.45 0.28 1" specular="0.15" shininess="0.2"/>
+    <mesh name="m_tool_red" file="aloha_tool_red.obj"/>
+    <material name="tool_red" rgba="0.65 0.04 0.04 1" specular="0.15" shininess="0.2"/>
+    <mesh name="m_tool_black" file="aloha_tool_black.obj"/>
+    <material name="tool_black" rgba="0.04 0.04 0.04 1" specular="0.15" shininess="0.2"/>
+    <mesh name="m_tool_yellow" file="aloha_tool_yellow.obj"/>
+    <material name="tool_yellow" rgba="0.8 0.58 0.04 1" specular="0.15" shininess="0.2"/>
+    <material name="orange" rgba="0.86 0.30 0.04 1" specular="0.25" shininess="0.3"/>
+    <material name="wall" rgba="0.34 0.32 0.29 1" specular="0.02" shininess="0.02"/>
+    <material name="bin_blue" rgba="0.08 0.26 0.62 1" specular="0.2" shininess="0.3"/>
+    <material name="parcel" rgba="0.78 0.76 0.70 1" specular="0.05" shininess="0.1"/>
+    <material name="case_black" rgba="0.04 0.04 0.04 1" specular="0.1" shininess="0.2"/>
+    <material name="tape" rgba="0.62 0.50 0.34 1" specular="0.35" shininess="0.5"/>
+    <mesh name="m_bg_steel" file="bg_steel.obj"/>
+    <mesh name="m_bg_cartons" file="bg_cartons.obj"/>
+    <mesh name="m_bg_maple_top" file="bg_maple_top.obj"/>
+    <mesh name="m_bg_bin_blue" file="bg_bin_blue.obj"/>
+    <mesh name="m_bg_orange" file="bg_orange.obj"/>
+    <mesh name="m_bg_case_black" file="bg_case_black.obj"/>
+    <mesh name="m_bg_parcel" file="bg_parcel.obj"/>
+    <mesh name="m_bg_tape" file="bg_tape.obj"/>
+    <mesh name="m_bg_wall" file="bg_wall.obj"/>
+    <mesh name="m_bg_drums" file="bg_drums.obj"/>
+  </asset>
+  <worldbody>
+    <body name="workshop">
+      <body name="props" pos="0.0700 1.2000 -0.6200">
+      <geom name="g_steel" type="mesh" mesh="m_steel" material="steel" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_drums" type="mesh" mesh="m_drums" material="drums" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_dark_iron" type="mesh" mesh="m_dark_iron" material="dark_iron" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_maple_top" type="mesh" mesh="m_maple_top" material="maple_top" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_cartons" type="mesh" mesh="m_cartons" material="cartons" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_carton_tape" type="mesh" mesh="m_carton_tape" material="carton_tape" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_tool_red" type="mesh" mesh="m_tool_red" material="tool_red" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_tool_black" type="mesh" mesh="m_tool_black" material="tool_black" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_tool_yellow" type="mesh" mesh="m_tool_yellow" material="tool_yellow" contype="0" conaffinity="0" density="0"/>
+      </body>
+      <geom name="wall" type="box" size="6 0.02 1.7500" pos="0 2.4000 0.8500" material="wall" contype="0" conaffinity="0" density="0"/>
+      <geom name="leg_left" type="box" size="0.0303 0.0440 0.1400" pos="-0.0290 1.2440 -0.7600" material="dark_iron" contype="0" conaffinity="0" density="0"/>
+      <geom name="leg_right" type="box" size="0.0303 0.0440 0.1400" pos="1.0875 1.2440 -0.7600" material="dark_iron" contype="0" conaffinity="0" density="0"/>
+      <geom name="leg_column" type="box" size="0.0330 0.0935 0.1400" pos="-0.6560 1.5410 -0.7600" material="dark_iron" contype="0" conaffinity="0" density="0"/>
+      <geom name="drum_plinth" type="cylinder" size="0.2090 0.1675" pos="-0.6010 1.2165 -0.7325" material="drums" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_steel" type="mesh" mesh="m_bg_steel" material="steel" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_cartons" type="mesh" mesh="m_bg_cartons" material="cartons" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_maple_top" type="mesh" mesh="m_bg_maple_top" material="maple_top" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_bin_blue" type="mesh" mesh="m_bg_bin_blue" material="bin_blue" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_orange" type="mesh" mesh="m_bg_orange" material="orange" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_case_black" type="mesh" mesh="m_bg_case_black" material="case_black" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_parcel" type="mesh" mesh="m_bg_parcel" material="parcel" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_tape" type="mesh" mesh="m_bg_tape" material="tape" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_wall" type="mesh" mesh="m_bg_wall" material="wall" contype="0" conaffinity="0" density="0"/>
+      <geom name="g_bg_drums" type="mesh" mesh="m_bg_drums" material="drums" contype="0" conaffinity="0" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

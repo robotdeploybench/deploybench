@@ -1,0 +1,22 @@
+{
+  "objects": [
+    {
+      "name": "din912_m3x10",
+      "kind": 0,
+      "model": "bdd0df8e62898a21562b/model.xml",
+      "mass_kg": 0.0010591554537824706
+    },
+    {
+      "name": "din912_m3x20",
+      "kind": 1,
+      "model": "749de3266e723b88a433/model.xml",
+      "mass_kg": 0.0016140392562227677
+    },
+    {
+      "name": "din912_m3x40",
+      "kind": 2,
+      "model": "618cc44082951ee86a3e/model.xml",
+      "mass_kg": 0.0027238068611033623
+    }
+  ]
+}

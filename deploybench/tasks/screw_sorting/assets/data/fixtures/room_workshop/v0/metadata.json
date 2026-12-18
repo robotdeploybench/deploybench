@@ -1,0 +1,14 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "room-2",
+    "height": 3.2,
+    "palette": "workshop",
+    "thickness": 0.08,
+    "x_max": 3.0,
+    "x_min": -2.4,
+    "y_half": 3.0
+  },
+  "units": "m"
+}

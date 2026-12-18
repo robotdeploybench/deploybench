@@ -1,0 +1,332 @@
+{
+  "molmoact2": {
+    "checkpoint": "RoboColosseum/yam-molmoact2",
+    "revision": "db2c2c8be18b50fdb9bf3135671284ed9b67ef16",
+    "files": {
+      ".gitattributes": [
+        1759,
+        "3e21065556e2702a15ee274ffaadaad9b95e2672"
+      ],
+      "README.md": [
+        8734,
+        "93255b2798c7e68ac383af748cba77c23380149c"
+      ],
+      "assets/MolmoAct2.svg": [
+        7616,
+        "4d627afa3187285b335a46bbfed2ad8ebfb1ef83"
+      ],
+      "assets/sample_left_rgb.png": [
+        215263,
+        "2908fecaae088cbd810c2ce9c2924ac7c305f8c3a961ddb85b9cf877f40efc2e"
+      ],
+      "assets/sample_right_rgb.png": [
+        254673,
+        "12c966772cd13bc857744b193e71efcbeb3df718c9f4ae9f7f71722a507c8445"
+      ],
+      "assets/sample_top_rgb.png": [
+        453259,
+        "3d42e26d70ab3ff71f7010bd1b9410b85ee107e66a80b1b24aa75e29053db6c9"
+      ],
+      "chat_template.jinja": [
+        3169,
+        "c1149ea803d36a1b379786becf193259356464b5"
+      ],
+      "config.json": [
+        4271,
+        "d0b5af6bb74933c4d53f9b1521aac6d7bdc81bd9"
+      ],
+      "configuration_molmoact2.py": [
+        20708,
+        "e17786c5b78cc08615847e86b134181d7c8c3223"
+      ],
+      "generation_config.json": [
+        116,
+        "bab1089d8a05e0cb6eaabb81f0d3c9b0783cb86d"
+      ],
+      "image_processing_molmoact2.py": [
+        22359,
+        "e28471c185d83f9c23e2e003b9162d6f73464721"
+      ],
+      "inference.py": [
+        25938,
+        "6da66f145d664029e6c42c3b77aea4631dd7e6a6"
+      ],
+      "model-00001-of-00005.safetensors": [
+        4919324120,
+        "af779f7c1f755ea6f4eb5e845347ce129dc5fa7bf36b09b225defc1eb1de7f64"
+      ],
+      "model-00002-of-00005.safetensors": [
+        4844690992,
+        "cb9d302e9030a66a6a1fd20e25e497c82a0e218840ec1528f4c4b40ab13b279e"
+      ],
+      "model-00003-of-00005.safetensors": [
+        4844691024,
+        "72b928892f060966cb660264ef98d3685c0fd9da53b3155608efdaa92daff9e1"
+      ],
+      "model-00004-of-00005.safetensors": [
+        4877619536,
+        "5c828fa227dc788e84e0383b49745073ac0cfe3b162cadec34189f291f54b95c"
+      ],
+      "model-00005-of-00005.safetensors": [
+        2282630240,
+        "9af4e86a0cc06747ca6e8d93ac900ed31370a07c23a7651118dca2f8618cb818"
+      ],
+      "model.safetensors.index.json": [
+        131529,
+        "63c7b98a522f73edb29ab0ad5bd34e6b422c6bf9"
+      ],
+      "modeling_molmoact2.py": [
+        190994,
+        "9c22ac3e5ad4b69ac723fb906053d096f394824a"
+      ],
+      "norm_stats.json": [
+        10244,
+        "ebcfbc17121400a589bd4075278af05cfaa7947d"
+      ],
+      "processing_molmoact2.py": [
+        17254,
+        "15b928f078032a2a491fcf75f3ac7625f3c01b6b"
+      ],
+      "processor_config.json": [
+        1853,
+        "5e7c55130e1c7a136124bfa2d9dbead2d606fb51"
+      ],
+      "tokenizer.json": [
+        11983605,
+        "d5395aefc9b1b7f0385d8c86a2f1775e5af81bdfbf9f2d97827ea37921d9f862"
+      ],
+      "tokenizer_config.json": [
+        782,
+        "b3b4200316d8af2cd1afeaa4890045d7cd33a145"
+      ],
+      "video_processing_molmoact2.py": [
+        37191,
+        "df17335f75f3f0ae045559946638994dd53556a5"
+      ]
+    }
+  },
+  "pi05": {
+    "checkpoint": "RoboColosseum/yam-pi0.5",
+    "revision": "ffa15ff8fafc77e03d462eb9f6fcb5196437a54c",
+    "files": {
+      ".gitattributes": [
+        1519,
+        "a6344aac8c09253b3b630fb776ae94478aa0275b"
+      ],
+      "README.md": [
+        1255,
+        "cb8b3abb119f8f0f3c5a67f575fe7760ee03e848"
+      ],
+      "config.json": [
+        2808,
+        "ca2b74d0189f8677bdd54998fd1bbbdcef0dcc88"
+      ],
+      "model.safetensors": [
+        9354050752,
+        "a777861c627234f9aa54a1bb7bdee29101ee6513f4773ef0a581d9c5527981e4"
+      ],
+      "policy_postprocessor.json": [
+        780,
+        "1c4e4866670531ed4cca3563fad449fbf3db627c"
+      ],
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": [
+        9168,
+        "96e084c0ad4d272270c5173baa955ab39ad6b507342d8dd44ddb0ad8c99dfb24"
+      ],
+      "policy_preprocessor.json": [
+        2100,
+        "a4259418b43a60a4641f6a15ea633d9b856012cf"
+      ],
+      "policy_preprocessor_step_3_normalizer_processor.safetensors": [
+        9184,
+        "1a7fc7b7242ffc81bf8000e02012034c352aa44af9a1a1ef9e2ec50d66c4e97e"
+      ],
+      "train_config.json": [
+        7578,
+        "2e3e7c96aeeddc00c569cd7043b6a7b5adbea018"
+      ]
+    }
+  },
+  "groot": {
+    "checkpoint": "RoboColosseum/yam-gr00t-n1.7",
+    "revision": "59bd2a3e13d1aa9c6290781a0d60a51753f138dd",
+    "files": {
+      ".gitattributes": [
+        1519,
+        "a6344aac8c09253b3b630fb776ae94478aa0275b"
+      ],
+      "README.md": [
+        1280,
+        "64ea59b54b194c9762a10a562dbd8d712db75e10"
+      ],
+      "config.json": [
+        2550,
+        "22d8d9c45875cae5717f68250a952576236a45a5"
+      ],
+      "model.safetensors": [
+        12576215296,
+        "340ca7e9c99605ce41212fd0bc08cb258d2962d910ebfc34ee15564f3cd28d55"
+      ],
+      "policy_postprocessor.json": [
+        571,
+        "2a1504c76368d3917b6731faddf93006c3ae567f"
+      ],
+      "policy_postprocessor_step_0_groot_action_unpack_unnormalize_v2.safetensors": [
+        10720,
+        "df8966df9dbfeb572de45955e84facf0946c6cd4f49f9ef7fa78c5a1fffab0f8"
+      ],
+      "policy_preprocessor.json": [
+        2215,
+        "6c5298558747d9776d9b6c79c3b516ee760ac57f"
+      ],
+      "policy_preprocessor_step_2_groot_n1_7_pack_inputs_v1.safetensors": [
+        10720,
+        "df8966df9dbfeb572de45955e84facf0946c6cd4f49f9ef7fa78c5a1fffab0f8"
+      ],
+      "train_config.json": [
+        7212,
+        "c009787530196568f83c46e2c6b97d04c6d8630b"
+      ]
+    }
+  },
+  "lingbot": {
+    "checkpoint": "RoboColosseum/yam-lingbot-vla-v2",
+    "revision": "70dfa1bb2bd4f55017c8532fd271f097dfa14e4a",
+    "files": {
+      ".gitattributes": [
+        1608,
+        "ee02bab6c10c052ea6e5cd8af5c73ac7f28afee0"
+      ],
+      "README.md": [
+        5191,
+        "2cd238e23d15cf6b5e7ff2c1bb24d07c607765a2"
+      ],
+      "assets/norm_stats/molmoact2_yam_abs.json": [
+        7305,
+        "37bc81c6320064265f2eeddd31496c5d85ee44e9"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/added_tokens.json": [
+        707,
+        "b54f9135e44c1e81047e8d05cb027af8bc039eed"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/chat_template.jinja": [
+        5292,
+        "124386803f142761528f710e77ae483f5f8c4fc4"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/config.json": [
+        4335,
+        "2cdad45c26c616fb319a5e321eca5e609c2a12ef"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/merges.txt": [
+        1671853,
+        "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00001-of-00006.safetensors": [
+        4947507248,
+        "88f1d964ff548d8f9eafe735767d9cce5b82bf6d415aa090380537e6413ad69a"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00002-of-00006.safetensors": [
+        4944315304,
+        "45699b0ee9ec362e0b180e447eb4b742cb163dce1d3fd404452dce57439c781a"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00003-of-00006.safetensors": [
+        4944315360,
+        "ebd62b6e0d2eed4bb2cc984df7e95db50e12a76d4883e9f2b1ed772da2afc66e"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00004-of-00006.safetensors": [
+        4992858968,
+        "f471c5581dc0b1f1bb71ca2d3abfa18325921c5b6440d501604f2780e4fdf351"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00005-of-00006.safetensors": [
+        4963062048,
+        "bf22d7221eb5dca5afdf765e2cff2f322b9568f7fac806b3d7e3adcfdcf77b07"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model-00006-of-00006.safetensors": [
+        711830844,
+        "ff731c1b75df5c514867777852f0d43c182c0fb422ae87deef5e59a390a33305"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/model.safetensors.index.json": [
+        207389,
+        "0c2e110c1ca2d3d4d3e97091ace15f8cbfe58b24"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/preprocessor_config.json": [
+        782,
+        "2fa6553554f69b4e3a6b742a75264ff9dff90ad0"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/special_tokens_map.json": [
+        613,
+        "ac23c0aaa2434523c494330aeb79c58395378103"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/tokenizer.json": [
+        11422654,
+        "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/tokenizer_config.json": [
+        5472,
+        "35d32052b3bc1bc9493b6cc3d8b0f22acf33dc83"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/video_preprocessor_config.json": [
+        817,
+        "e32b1d90356f74457edbfca27aa1e121dab7cdc7"
+      ],
+      "checkpoints/global_step_40000/hf_ckpt/vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ],
+      "configs/robot_configs/molmoact2_yam_abs.yaml": [
+        1626,
+        "a0a4804a1ddafbc4802104e650fcf01fce89ccd2"
+      ],
+      "lingbotvla_cli.yaml": [
+        6732,
+        "df374544bbf349d41402058834679d25fd9e847e"
+      ]
+    }
+  },
+  "g05": {
+    "checkpoint": "RoboColosseum/yam-g0.5",
+    "revision": "52d438f2bb42c25ad9d91ac68120fe68d7999b1a",
+    "files": {
+      ".gitattributes": [
+        1519,
+        "a6344aac8c09253b3b630fb776ae94478aa0275b"
+      ],
+      ".hydra/config.yaml": [
+        17827,
+        "10b0fb91b43536b63d6d8ce4c4b92e7877044bbf"
+      ],
+      ".hydra/overrides.yaml": [
+        154,
+        "de7c8351f540baa84b14b90006b7f469ae1f2f50"
+      ],
+      "README.md": [
+        1148,
+        "b4e497222987fa73e71b0dafaedf07dfca38b71f"
+      ],
+      "action_tokenizer.pt": [
+        506886775,
+        "5088f64a5452a60bbc8cac90ee7d79c156f1d14540bc3139aa7060f862dddace"
+      ],
+      "configs/data/parts_meta/yam.yaml": [
+        631,
+        "69250974b85b699e6c5ed90ebfde9fd8dc46acef"
+      ],
+      "data_yam_full.yaml": [
+        4465,
+        "7f629b37c14de3bf309cbef9a8010e65375c0b10"
+      ],
+      "dataset_stats.json": [
+        227839,
+        "795f60ba8aad42e4d45cb0291c684b3a0607425d"
+      ],
+      "model.pt": [
+        11440487167,
+        "b7f5e1269a4bd822b329a55e641b4c01ee17a322afc8d115bcd1cb3371b3b23c"
+      ],
+      "task_yam_full.yaml": [
+        3123,
+        "21ee144642670c8152fc62381494b98c25025425"
+      ]
+    }
+  }
+}

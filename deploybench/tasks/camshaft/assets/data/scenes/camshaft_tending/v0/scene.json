@@ -1,0 +1,214 @@
+{
+  "schema": "deploybench.scene/1",
+  "task_id": "CamshaftTending-v0",
+  "units": "m",
+  "frame": "world origin at the robot station (top surface of the table; its deck ends table_front towards +x); +x toward the conveyor; +z up; floor at z = -table_h; the conveyor frame (origin on the floor at the downstream end of the chain, x' upstream, y across the line = the part axis) is placed at (conveyor_x, conveyor_y) and turned by conveyor_yaw_deg about z: with -90 degrees x' is world -y, so the line runs towards +y; a second station table stands across the conveyor, the first turned half a turn about the vertical through (conveyor_x, 0); the racks (origin on the floor at the middle of the cage, x along the row of sockets, +y away from the open front) are both at the upstream end, y = -rack_y, at x = rack_x (station side) and x = 2 conveyor_x - rack_x (far side), turned by rack_yaw_deg plus half a turn; a robot card's root at station + Embodiment.mount. Each Panda has a 280 x 240 x 12 mm adapter on its own station, facing the other across the conveyor.",
+  "fixtures": {
+    "conveyor": "fixtures/camshaft_conveyor/v0",
+    "rack": "fixtures/camshaft_rack/v0",
+    "station": "fixtures/robot_table/v0",
+    "surround": "fixtures/camshaft_surround/v0"
+  },
+  "objects": {
+    "camshaft": "objects/camshaft/v0"
+  },
+  "layout": {
+    "table_h": 0.9,
+    "table_w": 0.92,
+    "table_d": 0.36,
+    "table_t": 0.04,
+    "table_front": 0.3,
+    "conveyor_x": 0.62,
+    "conveyor_y": 0.5,
+    "conveyor_yaw_deg": -90.0,
+    "rack_x": 0.29,
+    "rack_y": 0.88,
+    "rack_yaw_deg": 0.0
+  },
+  "cameras": {
+    "video1": {
+      "eye": [
+        1.42,
+        1.03,
+        0.89
+      ],
+      "lookat": [
+        0.59,
+        -0.33,
+        0.045
+      ],
+      "resolution": [
+        704,
+        396
+      ],
+      "fovy": 54.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "front": {
+      "eye": [
+        0.62,
+        1.45,
+        0.72
+      ],
+      "lookat": [
+        0.62,
+        -0.36,
+        0.055
+      ],
+      "resolution": [
+        960,
+        540
+      ],
+      "fovy": 48.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "overview": {
+      "eye": [
+        2.4,
+        -1.7,
+        1.5
+      ],
+      "lookat": [
+        0.3,
+        0.1,
+        -0.3
+      ],
+      "resolution": [
+        1280,
+        800
+      ],
+      "fovy": 55.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "top": {
+      "eye": [
+        0.4,
+        0.0,
+        2.3
+      ],
+      "lookat": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 72.0,
+      "up": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "place_close": {
+      "eye": [
+        1.0,
+        -0.05,
+        0.25
+      ],
+      "lookat": [
+        0.62,
+        0.17,
+        -0.03
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "fovy": 50.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "rack_close": {
+      "eye": [
+        0.37,
+        -0.14,
+        0.29
+      ],
+      "lookat": [
+        0.29,
+        -0.8,
+        0.155
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "fovy": 49.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "robot_rest_poses": {
+    "i2rt_yam_bimanual": {
+      "left/joint1": 0.0,
+      "left/joint2": 0.6,
+      "left/joint3": 1.4,
+      "left/joint4": 0.0,
+      "left/joint5": 0.0,
+      "left/joint6": 0.0,
+      "left/left_finger": 0.0475,
+      "left/right_finger": 0.0475,
+      "right/joint1": 0.0,
+      "right/joint2": 0.6,
+      "right/joint3": 1.4,
+      "right/joint4": 0.0,
+      "right/joint5": 0.0,
+      "right/joint6": 0.0,
+      "right/left_finger": 0.0475,
+      "right/right_finger": 0.0475
+    },
+    "franka_panda_pair_robotiq2f85": {
+      "left/joint1": 0.67,
+      "left/joint2": 0.22,
+      "left/joint3": 0.31,
+      "left/joint4": -2.24,
+      "left/joint5": 2.38,
+      "left/joint6": 2.21,
+      "left/joint7": -0.39,
+      "right/joint1": -0.67,
+      "right/joint2": 0.22,
+      "right/joint3": -0.31,
+      "right/joint4": -2.24,
+      "right/joint5": -2.38,
+      "right/joint6": 2.21,
+      "right/joint7": 1.96
+    },
+    "kuka_iiwa14_pair_robotiq2f85": {
+      "left/joint1": 1.035,
+      "left/joint2": 0.88,
+      "left/joint3": 0.028,
+      "left/joint4": -1.783,
+      "left/joint5": 2.568,
+      "left/joint6": 1.148,
+      "left/joint7": -1.336,
+      "right/joint1": -1.011,
+      "right/joint2": 0.88,
+      "right/joint3": -0.06,
+      "right/joint4": -1.783,
+      "right/joint5": -2.56,
+      "right/joint6": 1.137,
+      "right/joint7": 1.354
+    }
+  }
+}

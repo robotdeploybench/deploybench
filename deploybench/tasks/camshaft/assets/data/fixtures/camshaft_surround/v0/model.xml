@@ -1,0 +1,61 @@
+<mujoco model="plant_surround">
+  <compiler texturedir="." meshdir="."/>
+  <asset>
+    <texture name="t_wall" type="2d" file="tex_wall.png"/>
+    <texture name="t_paint" type="2d" file="tex_paint.png"/>
+    <material name="wall" texture="t_wall" texrepeat="6 1" texuniform="false" specular="0.05" shininess="0.1"/>
+    <material name="paint" texture="t_paint" rgba="1 1 1 1" specular="0.2" shininess="0.3"/>
+    <material name="column" rgba="0.86 0.87 0.86 1" specular="0.2" shininess="0.25"/>
+    <material name="galv" rgba="0.62 0.64 0.65 1" specular="0.45" shininess="0.5"/>
+    <material name="dark" rgba="0.16 0.16 0.17 1" specular="0.1" shininess="0.2"/>
+    <material name="handle" rgba="0.22 0.23 0.24 1" specular="0.4" shininess="0.5"/>
+    <material name="glass" rgba="0.1 0.14 0.17 1" specular="0.9" shininess="0.9"/>
+    <material name="rack_blue" rgba="0.2 0.33 0.56 1" specular="0.25" shininess="0.3"/>
+    <material name="bin_blue" rgba="0.14 0.3 0.62 1" specular="0.3" shininess="0.4"/>
+    <material name="bin_grey" rgba="0.5 0.52 0.54 1" specular="0.3" shininess="0.4"/>
+    <material name="label" rgba="0.86 0.86 0.83 1" specular="0.05" shininess="0.1"/>
+    <material name="yellow" rgba="0.92 0.73 0.05 1" specular="0.35" shininess="0.4"/>
+    <material name="black" rgba="0.07 0.07 0.08 1" specular="0.2" shininess="0.3"/>
+    <material name="lamp_red" rgba="0.75 0.1 0.08 1" specular="0.6" shininess="0.7"/>
+    <material name="lamp_amber" rgba="0.9 0.55 0.05 1" specular="0.6" shininess="0.7"/>
+    <material name="lamp_green" rgba="0.1 0.6 0.2 1" specular="0.6" shininess="0.7"/>
+    <mesh name="hall_paint" file="hall_paint.obj"/>
+    <mesh name="hall_column" file="hall_column.obj"/>
+    <mesh name="hall_galv" file="hall_galv.obj"/>
+    <mesh name="hall_dark" file="hall_dark.obj"/>
+    <mesh name="hall_handle" file="hall_handle.obj"/>
+    <mesh name="hall_glass" file="hall_glass.obj"/>
+    <mesh name="hall_rack_blue" file="hall_rack_blue.obj"/>
+    <mesh name="hall_bin_blue" file="hall_bin_blue.obj"/>
+    <mesh name="hall_bin_grey" file="hall_bin_grey.obj"/>
+    <mesh name="hall_label" file="hall_label.obj"/>
+    <mesh name="hall_yellow" file="hall_yellow.obj"/>
+    <mesh name="hall_black" file="hall_black.obj"/>
+    <mesh name="hall_lamp_red" file="hall_lamp_red.obj"/>
+    <mesh name="hall_lamp_amber" file="hall_lamp_amber.obj"/>
+    <mesh name="hall_lamp_green" file="hall_lamp_green.obj"/>
+  </asset>
+  <worldbody>
+    <body name="surround">
+      <geom name="wall_front" type="box" size="0.0400 3.0800 1.6000" pos="3.0400 0.0000 1.6000" material="wall" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="wall_back" type="box" size="0.0400 3.0800 1.6000" pos="-2.4400 0.0000 1.6000" material="wall" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="wall_left" type="box" size="2.7000 0.0400 1.6000" pos="0.3000 3.0400 1.6000" material="wall" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="wall_right" type="box" size="2.7000 0.0400 1.6000" pos="0.3000 -3.0400 1.6000" material="wall" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_paint_vis" type="mesh" mesh="hall_paint" material="paint" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_column_vis" type="mesh" mesh="hall_column" material="column" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_galv_vis" type="mesh" mesh="hall_galv" material="galv" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_dark_vis" type="mesh" mesh="hall_dark" material="dark" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_handle_vis" type="mesh" mesh="hall_handle" material="handle" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_glass_vis" type="mesh" mesh="hall_glass" material="glass" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_rack_blue_vis" type="mesh" mesh="hall_rack_blue" material="rack_blue" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_bin_blue_vis" type="mesh" mesh="hall_bin_blue" material="bin_blue" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_bin_grey_vis" type="mesh" mesh="hall_bin_grey" material="bin_grey" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_label_vis" type="mesh" mesh="hall_label" material="label" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_yellow_vis" type="mesh" mesh="hall_yellow" material="yellow" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_black_vis" type="mesh" mesh="hall_black" material="black" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_lamp_red_vis" type="mesh" mesh="hall_lamp_red" material="lamp_red" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_lamp_amber_vis" type="mesh" mesh="hall_lamp_amber" material="lamp_amber" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="hall_lamp_green_vis" type="mesh" mesh="hall_lamp_green" material="lamp_green" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

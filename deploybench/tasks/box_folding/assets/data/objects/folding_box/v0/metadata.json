@@ -1,0 +1,29 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "areal_density": 0.5,
+    "board_t": 0.0025,
+    "corner_len": 0.059,
+    "crease_armature": 5e-05,
+    "crease_damping": 0.0005,
+    "crease_frictionloss": 0.005,
+    "crease_stiffness": 0.003,
+    "design": "folding-box-6-fefco0427",
+    "ear_len": 0.04,
+    "floor_l": 0.165,
+    "floor_w": 0.12,
+    "friction": 0.6,
+    "judge_tol": 0.2,
+    "lid_flap_w": 0.04,
+    "liner": "kraft",
+    "lock_tol": 0.14,
+    "memory_lift": 0.1,
+    "outer": "kraft",
+    "ridge_w": 0.0087,
+    "tab_len": 0.039,
+    "tuck_len": 0.045,
+    "wall_h": 0.045
+  },
+  "units": "m"
+}

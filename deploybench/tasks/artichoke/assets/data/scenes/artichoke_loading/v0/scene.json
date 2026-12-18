@@ -1,0 +1,133 @@
+{
+  "schema": "deploybench.scene/1",
+  "task_id": "ArtichokeLoading-v0",
+  "units": "m",
+  "frame": "world origin at the robot station (top surface of the table; its deck ends table_front towards +x); +x toward the machine; +z up; floor at z = -table_h; machine-local origin at (station_x_local, station_y_local, -table_h) with yaw pi; a robot card's root at station + Embodiment.mount.",
+  "fixtures": {
+    "machine": "fixtures/artichoke_peeler/v0",
+    "station": "fixtures/robot_table/v0",
+    "room": "fixtures/room_plant/v0"
+  },
+  "objects": {
+    "artichoke": "objects/artichoke/v0"
+  },
+  "layout": {
+    "station_x_local": 0.85,
+    "station_y_local": 0.0,
+    "table_h": 0.9,
+    "table_w": 0.92,
+    "table_d": 0.36,
+    "table_t": 0.04,
+    "table_front": 0.3
+  },
+  "cameras": {
+    "video1": {
+      "eye": [
+        0.8,
+        -0.58,
+        0.3
+      ],
+      "lookat": [
+        0.2,
+        0.1,
+        -0.04
+      ],
+      "resolution": [
+        478,
+        664
+      ],
+      "fovy": 64.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "video2_wide": {
+      "eye": [
+        2.0,
+        -0.3,
+        0.72
+      ],
+      "lookat": [
+        0.22,
+        0.05,
+        0.25
+      ],
+      "resolution": [
+        478,
+        850
+      ],
+      "fovy": 62.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "overview": {
+      "eye": [
+        2.6,
+        -2.2,
+        1.0
+      ],
+      "lookat": [
+        0.3,
+        0.0,
+        -0.25
+      ],
+      "resolution": [
+        1280,
+        800
+      ],
+      "fovy": 48.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "top": {
+      "eye": [
+        0.5,
+        0.0,
+        1.2
+      ],
+      "lookat": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "resolution": [
+        960,
+        720
+      ],
+      "fovy": 70.0,
+      "up": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "robot_rest_poses": {
+    "i2rt_yam_bimanual": {
+      "left/joint1": 0.0,
+      "left/joint2": 0.6,
+      "left/joint3": 1.4,
+      "left/joint4": 0.0,
+      "left/joint5": 0.0,
+      "left/joint6": 0.0,
+      "left/left_finger": 0.0475,
+      "left/right_finger": 0.0475,
+      "right/joint1": 0.0,
+      "right/joint2": 0.6,
+      "right/joint3": 1.4,
+      "right/joint4": 0.0,
+      "right/joint5": 0.0,
+      "right/joint6": 0.0,
+      "right/left_finger": 0.0475,
+      "right/right_finger": 0.0475
+    }
+  }
+}

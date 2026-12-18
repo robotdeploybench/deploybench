@@ -1,0 +1,14 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "box_folding-workshop-10",
+    "drum_dx": 0.45,
+    "floor_z": -0.9,
+    "scale": 0.55,
+    "x": 0.07,
+    "y": 1.2,
+    "z": -0.62
+  },
+  "units": "m"
+}

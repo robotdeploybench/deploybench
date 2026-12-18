@@ -1,0 +1,39 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "cab_back": 0.7,
+    "cab_front": 0.5,
+    "cab_side": 0.6,
+    "deck_thickness": 0.01,
+    "drum_height": 0.095,
+    "drum_radius": 0.3,
+    "funnel_bot_d": 0.034,
+    "funnel_depth": 0.053,
+    "funnel_facets": 10,
+    "funnel_top_d": 0.092,
+    "hole_poly": 12,
+    "hole_ring_radius": 0.37,
+    "housing_back_x": -0.46,
+    "housing_front_x": 0.31,
+    "housing_h": 0.22,
+    "housing_half_w": 0.5,
+    "inlet_xy": [
+      0.08,
+      0.0
+    ],
+    "loading_angle_deg": 0.0,
+    "n_holes": 16,
+    "pile_guide_radius": 0.0,
+    "plate_radius": 0.44,
+    "plate_thickness": 0.012,
+    "plate_top_h": 0.9,
+    "slot_h": 0.345,
+    "slot_half_w": 0.37,
+    "tray_cone_deg": 8.0,
+    "tray_lip_h": 0.045,
+    "tray_mode": "fixed",
+    "tray_radius": 0.32
+  },
+  "units": "m"
+}

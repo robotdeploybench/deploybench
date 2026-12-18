@@ -1,0 +1,89 @@
+<mujoco model="camshaft_rack">
+  <compiler texturedir="." meshdir="."/>
+  <default><geom friction="0.7 0.005 0.0001" solref="0.01 1" solimp="0.95 0.99 0.001" solmix="20"/></default>
+  <asset>
+    <texture name="t_steel" type="2d" file="tex_steel.png"/>
+    <texture name="t_liner" type="2d" file="tex_liner.png"/>
+    <texture name="t_yellow" type="2d" file="tex_yellow.png"/>
+    <texture name="t_dunnage" type="2d" file="tex_dunnage.png"/>
+    <material name="steel" texture="t_steel" specular="0.35" shininess="0.35"/>
+    <material name="liner" texture="t_liner" specular="0.15" shininess="0.15"/>
+    <material name="yellow" texture="t_yellow" specular="0.3" shininess="0.3"/>
+    <material name="dunnage" texture="t_dunnage" specular="0.2" shininess="0.2"/>
+    <material name="rod" rgba="0.075 0.075 0.085 1" specular="0.2" shininess="0.2"/>
+    <material name="bolt" rgba="0.52 0.55 0.57 1" specular="0.7" shininess="0.7"/>
+    <mesh name="frame_steel" file="frame_steel.obj"/>
+    <mesh name="frame_liner" file="frame_liner.obj"/>
+    <mesh name="frame_dunnage" file="frame_dunnage.obj"/>
+    <mesh name="frame_bolt" file="frame_bolt.obj"/>
+    <mesh name="base_steel" file="base_steel.obj"/>
+    <mesh name="base_yellow" file="base_yellow.obj"/>
+    <mesh name="base_dunnage" file="base_dunnage.obj"/>
+    <mesh name="base_bolt" file="base_bolt.obj"/>
+  </asset>
+  <worldbody>
+    <body name="rack">
+      <geom name="post0" type="box" size="0.02500 0.02500 0.57500" pos="0.29500 0.22500 0.67500" material="steel" group="3" density="0"/>
+      <geom name="post1" type="box" size="0.02500 0.02500 0.38250" pos="0.29500 -0.22500 0.48250" material="steel" group="3" density="0"/>
+      <geom name="post2" type="box" size="0.02500 0.02500 0.57500" pos="-0.29500 0.22500 0.67500" material="steel" group="3" density="0"/>
+      <geom name="post3" type="box" size="0.02500 0.02500 0.38250" pos="-0.29500 -0.22500 0.48250" material="steel" group="3" density="0"/>
+      <geom name="sill0" type="box" size="0.32000 0.02500 0.02500" pos="0.00000 0.22500 0.12500" material="steel" group="3" density="0"/>
+      <geom name="sill1" type="box" size="0.32000 0.02500 0.02500" pos="0.00000 -0.22500 0.12500" material="steel" group="3" density="0"/>
+      <geom name="lower_deck" type="box" size="0.27000 0.20000 0.00600" pos="0.00000 0.00000 0.15400" material="liner" group="3" density="0"/>
+      <geom name="lowrail0" type="box" size="0.02500 0.22500 0.02500" pos="0.29500 0.00000 0.13500" material="steel" group="3" density="0"/>
+      <geom name="midrail0" type="box" size="0.02500 0.22500 0.02500" pos="0.29500 0.00000 0.50000" material="steel" group="3" density="0"/>
+      <geom name="lowrail1" type="box" size="0.02500 0.22500 0.02500" pos="-0.29500 0.00000 0.13500" material="steel" group="3" density="0"/>
+      <geom name="midrail1" type="box" size="0.02500 0.22500 0.02500" pos="-0.29500 0.00000 0.50000" material="steel" group="3" density="0"/>
+      <geom name="midrail_back" type="box" size="0.29500 0.02500 0.02500" pos="0.00000 0.22500 0.50000" material="steel" group="3" density="0"/>
+      <geom name="deck" type="box" size="0.27000 0.20000 0.00800" pos="0.00000 0.00000 0.82700" material="liner" group="3" density="0"/>
+      <geom name="deckrail0" type="box" size="0.29500 0.02500 0.02500" pos="0.00000 0.22500 0.79400" material="steel" group="3" density="0"/>
+      <geom name="deckrail1" type="box" size="0.29500 0.02500 0.02500" pos="0.00000 -0.22500 0.79400" material="steel" group="3" density="0"/>
+      <geom name="deckside0" type="box" size="0.02500 0.22500 0.02500" pos="0.29500 0.00000 0.79400" material="steel" group="3" density="0"/>
+      <geom name="deckside1" type="box" size="0.02500 0.22500 0.02500" pos="-0.29500 0.00000 0.79400" material="steel" group="3" density="0"/>
+      <geom name="lip" type="box" size="0.27000 0.00600 0.01500" pos="0.00000 -0.19400 0.85000" material="steel" group="3" density="0"/>
+      <geom name="liner_back" type="box" size="0.27000 0.00200 0.19750" pos="0.00000 0.20000 1.03250" material="liner" group="3" density="0"/>
+      <geom name="liner_side0" type="box" size="0.00200 0.14000 0.19750" pos="0.27000 0.06000 1.03250" material="liner" group="3" density="0"/>
+      <geom name="liner_low0" type="box" size="0.00200 0.06000 0.06000" pos="0.27000 -0.14000 0.89500" material="liner" group="3" density="0"/>
+      <geom name="midpost0" type="box" size="0.02500 0.02500 0.20750" pos="0.29500 -0.08000 1.04250" material="steel" group="3" density="0"/>
+      <geom name="lowtop0" type="box" size="0.02500 0.06000 0.01200" pos="0.29500 -0.16500 0.95500" material="steel" group="3" density="0"/>
+      <geom name="liner_side1" type="box" size="0.00200 0.14000 0.19750" pos="-0.27000 0.06000 1.03250" material="liner" group="3" density="0"/>
+      <geom name="liner_low1" type="box" size="0.00200 0.06000 0.06000" pos="-0.27000 -0.14000 0.89500" material="liner" group="3" density="0"/>
+      <geom name="midpost1" type="box" size="0.02500 0.02500 0.20750" pos="-0.29500 -0.08000 1.04250" material="steel" group="3" density="0"/>
+      <geom name="lowtop1" type="box" size="0.02500 0.06000 0.01200" pos="-0.29500 -0.16500 0.95500" material="steel" group="3" density="0"/>
+      <geom name="top_side0" type="box" size="0.02500 0.15250 0.02500" pos="0.29500 0.07250 1.22500" material="steel" group="3" density="0"/>
+      <geom name="top_side1" type="box" size="0.02500 0.15250 0.02500" pos="-0.29500 0.07250 1.22500" material="steel" group="3" density="0"/>
+      <geom name="top_back" type="box" size="0.29500 0.02500 0.02500" pos="0.00000 0.22500 1.22500" material="steel" group="3" density="0"/>
+      <geom name="stop0r" type="box" size="0.01500 0.00200 0.00500" pos="-0.14798 -0.15707 0.84000" euler="0.000 0.000 45.000" material="dunnage" group="3" density="0"/>
+      <geom name="stop0l" type="box" size="0.01500 0.00200 0.00500" pos="-0.17202 -0.15707 0.84000" euler="0.000 0.000 -45.000" material="dunnage" group="3" density="0"/>
+      <geom name="comb0r" type="capsule" size="0.0060 0.0650" pos="-0.14162 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb0l" type="capsule" size="0.0060 0.0650" pos="-0.17838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="stop1r" type="box" size="0.01500 0.00200 0.00500" pos="-0.06798 -0.15707 0.84000" euler="0.000 0.000 45.000" material="dunnage" group="3" density="0"/>
+      <geom name="stop1l" type="box" size="0.01500 0.00200 0.00500" pos="-0.09202 -0.15707 0.84000" euler="0.000 0.000 -45.000" material="dunnage" group="3" density="0"/>
+      <geom name="comb1r" type="capsule" size="0.0060 0.0650" pos="-0.06162 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb1l" type="capsule" size="0.0060 0.0650" pos="-0.09838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="stop2r" type="box" size="0.01500 0.00200 0.00500" pos="0.01202 -0.15707 0.84000" euler="0.000 0.000 45.000" material="dunnage" group="3" density="0"/>
+      <geom name="stop2l" type="box" size="0.01500 0.00200 0.00500" pos="-0.01202 -0.15707 0.84000" euler="0.000 0.000 -45.000" material="dunnage" group="3" density="0"/>
+      <geom name="comb2r" type="capsule" size="0.0060 0.0650" pos="0.01838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb2l" type="capsule" size="0.0060 0.0650" pos="-0.01838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="stop3r" type="box" size="0.01500 0.00200 0.00500" pos="0.09202 -0.15707 0.84000" euler="0.000 0.000 45.000" material="dunnage" group="3" density="0"/>
+      <geom name="stop3l" type="box" size="0.01500 0.00200 0.00500" pos="0.06798 -0.15707 0.84000" euler="0.000 0.000 -45.000" material="dunnage" group="3" density="0"/>
+      <geom name="comb3r" type="capsule" size="0.0060 0.0650" pos="0.09838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb3l" type="capsule" size="0.0060 0.0650" pos="0.06162 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="stop4r" type="box" size="0.01500 0.00200 0.00500" pos="0.17202 -0.15707 0.84000" euler="0.000 0.000 45.000" material="dunnage" group="3" density="0"/>
+      <geom name="stop4l" type="box" size="0.01500 0.00200 0.00500" pos="0.14798 -0.15707 0.84000" euler="0.000 0.000 -45.000" material="dunnage" group="3" density="0"/>
+      <geom name="comb4r" type="capsule" size="0.0060 0.0650" pos="0.17838 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb4l" type="capsule" size="0.0060 0.0650" pos="0.14162 -0.11579 0.94792" euler="-8.000 0 0" material="rod" group="2" density="0"/>
+      <geom name="comb_bar" type="box" size="0.27000 0.01000 0.01400" pos="0.00000 -0.07474 1.01629" material="dunnage" group="3" density="0"/>
+      <geom name="comb_bracket0" type="box" size="0.02000 0.02500 0.02500" pos="0.25000 -0.07474 1.01629" material="steel" group="3" density="0"/>
+      <geom name="comb_bracket1" type="box" size="0.02000 0.02500 0.02500" pos="-0.25000 -0.07474 1.01629" material="steel" group="3" density="0"/>
+      <geom name="frame_steel_vis" type="mesh" mesh="frame_steel" material="steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="frame_liner_vis" type="mesh" mesh="frame_liner" material="liner" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="frame_dunnage_vis" type="mesh" mesh="frame_dunnage" material="dunnage" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="frame_bolt_vis" type="mesh" mesh="frame_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="base_steel_vis" type="mesh" mesh="base_steel" material="steel" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="base_yellow_vis" type="mesh" mesh="base_yellow" material="yellow" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="base_dunnage_vis" type="mesh" mesh="base_dunnage" material="dunnage" contype="0" conaffinity="0" group="1" density="0"/>
+      <geom name="base_bolt_vis" type="mesh" mesh="base_bolt" material="bolt" contype="0" conaffinity="0" group="1" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,75 @@
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Environments, generated data and model checkpoints
+.venv/
+.venv-*/
+datasets/
+/site/
+runs/
+*.pth
+*.ckpt
+*.hdf5
+wandb/
+MUJOCO_LOG.TXT
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Third-party CAD kept only as a local reference: no licence that allows redistribution
+cad_references/
+
+# Agent worktrees
+.claude/worktrees/
+
+# Private manuscript and build artifacts
+/paper/
+
+# Local recordings and run logs belong under runs/.
+*.gif
+/docs/media/
+/docs/evidence/
+/docs/**/*.log
+/docs/**/*.jsonl
+/docs/**/*.csv
+/docs/**/*.npz
+/docs/**/*.parquet
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.MP4
+*.MOV
+
+# Local media production and editing projects
+/tools/trailer/
+*.wav
+*.mp3
+*.m4a
+*.aep
+*.prproj
+*.drp
+
+# Local planning, publication notes and private credentials
+/PLAN.md
+/.local-notes/
+*.pem
+*.key
+*.p12
+*.safetensors

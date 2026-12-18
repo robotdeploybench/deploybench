@@ -1,0 +1,81 @@
+<mujoco model="sorting_bin">
+  <compiler meshdir="." texturedir="."/>
+  <default><geom density="400" friction="0.5 0.005 0.0001"/></default>
+  <asset>
+    <texture name="t_plastic" type="cube" file="tex_plastic.png"/>
+    <material name="plastic" texture="t_plastic" specular="0.3" shininess="0.35"/>
+    <texture name="t_orange" type="cube" file="tex_orange.png"/>
+    <material name="orange" texture="t_orange" specular="0.3" shininess="0.3"/>
+    <material name="plastic_flat" rgba="0.32 0.355 0.38 1" specular="0.3" shininess="0.35"/>
+    <material name="plastic_rim" rgba="0.41 0.455 0.49 1" specular="0.4" shininess="0.4"/>
+    <material name="plastic_rib" rgba="0.23 0.265 0.29 1" specular="0.3" shininess="0.35"/>
+    <material name="guide" rgba="0.19 0.215 0.235 1" specular="0.25" shininess="0.3"/>
+    <material name="frosted" rgba="0.78 0.86 0.92 0.84" specular="0.6" shininess="0.45"/>
+    <material name="clear_grey" rgba="0.74 0.84 0.88 0.69" specular="0.6" shininess="0.7"/>
+    <material name="clear" rgba="0.81 0.89 0.94 0.23" specular="0.9" shininess="0.9"/>
+    <texture name="t_lid_label" type="2d" file="tex_lid_label.png"/>
+    <material name="lid_label" texture="t_lid_label" specular="0.1" shininess="0.1"/>
+    <texture name="t_floor0" type="2d" file="tex_floor0.png"/>
+    <material name="floor0" texture="t_floor0" specular="0.2" shininess="0.3"/>
+    <texture name="t_label0" type="2d" file="tex_label0.png"/>
+    <material name="label0" texture="t_label0" specular="0.25" shininess="0.5"/>
+    <texture name="t_floor1" type="2d" file="tex_floor1.png"/>
+    <material name="floor1" texture="t_floor1" specular="0.2" shininess="0.3"/>
+    <texture name="t_label1" type="2d" file="tex_label1.png"/>
+    <material name="label1" texture="t_label1" specular="0.25" shininess="0.5"/>
+    <texture name="t_floor2" type="2d" file="tex_floor2.png"/>
+    <material name="floor2" texture="t_floor2" specular="0.2" shininess="0.3"/>
+    <texture name="t_label2" type="2d" file="tex_label2.png"/>
+    <material name="label2" texture="t_label2" specular="0.25" shininess="0.5"/>
+    <mesh name="label" file="label.obj" inertia="shell"/>
+    <mesh name="window" file="window.obj" inertia="shell"/>
+    <mesh name="lid_label" file="lid_label.obj" inertia="shell"/>
+    <mesh name="floor0" file="floor0.obj" inertia="shell"/>
+    <mesh name="floor1" file="floor1.obj" inertia="shell"/>
+    <mesh name="floor2" file="floor2.obj" inertia="shell"/>
+    <mesh name="wall" file="wall.obj"/>
+    <mesh name="shell" file="shell.obj" inertia="shell"/>
+    <mesh name="rim" file="rim.obj" inertia="shell"/>
+    <mesh name="ribs" file="ribs.obj" inertia="shell"/>
+    <mesh name="lids" file="lids.obj" inertia="shell"/>
+    <mesh name="guides" file="guides.obj" inertia="shell"/>
+    <mesh name="clips" file="clips.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <body name="bin">
+      <geom name="stock0" type="box" size="0.09200 0.04350 0.02000" pos="0.00000 -0.09000 0.02000" material="plastic" friction="0.7 0.005 0.0001" group="3"/>
+      <geom name="floor0" type="mesh" mesh="floor0" pos="0.00000 -0.09000 0.04000" material="floor0"  contype="0" conaffinity="0" density="0"/>
+      <geom name="divider0" type="box" size="0.00090 0.04320 0.02791" pos="0.05580 -0.09000 0.06730" material="clear_grey" euler="0 12.00 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="label0" type="mesh" mesh="label" pos="-0.10433 -0.09000 0.03723" material="label0" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="window0" type="mesh" mesh="window" pos="-0.10499 -0.09000 0.03768" material="clear" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="lid_label0" type="mesh" mesh="lid_label" pos="0.11045 -0.09000 0.13196" material="lid_label" euler="0 56.0 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="cover0" type="box" size="0.00080 0.04150 0.01100" pos="0.09000 -0.09000 0.10400" material="clear" contype="0" conaffinity="0" density="0"/>
+      <geom name="stock1" type="box" size="0.09200 0.04350 0.02000" pos="0.00000 0.00000 0.02000" material="plastic" friction="0.7 0.005 0.0001" group="3"/>
+      <geom name="floor1" type="mesh" mesh="floor1" pos="0.00000 0.00000 0.04000" material="floor1"  contype="0" conaffinity="0" density="0"/>
+      <geom name="divider1" type="box" size="0.00090 0.04320 0.02791" pos="0.05580 0.00000 0.06730" material="clear_grey" euler="0 12.00 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="label1" type="mesh" mesh="label" pos="-0.10433 0.00000 0.03723" material="label1" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="window1" type="mesh" mesh="window" pos="-0.10499 0.00000 0.03768" material="clear" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="lid_label1" type="mesh" mesh="lid_label" pos="0.11045 0.00000 0.13196" material="lid_label" euler="0 56.0 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="cover1" type="box" size="0.00080 0.04150 0.01100" pos="0.09000 0.00000 0.10400" material="clear" contype="0" conaffinity="0" density="0"/>
+      <geom name="stock2" type="box" size="0.09200 0.04350 0.02000" pos="0.00000 0.09000 0.02000" material="plastic" friction="0.7 0.005 0.0001" group="3"/>
+      <geom name="floor2" type="mesh" mesh="floor2" pos="0.00000 0.09000 0.04000" material="floor2"  contype="0" conaffinity="0" density="0"/>
+      <geom name="divider2" type="box" size="0.00090 0.04320 0.02791" pos="0.05580 0.09000 0.06730" material="clear_grey" euler="0 12.00 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="label2" type="mesh" mesh="label" pos="-0.10433 0.09000 0.03723" material="label2" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="window2" type="mesh" mesh="window" pos="-0.10499 0.09000 0.03768" material="clear" euler="0 34.70 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="lid_label2" type="mesh" mesh="lid_label" pos="0.11045 0.09000 0.13196" material="lid_label" euler="0 56.0 0" contype="0" conaffinity="0" density="0"/>
+      <geom name="cover2" type="box" size="0.00080 0.04150 0.01100" pos="0.09000 0.09000 0.10400" material="clear" contype="0" conaffinity="0" density="0"/>
+      <geom name="back" type="box" size="0.00150 0.13650 0.05750" pos="0.09350 0.00000 0.05750" material="plastic" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="lip" type="box" size="0.00150 0.13650 0.02500" pos="-0.09350 0.00000 0.02500" material="plastic" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="wall0" type="mesh" mesh="wall" pos="0 -0.13500 0" quat="0.7071068 0.7071068 0 0" material="plastic_flat" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="wall1" type="mesh" mesh="wall" pos="0 -0.04500 0" quat="0.7071068 0.7071068 0 0" material="plastic_flat" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="wall2" type="mesh" mesh="wall" pos="0 0.04500 0" quat="0.7071068 0.7071068 0 0" material="plastic_flat" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="wall3" type="mesh" mesh="wall" pos="0 0.13500 0" quat="0.7071068 0.7071068 0 0" material="plastic_flat" friction="0.5 0.005 0.0001" group="3"/>
+      <geom name="shell" type="mesh" mesh="shell" material="plastic_flat" contype="0" conaffinity="0" density="0"/>
+      <geom name="rim" type="mesh" mesh="rim" material="plastic_rim" contype="0" conaffinity="0" density="0"/>
+      <geom name="ribs" type="mesh" mesh="ribs" material="plastic_rib" contype="0" conaffinity="0" density="0"/>
+      <geom name="lids" type="mesh" mesh="lids" material="orange" contype="0" conaffinity="0" density="0"/>
+      <geom name="guides" type="mesh" mesh="guides" material="guide" contype="0" conaffinity="0" density="0"/>
+      <geom name="clips" type="mesh" mesh="clips" material="frosted" contype="0" conaffinity="0" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

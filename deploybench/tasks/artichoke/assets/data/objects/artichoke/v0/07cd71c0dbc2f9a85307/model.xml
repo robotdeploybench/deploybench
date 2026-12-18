@@ -1,0 +1,16 @@
+<mujoco model="artichoke">
+  <compiler meshdir="." texturedir="."/>
+  <asset>
+    <texture name="tex" type="2d" file="texture.png"/>
+    <material name="mat" texture="tex" specular="0.15" shininess="0.2"/>
+    <mesh name="vis" file="visual.obj" inertia="shell"/>
+    <mesh name="hull" file="collision.obj"/>
+  </asset>
+  <worldbody>
+    <body name="body">
+      <freejoint name="free"/>
+      <geom name="collision" type="mesh" mesh="hull" mass="0.16326674034075489" friction="0.80000000000000004 0.005 0.0001" group="3" rgba="0.35 0.50 0.25 1"/>
+      <geom name="visual" type="mesh" mesh="vis" material="mat" contype="0" conaffinity="0" density="0" group="2"/>
+    </body>
+  </worldbody>
+</mujoco>

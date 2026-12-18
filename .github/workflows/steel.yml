@@ -1,0 +1,45 @@
+name: Steel CUDA
+
+# Opt in only on a repository with an isolated Linux GPU runner.
+on:
+  workflow_dispatch:
+    inputs:
+      orders:
+        description: Run 50 audited orders and the offline YAM protocol with negative controls
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: steel-cuda
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    if: vars.DEPLOYBENCH_STEEL_RUNNER == '1' && github.ref_name == github.event.repository.default_branch
+    runs-on: [self-hosted, linux, x64, cuda]
+    timeout-minutes: ${{ inputs.orders && 360 || 90 }}
+    env:
+      MUJOCO_GL: egl
+      DEPLOYBENCH_TEST_STEEL: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra steel --extra gym --extra dev --extra viz
+      - run: nvidia-smi
+      - run: |
+          uv run --no-sync pytest -q tests/integration/test_steel_state.py tests/integration/test_steel_contacts.py tests/integration/test_steel_batch.py
+          uv run --no-sync pytest -q tests/integration/test_backend_matrix.py tests/integration/test_camshaft_env.py -k steel
+      - name: Audit full YAM work orders and verify the offline protocol
+        if: inputs.orders
+        env:
+          DEPLOYBENCH_STEEL_ORDERS: "1"
+        run: uv run --no-sync pytest -q -s tests/integration/test_steel_orders.py

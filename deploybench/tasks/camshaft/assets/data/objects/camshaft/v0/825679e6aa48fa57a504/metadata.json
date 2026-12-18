@@ -1,0 +1,16 @@
+{
+  "asset_version": "deploybench.assets/1",
+  "license": "MIT",
+  "parameters": {
+    "design": "camshaft-6",
+    "friction": 0.5,
+    "mass": 1.0926570234015873,
+    "shape": {
+      "journal_r": 0.014675982184921707,
+      "phase_seed": 1916210713,
+      "tail_neg": 0.03724806166694685,
+      "tail_pos": 0.07374799336097526
+    }
+  },
+  "units": "m"
+}
