@@ -57,15 +57,9 @@ def workcell_ids() -> tuple[str, ...]:
 
 def ids_for_task(task_id: str) -> tuple[str, ...]:
     """Compatible cards in reference-first order, including workcell-specific mounts."""
-    if task_id in ("ArtichokeLoading-v0", "ScrewSorting-v0"):
-        return (I2RT_YAM_BIMANUAL.id,)
-    if task_id == "BoxFolding-v0":
-        return ALOHA_BIMANUAL.id, I2RT_YAM_BIMANUAL.id
-    if task_id == "CamshaftTending-v0":
-        return I2RT_YAM_BIMANUAL.id, PANDA_PAIR.id, KUKA_PAIR.id
-    if task_id == "BoxPacking-v0":
-        return (*ids(), UR5E_PAIR.id)
-    return ids()
+    from deploybench.core.registry import spec
+
+    return spec(task_id).robots
 
 
 def get(embodiment_id: str) -> Embodiment:

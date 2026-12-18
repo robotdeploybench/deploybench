@@ -30,6 +30,7 @@ def task_spec(
     description: str,
     config: str,
     assets: tuple[str, ...],
+    robots: tuple[str, ...],
     requires: tuple[str, ...] = ("mujoco", "mink"),
     asset_builder: str | None = None,
     status: str = "in-development",
@@ -61,4 +62,5 @@ def task_spec(
         viewer=f"{package}.view:VIEW",
         env_spec=f"{package}.envspec:ENV_SPEC",
         assets=assets,
+        robots=robots,
     )

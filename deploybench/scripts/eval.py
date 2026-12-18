@@ -45,8 +45,11 @@ def _plan(args, parsers):
     seconds = cfg.get("seconds")
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds <= 0:
         raise ValueError("seconds must be finite and positive")
-    tasks = registered_tasks()
-    prompts = _mapping(cfg.get("prompts"), tasks, "prompts")
+    available = registered_tasks()
+    tasks = args.task or available
+    if len(set(tasks)) != len(tasks):
+        raise ValueError("duplicate task")
+    prompts = _mapping(cfg.get("prompts"), available, "prompts")
     for task in tasks:
         if not _string(prompts.get(task)):
             raise ValueError(f"missing prompt for {task}")
@@ -63,6 +66,9 @@ def _plan(args, parsers):
     for name in args.policies:
         parser = parsers[name]
         spec = POLICIES[name]
+        robot = args.robot or spec.robots[0]
+        for task in tasks:
+            spec.select_robot(task_spec(task), robot)
         fields = list(spec.options)
         if spec.max_horizon is not None:
             fields.extend(("device", "horizon"))
@@ -100,7 +106,7 @@ def _plan(args, parsers):
                 backend=backend,
                 save_video=video,
                 prompts={task: prompts[task] for task in tasks},
-                robot=spec.robot,
+                robot=robot,
                 **options,
             )
         )
@@ -179,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
     policies = add_policy_parsers(ArgumentParser().add_subparsers())
     parser = ArgumentParser(prog="deploybench eval")
     parser.add_argument("policies", nargs="+", choices=tuple(policies))
+    parser.add_argument("--task", action="append", choices=registered_tasks(), help="repeat to select a task subset")
+    parser.add_argument("--robot", help="require this mount for every selected task and policy")
     parser.add_argument("--settings", type=Path, default=Path("configs/benchmark.yaml"))
     parser.add_argument("--dry-run", action="store_true", help="show the plan without loading models or writing files")
     args = parser.parse_args(argv)

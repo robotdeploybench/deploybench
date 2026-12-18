@@ -14,6 +14,7 @@ FINGERPRINT = "sha256:d56d6ba7234337f726208bd2b086fa5f592836019220a198f41af8acff
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    robots=("i2rt_yam_bimanual",),
     description=(
         "Load a hand-fed rotary artichoke peeler (Ferrara TSRP 16M class): seat one artichoke per hole of "
         "a continuously rotating plate (one hole every 2.20 s; protocol levels at 4.40, 2.20 and 1.47 s), taking a closed batch of 10 from a housing through a "

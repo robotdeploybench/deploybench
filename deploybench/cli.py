@@ -31,11 +31,10 @@ from deploybench.sim.registry import BACKENDS, SOLVERS
 
 def check_robot_choice(task_id: str, robot: str | None) -> None:
     """Reject unsupported mounts before importing a simulator or creating a run."""
-    from deploybench.embodiments.catalog import ids_for_task
-
-    choices = ids_for_task(task_id)
-    if robot is not None and robot not in choices:
-        raise SystemExit(f"{task_id} does not support {robot!r}. Choose from {', '.join(choices)}.")
+    try:
+        spec(task_id).check_robot(robot)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def _resolve(entry_point: str):
@@ -241,7 +240,7 @@ def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
         limit = spec.max_horizon
         if limit is None:
             continue
-        policy.add_argument("--robot", choices=[spec.robot], default=spec.robot)
+        policy.add_argument("--robot", choices=spec.robots, default=spec.robots[0])
         policy.add_argument("--prompt", required=True)
         policy.add_argument("--device", default="cuda:0", help="CUDA device for inference")
         policy.set_defaults(max_horizon=limit)
@@ -353,15 +352,16 @@ def main(argv: list[str] | None = None) -> int:
             ap.error(str(error))
 
     if a.cmd in policy_parsers:
-        from deploybench.embodiments.catalog import ids_for_task
-        from deploybench.policies.registry import load_runner
+        from deploybench.policies.registry import POLICIES, load_runner
 
         if a.task not in registered_tasks():
             ap.error(f"unknown task {a.task!r}")
         if a.backend not in spec(a.task).backends:
             ap.error(f"{a.task} does not support {a.backend}")
-        check_robot_choice(a.task, a.robot)
-        a.robot = a.robot or ids_for_task(a.task)[0]
+        try:
+            a.robot = POLICIES[a.cmd].select_robot(spec(a.task), a.robot)
+        except ValueError as exc:
+            ap.error(str(exc))
         if a.seconds is not None and (not math.isfinite(a.seconds) or a.seconds <= 0):
             ap.error("--seconds must be finite and positive")
         if a.episodes < 1:
@@ -423,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
             print(t)
         return 0
     if a.cmd == "info":
-        from deploybench.embodiments.catalog import ids_for_task
+        from deploybench.policies.registry import POLICIES
 
         s = spec(a.task_id)
         missing = missing_requirements(s)
@@ -433,8 +433,11 @@ def main(argv: list[str] | None = None) -> int:
         for name in s.backends:
             if SOLVERS[name].cuda:
                 print(f"  {name} requires the {SOLVERS[name].extra} extra and CUDA")
-        robots = ids_for_task(s.id)
+        robots = s.robots
         print(f"  robots (reference first): {', '.join(robots)}")
+        for robot in robots:
+            names = [name for name, policy in POLICIES.items() if robot in policy.compatible_robots(s)]
+            print(f"  policies for {robot}: {', '.join(names) or 'none'}")
         print(f"  status: {s.status}")
         print("  requirements: met" if not missing else f"  requirements: missing {', '.join(missing)}")
         return 0

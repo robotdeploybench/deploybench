@@ -17,6 +17,7 @@ FINGERPRINT = "sha256:b1bf76a2743df5b7c1303a002dca5d60cf25ad8bcf0cdaab2c895d8419
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    robots=("i2rt_yam_bimanual",),
     description=(
         "Sort a batch of 15 screws: take parts one at a time out of a cardboard box and put each into the "
         "compartment of its length (DIN 912 M3 x 10, 20, 40) of an empty three-compartment bin on a bench. "

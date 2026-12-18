@@ -44,6 +44,11 @@ class TaskSpec:
     assets: tuple[str, ...] = ()  # model-library directories the task uses (fingerprinted; empty = whole library)
     kwargs: dict[str, Any] = field(default_factory=dict)  # default keyword arguments
     backends: tuple[str, ...] = BACKENDS
+    robots: tuple[str, ...] = ()  # Reference mount first. Generic factories can omit robot support.
+
+    def check_robot(self, robot: str | None) -> None:
+        if robot is not None and robot not in self.robots:
+            raise ValueError(f"{self.id} does not support {robot!r}. Choose from {', '.join(self.robots)}.")
 
     @property
     def name(self) -> str:
@@ -125,6 +130,7 @@ def build(task_id: str, **kwargs: Any) -> Any:
     :func:`ensure_available`). The per-task ``run_session`` functions are likewise the low-level development
     runners: the status gate sits at the front doors (``make``, ``deploybench run``, the Gymnasium adapter)."""
     task = spec(task_id)
+    task.check_robot(kwargs.get("robot", task.kwargs.get("robot")))
     backend = kwargs.get("backend", task.kwargs.get("backend"))
     if backend is not None and backend not in task.backends:
         raise NotImplementedError(f"{task.id} does not support {backend}. Choose from {', '.join(task.backends)}.")

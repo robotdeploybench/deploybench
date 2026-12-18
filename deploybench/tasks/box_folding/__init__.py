@@ -14,6 +14,7 @@ FINGERPRINT = "sha256:def7c1598594e29fcfc621d891075163c830207f8c0bb43ffd97051845
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    robots=("aloha_bimanual", "i2rt_yam_bimanual"),
     description=(
         "Autonomous folding of a flat die-cut cardboard box by two robot arms on a bench (ALOHA or "
         "YAM). Raise the walls, tuck both inner leaves and release the stable open box on the bench."

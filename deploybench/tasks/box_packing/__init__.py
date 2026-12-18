@@ -17,6 +17,7 @@ FINGERPRINT = "sha256:be611ee59797440bba310ae22cdeb3ec1ea3f206d15cc064bea2b741f5
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    robots=("i2rt_yam_bimanual", "franka_fr3_duo_robotiq2f85", "ur5e_pair_robotiq2f85"),
     description=(
         "Pack retail product boxes into an open corrugated shipping carton at a packing bench: take flat "
         "boxes one at a time from the two supply blocks of 24, lay them flat and aligned in the carton (four layers); "

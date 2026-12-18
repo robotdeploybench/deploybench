@@ -3,17 +3,43 @@
 from dataclasses import dataclass
 from importlib import import_module
 
+from deploybench.core.registry import TaskSpec
+
 
 @dataclass(frozen=True)
 class PolicySpec:
     help: str
     options: tuple[str, ...] = ()
-    robot: str = "i2rt_yam_bimanual"
+    robots: tuple[str, ...] = ("i2rt_yam_bimanual",)
     max_horizon: int | None = 20  # None for remote policies without local replanning.
+
+    def compatible_robots(self, task: TaskSpec) -> tuple[str, ...]:
+        """Return compatible mounts in task reference order."""
+        return tuple(robot for robot in task.robots if robot in self.robots)
+
+    def select_robot(self, task: TaskSpec, robot: str | None = None) -> str:
+        choices = self.compatible_robots(task)
+        if not choices:
+            raise ValueError(f"No compatible robot for {task.id} and this policy")
+        if robot is not None and robot not in choices:
+            raise ValueError(f"Unsupported robot {robot!r} for {task.id} and this policy. Choose from {choices}")
+        return robot or choices[0]
 
 
 POLICIES = {
-    "dream1": PolicySpec("run Dream-1 inference on a simulated bimanual robot", ("checkpoint",), max_horizon=None),
+    "dream1": PolicySpec(
+        "run Dream-1 inference on a simulated bimanual robot",
+        ("checkpoint",),
+        robots=(
+            "i2rt_yam_bimanual",
+            "aloha_bimanual",
+            "franka_fr3_duo_robotiq2f85",
+            "ur5e_pair_robotiq2f85",
+            "franka_panda_pair_robotiq2f85",
+            "kuka_iiwa14_pair_robotiq2f85",
+        ),
+        max_horizon=None,
+    ),
     "molmoact2": PolicySpec("run local MolmoAct2 inference on simulated bimanual YAM"),
     "pi05": PolicySpec("run local OpenPI pi05_base inference on simulated bimanual YAM", ("openpi_python",)),
     "groot": PolicySpec(

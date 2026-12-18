@@ -119,3 +119,15 @@ Check [budgets and controls](evaluation.md#before-live-inference) first.
       --prompt "Pack the boxes into the open carton." --out runs/dream
     deploybench verify runs/dream
     ```
+
+### Check compatibility before loading weights
+
+`deploybench info BoxFolding-v0` lists the mounted robots and compatible presets.
+For native evaluation use `--task` once per environment. Omitting it selects
+every registered task. Use `--robot` to require one mount across the sweep.
+The planner rejects incompatible combinations before starting any model.
+
+```bash
+deploybench eval dream1 --task BoxFolding-v0 --robot aloha_bimanual --dry-run
+deploybench eval pi05 g05 --task BoxPacking-v0 --task CamshaftTending-v0 --dry-run
+```

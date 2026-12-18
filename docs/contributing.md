@@ -60,6 +60,7 @@ TASK_ID = "PalletLoading-v0"
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    robots=("i2rt_yam_bimanual",),
     description="Place one part in each pallet pocket.",
     config="PalletLoadingConfig",
     assets=("scenes/pallet_loading/v0", "fixtures/robot_table/v0"),
@@ -106,8 +107,8 @@ trial = replace(I2RT_YAM_BIMANUAL, id="yam_fixture_trial")
 ```
 
 Register the card in [the catalog](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/embodiments/catalog.py)
-under `_WORKCELL_CARDS` and include its ID in `ids_for_task`. Keep the default
-first. Add `robot_rest_poses` in the blueprint and test reach, contacts,
+and list its ID in the task's `SPEC.robots`. The first mount is the task default.
+Run `deploybench info BoxPacking-v0` to see compatible policies for each mount. Add `robot_rest_poses` in the blueprint and test reach, contacts,
 joint limits, camera visibility and deterministic resets.
 
 ## Add a policy
@@ -116,4 +117,6 @@ Start with the [Python and HTTP examples](api.md#python-policy).
 For a native preset, put loading and preprocessing in `deploybench/policies/<name>/`.
 Pin weights in `configs/policies/hub.lock.json`, expose arguments in
 `cli.add_policy_parsers` and list sweep overrides in `policies.registry.POLICIES`.
-Document the license, hardware and costs. Check `deploybench eval NAME --dry-run`.
+Set `PolicySpec.robots` to the supported robot IDs, with the sweep default first.
+Provide `run_<name>(args)` in the model's `runner.py` and use `run_episodes`
+to share weights across seeds. Document the license, hardware and costs. Check `deploybench eval NAME --dry-run`.
