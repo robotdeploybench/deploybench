@@ -8,9 +8,9 @@ from pathlib import Path
 from deploybench.embodiments.yam import YamControl
 from deploybench.policies import CHECKPOINTS
 from deploybench.policies.chunked import ChunkedController
-from deploybench.policies.local_worker import worker_channel
-from deploybench.policies.runtime import ensure_runtime
 from deploybench.policies.session import run_episodes
+from deploybench.runtimes.channel import worker_channel, worker_script
+from deploybench.runtimes.environments import ensure_runtime
 
 from . import CHECKPOINT
 
@@ -75,7 +75,7 @@ def load_model(args):
     with worker_channel(
         python,
         args.device,
-        Path(__file__).with_name("worker.py"),
+        worker_script("lingbot"),
         str(root),
         json.dumps({**CHECKPOINTS["lingbot"], "revision": args.revision}),
         name="LingBot",

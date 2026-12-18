@@ -75,9 +75,9 @@ def run(args):
     if args.action == "infer":
         os.environ.setdefault("MUJOCO_GL", "egl")
         from deploybench.evaluation.preflight import run_local_checks
+        from deploybench.runtimes.open_track import install, runtime_root
 
-        from .local import auxiliary, runtime_root
-        from .setup import install
+        from .local import auxiliary
 
         if args.model != "molmoact2":
             install(args.model, runtime_root())
@@ -86,8 +86,7 @@ def run(args):
         run_local_checks(Path(f"calibration/{args.model}"))
         return
     if args.action == "install":
-        from .local import runtime_root
-        from .setup import install
+        from deploybench.runtimes.open_track import install, runtime_root
 
         install(args.model, runtime_root())
         return

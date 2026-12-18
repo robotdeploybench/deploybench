@@ -5,10 +5,10 @@ from pathlib import Path
 from deploybench.embodiments.yam import YamControl
 from deploybench.policies import CHECKPOINTS
 from deploybench.policies.chunked import ChunkedController
-from deploybench.policies.open_track.local import auxiliary, local_client, runtime_root
-from deploybench.policies.open_track.setup import install
+from deploybench.policies.open_track.local import auxiliary, local_client
 from deploybench.policies.open_track.snapshots import storage
 from deploybench.policies.session import run_episodes
+from deploybench.runtimes.open_track import install, runtime_root
 
 SPEC = CHECKPOINTS["g05"]
 

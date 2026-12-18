@@ -20,9 +20,9 @@ from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
 from deploybench.evaluation import experiments
 from deploybench.policies import CHECKPOINTS
 from deploybench.policies.molmoact2 import NORM_TAG
-from deploybench.policies.open_track.local import AUX, LOCAL, auxiliary, interpreter
-from deploybench.policies.open_track.setup import worker_spec
+from deploybench.policies.open_track.local import AUX, LOCAL, auxiliary
 from deploybench.policies.open_track.snapshots import SNAPSHOTS, location
+from deploybench.runtimes.open_track import interpreter, worker_spec
 from deploybench.sim.registry import BACKENDS
 
 from .protocol import progress_timeout

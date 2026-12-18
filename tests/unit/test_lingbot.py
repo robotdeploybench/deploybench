@@ -9,7 +9,7 @@ import pytest
 from deploybench.cli import main
 from deploybench.policies import CHECKPOINTS, session
 from deploybench.policies.lingbot import CHECKPOINT, REVISION
-from deploybench.policies.lingbot.worker import metadata
+from deploybench.runtimes.workers.lingbot import metadata
 
 
 def test_local_plan(capsys):

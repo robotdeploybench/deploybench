@@ -1,14 +1,13 @@
 """Offline Open Track clients. Keep incompatible model stacks outside the simulator."""
 
-import os
 from contextlib import contextmanager
-from pathlib import Path
 
 import numpy as np
 
+from deploybench.runtimes.channel import worker_channel, worker_script
+from deploybench.runtimes.open_track import check_source, interpreter, runtime_root
+
 from .. import HUB, InvalidCommand
-from ..local_worker import worker_channel
-from .setup import ENVIRONMENTS, check_source
 from .snapshots import SNAPSHOTS, manifest, snapshot, storage, verify
 
 AUX = {key: {**asset, "files": manifest("auxiliary", key)} for key, asset in HUB["auxiliary"].items()}
@@ -18,10 +17,6 @@ LOCAL = {
     for name, spec in SNAPSHOTS.items()
     if "action_steps" in spec
 }
-
-
-def runtime_root():
-    return Path(os.getenv("DEPLOYBENCH_YAM_ENV", "~/.cache/deploybench/yam")).expanduser().resolve()
 
 
 def auxiliary(key, *, download=False, audit=True):
@@ -39,11 +34,6 @@ def auxiliary(key, *, download=False, audit=True):
             verify(path, spec["files"])
         assets[name] = path.resolve()
     return assets
-
-
-def interpreter(key):
-    folder = runtime_root() / ENVIRONMENTS[key] / "bin"
-    return folder / "worker" if (folder / "worker").is_file() else folder / "python"
 
 
 class Client:
@@ -95,7 +85,7 @@ def local_client(name, *, directory=None, device="cuda:0", num_steps=None):
     with worker_channel(
         interpreter(key),
         device,
-        Path(__file__).with_name("worker.py"),
+        worker_script("open_track"),
         key,
         str(num_steps or 10),
         runtime_root(),

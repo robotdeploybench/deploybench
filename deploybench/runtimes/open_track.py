@@ -6,8 +6,8 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..runtime import DEPENDENCIES
-from ..runtime import SOURCES as UPSTREAM
+from .environments import DEPENDENCIES
+from .environments import SOURCES as UPSTREAM
 
 ENVIRONMENTS = {"pi05": "lr", "groot": "lr", "lingbot": "ling", "g05": "g05"}
 SOURCES = {key: UPSTREAM[key] for key in ("lingbot", "g05")}
@@ -75,3 +75,12 @@ def _install(key, root):
     if not (target / "pyvenv.cfg").is_file():
         raise ValueError(f"expected dedicated virtual environment at {target}")
     run("uv", "pip", "install", "--python", target / "bin/python", "--no-deps", *dependencies(key))
+
+
+def runtime_root():
+    return Path(os.getenv("DEPLOYBENCH_YAM_ENV", "~/.cache/deploybench/yam")).expanduser().resolve()
+
+
+def interpreter(key):
+    folder = runtime_root() / ENVIRONMENTS[key] / "bin"
+    return folder / "worker" if (folder / "worker").is_file() else folder / "python"

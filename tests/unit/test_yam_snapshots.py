@@ -191,7 +191,7 @@ def test_worker_runtime_routes(tmp_path, monkeypatch):
     import sys
     from unittest.mock import Mock
 
-    from deploybench.policies.open_track import worker as yam_worker
+    from deploybench.runtimes.workers import open_track as yam_worker
 
     for key, cls in [("pi05", "Pi05"), ("groot", "Groot"), ("lingbot", "LingBot"), ("g05", "G05")]:
         factory = Mock()
@@ -218,7 +218,7 @@ def test_worker_runtime_routes(tmp_path, monkeypatch):
 
 def test_local_worker_setup_pins_and_reports(tmp_path, monkeypatch):
     from deploybench.evaluation.report import _validate
-    from deploybench.policies.open_track import setup as yam_setup
+    from deploybench.runtimes import open_track as yam_setup
 
     calls = []
 
@@ -247,7 +247,8 @@ def test_infer_prepares_selected_profile(model, monkeypatch):
     from unittest.mock import Mock
 
     from deploybench.evaluation import preflight
-    from deploybench.policies.open_track import local, setup, snapshots
+    from deploybench.policies.open_track import local, snapshots
+    from deploybench.runtimes import open_track as setup
 
     install, auxiliary, snapshot, check = (Mock() for _ in range(4))
     monkeypatch.setattr(setup, "install", install)
@@ -261,7 +262,7 @@ def test_infer_prepares_selected_profile(model, monkeypatch):
         install.assert_not_called()
         auxiliary.assert_not_called()
     else:
-        install.assert_called_once_with(model, local.runtime_root())
+        install.assert_called_once_with(model, setup.runtime_root())
         auxiliary.assert_called_once_with(model, download=True)
 
 

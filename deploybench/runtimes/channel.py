@@ -4,6 +4,15 @@ import os
 import subprocess
 from contextlib import contextmanager
 from multiprocessing import Pipe
+from pathlib import Path
+
+
+def worker_script(name: str) -> Path:
+    """Resolve a bundled script without importing its model dependencies."""
+    script = Path(__file__).parent / "workers" / f"{name}.py"
+    if not name.isidentifier() or name.startswith("_") or not script.is_file():
+        raise ValueError(f"Unknown worker {name!r}")
+    return script
 
 
 @contextmanager

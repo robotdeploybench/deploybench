@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from deploybench.policies import CHECKPOINTS
-from deploybench.policies.local_worker import worker_channel
-from deploybench.policies.runtime import ensure_runtime
+from deploybench.runtimes.channel import worker_channel, worker_script
+from deploybench.runtimes.environments import ensure_runtime
 
 from . import CHECKPOINT, CONFIG, REVISION
 
@@ -43,7 +43,7 @@ def load_model(python, device):
     with worker_channel(
         python,
         device,
-        Path(__file__).with_name("worker.py"),
+        worker_script("pi05"),
         CHECKPOINT,
         CONFIG,
         REVISION,

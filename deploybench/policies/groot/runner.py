@@ -4,9 +4,9 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from deploybench.policies import CHECKPOINTS
-from deploybench.policies.local_worker import worker_channel
-from deploybench.policies.runtime import ensure_runtime
 from deploybench.policies.session import run_episodes
+from deploybench.runtimes.channel import worker_channel, worker_script
+from deploybench.runtimes.environments import ensure_runtime
 
 from . import CHECKPOINT, EMBODIMENT_TAG, REVISION
 from .controller import GrootController
@@ -41,7 +41,7 @@ def load_model(python, device, checkpoint, revision=None, offline=False):
     with worker_channel(
         python,
         device,
-        Path(__file__).with_name("worker.py"),
+        worker_script("groot"),
         checkpoint,
         revision,
         EMBODIMENT_TAG,

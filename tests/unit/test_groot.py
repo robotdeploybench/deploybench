@@ -9,7 +9,7 @@ from deploybench.cli import main
 from deploybench.policies import InvalidCommand
 from deploybench.policies.groot.controller import GrootController, joint_targets, observation
 from deploybench.policies.groot.runner import GrootModel
-from deploybench.policies.groot.worker import configure_xdof
+from deploybench.runtimes.workers.groot import configure_xdof
 
 
 def test_relative_wrist_dimensions():
