@@ -19,6 +19,34 @@ relative to the scripted expert. A score of 100 matches the expert on average.
 
 <h2 align="center"><a href="https://robotdeploybench.org/">Leaderboard</a></h2>
 
+[![DeployBench — Benchmarking robotic productivity. Overall order completion across 11 models and five factory tasks.](docs/assets/deploybench-overall.png)](https://robotdeploybench.org/)
+
+Across **165 attempts**, none of the 11 models finished a full order. Three models
+earned partial credit in box packing or screw sorting. Each task contributes
+equally to the overall average.
+
+| Model | Overall completion | Box packing | Screw sorting |
+|---|---:|---:|---:|
+| Gemini 4 Neon | **9.3%** | 38.9% | 7.4% |
+| GPT-6.3 Astra | **7.4%** | 33.3% | 3.7% |
+| Opus 5.5 | **0.7%** | 0% | 3.7% |
+| Remaining 8 models | **0%** | 0% | 0% |
+
+[Explore all five tasks, timing and costs on the interactive leaderboard](https://robotdeploybench.org/).
+
+## Factory tasks
+
+These animations show the scripted expert in simulation. Each task links to its
+setup and scoring rules for the [YAM-5 work orders](deploybench/evaluation/PROTOCOL.md#work-orders).
+
+| Scripted expert | Task | Work order |
+|:---:|---|---|
+| ![Arms feeding a rotary peeler](docs/assets/expert/artichoke-loading.webp) | [Artichoke loading](deploybench/tasks/artichoke/README.md) | Seat 10 artichokes stem down in the rotating peeler. |
+| ![Arms packing retail boxes](docs/assets/expert/box-packing.webp) | [Box packing](deploybench/tasks/box_packing/README.md) | Pack 12 boxes in a single stable layer inside the carton. |
+| ![Arms sorting loose screws](docs/assets/expert/screw-sorting.webp) | [Screw sorting](deploybench/tasks/screw_sorting/README.md) | Sort nine screws by length into three bins. |
+| ![Arms transferring camshafts to a conveyor](docs/assets/expert/camshaft-tending.webp) | [Camshaft tending](deploybench/tasks/camshaft/README.md) | Place five camshafts from each rack into pockets on a moving conveyor. |
+| ![Arms folding a cardboard mailer](docs/assets/expert/box-folding.webp) | [Box folding](deploybench/tasks/box_folding/README.md) | Fold one mailer in the jig and release it on the bench so it holds its shape. |
+
 ## Quick start
 
 On Linux, install [uv](https://docs.astral.sh/uv/) and Git. The first run
