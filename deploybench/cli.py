@@ -127,7 +127,7 @@ def verify_loaded_run(manifest, events, summary, *, archive_fingerprints: Path |
 
 def _run_seed(seed: int, *, args: argparse.Namespace, runner: str, chosen: dict) -> Path:
     if args.policy:
-        from deploybench.policies.interface import Inputs, load_policy
+        from deploybench.policies import Inputs, load_policy
 
         chosen = {
             **chosen,

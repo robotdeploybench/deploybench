@@ -4,6 +4,14 @@ import deploybench
 from deploybench.core.registry import TaskSpec, register, spec
 
 
+@pytest.fixture(autouse=True)
+def isolated_registry(monkeypatch):
+    from deploybench.core import registry
+
+    registry.registered_tasks()
+    monkeypatch.setattr(registry, "_REGISTRY", registry._REGISTRY.copy())
+
+
 def test_builtin_task_is_registered():
     assert "ArtichokeLoading-v0" in deploybench.registered_tasks()
     s = spec("ArtichokeLoading-v0")
@@ -70,7 +78,6 @@ def test_allow_development_is_the_one_explicit_opt_in():
 
 def test_extra_task_package_preserves_builtin_fingerprints(tmp_path, monkeypatch):
     import deploybench.tasks as tasks
-    from deploybench.core import registry
     from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
 
     expected = recorded_fingerprints()
@@ -82,7 +89,6 @@ def test_extra_task_package_preserves_builtin_fingerprints(tmp_path, monkeypatch
         "description='test', backends=('mujoco',))\n"
     )
     monkeypatch.setattr(tasks, "__path__", [*tasks.__path__, str(tmp_path)])
-    monkeypatch.setattr(registry, "_REGISTRY", registry._REGISTRY.copy())
     tasks._discover()
     assert deploybench.make("Sample-v0") == {}
     with pytest.raises(NotImplementedError, match="does not support steel"):

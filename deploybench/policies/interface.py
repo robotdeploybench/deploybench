@@ -7,7 +7,7 @@ import json
 import math
 import urllib.request
 from dataclasses import asdict, dataclass
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -75,10 +75,18 @@ def actions(
     return list(a)
 
 
+class PolicyClient(Protocol):
+    """User policies receive detached observations and return one action or a chunk."""
+
+    def reset(self, obs: dict[str, Any]) -> None: ...
+
+    def act(self, obs: dict[str, Any]) -> Any: ...
+
+
 class Policy:
     """Adapter for a trusted local policy. Only this adapter sees the environment."""
 
-    def __init__(self, client, inputs: Inputs = Inputs(), *, identity: str | None = None):
+    def __init__(self, client: PolicyClient, inputs: Inputs = Inputs(), *, identity: str | None = None):
         self.client, self.inputs = client, inputs
         self.card = ControllerCard(
             name=identity or getattr(client, "name", type(client).__qualname__),

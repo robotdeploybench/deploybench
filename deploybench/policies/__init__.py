@@ -1,31 +1,45 @@
-import json
-from pathlib import Path
+"""Public policy API. Import array operations only when a controller is requested."""
 
-import yaml
+from typing import TYPE_CHECKING
 
-from deploybench.embodiments.control import InvalidCommand as InvalidCommand
+from deploybench.embodiments.control import InvalidCommand
+from deploybench.policies.registry import POLICIES, PolicySpec, load_runner
 
-_PACKAGE = Path(__file__).resolve().parents[1]
-_CONFIG = _PACKAGE / "configs/policies"
-if not _CONFIG.is_dir():
-    _CONFIG = _PACKAGE.parent / "configs/policies"
+if TYPE_CHECKING:
+    from .chunked import ChunkedController
+    from .interface import Inputs, Policy, PolicyClient, Remote, Stay, actions, load_policy
+    from .presets import CHECKPOINTS, HUB, load_preset
 
-# Benchmark fixtures and known Hub commits are internal reproducibility metadata.
-HUB = json.loads((_CONFIG / "hub.lock.json").read_text())
+__all__ = [
+    "CHECKPOINTS",
+    "HUB",
+    "POLICIES",
+    "ChunkedController",
+    "Inputs",
+    "InvalidCommand",
+    "Policy",
+    "PolicyClient",
+    "PolicySpec",
+    "Remote",
+    "Stay",
+    "actions",
+    "load_policy",
+    "load_preset",
+    "load_runner",
+]
 
 
-def load_policy(path):
-    spec = yaml.safe_load(path.read_text())
-    if not isinstance(spec, dict) or not isinstance(spec.get("checkpoint"), str) or not spec["checkpoint"].strip():
-        raise ValueError(f"{path}: expected a checkpoint ID")
-    if path.stem == "dream1":
-        return spec
-    for key in ("num_steps", "horizon"):
-        if type(spec.get(key)) is not int or spec[key] < 1:
-            raise ValueError(f"{path}: expected a positive integer for {key}")
-    spec["revision"] = HUB["revisions"].get(spec["checkpoint"], "main")
-    return {**HUB.get(path.stem, {}), **spec}
+def __getattr__(name: str):
+    if name in {"CHECKPOINTS", "HUB", "load_preset"}:
+        from . import presets
 
+        return getattr(presets, name)
+    if name == "ChunkedController":
+        from .chunked import ChunkedController
 
-CHECKPOINTS = {path.stem: load_policy(path) for path in sorted(_CONFIG.glob("*.yaml"))}
-CHECKPOINTS["inspect"] = HUB["inspect"]
+        return ChunkedController
+    if name in {"Inputs", "Policy", "PolicyClient", "Remote", "Stay", "actions", "load_policy"}:
+        from . import interface
+
+        return getattr(interface, name)
+    raise AttributeError(name)

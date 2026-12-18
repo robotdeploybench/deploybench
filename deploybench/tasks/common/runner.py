@@ -27,7 +27,7 @@ from deploybench.core.fingerprint import fingerprint
 from deploybench.core.registry import TaskSpec, _resolve
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter, read_run
 from deploybench.core.timing import Schedule, Timing
-from deploybench.policies.interface import Policy
+from deploybench.policies import Policy
 from deploybench.tasks.common.controllers import Controller as Controller
 from deploybench.tasks.common.controllers import HoldController as HoldController
 

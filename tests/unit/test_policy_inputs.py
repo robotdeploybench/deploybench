@@ -85,3 +85,11 @@ def test_native_policy_chunks(mode, dim):
     chunk[0, dim // 2 - 1] = 2
     with pytest.raises(ValueError, match="gripper"):
         actions(chunk, 2, dim, control_mode=mode)
+
+
+def test_public_api_accepts_saved_and_current_factory_names():
+    from deploybench import policies, policy
+
+    assert policy.Policy is policies.Policy
+    for name in ("deploybench.policy:Stay", "deploybench.policies:Stay"):
+        assert isinstance(policies.load_policy(name).client, policies.Stay)

@@ -99,3 +99,17 @@ Check the three-camera interface without sending requests.
 python -m deploybench.integrations.inspect_robots --check --vision \
   --task BoxFolding-v0
 ```
+
+### Policy imports
+
+Use `from deploybench.policies import Inputs, Policy, Remote, load_policy`.
+A `PolicyClient` implements `reset(obs)` and `act(obs)`. The adapter copies
+observations and validates actions. `load_policy("my_policy:Hold")` resolves a
+Python factory. `load_preset(Path("configs/policies/pi05.yaml"))` reads native
+checkpoint settings. Saved factories such as `deploybench.policy:Stay` still work.
+
+Native joint controllers can subclass `ChunkedController`. Set `control` to a
+`JointControl` implementation and provide `action_hz`, `name`, `weights` and
+`version`. The default prediction method calls `model.predict(images, state, prompt)`.
+The controller queues up to `horizon` simulation ticks and discards them at reset.
+Isolated inference processes live in `deploybench/runtimes/workers/`.
