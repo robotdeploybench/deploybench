@@ -22,7 +22,7 @@ from concurrent.futures import Future
 from multiprocessing import connection
 from time import perf_counter
 
-from . import station
+from . import ROBOT, station
 
 # Conservative allowances in MiB, above the largest use measured on any task.
 BASE_VRAM, WORLD_VRAM = 2048, 40
@@ -116,7 +116,7 @@ def _engine(config, options, conns, setup, report, device):
         start = perf_counter()
         align = options.pop("align", None)
         with lane_factory(Blueprint):
-            env, _ = station(config["task"], fps=config["fps"], backend="steel")
+            env, _ = station(config["task"], fps=config["fps"], backend="steel", robot=config.get("robot", ROBOT))
         model = env.sim.model
         # Newton picks its narrow-phase kernel from the number of shape pairs. On small
         # scenes a lone world rounds contacts differently, so always allocate a second one.
@@ -179,7 +179,7 @@ def _lane(config, conn, index, arrays, blueprint, jobs, report, episode):
         # Compiling a scene briefly needs several times its final memory. Take turns within
         # a process, then return the free blocks of this thread's allocator arena.
         with _compiling, lane_factory(lane):
-            env, factory = station(config["task"], fps=config["fps"], backend="steel")
+            env, factory = station(config["task"], fps=config["fps"], backend="steel", robot=config.get("robot", ROBOT))
             gc.collect()
             ctypes.CDLL(None).malloc_trim(0)
         report.put(("lane", index, None))

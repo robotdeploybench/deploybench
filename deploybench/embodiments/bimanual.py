@@ -2,7 +2,13 @@
 
 import numpy as np
 
+from deploybench.core.observations import ALOHA_CAMERAS, YAM_CAMERAS
 from deploybench.embodiments.catalog import ALOHA_BIMANUAL, I2RT_YAM_BIMANUAL
+
+
+def camera_views(robot: str) -> dict[str, str]:
+    """Map semantic camera roles to the names supplied by each workcell."""
+    return ALOHA_CAMERAS if robot == ALOHA_BIMANUAL.id else YAM_CAMERAS
 
 
 class GripperOpenings:
@@ -24,5 +30,5 @@ class GripperOpenings:
         self.opened, self.closed = np.asarray(limits).T
 
     def read(self):
-        fingers = self.env.sim.robot_joint_positions(self.fingers).reshape(2, 2)
+        fingers = self.env.sim.robot_joint_positions(self.fingers).reshape(len(self.env.embodiment.arms), 2)
         return np.clip((fingers.mean(axis=1) - self.closed) / (self.opened - self.closed), 0, 1)

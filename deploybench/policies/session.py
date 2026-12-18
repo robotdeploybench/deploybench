@@ -9,9 +9,8 @@ from contextlib import ExitStack
 from pathlib import Path
 from tempfile import mkdtemp
 
-from deploybench.core.observations import ALOHA_CAMERAS, YAM_CAMERAS
 from deploybench.core.registry import _resolve, spec
-from deploybench.embodiments.catalog import ALOHA_BIMANUAL
+from deploybench.embodiments.bimanual import camera_views
 
 
 def configure_graphics(nvidia):
@@ -94,7 +93,7 @@ def _episodes(args):
 
 def run_episodes(args, create_controller):
     """Keep one model alive while the episode plan selects tasks, seeds and directories."""
-    cameras = ALOHA_CAMERAS if args.robot == ALOHA_BIMANUAL.id else YAM_CAMERAS
+    cameras = camera_views(args.robot)
     plan = getattr(args, "episode_plan", _episodes)
     for episode in plan(args):
         if args.save_video:

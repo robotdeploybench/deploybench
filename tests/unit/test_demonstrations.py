@@ -131,3 +131,39 @@ def test_idle_watchdog_keeps_failure_and_allows_restock(task, parked):
     expected = 599 if task == "screw_sorting" else 560
     assert (result["end"], result["frames"], result["successes"]) == ("stalled", expected, 0)
     assert result["ocbench"]["segments"][-1]["end"] == expected
+
+
+def test_unavailable_robot_fails_before_creating_output(tmp_path):
+    from deploybench.scripts.demos import main
+
+    out = tmp_path / "unused"
+    with pytest.raises(SystemExit):
+        main(["collect", "artichoke", "--robot", "aloha_bimanual", "--out", str(out)])
+    assert not out.exists()
+
+
+def test_scenario_factory_receives_requested_robot(monkeypatch):
+    from deploybench import demonstrations
+
+    monkeypatch.setattr(demonstrations, "build", lambda task, **kw: (task, kw))
+    monkeypatch.setattr(demonstrations, "_resolve", lambda path: path)
+    (task, options), expert = demonstrations.station("camshaft", robot="franka_panda_pair_robotiq2f85")
+    assert task == "CamshaftTending-v0" and options["robot"] == "franka_panda_pair_robotiq2f85"
+    assert expert == "deploybench.tasks.camshaft.expert:make_demo_expert"
+
+
+def test_single_arm_transfers():
+    motion = transfer_motion("curved", 100, 30)
+    for x in np.arange(0, 0.2, 0.01):
+        assert motion(np.array([x, 0, 0, 1, 0, 0, 0, -1])).shape == (8,)
+
+
+def test_expert_specific_mounts(monkeypatch):
+    from deploybench import DemoSpec, spec
+    from deploybench.demonstrations import SCENARIOS, check_station
+
+    demo = DemoSpec("trial", "Fold.", "example:make", robots=("aloha_bimanual",))
+    monkeypatch.setitem(SCENARIOS, demo.name, (spec("BoxFolding-v0"), demo))
+    assert check_station("trial", None, "mujoco") == "aloha_bimanual"
+    with pytest.raises(ValueError, match="aloha_bimanual"):
+        check_station("trial", "i2rt_yam_bimanual", "mujoco")

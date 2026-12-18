@@ -4,10 +4,9 @@ from collections import defaultdict
 
 import numpy as np
 
-from deploybench.core.observations import YAM_CAMERAS
-from deploybench.embodiments.bimanual import GripperOpenings
+from deploybench.embodiments.bimanual import GripperOpenings, camera_views
 
-from . import ROBOT, TASKS
+from . import TASKS
 
 
 class Recorder:
@@ -21,7 +20,9 @@ class Recorder:
         self.private.mkdir()
         self.buffers = defaultdict(list)
         self.cameras = {
-            f"observation.images.{role}": name for role, name in YAM_CAMERAS.items() if name in env.scene.cameras
+            f"observation.images.{role}": name
+            for role, name in camera_views(env.embodiment.id).items()
+            if name in env.scene.cameras
         }
         if "observation.images.overhead" not in self.cameras:
             raise ValueError("Missing external camera")
@@ -38,7 +39,7 @@ class Recorder:
         self.dataset = LeRobotDataset.create(
             repo_id=f"deploybench/{task}",
             root=root / "lerobot",
-            robot_type=ROBOT,
+            robot_type=env.embodiment.id,
             fps=env.metadata["control_hz"],
             features=features,
             vcodec="h264",

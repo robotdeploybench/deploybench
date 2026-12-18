@@ -6,6 +6,7 @@ versioned assets live in ``deploybench.assets``. The simulator implementation ru
 (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 """
 
+from deploybench.core.registry import DemoSpec
 from deploybench.tasks.common import task_spec
 
 TASK_ID = "BoxFolding-v0"
@@ -14,6 +15,15 @@ FINGERPRINT = "sha256:def7c1598594e29fcfc621d891075163c830207f8c0bb43ffd97051845
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    demos=(
+        DemoSpec("box_folding", "Fold the box.", f"{__name__}.expert:make_expert"),
+        DemoSpec(
+            "box_folding_jig",
+            "Fold the box using the jig.",
+            f"{__name__}.expert_jig:make_expert",
+            configure=f"{__name__}.config:jig_config",
+        ),
+    ),
     robots=("aloha_bimanual", "i2rt_yam_bimanual"),
     description=(
         "Autonomous folding of a flat die-cut cardboard box by two robot arms on a bench (ALOHA or "

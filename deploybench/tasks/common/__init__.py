@@ -20,7 +20,7 @@ the usual parts follow from the package name:
 
 from __future__ import annotations
 
-from deploybench.core.registry import BACKENDS, TaskSpec
+from deploybench.core.registry import BACKENDS, DemoSpec, TaskSpec
 
 
 def task_spec(
@@ -31,6 +31,7 @@ def task_spec(
     config: str,
     assets: tuple[str, ...],
     robots: tuple[str, ...],
+    demos: tuple[DemoSpec, ...] = (),
     requires: tuple[str, ...] = ("mujoco", "mink"),
     asset_builder: str | None = None,
     status: str = "in-development",
@@ -63,4 +64,5 @@ def task_spec(
         env_spec=f"{package}.envspec:ENV_SPEC",
         assets=assets,
         robots=robots,
+        demos=demos,
     )

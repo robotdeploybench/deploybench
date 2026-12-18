@@ -12,13 +12,14 @@ class CurvedTransfers:
         self.offset_limit = 0.001
         self.span = 0.12
         self.previous = None
-        self.travel = np.zeros((2, 2))
-        self.offset = np.zeros((2, 3))
-        self.curves = [None, None]
 
     def __call__(self, action):
-        rows = np.asarray(action, dtype=float).reshape(2, 8).copy()
-        if self.previous is not None:
+        rows = np.asarray(action, dtype=float).reshape(-1, 8).copy()
+        if self.previous is None:
+            self.travel = np.zeros((len(rows), 2))
+            self.offset = np.zeros((len(rows), 3))
+            self.curves = [None] * len(rows)
+        else:
             for i, delta in enumerate(rows - self.previous):
                 self._advance(i, delta)
         self.previous = rows.copy()

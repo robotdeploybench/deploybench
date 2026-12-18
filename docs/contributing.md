@@ -120,3 +120,42 @@ Pin weights in `configs/policies/hub.lock.json`, expose arguments in
 Set `PolicySpec.robots` to the supported robot IDs, with the sweep default first.
 Provide `run_<name>(args)` in the model's `runner.py` and use `run_episodes`
 to share weights across seeds. Document the license, hardware and costs. Check `deploybench eval NAME --dry-run`.
+
+## Add a collection scenario
+
+Declare `demos` next to `robots` in the task's `task_spec(...)`. For example,
+Box Folding exposes a bare bench and a jig using one environment.
+
+```python
+from deploybench import DemoSpec
+
+demos = (
+    DemoSpec("box_folding", "Fold the box.", f"{__name__}.expert:make_expert"),
+    DemoSpec(
+        "box_folding_jig",
+        "Fold the box using the jig.",
+        f"{__name__}.expert_jig:make_expert",
+        configure=f"{__name__}.config:jig_config",
+    ),
+)
+```
+
+If an expert supports only some mounts, set `DemoSpec.robots` to that subset.
+Collection defaults to YAM when available and otherwise uses the first supported mount.
+The optional configuration factory receives the task ID. The expert factory
+takes no arguments and returns a controller with `reset(env, obs)` and
+`act(obs)`. For indexed production, set `event` to the event whose
+`result` is `loaded`. Otherwise collection uses the timeout and counts
+one attempt per episode. Review custom stopping and scoring logic in
+`demonstrations/rollout.py` for tasks with different success criteria.
+
+## Test a change
+
+From a checkout with the development and expert extras installed, run the
+contract tests first. The second command uses MuJoCo and records a short
+parallel demonstration without downloading policy weights.
+
+```bash
+uv run --no-sync pytest -q tests/unit/test_compatibility.py tests/unit/test_chunked_controller.py tests/unit/test_demonstrations.py
+MUJOCO_GL=egl uv run --no-sync pytest -q tests/integration/test_demo_roundtrip.py::test_panda_parallel_roundtrip
+```

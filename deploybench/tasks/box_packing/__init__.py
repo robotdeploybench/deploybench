@@ -9,6 +9,7 @@ Source: a packing station in the Egocentric-10K factory footage (labels by Arete
 dataset ``arete-robotics/egocentric-10k-actions-sample``, episode 164). See ``docs/tasks/box-packing.md``.
 """
 
+from deploybench.core.registry import DemoSpec
 from deploybench.tasks.common import task_spec
 
 TASK_ID = "BoxPacking-v0"
@@ -17,6 +18,9 @@ FINGERPRINT = "sha256:be611ee59797440bba310ae22cdeb3ec1ea3f206d15cc064bea2b741f5
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    demos=(
+        DemoSpec("box_packing", "Pack the green boxes into the open carton.", f"{__name__}.expert:make_demo_expert"),
+    ),
     robots=("i2rt_yam_bimanual", "franka_fr3_duo_robotiq2f85", "ur5e_pair_robotiq2f85"),
     description=(
         "Pack retail product boxes into an open corrugated shipping carton at a packing bench: take flat "

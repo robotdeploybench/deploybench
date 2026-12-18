@@ -23,6 +23,18 @@ _ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*-v\d+$")
 
 
 @dataclass(frozen=True)
+class DemoSpec:
+    """An expert and optional scenario configuration for a task's collection command."""
+
+    name: str
+    prompt: str
+    expert: str
+    configure: str | None = None  # callable(task_id) returning the scenario configuration
+    event: str | None = None  # Indexed production tasks count loaded units at this event.
+    robots: tuple[str, ...] = ()  # Optional expert-specific subset of the task mounts.
+
+
+@dataclass(frozen=True)
 class TaskSpec:
     """Static description of one task version."""
 
@@ -45,6 +57,7 @@ class TaskSpec:
     kwargs: dict[str, Any] = field(default_factory=dict)  # default keyword arguments
     backends: tuple[str, ...] = BACKENDS
     robots: tuple[str, ...] = ()  # Reference mount first. Generic factories can omit robot support.
+    demos: tuple[DemoSpec, ...] = ()
 
     def check_robot(self, robot: str | None) -> None:
         if robot is not None and robot not in self.robots:
@@ -69,6 +82,13 @@ def register(task: TaskSpec) -> TaskSpec:
         raise ValueError(f"task id {task.id!r} must look like 'Name-v0'")
     if task.id in _REGISTRY and _REGISTRY[task.id] != task:
         raise ValueError(f"task id {task.id!r} is already registered with a different definition")
+    if len(set(task.robots)) != len(task.robots):
+        raise ValueError(f"Duplicate robot in {task.id}")
+    for demo in task.demos:
+        if not re.fullmatch(r"[a-z][a-z0-9_-]*", demo.name):
+            raise ValueError(f"Invalid demonstration name {demo.name!r}")
+        if not task.robots or not set(demo.robots).issubset(task.robots):
+            raise ValueError(f"Invalid robot selection for {demo.name} in {task.id}")
     _REGISTRY[task.id] = task
     return task
 

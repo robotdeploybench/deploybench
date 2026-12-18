@@ -94,3 +94,25 @@ deploybench demos verify box_packing --out runs/merged
 
 The [parallel launcher](https://github.com/robotdeploybench/deploybench/blob/main/tools/collection/collect_parallel.sh)
 defaults to ten hours per configuration. Set `HOURS` and `OUT` before starting a shorter run.
+
+## Select a robot
+
+Run `deploybench info CamshaftTending-v0` to see the available mounts.
+The existing commands default to YAM, including both Box Folding setups.
+Choose a distinct output root per robot so that runs with the same scenario
+name stay separate.
+
+```bash
+deploybench demos collect camshaft --robot franka_panda_pair_robotiq2f85 \
+  --seeds 100:101 --seconds 0.4 --hours 0.00001 --workers 1 --out runs/panda
+deploybench demos verify camshaft --out runs/panda
+```
+
+The robot ID travels with the run, each saved trajectory and the LeRobot
+metadata. Verification reads it automatically, or accepts `--robot` to check
+the expected ID. Merging requires the same robot across all input shards.
+Older datasets without a robot field in the run summary use YAM.
+
+State contains measured arm joints followed by one opening per gripper.
+The Panda pair has 16 values and bimanual YAM has 14. Each arm's expert
+action contains a 3D position, a quaternion in wxyz order and a gripper command.

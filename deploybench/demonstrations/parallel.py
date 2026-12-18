@@ -14,7 +14,7 @@ from importlib.metadata import distribution, version
 from pathlib import Path
 from time import perf_counter
 
-from . import station
+from . import ROBOT, station
 from .checkpoint import staging, write_json
 from .record import Recorder
 from .rollout import rollout
@@ -51,8 +51,8 @@ def _revision(package):
 
 
 @lru_cache(maxsize=1)
-def _station(task, fps, backend):
-    env, factory = station(task, fps=fps, backend=backend)
+def _station(task, fps, backend, robot):
+    env, factory = station(task, fps=fps, backend=backend, robot=robot)
     atexit.register(env.close)
     return env, factory
 
@@ -60,15 +60,15 @@ def _station(task, fps, backend):
 def _player_station(config):
     """Station that replays saved poses. Steel uses its own physics step but needs no solver here."""
     if config["backend"] == "mujoco":
-        return _station(config["task"], config["fps"], "mujoco")
+        return _station(config["task"], config["fps"], "mujoco", config.get("robot", ROBOT))
     from deploybench.sim.steel_lane import Blueprint, lane_factory
 
     with lane_factory(Blueprint):
-        return _station(config["task"], config["fps"], config["backend"])
+        return _station(config["task"], config["fps"], config["backend"], config.get("robot", ROBOT))
 
 
 def _simulate(path, seed, config):
-    env, factory = _station(config["task"], config["fps"], config["backend"])
+    env, factory = _station(config["task"], config["fps"], config["backend"], config.get("robot", ROBOT))
     return _trace(env, factory(), path, seed, config)
 
 

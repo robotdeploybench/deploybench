@@ -1,4 +1,4 @@
-"""Pre-action frames for the rigid YAM stations. No solver state or RGB is needed for replay."""
+"""Pre-action frames for the rigid stations. No solver state or RGB is needed for replay."""
 
 import json
 from collections import defaultdict

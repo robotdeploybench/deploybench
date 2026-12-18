@@ -7,6 +7,15 @@ import shutil
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import ROBOT
+
+
+def _matches(path, config):
+    saved = json.loads(path.read_text())
+    if "robot" in config:
+        saved.setdefault("robot", ROBOT)  # Original collections only supported YAM.
+    return saved == config
+
 
 def write_json(path, value):
     tmp = path.with_suffix(".tmp")
@@ -24,7 +33,7 @@ def workspace(root, config):
     with root.with_name(f".{root.name}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if root.exists():
-            if not (root / "run.json").is_file() or json.loads((root / "run.json").read_text()) != config:
+            if not (root / "run.json").is_file() or not _matches(root / "run.json", config):
                 raise FileExistsError(f"Different or unknown run at {root}")
             summary = json.loads((root / "summary.json").read_text())
             print("Already finalized", root, summary, flush=True)
@@ -33,7 +42,7 @@ def workspace(root, config):
         work.mkdir(exist_ok=True)
         marker = work / "run.json"
         if marker.exists():
-            if json.loads(marker.read_text()) != config:
+            if not _matches(marker, config):
                 raise ValueError(f"Cannot resume with different settings at {work}")
         elif any(p.name != "run.tmp" for p in work.iterdir()):
             raise FileExistsError(work)

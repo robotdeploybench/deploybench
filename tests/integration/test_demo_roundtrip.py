@@ -126,3 +126,23 @@ def test_collect_resume_without_replaying_completed_seed(tmp_path, monkeypatch):
     stats = json.loads((root / "meta/stats.json").read_text())
     assert stats["index"]["mean"] == [11.5]
     assert stats["episode_index"]["max"] == [1]
+
+
+@pytest.mark.mujoco
+@pytest.mark.slow
+def test_panda_parallel_roundtrip(tmp_path, monkeypatch):
+    monkeypatch.setenv("MUJOCO_GL", "egl")
+    for module in ("mujoco", "mink", "lerobot.datasets.lerobot_dataset"):
+        pytest.importorskip(module)
+    from deploybench.cli import main
+
+    robot = "franka_panda_pair_robotiq2f85"
+    args = ["camshaft", "--robot", robot, "--out", str(tmp_path)]
+    flags = ["--seeds", "100:101", "--seconds", "0.4", "--hours", "0.00001", "--workers", "1"]
+    assert main(["demos", "collect", *args, *flags]) == 0
+    assert main(["demos", "verify", *args]) == 0
+    folder = tmp_path / "camshaft"
+    info = json.loads((folder / "lerobot/meta/info.json").read_text())
+    assert info["robot_type"] == robot
+    assert info["features"]["observation.state"]["shape"] == [16]
+    assert json.loads((folder / "summary.json").read_text())["robot"] == robot

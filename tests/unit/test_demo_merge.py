@@ -42,6 +42,7 @@ def test_orders_shards_and_accepts_cuda_builds_of_one_release(tmp_path, joined):
         (101, {}, "gap"),
         (102, {"solver_warp": "1.21.0"}, "Different code"),
         (102, {"source_sha256": "other"}, "Different code"),
+        (102, {"robot": "ur5e_pair_robotiq2f85"}, "Different code"),
     ],
 )
 def test_rejects_incompatible_shards(tmp_path, joined, start, config, message):

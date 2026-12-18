@@ -2,6 +2,7 @@
 
 import json
 
+from . import ROBOT
 from .checkpoint import join, workspace, write_json
 
 # Everything else, including code and solver versions, must agree between shards.
@@ -16,11 +17,14 @@ def _settings(config):
     return same
 
 
-def merge(task, inputs, out):
+def merge(task, inputs, out, *, robot=None):
     shards = []
     for root in inputs:
         root = root / task
         config, summary = (json.loads((root / name).read_text()) for name in ("run.json", "summary.json"))
+        recorded = config.setdefault("robot", ROBOT)
+        if summary.get("robot", ROBOT) != recorded or (robot is not None and robot != recorded):
+            raise ValueError(f"Different robot at {root}")
         records = [json.loads(line) for line in (root / "episodes.jsonl").read_text().splitlines()]
         seeds = [r["seed"] for r in records]
         if config["command"] != "collect" or seeds != list(
@@ -47,6 +51,9 @@ def merge(task, inputs, out):
             return
         final = work / "final"
         final.mkdir()
+        recorded = config.setdefault("robot", ROBOT)
+        if summary.get("robot", ROBOT) != recorded or (robot is not None and robot != recorded):
+            raise ValueError(f"Different robot at {root}")
         records = [dict(record, episode_index=i) for i, record in enumerate(records)]
         join([shard[3] for shard in shards], final, records, summary["cameras"])
         write_json(final / "run.json", config)

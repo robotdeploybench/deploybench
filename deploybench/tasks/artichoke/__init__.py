@@ -6,6 +6,7 @@ versioned assets live in ``deploybench.assets``. The simulator implementation ru
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 """
 
+from deploybench.core.registry import DemoSpec
 from deploybench.tasks.common import task_spec
 
 TASK_ID = "ArtichokeLoading-v0"
@@ -14,6 +15,15 @@ FINGERPRINT = "sha256:d56d6ba7234337f726208bd2b086fa5f592836019220a198f41af8acff
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    demos=(
+        DemoSpec(
+            "artichoke",
+            "Load the artichokes into the empty holes.",
+            f"{__name__}.planner:make_expert",
+            configure="deploybench.evaluation.orders:preview_config",
+            event="hole",
+        ),
+    ),
     robots=("i2rt_yam_bimanual",),
     description=(
         "Load a hand-fed rotary artichoke peeler (Ferrara TSRP 16M class): seat one artichoke per hole of "

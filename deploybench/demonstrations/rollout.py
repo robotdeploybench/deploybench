@@ -6,10 +6,11 @@ import numpy as np
 
 from deploybench.evaluation.orders import check_stock, progress
 
+from . import SCENARIOS
 from .episode import DemoEpisode
 from .motion import sample_grasp, transfer_motion
 
-INDEXED_TASKS = {"artichoke": "hole", "camshaft": "slot"}
+INDEXED_TASKS = {name: demo.event for name, (_, demo) in SCENARIOS.items() if demo.event}
 PARKED = {"box_packing": "idle/idle", "screw_sorting": "park|park"}
 
 
@@ -78,10 +79,10 @@ def rollout(task, env, expert, seed, mode, limit, writer=None, *, mistake_probab
         if task == "screw_sorting":
             counts = env.process.counts
             good = int(terminated and counts["correct"] > 0 and not counts["wrong"] and not counts["dropped"])
-        elif task == "box_packing":
-            good = int(terminated)
-        else:
+        elif task in ("box_folding", "box_folding_jig"):
             good = int(any(e["type"] == "blank_removed" and e["result"] in ("closed", "folded") for e in events))
+        else:
+            good = int(terminated)
     return dict(
         seed=seed,
         frames=frame + 1,

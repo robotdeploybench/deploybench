@@ -6,7 +6,7 @@ import math
 import shutil
 from pathlib import Path
 
-from deploybench.demonstrations import FPS, TASKS, station
+from deploybench.demonstrations import FPS, ROBOT, TASKS, check_station, station
 from deploybench.demonstrations.checkpoint import assemble, staging, workspace, write_json
 from deploybench.demonstrations.record import Recorder
 from deploybench.demonstrations.rollout import INDEXED_TASKS, rollout
@@ -34,11 +34,13 @@ def world_count(value):
 
 def run(args, *, episode_runner=None):
     """Collect online by default, or inject a deterministic replay of planned commands."""
+    robot = check_station(args.task, getattr(args, "robot", None), args.backend)
     duration = args.seconds if args.task in INDEXED_TASKS else args.timeout
     config = dict(
         version=1,
         command=args.command,
         task=args.task,
+        robot=robot,
         fps=args.fps,
         backend=args.backend,
         mode=args.motion,
@@ -71,7 +73,7 @@ def run(args, *, episode_runner=None):
             paths = episodes(args, work, config, math.ceil(args.hours * 3600 * args.fps))
             _assemble(args, work, config, paths)
             return
-        env, factory = station(args.task, fps=args.fps, backend=args.backend)
+        env, factory = station(args.task, robot=robot, fps=args.fps, backend=args.backend)
         try:
             paths = _episodes(args, env, factory, work, config, episode_runner or rollout)
             _assemble(args, work, config, paths, env.sim.dt)
@@ -167,6 +169,7 @@ def _assemble(args, work, config, paths, dt=None):
 def add_arguments(parser):
     parser.add_argument("command", choices=["validate", "collect", "verify", "merge"])
     parser.add_argument("task", choices=TASKS)
+    parser.add_argument("--robot", help=f"robot card for collection (default {ROBOT}) or expected dataset robot")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--inputs", type=Path, nargs="+", help="Output roots with adjacent seed ranges to merge")
     parser.add_argument("--fps", type=int, default=FPS, help="Control and recording frequency in Hz (default 30)")
@@ -219,7 +222,7 @@ def execute(args, parser):
 
         if args.out is None:
             parser.error("merge requires a new --out directory")
-        merge(args.task, args.inputs, args.out)
+        merge(args.task, args.inputs, args.out, robot=args.robot)
         return
     if args.out is None:
         args.out = Path("runs/validation" if args.command == "validate" else "runs/expert-v1")
@@ -234,10 +237,14 @@ def execute(args, parser):
     if args.command == "verify":
         from deploybench.demonstrations.verify import verify
 
-        verify(args.out / args.task)
+        verify(args.out / args.task, robot=args.robot)
         return
     if args.seeds is None:
         args.seeds = range(100, 300 if args.command == "validate" else 2**31)
+    try:
+        check_station(args.task, args.robot, args.backend)
+    except ValueError as exc:
+        parser.error(str(exc))
     run(args)
 
 

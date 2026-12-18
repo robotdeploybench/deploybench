@@ -9,6 +9,7 @@ Source: a human with a sensorised glove sorting screws (Hugging Face dataset ``a
 CC-BY-4.0, revision 73574b7088753572a29a7886efd603299daa209a); see ``docs/tasks/screw-sorting.md``.
 """
 
+from deploybench.core.registry import DemoSpec
 from deploybench.tasks.common import task_spec
 
 TASK_ID = "ScrewSorting-v0"
@@ -17,6 +18,11 @@ FINGERPRINT = "sha256:b1bf76a2743df5b7c1303a002dca5d60cf25ad8bcf0cdaab2c895d8419
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    demos=(
+        DemoSpec(
+            "screw_sorting", "Sort the screws by length into the matching bins.", f"{__name__}.expert:make_demo_expert"
+        ),
+    ),
     robots=("i2rt_yam_bimanual",),
     description=(
         "Sort a batch of 15 screws: take parts one at a time out of a cardboard box and put each into the "

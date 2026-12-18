@@ -8,11 +8,11 @@ from collections import deque
 import dream
 import numpy as np
 
-from deploybench.core.observations import ALOHA_CAMERAS, render_views
-from deploybench.embodiments.bimanual import GripperOpenings
-from deploybench.embodiments.catalog import ALOHA_BIMANUAL, I2RT_YAM_BIMANUAL
+from deploybench.core.observations import render_views
+from deploybench.embodiments.bimanual import GripperOpenings, camera_views
+from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
 from deploybench.policies import InvalidCommand
-from deploybench.policies.dream1.codec import CAMERAS, YAM, encode_jpeg, unpack_actions
+from deploybench.policies.dream1.codec import YAM, encode_jpeg, unpack_actions
 
 
 class DreamController:
@@ -55,7 +55,7 @@ class DreamController:
         yam = card.id == I2RT_YAM_BIMANUAL.id
         if self.live is not None and not yam:
             raise ValueError("Dream Live View requires the YAM joint layout")
-        self.cameras = ALOHA_CAMERAS if card.id == ALOHA_BIMANUAL.id else CAMERAS
+        self.cameras = camera_views(card.id)
         missing = set(self.cameras.values()).difference(env.scene.cameras)
         if missing:
             raise ValueError(f"Missing Dream-1 cameras: {sorted(missing)}")

@@ -6,6 +6,7 @@ versioned assets live in ``deploybench.assets``. The simulator implementation ru
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 """
 
+from deploybench.core.registry import DemoSpec
 from deploybench.tasks.common import task_spec
 
 TASK_ID = "CamshaftTending-v0"
@@ -14,6 +15,11 @@ FINGERPRINT = "sha256:6c9aa9c3f30340850b825c7f5434a1b83bfa70ec51fec164271ad77390
 SPEC = task_spec(
     __name__,
     id=TASK_ID,
+    demos=(
+        DemoSpec(
+            "camshaft", "Load the camshafts onto the conveyor.", f"{__name__}.expert:make_demo_expert", event="slot"
+        ),
+    ),
     robots=("i2rt_yam_bimanual", "franka_panda_pair_robotiq2f85", "kuka_iiwa14_pair_robotiq2f85"),
     description=(
         "Tend a camshaft line in an automotive powertrain plant: take camshafts standing in two steel "

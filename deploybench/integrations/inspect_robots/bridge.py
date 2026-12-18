@@ -12,9 +12,10 @@ from inspect_robots.task import Task
 from inspect_robots.types import Observation, StepResult
 
 from deploybench.cli import check_robot_choice, verify_run
-from deploybench.core.observations import ALOHA_CAMERAS, YAM_CAMERAS, proprio
+from deploybench.core.observations import proprio
 from deploybench.core.registry import _resolve, spec
 from deploybench.core.results import read_run
+from deploybench.embodiments.bimanual import camera_views
 from deploybench.tasks.common.runner import controller_card, controller_steps, level_config, protocol_seconds
 
 from .policy import decode
@@ -105,7 +106,7 @@ class NativeEmbodiment(EmbodimentBase):
         self.port.card.config["control_mode"] = control_mode
         self.cameras = {}
         if vision:
-            self.cameras = ALOHA_CAMERAS if env.embodiment.id == "aloha_bimanual" else YAM_CAMERAS
+            self.cameras = camera_views(env.embodiment.id)
             missing = set(self.cameras.values()).difference(env.scene.cameras)
             if missing:
                 self.close()

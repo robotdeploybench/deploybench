@@ -146,3 +146,10 @@ PROTOCOL = {
 # Tool-assisted setup: a folding jig and a blank feeder on the bench. Same seeds, session length and judge; its
 # results are reported on their own and never pooled with the bare bench (the default, without a level).
 PROTOCOL["levels"] = {"jig": {"jig.enabled": True}}
+
+
+def jig_config(task_id: str) -> BoxFoldingConfig:
+    """Use the same jig setup as the registered protocol level."""
+    from deploybench.tasks.common.runner import level_config
+
+    return level_config(task_id, "jig")
