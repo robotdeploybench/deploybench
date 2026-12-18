@@ -84,16 +84,6 @@
     </div>
     
     
-  <div class="docs-topbar">
-    <div class="md-grid">
-  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-    Search
-    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
-  </button>
-</div>
-  </div>
-  
       
 
   
@@ -215,7 +205,6 @@
   
 </header>
     
-
     <div class="md-container" data-md-component="container">
       
       
@@ -681,6 +670,17 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+    <div class="docs-tools">
+      <span>Workflows</span>
+      <button type="button" class="docs-copy md-icon" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+        <span aria-live="polite">Copy Markdown</span>
+      </button>
+    </div>
+    <script type="application/json" id="docs-markdown">"# Evaluation\n\nUse `deploybench eval` to compare [native presets](inference.md) with each task\u0027s\nown metrics. Use `deploybench evaluate` for the fixed YAM-5 work orders and a\nshared expert baseline. Both commands support offline planning.\n\n## Native sweeps\n\n```bash\ndeploybench eval molmoact2 --dry-run\n```\n\nThe default [configuration](https://github.com/robotdeploybench/deploybench/blob/main/configs/benchmark.yaml)\nruns five tasks on seeds 0\u201319 for up to 180 seconds each. To shorten the run,\ncopy the file, edit `inference.seeds` and `inference.seconds` and pass\n`--settings PATH`. Install the model before removing `--dry-run`.\nCheck `runs/\u003cpolicy\u003e-\u003ctimestamp\u003e/scores.json` for verified sessions.\n\n??? example \"Run a development batch without model weights\"\n\n    In the [quickstart environment](index.md#quickstart), compare two action delays.\n    Remove `--dry-run` to execute. Add `--resume` to reuse verified sessions.\n\n    ```bash\n    python -m deploybench.evaluation.experiments examples/development.yaml --out runs/batch --dry-run\n    ```\n\n## Offline validation\n\nFrom the [checkout](index.md#quickstart), inspect the scored preview and\ncalibration plans without weights or API keys.\n\n```bash\nuv sync --locked --python 3.12 --extra evaluation --extra dev\nsource .venv/bin/activate\ndeploybench evaluate --settings configs/yam5.yaml --dry-run\ndeploybench evaluate --calibration --dry-run\n```\n\nThe [published lineup](https://github.com/robotdeploybench/deploybench/blob/main/configs/yam5.yaml)\nuses five local Open Track checkpoints, five language models and Dream-1.\nThe default development profile uses Praxis instead of G0.5.\nBoth profiles leave live access disabled until you review settings and costs.\n\nThe preview schedules 11 systems on five tasks and seeds 0, 1 and 3, plus\n15 shared expert runs. Calibration uses three systems on seeds 8 and 9\nand never counts toward the score. These public seeds are exploratory.\n\nCheck the adapters with synthetic replies using\n`MUJOCO_GL=egl python -m deploybench.evaluation.preflight`.\n\n## Work orders\n\nAll systems use the same bimanual YAM, solver and 20 Hz control loop.\nThe language agent uses 40 ticks per decision (2 simulated seconds)\nand the two previous complete turns. Policies receive the instruction,\nthree RGB views and public robot state. The scripted expert has privileged state.\n\n| Task | Full order |\n|---|---|\n| `ArtichokeLoading-v0` | Seat 10 distinct heads stem down at exit |\n| `BoxFolding-v0` | Fold, extract and release one stable box using the jig |\n| `BoxPacking-v0` | Retain 12 boxes in one bottom layer |\n| `CamshaftTending-v0` | Seat five shafts from each rack with both journals supported |\n| `ScrewSorting-v0` | Retain three screws of each length in the correct bin |\n\nThe deadline is ten times the task\u0027s median expert completion time.\nThe [full protocol](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/evaluation/PROTOCOL.md)\nspecifies acceptance tolerances, stopping rules, model profiles and retries.\n\n## Metrics\n\nThe [website](https://robotdeploybench.org/) ranks systems by **mean completion**.\nAverage the three seeds per task, then give each of the five tasks equal weight.\nAn order with three of twelve boxes retained counts as 25% complete.\n\n- **Success** counts complete orders. **Completion** measures the fraction of valid units.\n- **Productivity** is valid units per charged simulated minute. Incomplete orders\n  incur the full deadline. A partial fold earns zero units. Its progress percentage is diagnostic.\n- **DeployBench Score** averages the five ratios of mean policy productivity to\n  mean expert productivity, multiplied by 100. A score of 100 matches the expert on average.\n\n## Before live inference\n\n**Live runs can spend money and send observations to providers.** Confirm\ncheckpoint access, provider limits and pricing. Review `excluded_models`,\n`unpriced_models` and `budget_warnings` in the dry run. Keep credentials in\na private `.env`. Validate actions and cameras in calibration before scoring.\n\nWith a validated settings copy, freeze the code and solver, then run controls\nand review the expert replays. Use a fresh output directory.\n\n```bash\ndeploybench evaluate --settings preview.yaml --controls --out runs/preview\n```\n\nOnly after approving the budget, run the same cohort with\n`deploybench evaluate --settings preview.yaml --live --resume --out runs/preview`.\n\n## Reports\n\nOpen `runs/reports/current/index.html` for the local comparison. Keep original\nruns in place for replay. Export an existing cohort without making model calls.\n\n```bash\ndeploybench evaluate --out runs/preview --export runs/preview-export\n```\n\n[Published results and videos](https://robotdeploybench.org/) live on the project website.\n\n## Run files\n\nEach native session records the task fingerprint, seed, controller and solver in\n`manifest.json`. The task summarizer derives `summary.json` from chronological\n`events.jsonl`. Inspect the events for revoked credit, such as a box removed\nafter packing. Run `deploybench verify DIRECTORY` to check agreement.\n"</script>
+  
+  
                   
 
 
@@ -808,6 +808,7 @@ after packing. Run <code>deploybench verify DIRECTORY</code> to check agreement.
 
 
                 
+
               </article>
             </div>
           
@@ -850,6 +851,8 @@ after packing. Run <code>deploybench verify DIRECTORY</code> to check agreement.
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
       
     
   </body>

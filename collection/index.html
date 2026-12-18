@@ -84,16 +84,6 @@
     </div>
     
     
-  <div class="docs-topbar">
-    <div class="md-grid">
-  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-    Search
-    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
-  </button>
-</div>
-  </div>
-  
       
 
   
@@ -215,7 +205,6 @@
   
 </header>
     
-
     <div class="md-container" data-md-component="container">
       
       
@@ -436,6 +425,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#select-a-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select a robot
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -646,6 +646,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#select-a-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select a robot
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -659,6 +670,17 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+    <div class="docs-tools">
+      <span>Workflows</span>
+      <button type="button" class="docs-copy md-icon" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+        <span aria-live="polite">Copy Markdown</span>
+      </button>
+    </div>
+    <script type="application/json" id="docs-markdown">"# Data Collection\n\nRecord two three-second demonstrations and read the first frame in\n[LeRobot v3](https://huggingface.co/docs/lerobot/en/lerobot-dataset-v3).\nStart in the [repository root](index.md#quickstart) on Linux.\n\n## Expert Dataset v1\n\nThe [six LeRobot datasets](https://huggingface.co/collections/murobotics/deploybench-expert-dataset-v1-6b22dada06fe4207fd9f5344)\ncontain 1,435 simulated episodes across five tasks, including both Box Folding setups.\nThey include failed attempts and recoveries. Cite the dataset card under\n[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). To collect your own episodes, follow the steps below.\n\n## Installation\n\nUse a separate environment for the collector. This example uses MuJoCo\nwith headless EGL rendering. Add `--extra steel` for GPU physics.\n\n```bash\nUV_PROJECT_ENVIRONMENT=.venv-expert uv sync --locked \\\n  --python 3.12 --extra expert\nsource .venv-expert/bin/activate\nexport MUJOCO_GL=egl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1\n```\n\n## Collect a LeRobot v3 sample\n\nValidate the expert without rendering, then collect and verify seeds 100 and 101.\nSeeds 0\u201319 are reserved for evaluation.\n\n```bash\ndeploybench demos validate box_packing --timeout 3 \\\n  --backend mujoco --seeds 100:102 --out runs/pilot-check\ndeploybench demos collect box_packing --backend mujoco --renderer mujoco \\\n  --timeout 3 --seeds 100:102 --out runs/pilot\ndeploybench demos verify box_packing --out runs/pilot\n```\n\nExpect **180 frames across two episodes** at 30 Hz, with three cameras.\nA `timeout` ends each short clip. The verifier prints `target_met=False`\nbecause the default collection target is ten hours.\n\n## Read the first frame\n\n```python\nfrom pathlib import Path\nfrom lerobot.datasets.lerobot_dataset import LeRobotDataset\n\ndata = LeRobotDataset(\n    \"deploybench/box_packing\",\n    root=Path(\"runs/pilot/box_packing/lerobot\"),\n    video_backend=\"pyav\",\n)\nassert data.num_episodes == 2\nprint(len(data), data[0][\"action\"].shape)\n```\n\nTrain from `lerobot/`. Check outcomes and seeds in the adjacent `episodes.jsonl`.\nKeep `privileged/` out of policy inputs.\n\n## Collect full episodes\n\n| Collection name | Short sample limit |\n|---|---|\n| `artichoke`, `camshaft` | `--seconds 3` |\n| `box_packing`, `screw_sorting` | `--timeout 3` |\n| `box_folding`, `box_folding_jig` | `--timeout 3` |\n\nOmit the short limit and choose a new output directory. This example requests\none hour. The final episode stays intact, including failures and recoveries.\n\n```bash\ndeploybench demos collect box_packing --hours 1 --out runs/packing\ndeploybench demos verify box_packing --out runs/packing\n```\n\nTo resume an interruption, repeat the exact command with unchanged code and settings.\nThe collector keeps finished episodes and restarts the incomplete seed.\n\n## Parallel collection\n\n- **MuJoCo** uses `--workers 2 --renderer mujoco` to separate physics and rendering.\n  Add `--trajectories runs/poses` to reuse poses across matching runs.\n- **Steel** uses `--backend steel --worlds auto --workers 16 --renderer mujoco`\n  to batch independent episodes on CUDA.\n- **Multiple machines** need adjacent, non-overlapping seed ranges and\n  identical settings. Copy each output root locally, then merge.\n\n```bash\ndeploybench demos merge box_packing --inputs runs/node-a runs/node-b \\\n  --out runs/merged\ndeploybench demos verify box_packing --out runs/merged\n```\n\nThe [parallel launcher](https://github.com/robotdeploybench/deploybench/blob/main/tools/collection/collect_parallel.sh)\ndefaults to ten hours per configuration. Set `HOURS` and `OUT` before starting a shorter run.\n\n## Select a robot\n\nRun `deploybench info CamshaftTending-v0` to see the available mounts.\nThe existing commands default to YAM, including both Box Folding setups.\nChoose a distinct output root per robot so that runs with the same scenario\nname stay separate.\n\n```bash\ndeploybench demos collect camshaft --robot franka_panda_pair_robotiq2f85 \\\n  --seeds 100:101 --seconds 0.4 --hours 0.00001 --workers 1 --out runs/panda\ndeploybench demos verify camshaft --out runs/panda\n```\n\nThe robot ID travels with the run, each saved trajectory and the LeRobot\nmetadata. Verification reads it automatically, or accepts `--robot` to check\nthe expected ID. Merging requires the same robot across all input shards.\nOlder datasets without a robot field in the run summary use YAM.\n\nState contains measured arm joints followed by one opening per gripper.\nThe Panda pair has 16 values and bimanual YAM has 14. Each arm\u0027s expert\naction contains a 3D position, a quaternion in wxyz order and a gripper command.\n"</script>
+  
+  
                   
 
 
@@ -754,6 +776,22 @@ deploybench<span class="w"> </span>demos<span class="w"> </span>verify<span clas
 </code></pre></div>
 <p>The <a href="https://github.com/robotdeploybench/deploybench/blob/main/tools/collection/collect_parallel.sh">parallel launcher</a>
 defaults to ten hours per configuration. Set <code>HOURS</code> and <code>OUT</code> before starting a shorter run.</p>
+<h2 id="select-a-robot">Select a robot</h2>
+<p>Run <code>deploybench info CamshaftTending-v0</code> to see the available mounts.
+The existing commands default to YAM, including both Box Folding setups.
+Choose a distinct output root per robot so that runs with the same scenario
+name stay separate.</p>
+<div class="highlight"><pre><span></span><code>deploybench<span class="w"> </span>demos<span class="w"> </span>collect<span class="w"> </span>camshaft<span class="w"> </span>--robot<span class="w"> </span>franka_panda_pair_robotiq2f85<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seeds<span class="w"> </span><span class="m">100</span>:101<span class="w"> </span>--seconds<span class="w"> </span><span class="m">0</span>.4<span class="w"> </span>--hours<span class="w"> </span><span class="m">0</span>.00001<span class="w"> </span>--workers<span class="w"> </span><span class="m">1</span><span class="w"> </span>--out<span class="w"> </span>runs/panda
+deploybench<span class="w"> </span>demos<span class="w"> </span>verify<span class="w"> </span>camshaft<span class="w"> </span>--out<span class="w"> </span>runs/panda
+</code></pre></div>
+<p>The robot ID travels with the run, each saved trajectory and the LeRobot
+metadata. Verification reads it automatically, or accepts <code>--robot</code> to check
+the expected ID. Merging requires the same robot across all input shards.
+Older datasets without a robot field in the run summary use YAM.</p>
+<p>State contains measured arm joints followed by one opening per gripper.
+The Panda pair has 16 values and bimanual YAM has 14. Each arm's expert
+action contains a 3D position, a quaternion in wxyz order and a gripper command.</p>
 
 
 
@@ -767,6 +805,7 @@ defaults to ten hours per configuration. Set <code>HOURS</code> and <code>OUT</c
 
 
                 
+
               </article>
             </div>
           
@@ -809,6 +848,8 @@ defaults to ten hours per configuration. Set <code>HOURS</code> and <code>OUT</c
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
       
     
   </body>

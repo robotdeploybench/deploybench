@@ -108,7 +108,7 @@ assets:
         license: BSD-3-Clause
   - name: workcells, fixtures, station geometry and parts for all five tasks
     provided_by: DeployBench generators under deploybench/tasks/*/assets
-    distribution: shipped in deploybench/tasks/*/assets/data with a SHA-256 manifest
+    distribution: shipped in deploybench/assets with a SHA-256 manifest
     license: MIT
   - name: corrugated board texture masters
     provided_by: deploybench/tasks/box_folding/assets/baked/cardboard/bake.py using Blender at build time

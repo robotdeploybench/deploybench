@@ -82,16 +82,6 @@
     </div>
     
     
-  <div class="docs-topbar">
-    <div class="md-grid">
-  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-    Search
-    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
-  </button>
-</div>
-  </div>
-  
       
 
   
@@ -213,7 +203,6 @@
   
 </header>
     
-
     <div class="md-container" data-md-component="container">
       
       
@@ -476,10 +465,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#add-a-simulator" class="md-nav__link">
+  <a href="#repository-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Add a simulator
+        Repository layout
       
     </span>
   </a>
@@ -513,6 +502,39 @@
     <span class="md-ellipsis">
       
         Add a policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-collection-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a collection scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a simulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test a change
       
     </span>
   </a>
@@ -557,10 +579,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#add-a-simulator" class="md-nav__link">
+  <a href="#repository-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Add a simulator
+        Repository layout
       
     </span>
   </a>
@@ -600,6 +622,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#add-a-collection-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a collection scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a simulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test a change
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -613,6 +668,17 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+    <div class="docs-tools">
+      <span>Developers</span>
+      <button type="button" class="docs-copy md-icon" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+        <span aria-live="polite">Copy Markdown</span>
+      </button>
+    </div>
+    <script type="application/json" id="docs-markdown">"# Contributing\n\nStart with a [development checkout](index.md#quickstart).\nKeep runs, recordings and credentials out of Git. Follow the\n[review and testing guide](https://github.com/robotdeploybench/deploybench/blob/main/CONTRIBUTING.md)\nbefore opening a pull request.\n\n## Repository layout\n\n| To work on | Start here |\n|---|---|\n| [Tasks and environments](#add-a-task) | `deploybench/tasks/` defines behavior and scoring. `deploybench/assets/scenes/` defines the physical layout. |\n| [Robot embodiments](#add-a-robot) | `deploybench/assets/robots/` holds robot cards. `deploybench/embodiments/` builds and controls them. |\n| [Policy models](#add-a-policy) | `deploybench/policies/` runs inference. `configs/policies/` holds checkpoint presets. |\n| [Demonstrations](#add-a-collection-scenario) | `deploybench/demonstrations/` collects and verifies datasets. |\n| [Physics solvers](#add-a-simulator) | `deploybench/sim/` defines the backend interface and adapters. |\n\n## Add a task\n\nUse [Box Packing](https://github.com/robotdeploybench/deploybench/tree/main/deploybench/tasks/box_packing)\nas the template. Declare `SPEC` in `deploybench/tasks/pallet_loading/__init__.py`.\nDiscovery imports it automatically.\n\n```python\nfrom deploybench.tasks.common import task_spec\n\nTASK_ID = \"PalletLoading-v0\"\nSPEC = task_spec(\n    __name__,\n    id=TASK_ID,\n    robots=(\"i2rt_yam_bimanual\",),\n    description=\"Place one part in each pallet pocket.\",\n    config=\"PalletLoadingConfig\",\n    assets=(\"scenes/pallet_loading/v0\", \"fixtures/robot_table/v0\"),\n    asset_builder=\"deploybench.assets.scenes.pallet_loading.build:build_assets\",\n    backends=(\"mujoco\",),\n)\n```\n\n| Inside the task package | Responsibility |\n|---|---|\n| `config.py`, `params.py` | Configuration, protocol, measurements and assumptions |\n| `scene.py` | Load the workcell and mount the selected robot |\n| `dynamics.py`, `metrics.py` | Emit timestamped events and derive scores, including revoked credit |\n| `env.py`, `envspec.py` | Expose `make_env` and declare observations, actions and rewards |\n| `session.py`, `view.py`, `expert.py` | Connect the common runner, cameras and scripted controller |\n\nIn `deploybench/assets/scenes/pallet_loading/`, put the layout in\n`v0/scene.json` and implement `build_assets(root)` in `build.py`.\nList each versioned scene, fixture and object used by the task in `SPEC.assets`.\n\nRecord source revisions and licenses in the [manifest](source_manifest.yaml).\nPut the generated environment spec in the task package\u0027s `README.md`.\nBuild into a fresh directory and compare against the packaged library.\n\n```bash\npython -m deploybench.tasks.common.envspec PalletLoading-v0\npython -m deploybench.assets.build_assets --out runs/rebuilt\ndeploybench assets --export runs/original\ndiff -qr runs/original runs/rebuilt\n```\n\nInstall only the new subtrees in the library under `deploybench/assets/` and update\n`deploybench/assets/manifest.json`. Check `deploybench assets --check`,\nreview `deploybench fingerprint PalletLoading-v0` and record `FINGERPRINT`.\nPreserve the fingerprints of released tasks.\n\n## Add a robot\n\nA robot card describes one embodiment. Start with the\n[YAM card](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/assets/robots/yam/card.py).\n\n1. Create `deploybench/assets/robots/\u003cname\u003e/card.py`. Define an `Embodiment`\n   with a unique ID, pinned model files and an `ArmSpec` per arm. Check joint\n   order, gripper limits, tool frames and actuator targets.\n2. Import the card in [the catalog](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/embodiments/catalog.py).\n   Add standard mounts to `_CARDS` and workcell-specific mounts to `_WORKCELL_CARDS`.\n3. Add the ID to each compatible task\u0027s `SPEC.robots`. The first ID is the\n   reference robot. Set the mount\u0027s `robot_rest_poses` in the scene blueprint.\n\nRun `deploybench info BoxPacking-v0` with your task ID to check the available\npolicies. Test reset, reach, contacts and camera views with the new mount.\n\n## Add a policy\n\nTo try a model directly, implement `reset` and `act` using the\n[Python](api.md#python-policy) or [HTTP](api.md#http-policy) example.\nTo include a local model in native evaluation, follow\n[MolmoAct2](https://github.com/robotdeploybench/deploybench/tree/main/deploybench/policies/molmoact2).\n\n1. Implement `run_\u003cname\u003e(args)` in `deploybench/policies/\u003cname\u003e/runner.py`.\n   Use `run_episodes` to reuse weights across seeds. Isolated workers live in\n   `deploybench/runtimes/workers/`.\n2. Set `checkpoint`, `num_steps` and `horizon` in `configs/policies/\u003cname\u003e.yaml`.\n   Pin the checkpoint revision in `configs/policies/hub.lock.json`.\n3. Register a `PolicySpec` in `deploybench/policies/registry.py` with supported\n   robot IDs and sweep options. List the default robot first.\n   Add model-specific flags in `cli.add_policy_parsers`.\n\nReplace `pi05` with your model name and choose a compatible task.\nThe dry run checks the evaluation plan without loading weights.\n\n```bash\ndeploybench eval pi05 --task BoxPacking-v0 --dry-run\n```\n\n## Add a collection scenario\n\nDeclare `demos` next to `robots` in the task\u0027s `task_spec(...)`. For example,\nBox Folding exposes a bare bench and a jig using one environment.\n\n```python\nfrom deploybench import DemoSpec\n\ndemos = (\n    DemoSpec(\"box_folding\", \"Fold the box.\", f\"{__name__}.expert:make_expert\"),\n    DemoSpec(\n        \"box_folding_jig\",\n        \"Fold the box using the jig.\",\n        f\"{__name__}.expert_jig:make_expert\",\n        configure=f\"{__name__}.config:jig_config\",\n    ),\n)\n```\n\nIf an expert supports only some mounts, set `DemoSpec.robots` to that subset.\nCollection defaults to YAM when available and otherwise uses the first supported mount.\nThe optional configuration factory receives the task ID. The expert factory\ntakes no arguments and returns a controller with `reset(env, obs)` and\n`act(obs)`. For indexed production, set `event` to the event whose\n`result` is `loaded`. Otherwise collection uses the timeout and counts\none attempt per episode. Review custom stopping and scoring logic in\n`demonstrations/rollout.py` for tasks with different success criteria.\n\n## Add a simulator\n\n**1. Create the adapter.** To test registration first, save this as\n`deploybench/sim/example_backend.py`. It reuses MuJoCo physics.\n\n```python\nfrom deploybench.sim.mujoco_backend import MujocoBackend\n\n\nclass ExampleBackend(MujocoBackend):\n    name = \"example\"\n```\n\n**2. Register the factory.** Add this entry inside\n[SOLVERS](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/sim/registry.py).\nThe second argument names the installation extra.\n\n```python\n\"example\": Solver(\"deploybench.sim.example_backend:ExampleBackend\", \"mujoco\"),\n```\n\n**3. Check the integration.** Start a fresh process. Look for `example` in\nthe physics choices, then run a one-second check.\n\n```bash\ndeploybench info BoxPacking-v0\ndeploybench run BoxPacking-v0 --development --backend example \\\n  --controller hold --seconds 1 --seed 0 --out runs/check-example\ndeploybench verify runs/check-example\n```\n\n**4. Connect your solver.** Replace the example with an implementation of\n[SimBackend](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/sim/interface.py).\nAccept a compiled MuJoCo model and keyword-only `take_ownership`. Copy mutable\nstate unless ownership transfers. The [Steel adapter](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/sim/steel_backend.py)\nshows how to convert a scene and synchronize state.\n\n- Add the solver extra in `pyproject.toml`, update the registry and run `uv lock`.\n- Restrict unsupported tasks using `backends=` on their specs.\n- Compare deterministic resets, simulation time, contacts, poses, cameras\n  and expert outcomes with MuJoCo. Verification alone checks log consistency.\n\n## Test a change\n\nFrom a checkout with the development and expert extras installed, run the\ncontract tests first. The second command uses MuJoCo and records a short\nparallel demonstration without downloading policy weights.\n\n```bash\nuv run --no-sync pytest -q tests/unit/test_compatibility.py tests/unit/test_chunked_controller.py tests/unit/test_demonstrations.py\nMUJOCO_GL=egl uv run --no-sync pytest -q tests/integration/test_demo_roundtrip.py::test_panda_parallel_roundtrip\n```\n"</script>
+  
+  
                   
 
 
@@ -625,6 +691,156 @@
 Keep runs, recordings and credentials out of Git. Follow the
 <a href="https://github.com/robotdeploybench/deploybench/blob/main/CONTRIBUTING.md">review and testing guide</a>
 before opening a pull request.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>To work on</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#add-a-task">Tasks and environments</a></td>
+<td><code>deploybench/tasks/</code> defines behavior and scoring. <code>deploybench/assets/scenes/</code> defines the physical layout.</td>
+</tr>
+<tr>
+<td><a href="#add-a-robot">Robot embodiments</a></td>
+<td><code>deploybench/assets/robots/</code> holds robot cards. <code>deploybench/embodiments/</code> builds and controls them.</td>
+</tr>
+<tr>
+<td><a href="#add-a-policy">Policy models</a></td>
+<td><code>deploybench/policies/</code> runs inference. <code>configs/policies/</code> holds checkpoint presets.</td>
+</tr>
+<tr>
+<td><a href="#add-a-collection-scenario">Demonstrations</a></td>
+<td><code>deploybench/demonstrations/</code> collects and verifies datasets.</td>
+</tr>
+<tr>
+<td><a href="#add-a-simulator">Physics solvers</a></td>
+<td><code>deploybench/sim/</code> defines the backend interface and adapters.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="add-a-task">Add a task</h2>
+<p>Use <a href="https://github.com/robotdeploybench/deploybench/tree/main/deploybench/tasks/box_packing">Box Packing</a>
+as the template. Declare <code>SPEC</code> in <code>deploybench/tasks/pallet_loading/__init__.py</code>.
+Discovery imports it automatically.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">deploybench.tasks.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">task_spec</span>
+
+<span class="n">TASK_ID</span> <span class="o">=</span> <span class="s2">"PalletLoading-v0"</span>
+<span class="n">SPEC</span> <span class="o">=</span> <span class="n">task_spec</span><span class="p">(</span>
+    <span class="vm">__name__</span><span class="p">,</span>
+    <span class="nb">id</span><span class="o">=</span><span class="n">TASK_ID</span><span class="p">,</span>
+    <span class="n">robots</span><span class="o">=</span><span class="p">(</span><span class="s2">"i2rt_yam_bimanual"</span><span class="p">,),</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Place one part in each pallet pocket."</span><span class="p">,</span>
+    <span class="n">config</span><span class="o">=</span><span class="s2">"PalletLoadingConfig"</span><span class="p">,</span>
+    <span class="n">assets</span><span class="o">=</span><span class="p">(</span><span class="s2">"scenes/pallet_loading/v0"</span><span class="p">,</span> <span class="s2">"fixtures/robot_table/v0"</span><span class="p">),</span>
+    <span class="n">asset_builder</span><span class="o">=</span><span class="s2">"deploybench.assets.scenes.pallet_loading.build:build_assets"</span><span class="p">,</span>
+    <span class="n">backends</span><span class="o">=</span><span class="p">(</span><span class="s2">"mujoco"</span><span class="p">,),</span>
+<span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Inside the task package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.py</code>, <code>params.py</code></td>
+<td>Configuration, protocol, measurements and assumptions</td>
+</tr>
+<tr>
+<td><code>scene.py</code></td>
+<td>Load the workcell and mount the selected robot</td>
+</tr>
+<tr>
+<td><code>dynamics.py</code>, <code>metrics.py</code></td>
+<td>Emit timestamped events and derive scores, including revoked credit</td>
+</tr>
+<tr>
+<td><code>env.py</code>, <code>envspec.py</code></td>
+<td>Expose <code>make_env</code> and declare observations, actions and rewards</td>
+</tr>
+<tr>
+<td><code>session.py</code>, <code>view.py</code>, <code>expert.py</code></td>
+<td>Connect the common runner, cameras and scripted controller</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>deploybench/assets/scenes/pallet_loading/</code>, put the layout in
+<code>v0/scene.json</code> and implement <code>build_assets(root)</code> in <code>build.py</code>.
+List each versioned scene, fixture and object used by the task in <code>SPEC.assets</code>.</p>
+<p>Record source revisions and licenses in the <a href="../source_manifest.yaml">manifest</a>.
+Put the generated environment spec in the task package's <code>README.md</code>.
+Build into a fresh directory and compare against the packaged library.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>deploybench.tasks.common.envspec<span class="w"> </span>PalletLoading-v0
+python<span class="w"> </span>-m<span class="w"> </span>deploybench.assets.build_assets<span class="w"> </span>--out<span class="w"> </span>runs/rebuilt
+deploybench<span class="w"> </span>assets<span class="w"> </span>--export<span class="w"> </span>runs/original
+diff<span class="w"> </span>-qr<span class="w"> </span>runs/original<span class="w"> </span>runs/rebuilt
+</code></pre></div>
+<p>Install only the new subtrees in the library under <code>deploybench/assets/</code> and update
+<code>deploybench/assets/manifest.json</code>. Check <code>deploybench assets --check</code>,
+review <code>deploybench fingerprint PalletLoading-v0</code> and record <code>FINGERPRINT</code>.
+Preserve the fingerprints of released tasks.</p>
+<h2 id="add-a-robot">Add a robot</h2>
+<p>A robot card describes one embodiment. Start with the
+<a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/assets/robots/yam/card.py">YAM card</a>.</p>
+<ol>
+<li>Create <code>deploybench/assets/robots/&lt;name&gt;/card.py</code>. Define an <code>Embodiment</code>
+   with a unique ID, pinned model files and an <code>ArmSpec</code> per arm. Check joint
+   order, gripper limits, tool frames and actuator targets.</li>
+<li>Import the card in <a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/embodiments/catalog.py">the catalog</a>.
+   Add standard mounts to <code>_CARDS</code> and workcell-specific mounts to <code>_WORKCELL_CARDS</code>.</li>
+<li>Add the ID to each compatible task's <code>SPEC.robots</code>. The first ID is the
+   reference robot. Set the mount's <code>robot_rest_poses</code> in the scene blueprint.</li>
+</ol>
+<p>Run <code>deploybench info BoxPacking-v0</code> with your task ID to check the available
+policies. Test reset, reach, contacts and camera views with the new mount.</p>
+<h2 id="add-a-policy">Add a policy</h2>
+<p>To try a model directly, implement <code>reset</code> and <code>act</code> using the
+<a href="../api/#python-policy">Python</a> or <a href="../api/#http-policy">HTTP</a> example.
+To include a local model in native evaluation, follow
+<a href="https://github.com/robotdeploybench/deploybench/tree/main/deploybench/policies/molmoact2">MolmoAct2</a>.</p>
+<ol>
+<li>Implement <code>run_&lt;name&gt;(args)</code> in <code>deploybench/policies/&lt;name&gt;/runner.py</code>.
+   Use <code>run_episodes</code> to reuse weights across seeds. Isolated workers live in
+   <code>deploybench/runtimes/workers/</code>.</li>
+<li>Set <code>checkpoint</code>, <code>num_steps</code> and <code>horizon</code> in <code>configs/policies/&lt;name&gt;.yaml</code>.
+   Pin the checkpoint revision in <code>configs/policies/hub.lock.json</code>.</li>
+<li>Register a <code>PolicySpec</code> in <code>deploybench/policies/registry.py</code> with supported
+   robot IDs and sweep options. List the default robot first.
+   Add model-specific flags in <code>cli.add_policy_parsers</code>.</li>
+</ol>
+<p>Replace <code>pi05</code> with your model name and choose a compatible task.
+The dry run checks the evaluation plan without loading weights.</p>
+<div class="highlight"><pre><span></span><code>deploybench<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>pi05<span class="w"> </span>--task<span class="w"> </span>BoxPacking-v0<span class="w"> </span>--dry-run
+</code></pre></div>
+<h2 id="add-a-collection-scenario">Add a collection scenario</h2>
+<p>Declare <code>demos</code> next to <code>robots</code> in the task's <code>task_spec(...)</code>. For example,
+Box Folding exposes a bare bench and a jig using one environment.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">deploybench</span><span class="w"> </span><span class="kn">import</span> <span class="n">DemoSpec</span>
+
+<span class="n">demos</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">DemoSpec</span><span class="p">(</span><span class="s2">"box_folding"</span><span class="p">,</span> <span class="s2">"Fold the box."</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.expert:make_expert"</span><span class="p">),</span>
+    <span class="n">DemoSpec</span><span class="p">(</span>
+        <span class="s2">"box_folding_jig"</span><span class="p">,</span>
+        <span class="s2">"Fold the box using the jig."</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.expert_jig:make_expert"</span><span class="p">,</span>
+        <span class="n">configure</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.config:jig_config"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>If an expert supports only some mounts, set <code>DemoSpec.robots</code> to that subset.
+Collection defaults to YAM when available and otherwise uses the first supported mount.
+The optional configuration factory receives the task ID. The expert factory
+takes no arguments and returns a controller with <code>reset(env, obs)</code> and
+<code>act(obs)</code>. For indexed production, set <code>event</code> to the event whose
+<code>result</code> is <code>loaded</code>. Otherwise collection uses the timeout and counts
+one attempt per episode. Review custom stopping and scoring logic in
+<code>demonstrations/rollout.py</code> for tasks with different success criteria.</p>
 <h2 id="add-a-simulator">Add a simulator</h2>
 <p><strong>1. Create the adapter.</strong> To test registration first, save this as
 <code>deploybench/sim/example_backend.py</code>. It reuses MuJoCo physics.</p>
@@ -657,84 +873,13 @@ shows how to convert a scene and synchronize state.</p>
 <li>Compare deterministic resets, simulation time, contacts, poses, cameras
   and expert outcomes with MuJoCo. Verification alone checks log consistency.</li>
 </ul>
-<h2 id="add-a-task">Add a task</h2>
-<p>Use <a href="https://github.com/robotdeploybench/deploybench/tree/main/deploybench/tasks/box_packing">Box Packing</a>
-as the template. Declare <code>SPEC</code> in <code>deploybench/tasks/pallet_loading/__init__.py</code>.
-Discovery imports it automatically.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">deploybench.tasks.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">task_spec</span>
-
-<span class="n">TASK_ID</span> <span class="o">=</span> <span class="s2">"PalletLoading-v0"</span>
-<span class="n">SPEC</span> <span class="o">=</span> <span class="n">task_spec</span><span class="p">(</span>
-    <span class="vm">__name__</span><span class="p">,</span>
-    <span class="nb">id</span><span class="o">=</span><span class="n">TASK_ID</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">"Place one part in each pallet pocket."</span><span class="p">,</span>
-    <span class="n">config</span><span class="o">=</span><span class="s2">"PalletLoadingConfig"</span><span class="p">,</span>
-    <span class="n">assets</span><span class="o">=</span><span class="p">(</span><span class="s2">"scenes/pallet_loading/v0"</span><span class="p">,</span> <span class="s2">"fixtures/robot_table/v0"</span><span class="p">),</span>
-    <span class="n">asset_builder</span><span class="o">=</span><span class="s2">"build_assets"</span><span class="p">,</span>
-    <span class="n">backends</span><span class="o">=</span><span class="p">(</span><span class="s2">"mujoco"</span><span class="p">,),</span>
-<span class="p">)</span>
+<h2 id="test-a-change">Test a change</h2>
+<p>From a checkout with the development and expert extras installed, run the
+contract tests first. The second command uses MuJoCo and records a short
+parallel demonstration without downloading policy weights.</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>tests/unit/test_compatibility.py<span class="w"> </span>tests/unit/test_chunked_controller.py<span class="w"> </span>tests/unit/test_demonstrations.py
+<span class="nv">MUJOCO_GL</span><span class="o">=</span>egl<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>tests/integration/test_demo_roundtrip.py::test_panda_parallel_roundtrip
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Responsibility</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>config.py</code>, <code>params.py</code></td>
-<td>Configuration, protocol, measurements and assumptions</td>
-</tr>
-<tr>
-<td><code>assets/</code>, <code>scene.py</code></td>
-<td>Build the station with <code>assets.build_assets(root)</code> and load it. Put shared components in <code>tasks/common/assets/</code></td>
-</tr>
-<tr>
-<td><code>dynamics.py</code>, <code>metrics.py</code></td>
-<td>Emit timestamped events and derive scores, including revoked credit</td>
-</tr>
-<tr>
-<td><code>env.py</code>, <code>envspec.py</code></td>
-<td>Implement the environment and declare observations, actions and rewards</td>
-</tr>
-<tr>
-<td><code>session.py</code>, <code>view.py</code>, <code>expert.py</code></td>
-<td>Connect the common runner, cameras and scripted controller</td>
-</tr>
-</tbody>
-</table>
-<p>Record source revisions and licenses in the <a href="../source_manifest.yaml">manifest</a>.
-Put the generated environment spec in the task package's <code>README.md</code>.
-Build into a fresh directory and compare against the packaged library.</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>deploybench.tasks.common.envspec<span class="w"> </span>PalletLoading-v0
-python<span class="w"> </span>-m<span class="w"> </span>deploybench.tasks.common.assets.build_assets<span class="w"> </span>--out<span class="w"> </span>runs/rebuilt
-deploybench<span class="w"> </span>assets<span class="w"> </span>--export<span class="w"> </span>runs/original
-diff<span class="w"> </span>-qr<span class="w"> </span>runs/original<span class="w"> </span>runs/rebuilt
-</code></pre></div>
-<p>Install only the new subtrees in the task's <code>assets/data/</code> and update
-<code>tasks/common/assets/data/manifest.json</code>. Check <code>deploybench assets --check</code>,
-review <code>deploybench fingerprint PalletLoading-v0</code> and record <code>FINGERPRINT</code>.
-Preserve the fingerprints of released tasks.</p>
-<h2 id="add-a-robot">Add a robot</h2>
-<p>Define <a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/sim/interface.py">Embodiment and ArmSpec</a>
-with the pinned source, joint order, gripper, TCP frames and actuator targets.
-For a mount trial with the same YAM hardware, create a distinct card.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">deploybench.embodiments.catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2RT_YAM_BIMANUAL</span>
-
-<span class="n">trial</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">I2RT_YAM_BIMANUAL</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"yam_fixture_trial"</span><span class="p">)</span>
-</code></pre></div>
-<p>Register the card in <a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/embodiments/catalog.py">the catalog</a>
-under <code>_WORKCELL_CARDS</code> and include its ID in <code>ids_for_task</code>. Keep the default
-first. Add <code>robot_rest_poses</code> in the blueprint and test reach, contacts,
-joint limits, camera visibility and deterministic resets.</p>
-<h2 id="add-a-policy">Add a policy</h2>
-<p>Start with the <a href="../api/#python-policy">Python and HTTP examples</a>.
-For a native preset, put loading and preprocessing in <code>deploybench/policies/&lt;name&gt;/</code>.
-Pin weights in <code>policies/checkpoints.toml</code>, expose arguments in
-<code>cli.add_policy_parsers</code> and list sweep overrides in <code>scripts.eval.OPTIONS</code>.
-Document the license, hardware and costs. Check <code>deploybench eval NAME --dry-run</code>.</p>
 
 
 
@@ -748,6 +893,7 @@ Document the license, hardware and costs. Check <code>deploybench eval NAME --dr
 
 
                 
+
               </article>
             </div>
           
@@ -790,6 +936,8 @@ Document the license, hardware and costs. Check <code>deploybench eval NAME --dr
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
       
     
   </body>

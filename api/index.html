@@ -84,16 +84,6 @@
     </div>
     
     
-  <div class="docs-topbar">
-    <div class="md-grid">
-  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-    Search
-    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
-  </button>
-</div>
-  </div>
-  
       
 
   
@@ -215,7 +205,6 @@
   
 </header>
     
-
     <div class="md-container" data-md-component="container">
       
       
@@ -471,6 +460,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Python policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy imports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -600,6 +606,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Python policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy imports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -659,6 +682,17 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+    <div class="docs-tools">
+      <span>Developers</span>
+      <button type="button" class="docs-copy md-icon" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+        <span aria-live="polite">Copy Markdown</span>
+      </button>
+    </div>
+    <script type="application/json" id="docs-markdown">"# API Reference\n\n## Python environment\n\nUse the [quickstart environment](index.md#quickstart). Task discovery and\nmetadata work without a simulator. Creating an environment requires its solver.\n\n```python\nfrom contextlib import closing\nimport deploybench\n\nprint(deploybench.registered_tasks())\nprint(deploybench.spec(\"BoxPacking-v0\").backends)\n\nwith closing(deploybench.make(\"BoxPacking-v0\", allow_development=True)) as env:\n    observation, info = env.reset(seed=0)\n    observation, reward, terminated, truncated, info = env.step(None)\n```\n\nFor Gymnasium, add `--extra gym` to the installation command. Import `make` from `deploybench.integrations.gymnasium` and use\n`make(\"BoxPacking-v0\", observation=\"proprio\", episode_s=10, allow_development=True)`.\nPrint the exact observation fields, shapes and reward with\n`python -m deploybench.tasks.common.envspec BoxPacking-v0`.\n\n## Python policy\n\nSave this as `my_policy.py`. The runner creates one client per session,\ncalls `reset` once and calls `act` at each decision.\n\n```python\nclass Hold:\n    def reset(self, observation):\n        self.calls = 0\n\n    def act(self, observation):\n        self.calls += 1\n        return None\n```\n\n```bash\nPYTHONPATH=. deploybench run BoxPacking-v0 --development --seconds 1 \\\n  --policy my_policy:Hold --out runs/python-policy\ndeploybench verify runs/python-policy\n```\n\nPolicies receive time and robot state. Repeat `--camera NAME` for HWC uint8\narrays in `observation[\"rgb\"][NAME]`. YAM camera names are `top`,\n`robot/left/wrist_cam` and `robot/right/wrist_cam`. The `--state` flag\nexposes privileged object data and is excluded from zero-shot evaluation.\n\n### Policy imports\n\nUse `from deploybench.policies import Inputs, Policy, Remote, load_policy, load_preset`.\nA `PolicyClient` implements `reset(obs)` and `act(obs)`. The adapter copies\nobservations and validates actions. `load_policy(\"my_policy:Hold\")` resolves a\nPython factory. `load_preset(Path(\"configs/policies/pi05.yaml\"))` reads native\ncheckpoint settings. Saved factories such as `deploybench.policy:Stay` still work.\n\nNative joint controllers can subclass `ChunkedController`. Set `control` to a\n`JointControl` implementation and provide `action_hz`, `name`, `weights` and\n`version`. The default prediction method calls `model.predict(images, state, prompt)`.\nThe controller queues up to `horizon` simulation ticks and discards them at reset.\nIsolated inference processes live in `deploybench/runtimes/workers/`.\n\n## HTTP policy\n\nStart [the local server](https://github.com/robotdeploybench/deploybench/blob/main/examples/http_policy.py)\nwith `python examples/http_policy.py`. In a second terminal with the same\nenvironment, run\n\n```bash\nPYTHONPATH=examples deploybench run BoxPacking-v0 --development \\\n  --seconds 1 --policy http_policy:client --out runs/http-policy\ndeploybench verify runs/http-policy\n```\n\nThe client sends JSON POST requests to `http://127.0.0.1:8765/policy`.\nStop the server with Ctrl+C. Use one endpoint per session.\n\n| Request fields | Response |\n|---|---|\n| `method=\"reset\"` and `observation` | `{}` |\n| `method=\"act\"` and `observation` | `{\"action\": null}` to hold, or an action vector or chunk |\n\nUse `Remote(endpoint, timeout=10)` from\n[policies.interface](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/policies/interface.py)\nin your factory. Arrays become JSON lists. Transport errors fail the trial.\n\n## Action modes\n\nReturn `None`, one flat vector or a sequence of vectors. Use robot card order,\nleft then right. Append a gripper value per arm, \u22121 open to +1 closed.\n\n| `--control-mode` | Per arm before the gripper |\n|---|---|\n| `eef_abs_pose` (default) | World XYZ in metres and a WXYZ quaternion |\n| `eef_delta_pose` | World displacement in metres and a rotation vector in radians |\n| `joint_pos` | Absolute joint targets in radians |\n\n## Timing\n\n`--latency paused_world` pauses physics during inference. `latency_charged`\nadds the wait to operational time. `latency_coupled` advances physics with the\nprevious targets until delivery. At 20 Hz a 100 ms delay costs two ticks.\nUse `--delay-ms 100` to reproduce that delay.\n\n## Inspect Robots\n\nInstall the [evaluation environment](evaluation.md#offline-validation).\nCheck the three-camera interface without sending requests.\n\n```bash\npython -m deploybench.integrations.inspect_robots --check --vision \\\n  --task BoxFolding-v0\n```\n"</script>
+  
+  
                   
 
 
@@ -703,6 +737,17 @@ deploybench<span class="w"> </span>verify<span class="w"> </span>runs/python-pol
 arrays in <code>observation["rgb"][NAME]</code>. YAM camera names are <code>top</code>,
 <code>robot/left/wrist_cam</code> and <code>robot/right/wrist_cam</code>. The <code>--state</code> flag
 exposes privileged object data and is excluded from zero-shot evaluation.</p>
+<h3 id="policy-imports">Policy imports</h3>
+<p>Use <code>from deploybench.policies import Inputs, Policy, Remote, load_policy, load_preset</code>.
+A <code>PolicyClient</code> implements <code>reset(obs)</code> and <code>act(obs)</code>. The adapter copies
+observations and validates actions. <code>load_policy("my_policy:Hold")</code> resolves a
+Python factory. <code>load_preset(Path("configs/policies/pi05.yaml"))</code> reads native
+checkpoint settings. Saved factories such as <code>deploybench.policy:Stay</code> still work.</p>
+<p>Native joint controllers can subclass <code>ChunkedController</code>. Set <code>control</code> to a
+<code>JointControl</code> implementation and provide <code>action_hz</code>, <code>name</code>, <code>weights</code> and
+<code>version</code>. The default prediction method calls <code>model.predict(images, state, prompt)</code>.
+The controller queues up to <code>horizon</code> simulation ticks and discards them at reset.
+Isolated inference processes live in <code>deploybench/runtimes/workers/</code>.</p>
 <h2 id="http-policy">HTTP policy</h2>
 <p>Start <a href="https://github.com/robotdeploybench/deploybench/blob/main/examples/http_policy.py">the local server</a>
 with <code>python examples/http_policy.py</code>. In a second terminal with the same
@@ -783,6 +828,7 @@ Check the three-camera interface without sending requests.</p>
 
 
                 
+
               </article>
             </div>
           
@@ -825,6 +871,8 @@ Check the three-camera interface without sending requests.</p>
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
       
     
   </body>

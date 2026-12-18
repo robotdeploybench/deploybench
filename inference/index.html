@@ -84,16 +84,6 @@
     </div>
     
     
-  <div class="docs-topbar">
-    <div class="md-grid">
-  <button class="docs-search md-icon" type="button" aria-keyshortcuts="Control+K Meta+K">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-    Search
-    <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
-  </button>
-</div>
-  </div>
-  
       
 
   
@@ -215,7 +205,6 @@
   
 </header>
     
-
     <div class="md-container" data-md-component="container">
       
       
@@ -409,6 +398,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#check-compatibility-before-loading-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check compatibility before loading weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#presets-and-checkpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -566,6 +566,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#check-compatibility-before-loading-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check compatibility before loading weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#presets-and-checkpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -605,6 +616,17 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+    <div class="docs-tools">
+      <span>Workflows</span>
+      <button type="button" class="docs-copy md-icon" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+        <span aria-live="polite">Copy Markdown</span>
+      </button>
+    </div>
+    <script type="application/json" id="docs-markdown">"# Inference\n\n[Local policy](#run-a-robot-policy) \u00b7 [LLMs and APIs](#llms-and-apis) \u00b7 [Your own endpoint](api.md#http-policy)\n\n## Run a robot policy\n\nFrom the [checkout](index.md#quickstart), run MolmoAct2 on Box Packing for\n15 simulated seconds. You need an NVIDIA GPU and about 22 GB of disk space\nfor the weights. The first run downloads and executes pinned model code.\n\n```bash\nuv sync --locked --python 3.12 --extra molmoact2\nsource .venv/bin/activate\ndeploybench molmoact2 --task BoxPacking-v0 --seconds 15 --seed 0 \\\n  --prompt \"Pack the boxes into the open carton.\" --out runs/molmo\ndeploybench verify runs/molmo\n```\n\nRead `runs/molmo/summary.json` for performance. Verification checks the log.\nWithout a GPU, try the [local HTTP example](api.md#http-policy).\n\n### Check compatibility before loading weights\n\n`deploybench info BoxFolding-v0` lists the mounted robots and compatible presets.\nFor native evaluation use `--task` once per environment. Omitting it selects\nevery registered task. By default, `deploybench eval` uses the first robot\nlisted by each policy (currently YAM). Use `--robot` to require one mount\nacross the sweep.\nThe planner rejects incompatible combinations before starting any model.\n\n```bash\ndeploybench eval dream1 --task BoxFolding-v0 --robot aloha_bimanual --dry-run\ndeploybench eval pi05 g05 --task BoxPacking-v0 --task CamshaftTending-v0 --dry-run\n```\n\n### Presets and checkpoints\n\nFor another local model, change the extra, command and output directory. [Checkpoint pins](https://github.com/robotdeploybench/deploybench/blob/main/configs/policies/hub.lock.json)\ninclude revisions and auxiliary weights. Check access and licensing before use.\n\n| Preset | Native checkpoint | Runtime |\n|---|---|---|\n| `molmoact2` | `allenai/MolmoAct2` | Transformers |\n| `pi05` | `wz7in/pi05_base` | OpenPI worker |\n| `groot` | `nvidia/GR00T-N1.7-3B` | Isaac-GR00T worker |\n| `lingbot` | `robbyant/lingbot-vla-v2-6b` | CUDA 12.8, BF16 |\n| `g05` | `RoboColosseum/yam-g0.5` | CUDA, isolated worker |\n| `dream1` | `dreamlabs/dream-1-beta` | Paid API |\n\n??? example \"Install a separate worker for \u03c00.5 or GR00T\"\n\n    === \"\u03c00.5\"\n\n        The base model uses ALOHA conventions for YAM. Set `OPENPI_PYTHON`\n        for an existing environment or install the pinned worker from the checkout.\n\n        ```bash\n        git clone https://github.com/Physical-Intelligence/openpi.git ../frameworks/openpi\n        (\n          cd ../frameworks/openpi\n          git checkout 42f110d07f5b48fbb2d1bc266e513b643f49416f\n          git submodule update --init --recursive\n          GIT_LFS_SKIP_SMUDGE=1 uv sync --locked --python 3.11\n        )\n        ```\n\n    === \"GR00T\"\n\n        Install FFmpeg 4\u20137. Set `GROOT_PYTHON` to reuse an existing worker\n        or install the pinned checkout. The base model uses the XDOF interface.\n\n        ```bash\n        git clone https://github.com/NVIDIA/Isaac-GR00T.git ../frameworks/Isaac-GR00T\n        (\n          cd ../frameworks/Isaac-GR00T\n          git checkout 83485ee431d67abd90f3d7032e917df368bef05f\n          uv sync --locked --python 3.12\n        )\n        ```\n\n??? example \"Use a YAM Open Track fine-tune\"\n\n    These profiles use [separate weights](https://github.com/robotdeploybench/deploybench/blob/main/configs/policies/hub.lock.json)\n    and normalization. Use a trusted cache.\n\n    ```bash\n    uv sync --locked --python 3.12 --extra evaluation --extra molmoact2\n    source .venv/bin/activate\n    deploybench yam download molmoact2\n    deploybench yam verify molmoact2\n    deploybench evaluate --settings configs/yam5.yaml --model molmoact2 --dry-run\n    ```\n\n## LLMs and APIs\n\nPreview a hosted model without API calls or weights.\n\n```bash\nuv sync --locked --python 3.12 --extra evaluation\nsource .venv/bin/activate\ndeploybench evaluate --model gpt-6.3-astra --dry-run\n```\n\n| Provider | `--model` | Private credential |\n|---|---|---|\n| OpenAI | `gpt-6.3-astra` | `OPENAI_API_KEY` |\n| Anthropic | `claude-fable-5.2`, `claude-opus-5.5` | `ANTHROPIC_API_KEY` |\n| OpenRouter | `gemini-4-neon`, `grok-4.7` | `OPENROUTER_API_KEY` |\n| Dream Labs | `dream-1` | [Dream SDK](https://platform.dreamlabs.ai/setup-api) |\n\nKeep API keys in a private [`.env`](https://github.com/robotdeploybench/deploybench/blob/main/.env.example).\nLive inference sends observations to the provider and can incur charges.\nCheck [budgets and controls](evaluation.md#before-live-inference) first.\n\n??? warning \"Run one hosted model (paid)\"\n\n    Copy `configs/benchmark.yaml` to `preview.yaml` and review the budget.\n    Inspect the plan again with your settings before running the last command.\n\n    ```bash\n    deploybench evaluate --model gpt-6.3-astra --settings preview.yaml --dry-run\n    deploybench evaluate --model gpt-6.3-astra --settings preview.yaml --live --out runs/astra\n    ```\n\n??? warning \"Run Dream-1 directly (paid)\"\n\n    Configure `~/.dreamlabs/credentials` and set a provider limit.\n    Direct calls bypass the `evaluate` budget. Use the evaluation environment above.\n    Check camera views [at reset](assets/dream1-cameras.png) and [during release](assets/dream1-release.png).\n\n    ```bash\n    deploybench dream1 --task BoxPacking-v0 --seconds 1 --seed 0 \\\n      --prompt \"Pack the boxes into the open carton.\" --out runs/dream\n    deploybench verify runs/dream\n    ```\n"</script>
+  
+  
                   
 
 
@@ -626,8 +648,18 @@ deploybench<span class="w"> </span>verify<span class="w"> </span>runs/molmo
 </code></pre></div>
 <p>Read <code>runs/molmo/summary.json</code> for performance. Verification checks the log.
 Without a GPU, try the <a href="../api/#http-policy">local HTTP example</a>.</p>
+<h3 id="check-compatibility-before-loading-weights">Check compatibility before loading weights</h3>
+<p><code>deploybench info BoxFolding-v0</code> lists the mounted robots and compatible presets.
+For native evaluation use <code>--task</code> once per environment. Omitting it selects
+every registered task. By default, <code>deploybench eval</code> uses the first robot
+listed by each policy (currently YAM). Use <code>--robot</code> to require one mount
+across the sweep.
+The planner rejects incompatible combinations before starting any model.</p>
+<div class="highlight"><pre><span></span><code>deploybench<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>dream1<span class="w"> </span>--task<span class="w"> </span>BoxFolding-v0<span class="w"> </span>--robot<span class="w"> </span>aloha_bimanual<span class="w"> </span>--dry-run
+deploybench<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>pi05<span class="w"> </span>g05<span class="w"> </span>--task<span class="w"> </span>BoxPacking-v0<span class="w"> </span>--task<span class="w"> </span>CamshaftTending-v0<span class="w"> </span>--dry-run
+</code></pre></div>
 <h3 id="presets-and-checkpoints">Presets and checkpoints</h3>
-<p>For another local model, change the extra, command and output directory. <a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/policies/checkpoints.toml">Checkpoint pins</a>
+<p>For another local model, change the extra, command and output directory. <a href="https://github.com/robotdeploybench/deploybench/blob/main/configs/policies/hub.lock.json">Checkpoint pins</a>
 include revisions and auxiliary weights. Check access and licensing before use.</p>
 <table>
 <thead>
@@ -645,7 +677,7 @@ include revisions and auxiliary weights. Check access and licensing before use.<
 </tr>
 <tr>
 <td><code>pi05</code></td>
-<td><code>gs://openpi-assets/checkpoints/pi05_base</code></td>
+<td><code>wz7in/pi05_base</code></td>
 <td>OpenPI worker</td>
 </tr>
 <tr>
@@ -659,9 +691,9 @@ include revisions and auxiliary weights. Check access and licensing before use.<
 <td>CUDA 12.8, BF16</td>
 </tr>
 <tr>
-<td><code>praxis</code></td>
-<td><code>runwayml/praxis-1-yam-nvfp4</code></td>
-<td>Gated, CUDA 13, NVFP4</td>
+<td><code>g05</code></td>
+<td><code>RoboColosseum/yam-g0.5</code></td>
+<td>CUDA, isolated worker</td>
 </tr>
 <tr>
 <td><code>dream1</code></td>
@@ -702,7 +734,7 @@ or install the pinned checkout. The base model uses the XDOF interface.</p>
 </details>
 <details class="example">
 <summary>Use a YAM Open Track fine-tune</summary>
-<p>These profiles use <a href="https://github.com/robotdeploybench/deploybench/blob/main/deploybench/policies/yam_snapshots.json">separate weights</a>
+<p>These profiles use <a href="https://github.com/robotdeploybench/deploybench/blob/main/configs/policies/hub.lock.json">separate weights</a>
 and normalization. Use a trusted cache.</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--extra<span class="w"> </span>evaluation<span class="w"> </span>--extra<span class="w"> </span>molmoact2
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
@@ -782,6 +814,7 @@ deploybench<span class="w"> </span>verify<span class="w"> </span>runs/dream
 
 
                 
+
               </article>
             </div>
           
@@ -824,6 +857,8 @@ deploybench<span class="w"> </span>verify<span class="w"> </span>runs/dream
       <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
       
     
   </body>
