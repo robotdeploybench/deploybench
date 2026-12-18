@@ -41,7 +41,7 @@ Deviations from the real run (each is a property of the sim model, not of the ro
    the judge removes a folded box 2 s after it stood released for 1 s, and contact would hold the fold.
 7. An end wall below the lock window is pushed in by the free arm (the video's right wall is).
 
-Result: the video route plateaus low (see ``docs/tasks/box-folding.md``): the hook only works on some blanks and the
+Result: the video route plateaus low (see ``deploybench/tasks/box_folding/README.md``): the hook only works on some blanks and the
 arm cannot turn the wall past about 70 degrees alone. The baseline stays the reliable expert. No change was made to
 the blank's pose sampling, the pads, the judge or the metrics. Tuned on seeds 200-215 and 400-407 only.
 """

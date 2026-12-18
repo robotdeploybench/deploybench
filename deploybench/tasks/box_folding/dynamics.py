@@ -19,7 +19,7 @@ mock:
   floor for ``drop_recycle_s``), *strayed* (the centre outside the work area for ``stray_s``) and *timeout* (not folded
   within ``blank.timeout_s``).
 
-Events follow ``docs/guide/development.md``; their times are machine time, 0 at the end of :meth:`reset`. ``n`` is the
+Events follow ``docs/evaluation.md#run-files``; their times are machine time, 0 at the end of :meth:`reset`. ``n`` is the
 index of the blank (0 for the first). Types: ``blank_new``, ``touch`` (a new robot contact episode, per arm),
 ``fold_started``, ``side_up`` / ``side_down`` (per wall), ``locked`` (a snap lock engaged), ``tucked``, ``folded``, ``closed``, ``fold_lost``,
 ``dropped``, ``strayed``, ``timeout``, ``blank_removed`` (``result``: folded, closed, dropped, strayed, timeout).

@@ -176,7 +176,7 @@ def test_the_robot_at_rest_touches_nothing(env):
 def test_the_working_robot_touches_only_the_parts_the_box_and_the_bin():
     """While the expert sorts, no robot body touches the bench, the station, the floor or the room (checked after
     every physics step of 40 s on one seed). Contacts between the two arms are not covered here: the expert has
-    some (docs/tasks/screw-sorting.md)."""
+    some (deploybench/tasks/screw_sorting/README.md)."""
     e = make_env()
     try:
         obs, _ = e.reset(100)

@@ -232,9 +232,7 @@ def estimate(row, options, durations=TASKS, seeds=NATIVE_SEEDS):
             wall_s=(latency + (calls - 1) * max(interval, latency) + ticks / options["sim_ticks_per_s"])
             if latency is not None and "sim_ticks_per_s" in options
             else None,
-            gpu_hours=calls * latency / 3600
-            if latency is not None and row["adapter"] == "yam-act"
-            else None,
+            gpu_hours=calls * latency / 3600 if latency is not None and row["adapter"] == "yam-act" else None,
             calls=calls,
             estimated_usd=None if per_call is None else calls * per_call,
             inference_s=None if latency is None else calls * latency,
@@ -340,9 +338,7 @@ def requirements(row, opt):
             or u.path not in ("", "/")
         ):
             raise ValueError("use a server origin without credentials")
-    if row["adapter"] != "yam-act" and (
-        {"server", "hz"} & opt.keys() or "gpu_usd_hour" in opt
-    ):
+    if row["adapter"] != "yam-act" and ({"server", "hz"} & opt.keys() or "gpu_usd_hour" in opt):
         raise ValueError("server settings are only for YAM policies")
     if opt.get("hz", 30) > 1000 or opt.get("hz", 30) < 1:
         raise ValueError("unsupported action frequency")

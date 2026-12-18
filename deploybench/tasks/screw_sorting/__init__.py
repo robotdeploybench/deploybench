@@ -6,7 +6,7 @@ versioned assets live in ``deploybench.assets``. The simulator implementation ru
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 
 Source: a human with a sensorised glove sorting screws (Hugging Face dataset ``aprilrobotics/sample``,
-CC-BY-4.0, revision 73574b7088753572a29a7886efd603299daa209a); see ``docs/tasks/screw-sorting.md``.
+CC-BY-4.0, revision 73574b7088753572a29a7886efd603299daa209a); see ``deploybench/tasks/screw_sorting/README.md``.
 """
 
 from deploybench.core.registry import DemoSpec

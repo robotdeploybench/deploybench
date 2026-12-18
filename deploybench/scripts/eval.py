@@ -1,4 +1,4 @@
-"""Native YAM evaluation using the same model lifetimes as single-task inference."""
+"""Native policy evaluation using the same model lifetimes as single-task inference."""
 
 import json
 import math

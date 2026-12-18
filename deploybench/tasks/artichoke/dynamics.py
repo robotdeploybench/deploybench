@@ -18,7 +18,7 @@ clock and the task bookkeeping and touches physics only through
   artichoke into the housing at ``supply_rate_per_s`` while the heap is short; newly seated
   artichokes are logged.
 
-Events follow ``docs/guide/development.md``; their times are machine time, 0 at the end of
+Events follow ``docs/evaluation.md#run-files``; their times are machine time, 0 at the end of
 :meth:`PeelerProcess.reset`. There is no termination and no implicit reset: the caller drives
 the session.
 

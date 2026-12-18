@@ -101,7 +101,9 @@ def test_cached_variant_is_rebuilt_when_a_generator_changes_without_a_parameter_
     assert 'model="build2"' in second.read_text()
 
 
-@pytest.mark.parametrize("relative", ["fixtures/example/model.py", "geometry/helper.py", "materials/cardboard/edge.png"])
+@pytest.mark.parametrize(
+    "relative", ["fixtures/example/model.py", "geometry/helper.py", "materials/cardboard/edge.png"]
+)
 def test_generator_digest_tracks_nested_sources_and_materials(tmp_path, monkeypatch, relative):
     monkeypatch.setattr(library, "__file__", str(tmp_path / "library.py"))
     source = tmp_path / relative

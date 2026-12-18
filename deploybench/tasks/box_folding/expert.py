@@ -22,7 +22,7 @@ Closed loop: a fold attempt whose wall does not lock is repeated.
 
 ``config["pace"]`` (2.7) speeds up the slow motions: the slide, the approaches (never past ``FREE_SPEED``), the turn,
 lift, fold and put-down. Transfers already faster than that and the settling waits are not scaled. Measured results are
-in ``docs/tasks/box-folding.md``; change the pace only with a new evaluation on seeds that did not choose it.
+in ``deploybench/tasks/box_folding/README.md``; change the pace only with a new evaluation on seeds that did not choose it.
 """
 
 from __future__ import annotations

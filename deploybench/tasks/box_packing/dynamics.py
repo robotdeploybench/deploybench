@@ -17,7 +17,7 @@ same rules run on MuJoCo or a mock:
   ``loose_recycle_s`` (*spilled*), a box on the floor for ``drop_recycle_s`` (*dropped*). The box goes back
   to the pool.
 
-Events follow ``docs/guide/development.md``; their times are machine time, 0 at the end of
+Events follow ``docs/evaluation.md#run-files``; their times are machine time, 0 at the end of
 :meth:`PackingProcess.reset`. There is no implicit reset: the caller drives the session and stops it when the task is done.
 Every clock is an integer step count.
 """

@@ -15,6 +15,9 @@ from importlib.resources import files
 from pathlib import Path
 
 import deploybench
+from deploybench.demonstrations import SCENARIOS
+from deploybench.policies import CHECKPOINTS, POLICIES, load_policy
+from deploybench.runtimes.channel import worker_script
 from deploybench.reporting import copy_assets
 from deploybench.assets.library import check_assets, export_assets
 from deploybench.core.fingerprint import fingerprint, recorded_fingerprints
@@ -24,6 +27,11 @@ assert dist.version == deploybench.__version__
 assert not any(" @ " in requirement for requirement in dist.requires)
 assert util.find_spec("mujoco") is None
 assert len(deploybench.registered_tasks()) == 5
+assert "box_folding_jig" in SCENARIOS
+assert POLICIES.keys() <= CHECKPOINTS.keys()
+assert type(load_policy("deploybench.policies:Stay").client).__name__ == "Stay"
+for worker in ("pi05", "lingbot", "groot", "open_track"):
+    assert worker_script(worker).is_file()
 for asset in ("SpaceGrotesk.ttf", "OFL.txt"):
     assert files("deploybench").joinpath("fonts", asset).is_file(), asset
 
@@ -55,6 +63,7 @@ with tarfile.open(next(Path("dist").glob("*.tar.gz"))) as archive:
             "docs/stylesheets/docs.css", "docs/javascripts/search.js"} <= paths
     assert {"docs/evaluation.md", "docs/simulation.md", "docs/api.md",
             "deploybench/evaluation/PROTOCOL.md", "deploybench/tasks/box_folding/README.md"} <= paths
+    assert {"configs/policies/hub.lock.json", "configs/policies/g05.yaml"} <= paths
     assert {"configs/benchmark.yaml", "configs/yam5.yaml", "examples/development.yaml", "docs/inference.md",
             "docs/contributing.md", "docs/assets/cover.webp", "docs/index.md"} <= paths
     assert not any(p.startswith(("docs/media/", "docs/evidence/")) for p in paths)

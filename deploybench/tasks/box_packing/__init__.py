@@ -6,7 +6,7 @@ versioned assets live in ``deploybench.assets``. The simulator implementation ru
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 
 Source: a packing station in the Egocentric-10K factory footage (labels by Arete Robotics, Apache-2.0;
-dataset ``arete-robotics/egocentric-10k-actions-sample``, episode 164). See ``docs/tasks/box-packing.md``.
+dataset ``arete-robotics/egocentric-10k-actions-sample``, episode 164). See ``deploybench/tasks/box_packing/README.md``.
 """
 
 from deploybench.core.registry import DemoSpec

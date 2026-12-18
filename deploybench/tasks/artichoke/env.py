@@ -14,7 +14,7 @@ terminated, truncated, info``) without depending on it.
 - **Episodes:** a session has no horizon and no implicit reset (``terminated`` and ``truncated``
   stay False); the caller decides how long it lasts. ``reward`` is the number of holes loaded
   during the step, for convenience; benchmark metrics come from the event log
-  (``info["events"]``, see ``docs/guide/development.md``) and ``metrics.summarize``.
+  (``info["events"]``, see ``docs/evaluation.md#run-files``) and ``metrics.summarize``.
 - **Latency:** ``paused_world``: the world waits while the controller computes.
 - **Arm servo model:** the robot tracks joint positions
   with gravity compensation (set on every robot body when the scene is built), and the IK integrates from

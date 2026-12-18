@@ -320,7 +320,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--trace", action="store_true", help="print the machine state every simulated second")
     policy_parsers = add_policy_parsers(sub)
     sub.add_parser("demos", help="validate experts, collect demonstrations or verify datasets")
-    sub.add_parser("eval", help="evaluate policies across all native YAM tasks")
+    sub.add_parser("eval", help="evaluate policies on registered tasks")
     verify = sub.add_parser("verify", help="recompute a run's summary from its event log")
     verify.add_argument("run_dir", type=Path)
     verify.add_argument("--archive-fingerprints", type=Path, help="check against a pinned historical task map")

@@ -17,7 +17,7 @@ physics only through :class:`deploybench.sim.interface.SimBackend`:
 
 All checks run at the env's 20 Hz control cadence (``check_dt``). Finite orders include the terminal
 boundary and let the robot correct misplacements after sorting the last screw.
-Events follow ``docs/guide/development.md``; their times are machine time, 0 at the end of
+Events follow ``docs/evaluation.md#run-files``; their times are machine time, 0 at the end of
 :meth:`SortingProcess.reset`. There is no implicit reset: the caller drives the session. Every clock
 is an integer step count; all randomness comes from the reset's generator, so the same seed and
 actions give the same events.

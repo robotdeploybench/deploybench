@@ -1,6 +1,6 @@
 """Evidence card of BoxFolding-v0: every number of the task with its source and an evidence label.
 
-Sources (one line each, see ``docs/guide/development.md#add-a-task`` stage 0):
+Sources (one line each, see ``docs/contributing.md#add-a-task``):
   VID   reference.mp4 (``datasets/aloha_box_folding/``, git-ignored): an ALOHA-style bimanual robot folding a flat
         die-cut cardboard box on a butcher-block bench, 960x540, 24 fps, 48.4 s. Measured by hand-assisted frame study
         (``STUDY.md`` next to it, not committed): 0.5 s time grid, pinhole fit to the T-slot frame and the arm bases.

@@ -25,7 +25,7 @@ the rest pose is (``_tool``), and after the two-hand pinch the last wrist joint 
 to rest (``_unroll``). Without them an arm reached the rest pose with forearm and wrist half a turn round, or swung
 its fingers into the bench on the way to the next motion.
 
-Development version: its settings were chosen on the public seeds; see ``docs/tasks/box-folding.md`` for what was run.
+Development version: its settings were chosen on the public seeds; see ``deploybench/tasks/box_folding/README.md`` for what was run.
 """
 
 from __future__ import annotations

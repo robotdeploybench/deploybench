@@ -21,7 +21,7 @@ terminated, truncated, info``) without depending on it.
   event log to the scored window.
 - **Termination:** none. A session has no horizon and no implicit reset (``terminated`` and
   ``truncated`` stay False); the caller decides how long it lasts. Benchmark metrics come from the
-  event log (``info["events"]``, see ``docs/guide/development.md``) and ``metrics.summarize``.
+  event log (``info["events"]``, see ``docs/evaluation.md#run-files``) and ``metrics.summarize``.
 - **Latency:** ``paused_world``: the world waits while the controller computes.
 - **Arm servo model:** as in ``deploybench.tasks.common.env``: position servos with gravity
   compensation, IK integrating from the last commanded joint targets.

@@ -23,7 +23,7 @@ touches physics only through :class:`deploybench.sim.interface.SimBackend`:
   standing in a socket, not held, not on the floor) for ``loose_recycle_s`` is cleared as ``spilled``;
   one on the floor for ``drop_recycle_s`` as ``dropped``, as a human would have to.
 
-Events follow ``docs/guide/development.md``; their times are line time, 0 at the end of
+Events follow ``docs/evaluation.md#run-files``; their times are line time, 0 at the end of
 :meth:`TendingProcess.reset`. There is no termination and no implicit reset. Every clock is an
 integer step count.
 """
