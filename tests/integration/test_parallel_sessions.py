@@ -4,7 +4,7 @@ import pytest
 
 from deploybench.cli import main, verify_run
 from deploybench.core.results import read_run
-from deploybench.tasks._runner import WALL_CLOCK_FIELDS
+from deploybench.tasks.common.runner import WALL_CLOCK_FIELDS
 
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")

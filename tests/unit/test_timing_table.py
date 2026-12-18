@@ -1,6 +1,6 @@
 import pytest
 
-from deploybench.scripts.timing_table import _task_robots, format_table, summarize_times, throughput
+from deploybench.analysis.timing_table import _task_robots, format_table, summarize_times, throughput
 
 
 def test_default_timing_rows_match_each_station():

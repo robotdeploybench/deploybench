@@ -7,11 +7,10 @@ import pytest
 
 import deploybench
 from deploybench.tasks.box_packing import params
-from deploybench.tasks.box_packing.config import BoxPackingTaskConfig
+from deploybench.tasks.box_packing.config import PROTOCOL, BoxPackingTaskConfig
 from deploybench.tasks.box_packing.metrics import aggregate_sessions, summarize
-from deploybench.tasks.box_packing.protocol import PROTOCOL
 
-LABELS = {"medido", "de fuente", "derivado", "supuesto", "decisión"}
+LABELS = {"measured", "sourced", "derived", "assumed", "decision"}
 SOURCES = {"E164", "E160", "E163", "DS164", "DS", "YAM", "MEN", "-"}
 
 
@@ -30,10 +29,10 @@ def test_every_row_is_labelled_and_sourced():
         assert label in LABELS, (name, label)
         for token in (t.strip() for t in src.split(",")):
             assert token in SOURCES, (name, token)
-        if label in {"medido", "de fuente", "derivado"}:
+        if label in {"measured", "sourced", "derived"}:
             assert src != "-", f"{name}: a {label} value needs a source"
     # no metric reference exists in the footage: nothing may claim to be measured
-    assert not [r for r in params.ROWS if r[6] == "medido"]
+    assert not [r for r in params.ROWS if r[6] == "measured"]
 
 
 def test_card_renders_markdown():
@@ -126,8 +125,8 @@ def test_definition_imports_pull_no_simulator():
     code = (
         "import sys, deploybench; deploybench.registered_tasks(); "
         "import deploybench.tasks.box_packing.config, deploybench.tasks.box_packing.params, "
-        "deploybench.tasks.box_packing.metrics, deploybench.tasks.box_packing.protocol, "
-        "deploybench.tasks.box_packing.process, deploybench.models.scenes.box_packing, "
+        "deploybench.tasks.box_packing.metrics, "
+        "deploybench.tasks.box_packing.dynamics, deploybench.models.scenes.box_packing, "
         "deploybench.models.fixtures.packing_bench, deploybench.models.fixtures.shipping_carton, "
         "deploybench.models.objects.product_box; "
         f"print(','.join(m for m in {heavy!r} if m in sys.modules))"

@@ -1,35 +1,20 @@
-"""Run one ScrewSorting-v0 work session: a controller drives the env for a fixed time.
-
-Nothing in the task runs on its own clock; there is no horizon and no implicit reset. Latency mode is
-``paused_world``: the world waits while the controller computes, and simulated time, controller
-latency and wall time are recorded separately (wall time never enters a metric). The run directory
-follows ``deploybench.core.results`` (``manifest.json``, ``events.jsonl``, ``summary.json``); the
-summary is computed from the event log on disk only, so ``deploybench verify`` re-derives it exactly.
-
-Controllers have ``reset(env, obs)``, ``act(obs) -> action`` (see ``env`` for the action layout;
-``None`` holds the joint targets) and a ``state`` string whose changes are logged as ``controller``
-events. Built-in: ``"hold"`` (keeps the rest pose: a floor reference and a plumbing check) and
-``"deploybench.tasks.screw_sorting.controllers:make_random"`` (uniform random actions: a robustness
-check). A ``"module:callable"`` string or any object with that interface plugs in a policy.
-"""
+"""Session trace and terminal summary for screw_sorting."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from deploybench.tasks._runner import (
+from deploybench.tasks.common.runner import (
     VIDEO_FPS,
     WALL_CLOCK_FIELDS,
     Controller,
     HoldController,
     controller_card,
+    fmt,
     make_controller,
+    session_runner,
 )
-from deploybench.tasks._session import fmt, session_runner
-from deploybench.tasks.screw_sorting import TASK_ID
-from deploybench.tasks.screw_sorting.config import ScrewSortingConfig
-from deploybench.tasks.screw_sorting.metrics import summarize
-from deploybench.tasks.screw_sorting.protocol import PROTOCOL
+from deploybench.tasks.screw_sorting import SPEC
 
 __all__ = [
     "VIDEO_FPS",
@@ -51,14 +36,7 @@ def _trace_line(env: Any, obs: dict) -> str:
     )
 
 
-run_session = session_runner(
-    task_id=TASK_ID,
-    protocol=PROTOCOL,
-    config_cls=ScrewSortingConfig,
-    env_module="deploybench.tasks.screw_sorting.env",
-    summarize=summarize,
-    trace_line=_trace_line,
-)
+run_session = session_runner(SPEC, _trace_line)
 
 
 def summary_line(summary: dict[str, Any]) -> str:

@@ -14,6 +14,7 @@ import math
 from dataclasses import asdict, dataclass, field
 
 from deploybench.models.scenes.box_packing import LAYOUT
+from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 # physics step (s); control runs at 20 Hz. At 0.01 s the contact time constant cannot go below 2 dt = 20 ms, and
 # a held box rang up to 4 mm into the pads; with 0.005 s the grip stays within about 1 mm (measured, expert docs)
@@ -176,3 +177,16 @@ class BoxPackingTaskConfig:
 def quat_yaw(yaw: float) -> tuple[float, float, float, float]:
     """wxyz of a rotation about +z."""
     return (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
+
+
+# Frozen evaluation protocol
+PROTOCOL = standard_protocol(
+    "BoxPacking-v0",
+    session_s=600.0,  # simulated time per session (10 min)
+    aggregation={
+        "boxes_per_min": MEAN_BOOTSTRAP,
+        "packing_yield": "pooled packed boxes over packed plus reworked, Wilson 95 % interval",
+    },
+)
+
+PROTOCOL["validation_revision"] = "released-carton-retention-v2"

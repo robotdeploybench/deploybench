@@ -13,42 +13,52 @@ Record the operation, license, pinned source revision and judging rule.
 Label each dimension as measured, standardized or assumed. Keep footage,
 datasets and derived pixels out of Git. Avoid identifying people and sites in
 the reconstruction. For a public LeRobot v3 dataset, install the `datasets` extra
-and inspect the metadata with `python -m deploybench.scripts.intake_dataset OWNER/DATASET --list`.
+and inspect the metadata with `python -m deploybench.analysis.intake_dataset OWNER/DATASET --list`.
 The tool records the revision in `datasets/`. Optional `--sheets --episodes 0,1`
 uses FFmpeg to create contact sheets outside the repository.
 
-### 1. Generate the workcell
+### 1. Implement the workcell
 
-```bash
-python -m deploybench.scripts.new_task PalletLoading --source "Operators stack boxes on pallets"
-python -m pytest -q tests -k pallet_loading
-```
-
-The generator writes a working placeholder, task page, assets and tests.
-Replace every generated `TODO`. Keep the task in development during validation.
+Create a package under `deploybench/tasks/` and add a task page and tests.
+Keep the task in development during validation.
 
 | Component | Implementation |
 |---|---|
-| Registration | Declare `SPEC` in `deploybench/tasks/<name>/spec.py`. [Discovery](../../deploybench/tasks/_spec.py) uses package conventions. |
-| Definition | Keep `config.py`, evidence in `params.py`, frozen seeds and durations in `protocol.py`, and the RL contract in `envspec.py` importable without a simulator. |
+| Registration | Declare `SPEC` in `deploybench/tasks/<name>/__init__.py`. [Discovery](../../deploybench/tasks/common/__init__.py) uses package conventions. |
+| Definition | Keep `config.py`, evidence in `params.py`, frozen seeds and durations in `config.PROTOCOL`, and the RL contract in `envspec.py` importable without a simulator. |
 | Geometry | Generate fixtures, objects and the scene blueprint from source. Reuse [workcell components](../../deploybench/models/scenes/workcell_common.py). Visual changes must preserve physics. |
-| Judging | Emit physical events in `process.py`. Derive summaries and aggregation from events in `metrics.py`. Keep training reward independent of scoring. |
-| Control | Implement `reset(seed)` and `step(action)` in `env.py`. Use the [shared session runner](../../deploybench/tasks/_session.py) and test each compatible robot. |
+| Judging | Implement task rules in `dynamics.py` using [shared processes](../../deploybench/tasks/common/process.py). Derive summaries and aggregation from events in `metrics.py`. Keep training reward independent of scoring. |
+| Control | Subclass [TaskEnv](../../deploybench/tasks/common/env.py) and implement `_obs()` in `env.py`. Use the [shared session runner](../../deploybench/tasks/common/runner.py) and test each compatible robot. |
 | Expert | A scripted expert may inspect privileged state but must act through the action space. Disclose tuning seeds and report independent checks separately. |
+
+Shared modules live in `deploybench.tasks.common`. Use `control` for pose math,
+`controllers` for the built-in policies, `runner` for sessions and `demos` for
+recording and replay. Both `ViewSpec` and `EnvSpec` live in `common.envspec`.
+Use the English evidence labels `measured`, `sourced`, `derived`, `assumed` and
+`decision` directly in `params.py`.
+
+Choose a base class from `deploybench.tasks.common.process`. Use `TaskProcess` for a
+custom mechanism, `PoolProcess` for reusable objects, or `BatchProcess` for orders
+that need a final check after the last action. Implement `_before_step()` for drives
+and `_after_step()` for solved contacts. Batch tasks implement `_checks()` instead.
+
+Imports from older task packages now use `<task>.dynamics` for the concrete process,
+`<task>.config.PROTOCOL` for evaluation settings and `<task>.SPEC` for registration.
+Frozen evidence rows may still name the original `protocol.py`.
 
 ### 2. Verify the task
 
 Regenerate the task page's environment block and compare rebuilt assets with
 the packaged library. Use a new build path. Review fingerprint changes for
-unreleased tasks. Published definitions require a new version.
+unreleased tasks. Store the reviewed digest as `FINGERPRINT` next to `TASK_ID` in the task package. Published definitions require a new version.
 
 ```bash
 python -m deploybench.tasks.pallet_loading.params --check
-python -m deploybench.tasks._envspec PalletLoading-v0
-python -m deploybench.scripts.build_assets --out runs/assets-check
+python -m deploybench.tasks.common.envspec PalletLoading-v0
+python -m deploybench.models.build_assets --out runs/assets-check
 diff -qr deploybench/models/assets runs/assets-check
-python -m deploybench.scripts.watch --task PalletLoading-v0
-python -m deploybench.scripts.new_task --record-fingerprint PalletLoading-v0
+python -m deploybench.sim.watch --task PalletLoading-v0
+deploybench fingerprint PalletLoading-v0
 ```
 
 Exercise hold, random and expert actions. Verify repeated seeds, checksums,

@@ -14,7 +14,7 @@ pytest.importorskip("mink")
 
 from deploybench.cli import verify_run  # noqa: E402
 from deploybench.registry import _resolve, registered_tasks, spec  # noqa: E402
-from deploybench.scripts import viewer  # noqa: E402
+from deploybench.sim import viewer  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

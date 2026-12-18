@@ -13,7 +13,7 @@ from deploybench import registered_tasks
 from deploybench.cli import main, verify_run
 from deploybench.core.results import read_run
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._runner import WALL_CLOCK_FIELDS, make_controller
+from deploybench.tasks.common.runner import WALL_CLOCK_FIELDS, make_controller
 
 SECONDS = {
     "ArtichokeLoading-v0": 120,

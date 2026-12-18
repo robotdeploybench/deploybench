@@ -32,8 +32,8 @@ import math
 import numpy as np
 
 from deploybench import __version__
-from deploybench.tasks._control_utils import heading_frame, mat_to_quat, quat_matrix, slerp_step
-from deploybench.tasks._expert import require_reference_robot
+from deploybench.tasks.common.control import heading_frame, mat_to_quat, quat_matrix, slerp_step
+from deploybench.tasks.common.controllers import require_reference_robot
 
 LEFT, RIGHT = 0, 1
 _RIDGE = 0.0087  # ridge of the double side wall (m)

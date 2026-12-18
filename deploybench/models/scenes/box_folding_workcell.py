@@ -4,7 +4,7 @@ The scene holds only what the task needs: the floor, the butcher-block bench
 (``models/assets/fixtures/box_folding_bench``), the T-slot frame of Menagerie's ALOHA scene (visual only, by
 reference, :mod:`deploybench.models.scenes.aloha_frame`), the pool of free bodies (the blank) and the robot.
 Layout, cameras and rest poses come from the JSON scene blueprint ``models/assets/scenes/box_folding``. Process logic
-(placing the blank, judging the fold) lives in :mod:`deploybench.tasks.box_folding.process`; this module only builds
+(placing the blank, judging the fold) lives in :mod:`deploybench.tasks.box_folding.dynamics`; this module only builds
 the model and resolves the names and poses the process needs.
 
 World frame: origin at the centre of the bench top (z = 0, the top of Menagerie's ALOHA table), ``+x`` along the long

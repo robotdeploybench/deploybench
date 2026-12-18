@@ -1,8 +1,8 @@
-"""How ``scripts.watch`` shows ScrewSorting-v0: the head camera and both wrists, a scoreboard of sorted parts."""
+"""How ``sim.watch`` shows ScrewSorting-v0: the head camera and both wrists, a scoreboard of sorted parts."""
 
 from __future__ import annotations
 
-from deploybench.tasks._view import ViewSpec
+from deploybench.tasks.common.envspec import ViewSpec
 
 
 def _on_event(event: dict, tally: dict[str, int]) -> str | None:

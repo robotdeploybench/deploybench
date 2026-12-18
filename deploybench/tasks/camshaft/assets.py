@@ -1,4 +1,4 @@
-"""Write the camshaft task's models into an asset library root (called by ``scripts.build_assets``).
+"""Write the camshaft task's models into an asset library root (called by ``models.build_assets``).
 
 The robot station table is the same asset as the artichoke task's (same layout numbers), so it is
 written by the shared part of the build, not here.

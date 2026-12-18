@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 
 from deploybench.core.results import ControllerCard
-from deploybench.tasks._envspec import ROBOT_FIELDS, ActionSpec
+from deploybench.tasks.common.envspec import ROBOT_FIELDS, ActionSpec
 
 PROPRIO = tuple(f.name for f in ROBOT_FIELDS)
 

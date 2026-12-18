@@ -1,6 +1,6 @@
 import numpy as np
 
-from deploybench.tasks._demos import DemoRecorder
+from deploybench.tasks.common.demos import DemoRecorder
 
 
 class _Env:

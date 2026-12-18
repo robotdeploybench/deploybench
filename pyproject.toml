@@ -36,7 +36,7 @@ steel = [
 ]
 experiments = ["pyyaml>=6.0", "pyarrow>=14"]
 viz = ["imageio>=2.31", "imageio-ffmpeg>=0.5"]
-# Reading the source datasets of the reconstructed tasks (scripts/screw_study.py); never a core dependency.
+# Reading the source datasets of the reconstructed tasks; never a core dependency.
 datasets = ["pyarrow>=14", "pandas>=2.0"]
 # YAM expert demonstrations and LeRobot v3 export.
 expert = [
@@ -93,6 +93,8 @@ packages = ["deploybench"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "docs/site/fonts" = "deploybench/fonts"
+"docs/site/logos" = "deploybench/reporting/assets/logos"
+"docs/site/overview.css" = "deploybench/reporting/assets/overview.css"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

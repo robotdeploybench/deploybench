@@ -152,7 +152,7 @@ for the limitations of each backend.
 
 ## Reproduce
 
-For current measurements, run `python -m deploybench.scripts.timing_table`
+For current measurements, run `python -m deploybench.analysis.timing_table`
 with the desired task and robot on an idle host. The [CPU comparison script](reproduce.py)
 also supports `serial DIR`, `parallel DIR`, `compare BEFORE AFTER` and
 `expert TASK`. Use separate output paths.

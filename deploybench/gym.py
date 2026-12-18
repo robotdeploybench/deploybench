@@ -9,7 +9,7 @@
 
 Gymnasium is an optional extra, never a core dependency; importing this module without it raises ``ImportError``.
 
-The spaces come from the task's :class:`~deploybench.tasks._envspec.EnvSpec` and the robot card:
+The spaces come from the task's :class:`~deploybench.tasks.common.envspec.EnvSpec` and the robot card:
 
 - ``action_space`` defaults to eight values per arm, a TCP position target (world frame, m), a quaternion
   (wxyz) and a gripper command in [-1, 1]. The adapter normalises each quaternion before it reaches the
@@ -89,7 +89,7 @@ class DeployBenchEnv(gym.Env):
         if episode_s == "protocol":
             if not task.protocol:
                 raise ValueError(f"{task_id} has no frozen protocol")
-            from deploybench.tasks._runner import protocol_seconds
+            from deploybench.tasks.common.runner import protocol_seconds
 
             cfg = task_cfg if task_cfg is not None else _resolve(task.config)()
             episode_s = protocol_seconds(_resolve(task.protocol), cfg.to_dict())

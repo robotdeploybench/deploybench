@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._runner import level_config, make_controller
+from deploybench.tasks.common.runner import level_config, make_controller
 
 from .design import CALIBRATION_SECONDS, PREVIEW_ORDERS, preview_seconds
 

@@ -82,14 +82,14 @@ source revisions in their manifests.
 
 ```bash
 deploybench verify --archive-fingerprints docs/evidence/fingerprints.json docs/evidence/box-packing/mujoco-0
-python -m deploybench.scripts.review_contacts --archive-fingerprints docs/evidence/fingerprints.json docs/evidence/*/*-0
+python -m deploybench.evaluation.review_contacts --archive-fingerprints docs/evidence/fingerprints.json docs/evidence/*/*-0
 python -m pytest -q tests/unit/test_development_archive.py
 ```
 
 ## Compare industrial scenes across a reset
 
 ```bash
-MUJOCO_GL=egl python -m deploybench.scripts.visual_qa --out runs/visual-qa --seed 0
+MUJOCO_GL=egl python -m deploybench.analysis.visual_qa --out runs/visual-qa --seed 0
 ```
 
 Open `sheet.png` and inspect the reset columns. The left image in each

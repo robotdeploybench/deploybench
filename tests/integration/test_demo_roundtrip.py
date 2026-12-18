@@ -82,9 +82,9 @@ def test_collect_resume_without_replaying_completed_seed(tmp_path, monkeypatch):
     pytest.importorskip("mink")
     dataset = pytest.importorskip("lerobot.datasets.lerobot_dataset")
     from deploybench.cli import main
-    from deploybench.demonstrations import cli
+    from deploybench.scripts import demos
 
-    original = cli.rollout
+    original = demos.rollout
     calls = []
 
     def interrupt(task, env, expert, seed, *args, **kwargs):
@@ -94,7 +94,7 @@ def test_collect_resume_without_replaying_completed_seed(tmp_path, monkeypatch):
             raise KeyboardInterrupt
         return result
 
-    monkeypatch.setattr(cli, "rollout", interrupt)
+    monkeypatch.setattr(demos, "rollout", interrupt)
     args = [
         "demos",
         "collect",

@@ -70,7 +70,7 @@ def test_negative_controls_receive_no_credit():
 
 
 def test_contact_review_distinguishes_intentional_grasps_from_other_links():
-    from deploybench.scripts.review_contacts import main, reasons, review
+    from deploybench.evaluation.review_contacts import main, reasons, review
 
     assert list(reasons(["robot/left/right_pad", "robot/right/left_pad"])) == ["inter-arm"]
     assert not list(reasons(["robot/right/left_pad", "robot/right/right_pad"]))

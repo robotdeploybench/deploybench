@@ -24,30 +24,26 @@ terminated, truncated, info``) without depending on it, exactly like ``Artichoke
 
 from __future__ import annotations
 
-import numpy as np
-
 from deploybench.appearance import Appearance
 from deploybench.embodiments import get
-from deploybench.sim import BACKENDS, make_backend
-from deploybench.tasks._robot_env import RobotControlMixin
 from deploybench.tasks.box_packing import TASK_ID
 from deploybench.tasks.box_packing.config import BoxPackingTaskConfig
-from deploybench.tasks.box_packing.process import PackingProcess
+from deploybench.tasks.box_packing.dynamics import PackingProcess
+from deploybench.tasks.box_packing.envspec import ENV_SPEC
 from deploybench.tasks.box_packing.scene import (
     build_scene,
     rest_pose,
-    robot_contacts,
-    set_robot_rest,
 )
+from deploybench.tasks.common.env import TaskEnv
+from deploybench.tasks.common.process import CHECK_DT as CONTROL_DT
 
-CONTROL_DT = 0.05  # s (20 Hz), the process's check cadence
 REFERENCE_ROBOT = "i2rt_yam_bimanual"  # two i2rt YAM arms on the robot station
 
 
-class BoxPackingEnv(RobotControlMixin):
+class BoxPackingEnv(TaskEnv):
     """One packing station, one robot (selectable embodiment), on the selected backend."""
 
-    metadata = {"render_modes": ["rgb_array"], "control_hz": round(1 / CONTROL_DT)}
+    reward_spec = ENV_SPEC.reward
     stop_on_terminated = True  # sessions and the viewer end with the task
 
     def __init__(
@@ -60,71 +56,20 @@ class BoxPackingEnv(RobotControlMixin):
         control_mode: str = "eef_abs_pose",
         control_dt: float = CONTROL_DT,
     ) -> None:
-        if backend not in BACKENDS:
-            raise NotImplementedError(f"backend {backend!r} is not available yet (available: {', '.join(BACKENDS)})")
-        self.task_id = TASK_ID
-        self.cfg = task_cfg or BoxPackingTaskConfig()
+        super().__init__(TASK_ID, task_cfg or BoxPackingTaskConfig(), backend, render_size)
         self.embodiment = get(robot or REFERENCE_ROBOT)
-        self.backend_name = backend
-        self.render_size = render_size
         emb = self.embodiment
         model, self.scene = build_scene(self.cfg, robot=emb, robot_rest=rest_pose(emb))
-        self.appearance = appearance or Appearance()
-        if appearance is not None:
-            appearance.apply(model)
-        self.sim = make_backend(backend, model, take_ownership=True)
-        self._events: list[dict] = []
-        self.process = PackingProcess(self.cfg, self.sim, self.scene.bindings, self._events.append, check_dt=CONTROL_DT)
+        self._start_sim(model, PackingProcess, appearance=appearance)
         self._init_robot(control_dt, control_mode)
-        self._seed: int | None = None
 
     # ----------------------------------------------------------------- Gymnasium-style API
-
-    def reset(self, seed: int | None = None, options: dict | None = None) -> tuple[dict, dict]:
-        """Robot to its rest pose, both supplies full (the whole batch), an empty carton, clock at 0."""
-        self._seed = 0 if seed is None else int(seed)
-        self._events.clear()
-        self.sim.reset()
-        set_robot_rest(self.sim, self.scene)
-        self._reset_robot_commands()
-        self.process.reset(np.random.default_rng(self._seed))
-        info = {
-            "seed": self._seed,
-            "events": list(self._events),
-            "robot_contacts": robot_contacts(self.sim, self.scene),
-        }
-        self._events.clear()
-        return self._obs(), info
-
-    def step(self, action: np.ndarray | None) -> tuple[dict, float, bool, bool, dict]:
-        self._apply_action(action)
-        for _ in range(self._control_steps()):
-            self.process.physics_step()
-        events = list(self._events)
-        self._events.clear()
-        reward = float(
-            sum(1 for e in events if e.get("type") == "packed") - sum(1 for e in events if e.get("type") == "unpacked")
-        )
-        return self._obs(), reward, self.process.done, False, {"events": events}
-
-    def render(self, camera: str | None = None, width: int | None = None, height: int | None = None) -> np.ndarray:
-        w, h = width or self.render_size[0], height or self.render_size[1]
-        return self.sim.render(camera or self.scene.cameras[0], w, h)
-
-    def close(self) -> None:
-        self.sim.close()
 
     def _obs(self) -> dict:
         p = self.process
         pos, quat = self.sim.body_poses(self.scene.boxes)
-        tcp = self.tcp_poses()
         return {
-            "time": p.time,
-            "robot_qpos": self.sim.robot_joint_positions(self.robot_joints),
-            "robot_qpos_cmd": self._q_cmd.copy(),
-            "tcp_pos": np.stack([v[0] for v in tcp.values()]),
-            "tcp_quat": np.stack([v[1] for v in tcp.values()]),
-            "gripper_cmd": self._gripper_cmd.copy(),
+            **self._robot_obs(),
             "carton_present": p.carton_present,
             "carton_count": p.carton_count,
             "box_pos": pos,

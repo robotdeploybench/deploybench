@@ -25,8 +25,8 @@ mujoco = pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
 from deploybench.models import library  # noqa: E402
-from deploybench.tasks._control_utils import heading_frame  # noqa: E402
 from deploybench.tasks.box_folding.env import make_env  # noqa: E402
+from deploybench.tasks.common.control import heading_frame  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

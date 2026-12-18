@@ -15,7 +15,7 @@ from deploybench.evaluation.batch import scan
 from deploybench.evaluation.design import TASKS, design, registry
 from deploybench.evaluation.session import episode
 from deploybench.integrations.inspect_robots.__main__ import HoldClient
-from deploybench.tasks._replay import replay_demo
+from deploybench.tasks.common.demos import replay_demo
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 
@@ -96,8 +96,7 @@ def test_resume_export_cli(tmp_path, monkeypatch):
     import json
 
     from deploybench.cli import main
-    from deploybench.evaluation import batch, export
-    from deploybench.scripts import audit_integrity
+    from deploybench.evaluation import audit_integrity, batch, export
 
     monkeypatch.setenv("MUJOCO_GL", "egl")
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-only")

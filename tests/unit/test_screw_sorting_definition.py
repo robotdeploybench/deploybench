@@ -10,11 +10,10 @@ import deploybench
 from deploybench.fingerprint import fingerprint, recorded_fingerprints
 from deploybench.models.scenes.screw_sorting import CAMERAS, LAYOUT, REST_POSES, SCENE
 from deploybench.tasks.screw_sorting import TASK_ID, params
-from deploybench.tasks.screw_sorting.config import ScrewSortingConfig
+from deploybench.tasks.screw_sorting.config import PROTOCOL, ScrewSortingConfig
 from deploybench.tasks.screw_sorting.metrics import summarize
-from deploybench.tasks.screw_sorting.protocol import PROTOCOL
 
-LABELS = {"medido", "de fuente", "derivado", "supuesto", "decisión"}
+LABELS = {"measured", "sourced", "derived", "assumed", "decision"}
 
 
 def test_registered_and_fingerprinted():
@@ -30,7 +29,7 @@ def test_evidence_card_agrees_with_code_and_rows_are_labelled():
         assert label in LABELS, (group, name)
         assert source and name
     # a measured or sourced value names its source
-    assert all(r[5] != "-" for r in params.ROWS if r[6] in {"medido", "de fuente", "derivado"})
+    assert all(r[5] != "-" for r in params.ROWS if r[6] in {"measured", "sourced", "derived"})
     assert "CC-BY-4.0" in params.DATASET["licence"]
     assert params.DATASET["revision"] == "73574b7088753572a29a7886efd603299daa209a"
     assert params.markdown().count("\n") == len(params.ROWS) + 1
@@ -136,8 +135,8 @@ def test_definition_modules_import_without_a_simulator():
     code = (
         "import sys, deploybench; deploybench.registered_tasks(); "
         "import deploybench.tasks.screw_sorting.config, deploybench.tasks.screw_sorting.params, "
-        "deploybench.tasks.screw_sorting.metrics, deploybench.tasks.screw_sorting.protocol, "
-        "deploybench.tasks.screw_sorting.process, deploybench.models.objects.screws, "
+        "deploybench.tasks.screw_sorting.metrics, "
+        "deploybench.tasks.screw_sorting.dynamics, deploybench.models.objects.screws, "
         "deploybench.models.fixtures.sorting_bin, deploybench.models.fixtures.carton, "
         "deploybench.models.fixtures.workbench, deploybench.models.scenes.screw_sorting; "
         "print(','.join(m for m in ('genesis','torch','trimesh','mujoco','mink') if m in sys.modules))"

@@ -67,7 +67,7 @@ def test_alternate_expert_uses_physical_tcp_commands(task_id, card, seconds, eve
     import numpy as np
 
     from deploybench.registry import _resolve
-    from deploybench.tasks._runner import make_controller
+    from deploybench.tasks.common.runner import make_controller
 
     task = spec(task_id)
     env = _resolve(task.entry_point)(robot=ids_for_task(task_id)[card])

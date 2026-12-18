@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from deploybench.tasks._envspec import ROBOT_FIELDS, EnvSpec, Field, RewardSpec
 from deploybench.tasks.box_folding import TASK_ID
+from deploybench.tasks.common.envspec import ROBOT_FIELDS, EnvSpec, Field, RewardSpec
 
 ENV_SPEC = EnvSpec(
     task_id=TASK_ID,

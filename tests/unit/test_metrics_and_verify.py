@@ -127,9 +127,8 @@ def test_aggregate_pools_holes_and_bootstraps_sessions():
 
 def test_artichoke_speed_levels_are_never_pooled():
     from deploybench.metrics import aggregate_sessions
-    from deploybench.tasks._runner import level_config, protocol_deviations
-    from deploybench.tasks.artichoke.config import ArtichokeTaskConfig
-    from deploybench.tasks.artichoke.protocol import PROTOCOL
+    from deploybench.tasks.artichoke.config import PROTOCOL, ArtichokeTaskConfig
+    from deploybench.tasks.common.runner import level_config, protocol_deviations
 
     for level, period in (("L1", 4.40), ("L2", 2.20), ("L3", 1.47)):
         cfg = level_config("ArtichokeLoading-v0", level)
@@ -144,9 +143,8 @@ def test_artichoke_speed_levels_are_never_pooled():
 
 def test_artichoke_time_metrics_and_sustained_levels():
     from deploybench.metrics import aggregate_sessions
-    from deploybench.tasks._runner import level_config, protocol_deviations
-    from deploybench.tasks.artichoke.config import ArtichokeTaskConfig
-    from deploybench.tasks.artichoke.protocol import PROTOCOL
+    from deploybench.tasks.artichoke.config import PROTOCOL, ArtichokeTaskConfig
+    from deploybench.tasks.common.runner import level_config, protocol_deviations
 
     holes = [{"type": "hole", "t": float(t), "result": "loaded", "n": 1} for t in (5, 9, 30)]
     events = [{"type": "batch", "t": 0.0, "n": 3}, *holes, {"type": "session_end", "sim_s": 40.0}]
@@ -171,7 +169,7 @@ def test_artichoke_time_metrics_and_sustained_levels():
 
 def test_protocol_is_frozen_and_part_of_the_fingerprint():
     from deploybench.fingerprint import task_payload
-    from deploybench.tasks.artichoke.protocol import PROTOCOL
+    from deploybench.tasks.artichoke.config import PROTOCOL
 
     assert PROTOCOL["public_seeds"] == list(range(10)) and PROTOCOL["session_s"] == 120.0
     assert task_payload("ArtichokeLoading-v0")["protocol"] == PROTOCOL

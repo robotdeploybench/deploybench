@@ -1,4 +1,4 @@
-"""Write BoxPacking-v0's models into an asset library root (called by ``scripts.build_assets``)."""
+"""Write BoxPacking-v0's models into an asset library root (called by ``models.build_assets``)."""
 
 from __future__ import annotations
 

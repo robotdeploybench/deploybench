@@ -20,9 +20,9 @@ from deploybench.models.library import ASSET_ROOT  # noqa: E402
 from deploybench.models.objects import screws  # noqa: E402
 from deploybench.tasks.screw_sorting import TASK_ID  # noqa: E402
 from deploybench.tasks.screw_sorting.config import ScrewSortingConfig  # noqa: E402
+from deploybench.tasks.screw_sorting.dynamics import REGION_BOX  # noqa: E402
 from deploybench.tasks.screw_sorting.env import CONTROL_DT, REFERENCE_ROBOT, make_env  # noqa: E402
 from deploybench.tasks.screw_sorting.metrics import summarize  # noqa: E402
-from deploybench.tasks.screw_sorting.process import REGION_BOX  # noqa: E402
 from deploybench.tasks.screw_sorting.scene import build_scene, rest_pose, robot_contacts, robot_self_contacts  # noqa: E402
 from deploybench.tasks.screw_sorting.session import WALL_CLOCK_FIELDS, run_session  # noqa: E402
 

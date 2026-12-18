@@ -4,7 +4,7 @@ Only what the task needs: the floor, the optional robot station (T-slot frame, `
 the wooden workbench, the cardboard box with the unsorted parts, the three-compartment bin, the
 pool of loose fasteners (``models/assets/objects/screws``) and the robot. Layout, cameras and rest
 poses come from the JSON scene blueprint under ``models/assets/scenes/screw_sorting``. Process logic
-(supply, judging, assists) lives in ``deploybench.tasks.screw_sorting.process``; this module only
+(supply, judging, assists) lives in ``deploybench.tasks.screw_sorting.dynamics``; this module only
 builds the model and resolves the names and poses the process needs.
 
 World frame: origin at the robot station (on its top surface), +x away from the robot towards the

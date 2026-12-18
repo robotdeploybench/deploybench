@@ -6,9 +6,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from deploybench.analysis.sensitivity import HORIZONS, _configure, _Telemetry
 from deploybench.fingerprint import fingerprint
 from deploybench.registry import make
-from deploybench.scripts.sensitivity import HORIZONS, _configure, _Telemetry
 
 mj = pytest.importorskip("mujoco")
 pytest.importorskip("mink")

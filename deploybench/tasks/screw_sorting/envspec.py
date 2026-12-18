@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from deploybench.tasks._envspec import ROBOT_FIELDS, EnvSpec, Field, RewardSpec
+from deploybench.tasks.common.envspec import ROBOT_FIELDS, EnvSpec, Field, RewardSpec
 from deploybench.tasks.screw_sorting import TASK_ID
 
 ENV_SPEC = EnvSpec(

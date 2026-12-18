@@ -7,9 +7,9 @@ import pytest
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
+from deploybench.tasks.screw_sorting.config import PROTOCOL  # noqa: E402
 from deploybench.tasks.screw_sorting.env import CONTROL_DT, make_env  # noqa: E402
 from deploybench.tasks.screw_sorting.expert import make_expert  # noqa: E402
-from deploybench.tasks.screw_sorting.protocol import PROTOCOL  # noqa: E402
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 
@@ -64,7 +64,7 @@ def test_expert_picks_the_upper_screw_in_a_crossed_pair_first():
 
     import numpy as np
 
-    from deploybench.tasks._control_utils import quat_mul
+    from deploybench.tasks.common.control import quat_mul
     from deploybench.tasks.screw_sorting.config import ScrewConfig, ScrewSortingConfig
 
     env = make_env(task_cfg=ScrewSortingConfig(screws=ScrewConfig(batch_per_type=1)))

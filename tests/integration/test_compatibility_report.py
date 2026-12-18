@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 
 pytest.importorskip("mujoco")
+from deploybench.analysis.compatibility import reach  # noqa: E402
 from deploybench.registry import build  # noqa: E402
-from deploybench.scripts.compatibility import reach  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

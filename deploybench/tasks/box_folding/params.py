@@ -19,7 +19,7 @@ from __future__ import annotations
 import sys
 
 from deploybench.models.objects.folding_box import PARAMETER_TABLE
-from deploybench.tasks import _card as card
+from deploybench.tasks.common import card
 
 # Human reference. The video has no human run: the lower bound is an assumption (a person folds a mailer-type blank
 # into an open box with tucked tabs in about 8-15 s). The robot of the clip needs 18-22 s from first motion to an
@@ -29,10 +29,10 @@ HUMAN_REFERENCE = {
     "range_s": (8.0, 15.0),
     "turnover_s": 8.0,
     "method": "assumed: no human data in the video; 8-15 s for an open mailer-type box, midpoint 11.5 s; low evidence",
-    "label": "supuesto",
+    "label": "assumed",
 }
 
-_LABEL = {"measured-in-video": "medido", "standard-value": "de fuente", "assumed": "supuesto"}
+_LABEL = {"measured-in-video": "measured", "standard-value": "sourced", "assumed": "assumed"}
 
 # the box rows come from the generator's own table, so the two never disagree about values
 _BOX_ROWS = [
@@ -51,11 +51,11 @@ ROWS = [
         True,
         "-",
         "DEC",
-        "decisión",
+        "decision",
         "FEFCO 0427 bare bench: back wall standing, front at 60-80 degrees, sides flat",
     ),
-    ("blank", "Position jitter", "blank.jitter_xy", 0.02, "m", "DEC", "decisión", "seeded scatter of the flat blank"),
-    ("blank", "Yaw jitter", "blank.jitter_yaw_deg", 10.0, "deg", "DEC", "decisión", "seeded scatter of the yaw"),
+    ("blank", "Position jitter", "blank.jitter_xy", 0.02, "m", "DEC", "decision", "seeded scatter of the flat blank"),
+    ("blank", "Yaw jitter", "blank.jitter_yaw_deg", 10.0, "deg", "DEC", "decision", "seeded scatter of the yaw"),
     (
         "blank",
         "Operator turnover",
@@ -63,7 +63,7 @@ ROWS = [
         8.0,
         "s",
         "DEC",
-        "decisión",
+        "decision",
         "pause between a blank leaving and the next",
     ),
     (
@@ -73,14 +73,14 @@ ROWS = [
         90.0,
         "s",
         "DEC",
-        "decisión",
+        "decision",
         "the video's robot stalls after about 20 s; 4x",
     ),
-    ("blank", "Settle steps", "blank.settle_steps", 100, "-", "DEC", "decisión", "before t = 0"),
-    ("judge", "Target", "judge.target", "open", "-", "VID", "decisión", "the lid is never closed in the clip"),
-    ("judge", "Hold time", "judge.hold_s", 1.0, "s", "VID", "decisión", "STUDY.md proposal"),
-    ("judge", "Floor tilt", "judge.floor_tilt_deg", 20.0, "deg", "VID", "decisión", "STUDY.md proposal"),
-    ("judge", "Floor height tolerance", "judge.floor_z_tol", 0.01, "m", "DEC", "decisión", "not held in the air"),
+    ("blank", "Settle steps", "blank.settle_steps", 100, "-", "DEC", "decision", "before t = 0"),
+    ("judge", "Target", "judge.target", "open", "-", "VID", "decision", "the lid is never closed in the clip"),
+    ("judge", "Hold time", "judge.hold_s", 1.0, "s", "VID", "decision", "STUDY.md proposal"),
+    ("judge", "Floor tilt", "judge.floor_tilt_deg", 20.0, "deg", "VID", "decision", "STUDY.md proposal"),
+    ("judge", "Floor height tolerance", "judge.floor_z_tol", 0.01, "m", "DEC", "decision", "not held in the air"),
     (
         "judge",
         "Start angle",
@@ -88,10 +88,10 @@ ROWS = [
         0.35,
         "rad",
         "DEC",
-        "decisión",
+        "decision",
         "rise above the angle the blank was put down at",
     ),
-    ("judge", "Wall down angle", "judge.down_rad", 1.05, "rad", "DEC", "decisión", "60 deg, hysteresis of side_up"),
+    ("judge", "Wall down angle", "judge.down_rad", 1.05, "rad", "DEC", "decision", "60 deg, hysteresis of side_up"),
     (
         "judge",
         "Touch gap",
@@ -99,10 +99,10 @@ ROWS = [
         1.0,
         "s",
         "DEC",
-        "decisión",
+        "decision",
         "new touch after this long without contact",
     ),
-    ("judge", "Drop time", "judge.drop_recycle_s", 1.0, "s", "DEC", "decisión", "on the floor this long is dropped"),
+    ("judge", "Drop time", "judge.drop_recycle_s", 1.0, "s", "DEC", "decision", "on the floor this long is dropped"),
     (
         "judge",
         "Work area half x",
@@ -110,12 +110,12 @@ ROWS = [
         0.40,
         "m",
         "MEN",
-        "decisión",
+        "decision",
         "inside the arm bases at x = +/-0.469",
     ),
-    ("judge", "Work area half y", "judge.stray_half_y", 0.34, "m", "MEN", "decisión", "bench half width 0.38"),
-    ("judge", "Stray time", "judge.stray_s", 3.0, "s", "DEC", "decisión", "outside the work area this long"),
-    ("judge", "Removal delay", "judge.remove_s", 2.0, "s", "DEC", "decisión", "folded box stays this long"),
+    ("judge", "Work area half y", "judge.stray_half_y", 0.34, "m", "MEN", "decision", "bench half width 0.38"),
+    ("judge", "Stray time", "judge.stray_s", 3.0, "s", "DEC", "decision", "outside the work area this long"),
+    ("judge", "Removal delay", "judge.remove_s", 2.0, "s", "DEC", "decision", "folded box stays this long"),
     (
         "layout",
         "Bench top above floor",
@@ -123,7 +123,7 @@ ROWS = [
         0.9,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "Menagerie's table is 0.75 m. The benchmark bench is 0.9 m high.",
     ),
     (
@@ -133,11 +133,11 @@ ROWS = [
         1.21,
         "m",
         "MEN",
-        "de fuente",
+        "sourced",
         "aloha/scene.xml: table 1.21 x 0.76 x 0.75; VID bench and frame consistent with it",
     ),
-    ("layout", "Bench width (y)", "layout.bench_width", 0.76, "m", "MEN", "de fuente", "same"),
-    ("layout", "Bench top thickness", "layout.bench_t", 0.04, "m", "DEC", "supuesto", "butcher block"),
+    ("layout", "Bench width (y)", "layout.bench_width", 0.76, "m", "MEN", "sourced", "same"),
+    ("layout", "Bench top thickness", "layout.bench_t", 0.04, "m", "DEC", "assumed", "butcher block"),
     (
         "layout",
         "Blank x",
@@ -145,7 +145,7 @@ ROWS = [
         0.0,
         "m",
         "VID",
-        "medido",
+        "measured",
         "centred between the arms +/-0.03 m (pinhole fit)",
     ),
     (
@@ -155,10 +155,10 @@ ROWS = [
         -0.17,
         "m",
         "VID",
-        "medido",
+        "measured",
         "0.15 m on the camera side of the base line (pinhole fit)",
     ),
-    ("jig", "Tool-assisted setup", "jig.enabled", False, "-", "DEC", "decisión", "off by default; protocol level jig"),
+    ("jig", "Tool-assisted setup", "jig.enabled", False, "-", "DEC", "decision", "off by default; protocol level jig"),
     (
         "jig",
         "Roller clearance",
@@ -166,11 +166,11 @@ ROWS = [
         0.003,
         "m",
         "DEC",
-        "supuesto",
+        "assumed",
         "floor edge to roller, all round; no real jig measured",
     ),
-    ("jig", "Side roller drop", "jig.side_drop", 0.012, "m", "DEC", "decisión", "corner clearance during the press"),
-    ("jig", "Roller radius", "jig.roller_r", 0.008, "m", "DEC", "supuesto", "no real jig measured"),
+    ("jig", "Side roller drop", "jig.side_drop", 0.012, "m", "DEC", "decision", "corner clearance during the press"),
+    ("jig", "Roller radius", "jig.roller_r", 0.008, "m", "DEC", "assumed", "no real jig measured"),
     (
         "jig",
         "Base plate height",
@@ -178,7 +178,7 @@ ROWS = [
         0.030,
         "m",
         "DEC",
-        "supuesto",
+        "assumed",
         "the box sits this high while in the jig",
     ),
     (
@@ -188,7 +188,7 @@ ROWS = [
         0.003,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "a magazine holds the blank",
     ),
     (
@@ -198,10 +198,10 @@ ROWS = [
         2.0,
         "deg",
         "DEC",
-        "decisión",
+        "decision",
         "a magazine holds the blank",
     ),
-    ("jig", "Feed time", "jig.feed_s", 0.5, "s", "DEC", "supuesto", "next blank on the forks after the box was taken"),
+    ("jig", "Feed time", "jig.feed_s", 0.5, "s", "DEC", "assumed", "next blank on the forks after the box was taken"),
     (
         "jig",
         "Seat tolerance",
@@ -209,7 +209,7 @@ ROWS = [
         0.006,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "vertical tolerance and extra lateral clearance for centered seating",
     ),
     (
@@ -219,10 +219,10 @@ ROWS = [
         0.03,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "beyond the base plate, to count as folded",
     ),
-    ("layout", "Jig centre x", "layout.jig_x", 0.0, "m", "DEC", "decisión", "between the arms"),
+    ("layout", "Jig centre x", "layout.jig_x", 0.0, "m", "DEC", "decision", "between the arms"),
     (
         "layout",
         "Jig centre y",
@@ -230,10 +230,10 @@ ROWS = [
         -0.10,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "leaves room in front for the finished box",
     ),
-    ("layout", "Feeder blank centre x", "layout.feed_x", 0.0, "m", "DEC", "decisión", "between the arms"),
+    ("layout", "Feeder blank centre x", "layout.feed_x", 0.0, "m", "DEC", "decision", "between the arms"),
     (
         "layout",
         "Feeder blank centre y",
@@ -241,7 +241,7 @@ ROWS = [
         0.29,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "behind the jig, clear of the standing lid",
     ),
     (
@@ -251,7 +251,7 @@ ROWS = [
         0.0,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "where the reference controller puts the box",
     ),
     (
@@ -261,7 +261,7 @@ ROWS = [
         -0.29,
         "m",
         "DEC",
-        "decisión",
+        "decision",
         "in front of the jig, inside the work area",
     ),
     (
@@ -271,7 +271,7 @@ ROWS = [
         "0.938",
         "m",
         "MEN",
-        "de fuente",
+        "sourced",
         "left/base_link x = -0.469, right x = +0.469, y = -0.019, z = 0.02",
     ),
     (
@@ -281,7 +281,7 @@ ROWS = [
         "58.6",
         "mm",
         "MEN",
-        "de fuente",
+        "sourced",
         "tip spheres at ctrl 0.037; the video's gripper rail is 12 cm (software range 0.4-7.4 cm)",
     ),
     (
@@ -291,7 +291,7 @@ ROWS = [
         "(0, -0.51, 0.27)",
         "m",
         "VID",
-        "medido",
+        "measured",
         "+/-0.10 m each, low evidence (pinhole fit to the frame and base positions)",
     ),
     (
@@ -301,10 +301,10 @@ ROWS = [
         "22 deg down / 64 deg",
         "-",
         "VID",
-        "medido",
+        "measured",
         "+/-8 deg and +/-15 deg, low evidence",
     ),
-    ("human", "Fold time of a person", None, "11.5 (8-15)", "s", "VID", "supuesto", "no human data in the video"),
+    ("human", "Fold time of a person", None, "11.5 (8-15)", "s", "VID", "assumed", "no human data in the video"),
     (
         "video",
         "Robot: first motion to erected open box",
@@ -312,7 +312,7 @@ ROWS = [
         "18-22",
         "s",
         "VID",
-        "medido",
+        "measured",
         "0.5 s grid; one failed attempt of 6 s inside it; the lid is never closed",
     ),
 ]

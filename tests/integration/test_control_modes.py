@@ -7,7 +7,7 @@ pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
 from deploybench.registry import build
-from deploybench.tasks._control_utils import quat_matrix
+from deploybench.tasks.common.control import quat_matrix
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 

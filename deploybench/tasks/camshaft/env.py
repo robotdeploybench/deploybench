@@ -23,7 +23,7 @@ terminated, truncated, info``) without depending on it.
   ``truncated`` stay False); the caller decides how long it lasts. Benchmark metrics come from the
   event log (``info["events"]``, see ``docs/guide/development.md``) and ``metrics.summarize``.
 - **Latency:** ``paused_world``: the world waits while the controller computes.
-- **Arm servo model:** as in ``deploybench.tasks._robot_env``: position servos with gravity
+- **Arm servo model:** as in ``deploybench.tasks.common.env``: position servos with gravity
   compensation, IK integrating from the last commanded joint targets.
 """
 
@@ -34,21 +34,21 @@ import numpy as np
 from deploybench.appearance import Appearance
 from deploybench.embodiments import get
 from deploybench.embodiments.catalog import KUKA_PAIR
-from deploybench.sim import BACKENDS, make_backend
-from deploybench.tasks._robot_env import RobotControlMixin
 from deploybench.tasks.camshaft import TASK_ID
 from deploybench.tasks.camshaft.config import CamshaftTaskConfig
-from deploybench.tasks.camshaft.process import TendingProcess
-from deploybench.tasks.camshaft.scene import build_scene, facing_robot, rest_pose, robot_contacts, set_robot_rest
+from deploybench.tasks.camshaft.dynamics import TendingProcess
+from deploybench.tasks.camshaft.envspec import ENV_SPEC
+from deploybench.tasks.camshaft.scene import build_scene, facing_robot, rest_pose
+from deploybench.tasks.common.env import TaskEnv
+from deploybench.tasks.common.process import CHECK_DT as CONTROL_DT
 
-CONTROL_DT = 0.05  # s (20 Hz), the process's check cadence
 REFERENCE_ROBOT = "i2rt_yam_bimanual"  # two i2rt YAM arms on the robot station
 
 
-class CamshaftTendingEnv(RobotControlMixin):
+class CamshaftTendingEnv(TaskEnv):
     """One conveyor, two supply racks, one robot (selectable embodiment), on the selected backend."""
 
-    metadata = {"render_modes": ["rgb_array"], "control_hz": round(1 / CONTROL_DT)}
+    reward_spec = ENV_SPEC.reward
 
     def __init__(
         self,
@@ -60,30 +60,17 @@ class CamshaftTendingEnv(RobotControlMixin):
         control_mode: str = "eef_abs_pose",
         control_dt: float = CONTROL_DT,
     ) -> None:
-        if backend not in BACKENDS:
-            raise NotImplementedError(f"backend {backend!r} is not available yet (available: {', '.join(BACKENDS)})")
-        self.task_id = TASK_ID
-        self.cfg = task_cfg or CamshaftTaskConfig()
+        super().__init__(TASK_ID, task_cfg or CamshaftTaskConfig(), backend, render_size)
         self.embodiment = facing_robot(get(robot or REFERENCE_ROBOT), self.cfg)
-        self.backend_name = backend
-        self.render_size = render_size
         emb = self.embodiment
         model, self.scene = build_scene(self.cfg, robot=emb, robot_rest=rest_pose(emb))
-        self.appearance = appearance or Appearance()
-        if appearance is not None:
-            appearance.apply(model)
-        self.sim = make_backend(backend, model, take_ownership=True)
-        self._events: list[dict] = []
-        self.process = TendingProcess(
-            self.cfg,
-            self.sim,
-            self.scene.bindings,
-            self._events.append,
-            check_dt=CONTROL_DT,
+        self._start_sim(
+            model,
+            TendingProcess,
+            appearance=appearance,
             journal_support=self._journal_support if self.cfg.require_end_journals else None,
         )
         self._init_robot(control_dt, control_mode)
-        self._seed: int | None = None
 
     def _journal_support(self, part: int, carrier: int) -> bool:
         """At the crossing, the same carrier must contact both end journals."""
@@ -105,26 +92,13 @@ class CamshaftTendingEnv(RobotControlMixin):
 
     # ----------------------------------------------------------------- Gymnasium-style API
 
-    def reset(self, seed: int | None = None, options: dict | None = None) -> tuple[dict, dict]:
-        """Robot to its rest pose, both racks stocked and settled, all slats empty, clock at 0."""
-        self._seed = 0 if seed is None else int(seed)
-        self._events.clear()
-        self.sim.reset()
-        set_robot_rest(self.sim, self.scene)
-        self._reset_robot_commands()
-        self.process.reset(np.random.default_rng(self._seed))
-        info = {
-            "seed": self._seed,
-            "events": list(self._events),
-            "robot_contacts": robot_contacts(self.sim, self.scene),
-        }
-        self._events.clear()
+    def _reset_robot_commands(self) -> None:
+        super()._reset_robot_commands()
         if self.embodiment.id == KUKA_PAIR.id:
             self._filtered = self._q_cmd.copy()
             self._servo_target = self._q_cmd.copy()
-        return self._obs(), info
 
-    def step(self, action: np.ndarray | None) -> tuple[dict, float, bool, bool, dict]:
+    def _advance(self, action: np.ndarray | None) -> list[dict]:
         # Ramp 20 Hz IK targets at the iiwa servo rate. Two cascaded low-pass
         # filters smooth changes in commanded velocity during loaded turns.
         interpolate = self.embodiment.id == KUKA_PAIR.id
@@ -140,27 +114,13 @@ class CamshaftTendingEnv(RobotControlMixin):
             self.process.physics_step()
         events = list(self._events)
         self._events.clear()
-        reward = float(sum(1 for e in events if e["type"] == "slot" and e["result"] == "loaded"))
-        return self._obs(), reward, False, False, {"events": events}
-
-    def render(self, camera: str | None = None, width: int | None = None, height: int | None = None) -> np.ndarray:
-        w, h = width or self.render_size[0], height or self.render_size[1]
-        return self.sim.render(camera or self.scene.cameras[0], w, h)
-
-    def close(self) -> None:
-        self.sim.close()
+        return events
 
     def _obs(self) -> dict:
         p = self.process
         snap = p.snapshot()
-        tcp = self.tcp_poses()
         return {
-            "time": p.time,
-            "robot_qpos": self.sim.robot_joint_positions(self.robot_joints),
-            "robot_qpos_cmd": self._q_cmd.copy(),
-            "tcp_pos": np.stack([v[0] for v in tcp.values()]),
-            "tcp_quat": np.stack([v[1] for v in tcp.values()]),
-            "gripper_cmd": self._gripper_cmd.copy(),
+            **self._robot_obs(),
             "carrier_xy": p.carrier_xy(),
             "time_to_next_judgement": p.time_to_next_judgement,
             "slat_parts": p.slat_parts(snap),

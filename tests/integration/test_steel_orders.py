@@ -8,14 +8,14 @@ import pytest
 from deploybench.cli import verify_run
 from deploybench.core.results import read_run
 from deploybench.core.timing import Timing
+from deploybench.evaluation.audit_cycle import Audit
 from deploybench.evaluation.design import CALIBRATION_SEEDS, ROBOT, SEEDS, TASKS, preview_rules, preview_seconds
 from deploybench.evaluation.orders import preview_config, preview_expert, target
 from deploybench.evaluation.protocol import outcome
+from deploybench.evaluation.review_contacts import review
 from deploybench.evaluation.session import Tracked
 from deploybench.registry import _resolve, spec
-from deploybench.scripts.audit_cycle import Audit
-from deploybench.scripts.review_contacts import review
-from deploybench.tasks._replay import replay_demo
+from deploybench.tasks.common.demos import replay_demo
 
 pytestmark = [
     pytest.mark.mujoco,

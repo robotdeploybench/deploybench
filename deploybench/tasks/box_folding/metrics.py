@@ -19,8 +19,8 @@ from typing import Any
 
 from deploybench.metrics import rate_per_min, wilson_interval
 from deploybench.metrics.aggregate import pooled_rate, session_rate, single_task
-from deploybench.tasks._metrics_common import SessionLog
 from deploybench.tasks.box_folding.params import HUMAN_REFERENCE
+from deploybench.tasks.common.metrics import SessionLog
 
 METRICS_VERSION = "box_folding.metrics/3"
 SUCCESS = ("folded", "closed")  # results of a blank_removed that count as a folded box

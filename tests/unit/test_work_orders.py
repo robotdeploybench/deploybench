@@ -11,7 +11,7 @@ from deploybench.evaluation.orders import Progress, preview_config, progress, ta
 from deploybench.models.scenes import camshaft_tending, screw_sorting
 from deploybench.observations import YAM_CAMERAS
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._replay import manifest_config
+from deploybench.tasks.common.demos import manifest_config
 
 
 def test_calibration_and_preview_share_complete_work_orders():
@@ -173,7 +173,7 @@ def test_shared_yam_judges_and_single_task_subset():
     ],
 )
 def test_seat_requires_contact_radius_and_orientation(radius, angle, contact, expected):
-    from deploybench.tasks.artichoke.process import PeelerProcess
+    from deploybench.tasks.artichoke.dynamics import PeelerProcess
 
     cfg = preview_config("ArtichokeLoading-v0")
     events = []

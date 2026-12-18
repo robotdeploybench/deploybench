@@ -22,5 +22,5 @@ Robot models remain external: MuJoCo Menagerie at the commit pinned in
 Reproduce into a separate directory:
 
 ```sh
-python -m deploybench.scripts.build_assets --out <new-or-empty-dir>
+python -m deploybench.models.build_assets --out <new-or-empty-dir>
 ```

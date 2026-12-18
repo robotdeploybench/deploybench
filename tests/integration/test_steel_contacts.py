@@ -46,7 +46,7 @@ def test_solved_contact_metrics():
 
 
 def test_integrity_probe_measures_steel_collisions():
-    from deploybench.scripts.audit_integrity import SPECS, run_probe
+    from deploybench.evaluation.audit_integrity import SPECS, run_probe
 
     row = run_probe(SPECS["BoxPacking-v0"], "collide", seed=100, seconds=8, backend="steel")
     assert row["backend"] == "steel"
@@ -182,7 +182,7 @@ def test_screw_substeps_keep_the_order_clock():
 def test_integrity_cli_uses_steel_for_probes_and_thin_surfaces(tmp_path):
     import json
 
-    from deploybench.scripts.audit_integrity import main
+    from deploybench.evaluation.audit_integrity import main
 
     path = tmp_path / "integrity.json"
     options = ["--tasks", "ScrewSorting-v0", "--backend", "steel", "--probes", "idle", "tunnel"]

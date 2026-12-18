@@ -21,8 +21,8 @@ from deploybench.embodiments.catalog import ids_for_task
 from deploybench.fingerprint import digest, fingerprint
 from deploybench.policy import Inputs
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._protocol import PUBLIC_SEEDS
-from deploybench.tasks._runner import BUILTIN_CONTROLLERS, level_config, protocol_seconds
+from deploybench.tasks.common.protocol import PUBLIC_SEEDS
+from deploybench.tasks.common.runner import BUILTIN_CONTROLLERS, level_config, protocol_seconds
 
 PARTITIONS = ("development", "calibration", "held_out")
 FILES = ("manifest.json", "events.jsonl", "summary.json")

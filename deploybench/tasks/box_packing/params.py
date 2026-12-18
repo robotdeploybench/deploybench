@@ -1,7 +1,7 @@
 """Parameter table of the box-packing reconstruction.
 
 Every simulated parameter carries its value, unit, source and an evidence label (same labels as the
-artichoke card, kept in the project's language):
+artichoke card):
   measured   taken from the source footage with a metric reference (none exists here: the clips are
              fisheye, with no ruler, so nothing in this table carries this label)
   sourced    taken from a cited document (dataset card, robot datasheet)
@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import sys
 
-from deploybench.tasks import _card as card
+from deploybench.tasks.common import card
 
 # Human reference for this task: read from episode 164, cross-checked on 160 and 163 (low evidence).
 HUMAN_REFERENCE = {
@@ -44,7 +44,7 @@ HUMAN_REFERENCE = {
         "whole-clip average about 0.8 boxes/s including the row. Cross-check: automatic grasp-onset intervals "
         "(thumb-index pinch labels, noisy) have a median of 3.3 s in E164 (5 onsets), 1.4 s in E160, 1.1 s in E163"
     ),
-    "label": "supuesto",
+    "label": "assumed",
 }
 
 ROWS = [
@@ -56,7 +56,7 @@ ROWS = [
         "pack retail boxes into a carton",
         "-",
         "E164, DS164",
-        "derivado",
+        "derived",
         "E164 caption: 'place product boxes into cardboard shipping box'; machine-written sub-steps: pick up boxes "
         "from the table, place boxes into the carton, adjust boxes inside it; E160 and E163 show the same worker repeating it",
     ),
@@ -67,7 +67,7 @@ ROWS = [
         "one box per pick",
         "-",
         "-",
-        "decisión",
+        "decision",
         "the worker moves a row of 5 with both hands and also single boxes; a parallel-jaw robot takes one",
     ),
     (
@@ -77,7 +77,7 @@ ROWS = [
         "pull-driven (nothing waits for the robot, nothing hurries it)",
         "-",
         "E164",
-        "derivado",
+        "derived",
         "no machine or conveyor is visible in the clips; throughput is the headline, against the human reference",
     ),
     (
@@ -87,7 +87,7 @@ ROWS = [
         0.045,
         "m",
         "E164, DS164",
-        "derivado",
+        "derived",
         "E164: a row of 5 held by both hands, wrists 0.28 m apart (median, hand-scale metric; DS164 hand size 7.2 cm "
         "wrist to knuckle against the labeller's 8 cm): about 0.045 m each. The footage shows touching boxes; the "
         "benchmark spaces them (supply.pitch)",
@@ -99,7 +99,7 @@ ROWS = [
         0.185,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "E164: length/width about 4.3 in a near-top-down frame (fisheye, no ruler); long axis away from the operator",
     ),
     (
@@ -109,10 +109,10 @@ ROWS = [
         0.028,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "E164: flat retail sleeve with a green tray at one end, seen edge-on in the hand",
     ),
-    ("box", "Product box mass", "box.mass_kg", 0.100, "kg", "-", "supuesto", "retail pack with a small product"),
+    ("box", "Product box mass", "box.mass_kg", 0.100, "kg", "-", "assumed", "retail pack with a small product"),
     (
         "box",
         "Friction (box on box, box on bench, box on pad)",
@@ -120,7 +120,7 @@ ROWS = [
         0.5,
         "-",
         "-",
-        "supuesto",
+        "assumed",
         "cardboard/laminate/rubber range 0.4-0.7",
     ),
     (
@@ -130,7 +130,7 @@ ROWS = [
         "flat on its broad face, long axis away from the operator, green tray end towards the operator",
         "-",
         "E164",
-        "derivado",
+        "derived",
         "E164 (and E163 at the start): rows and pile show the tray ends on the operator's side; the judge checks the long axis, not the end",
     ),
     (
@@ -140,7 +140,7 @@ ROWS = [
         50,
         "-",
         "-",
-        "decisión",
+        "decision",
         "48 of the batch + 2 spare; keeps contact physics light",
     ),
     (
@@ -150,7 +150,7 @@ ROWS = [
         "4 across x 1 long x 6 high",
         "-",
         "E164",
-        "decisión",
+        "decision",
         "E164 shows one pile of boxes on the table to the worker's left, rows side by side several layers high (E163 "
         "shows the same pile); the benchmark gives each arm its own block beside the carton so the arms never reach over each other",
     ),
@@ -161,10 +161,10 @@ ROWS = [
         4,
         "-",
         "-",
-        "decisión",
+        "decision",
         "columns across the width; layers below",
     ),
-    ("supply", "Layers per supply block", "supply.layers", 6, "-", "-", "decisión", ""),
+    ("supply", "Layers per supply block", "supply.layers", 6, "-", "-", "decision", ""),
     (
         "supply",
         "Pitch across the width",
@@ -172,7 +172,7 @@ ROWS = [
         0.070,
         "m",
         "-",
-        "decisión",
+        "decision",
         "25 mm gaps between boxes so that parallel-jaw fingers fit; the footage shows boxes touching (departure)",
     ),
     (
@@ -182,7 +182,7 @@ ROWS = [
         4.0,
         "s",
         "-",
-        "supuesto",
+        "assumed",
         "a human puts back what they removed; nothing else arrives",
     ),
     (
@@ -192,7 +192,7 @@ ROWS = [
         0.003,
         "m",
         "-",
-        "decisión",
+        "decision",
         "seed-dependent initial state, with +-2 deg of yaw",
     ),
     (
@@ -202,10 +202,10 @@ ROWS = [
         0.41,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "6 boxes at 60 mm pitch plus 32.5 mm to each wall (the back of a finger needs about 25 mm); the footage shows about 6 touching boxes across",
     ),
-    ("carton", "Boxes across the width", "carton.cols", 6, "-", "E164", "decisión", "each arm fills three"),
+    ("carton", "Boxes across the width", "carton.cols", 6, "-", "E164", "decision", "each arm fills three"),
     (
         "carton",
         "Pitch of the boxes across the width",
@@ -213,7 +213,7 @@ ROWS = [
         0.060,
         "m",
         "-",
-        "decisión",
+        "decision",
         "15 mm gaps for the fingers; the footage shows boxes touching (departure)",
     ),
     (
@@ -223,7 +223,7 @@ ROWS = [
         0.44,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "two box lengths end to end plus 70 mm of slack (in the footage the boxes lie with their length away from the operator)",
     ),
     (
@@ -233,11 +233,11 @@ ROWS = [
         0.12,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "holds four layers with 8 mm to spare",
     ),
-    ("carton", "Carton wall thickness", "carton.wall_t", 0.004, "m", "-", "supuesto", "double-wall board"),
-    ("carton", "Carton inner floor thickness", "carton.floor_t", 0.004, "m", "-", "supuesto", ""),
+    ("carton", "Carton wall thickness", "carton.wall_t", 0.004, "m", "-", "assumed", "double-wall board"),
+    ("carton", "Carton inner floor thickness", "carton.floor_t", 0.004, "m", "-", "assumed", ""),
     (
         "carton",
         "Flap length (visual only)",
@@ -245,7 +245,7 @@ ROWS = [
         0.135,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "the flaps are open in the clips; they do not collide in the simulation",
     ),
     (
@@ -255,7 +255,7 @@ ROWS = [
         4,
         "-",
         "E164, E163",
-        "supuesto",
+        "assumed",
         "E164 shows a first layer of boxes standing in the carton and more added on it; E163 starts with an empty carton",
     ),
     (
@@ -265,7 +265,7 @@ ROWS = [
         48,
         "-",
         "-",
-        "decisión",
+        "decision",
         "4 layers x 6 across x 2 end to end: full to just under the rim",
     ),
     (
@@ -275,7 +275,7 @@ ROWS = [
         2.0,
         "s",
         "-",
-        "decisión",
+        "decision",
         "one batch, one carton (maintainer's choice; the worker in the clips goes on with more cartons)",
     ),
     (
@@ -285,7 +285,7 @@ ROWS = [
         12.0,
         "deg",
         "-",
-        "decisión",
+        "decision",
         "",
     ),
     (
@@ -295,7 +295,7 @@ ROWS = [
         12.0,
         "deg",
         "-",
-        "decisión",
+        "decision",
         "the long axis must run along the carton's long axis",
     ),
     (
@@ -305,10 +305,10 @@ ROWS = [
         0.5,
         "s",
         "-",
-        "decisión",
+        "decision",
         "valid pose at rest and free of robot contact this long, including after a re-grasp",
     ),
-    ("judging", "Rework delay (invalid box at rest in carton)", "judge.rework_s", 4.0, "s", "-", "decisión", "assist"),
+    ("judging", "Rework delay (invalid box at rest in carton)", "judge.rework_s", 4.0, "s", "-", "decision", "assist"),
     (
         "judging",
         "Spill delay (loose box on bench/station)",
@@ -316,10 +316,10 @@ ROWS = [
         3.0,
         "s",
         "-",
-        "decisión",
+        "decision",
         "assist",
     ),
-    ("judging", "Drop delay (box on the floor)", "judge.drop_recycle_s", 1.0, "s", "-", "decisión", "assist"),
+    ("judging", "Drop delay (box on the floor)", "judge.drop_recycle_s", 1.0, "s", "-", "decision", "assist"),
     (
         "layout",
         "Robot station",
@@ -327,7 +327,7 @@ ROWS = [
         "T-slot aluminium frame, deck 0.92 x 0.36 m at 0.90 m",
         "-",
         "-",
-        "decisión",
+        "decision",
         "shared with ArtichokeLoading-v0 (any robot card mounts on it)",
     ),
     (
@@ -337,7 +337,7 @@ ROWS = [
         "visual only, 1.5 m or more from the arms",
         "-",
         "E164, E163",
-        "decisión",
+        "decision",
         "E164/E163 show racks, baskets and walls behind the table; they never collide and do not change the dynamics "
         "(tested), so camera views have a plausible background",
     ),
@@ -348,7 +348,7 @@ ROWS = [
         0.90,
         "m",
         "E164",
-        "supuesto",
+        "assumed",
         "standing packing bench; footage gives no scale",
     ),
     (
@@ -358,7 +358,7 @@ ROWS = [
         1.30,
         "m",
         "-",
-        "decisión",
+        "decision",
         "width along y; depth 0.70 m, near edge 0.34 m from the station origin",
     ),
     (
@@ -368,7 +368,7 @@ ROWS = [
         0.57,
         "m",
         "-",
-        "decisión",
+        "decision",
         "within reach of both arms, carton halves one per arm",
     ),
     (
@@ -378,7 +378,7 @@ ROWS = [
         0.445,
         "m",
         "-",
-        "decisión",
+        "decision",
         "one supply on each side of the carton (left arm +y, right arm -y)",
     ),
     (
@@ -388,7 +388,7 @@ ROWS = [
         "i2rt YAM bimanual",
         "-",
         "YAM, MEN",
-        "de fuente",
+        "sourced",
         "two 6-axis arms 0.61 m apart, 95 mm gripper opening; joint-speed cap 2.0 rad/s per card",
     ),
     (
@@ -398,7 +398,7 @@ ROWS = [
         "~40 (25-50)",
         "1/min",
         "E164, E160, E163, DS164, DS",
-        "supuesto",
+        "assumed",
         "low evidence, see HUMAN_REFERENCE.method; the worker's rows of 5 are faster per box",
     ),
     (
@@ -408,7 +408,7 @@ ROWS = [
         "both, often one hand per box",
         "-",
         "DS164, DS",
-        "derivado",
+        "derived",
         "hand-presence labels: left 81 %, right 93 % of frames in E164 (E160: 56/84 %, E163: 82/77 %)",
     ),
     (
@@ -418,7 +418,7 @@ ROWS = [
         "not modelled",
         "-",
         "-",
-        "decisión",
+        "decision",
         "the worker, red tube, tape dispenser, baskets, racks and other stations do not change the robot's "
         "task (D-031)",
     ),
@@ -429,7 +429,7 @@ ROWS = [
         0.005,
         "s",
         "-",
-        "decisión",
+        "decision",
         "at 0.01 s the contact time constant cannot go below 20 ms and the pads rang up to 5 mm into a held box "
         "(measured); implicitfast, elliptic cones, impratio 10, 10 noslip iterations, island sleeping; hard pad "
         "contact (shared gripper finish)",
@@ -441,7 +441,7 @@ ROWS = [
         "none",
         "-",
         "-",
-        "decisión",
+        "decision",
         "no metric scale in the footage; dimensions are assumptions until the station is measured",
     ),
     (
@@ -451,7 +451,7 @@ ROWS = [
         "10 sessions, seeds 0-9, 600 s limit",
         "-",
         "-",
-        "decisión",
+        "decision",
         "frozen in protocol.py",
     ),
 ]

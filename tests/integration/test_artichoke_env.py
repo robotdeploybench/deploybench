@@ -184,7 +184,7 @@ def test_different_seeds_give_different_heaps(env):
 
 def test_taper_centres_inclined_heads_and_recesses_the_lower_half(env):
     """Drop every batch shape from the same tilt. No robot, guide or weld holds it down."""
-    from deploybench.tasks.artichoke.process import HEAD_CENTRE_FRAC, _quat_z_axis
+    from deploybench.tasks.artichoke.dynamics import HEAD_CENTRE_FRAC, _quat_z_axis
 
     env.reset(seed=0)
     p = env.process

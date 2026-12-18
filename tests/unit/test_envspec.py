@@ -8,8 +8,7 @@ from pathlib import Path
 import pytest
 
 from deploybench.registry import _resolve, registered_tasks, spec
-from deploybench.scripts.new_task import kebab
-from deploybench.tasks._envspec import ROBOT_FIELDS, Field, RewardSpec
+from deploybench.tasks.common.envspec import ROBOT_FIELDS, Field, RewardSpec
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "tasks"
 
@@ -51,6 +50,7 @@ def test_every_task_declares_a_complete_spec(task_id):
 
 @pytest.mark.parametrize("task_id", registered_tasks())
 def test_the_task_page_shows_the_spec(task_id):
-    """The page embeds exactly what the code declares (regenerate with ``python -m deploybench.tasks._envspec``)."""
-    page = (DOCS / f"{kebab(spec(task_id).name)}.md").read_text()
+    """The page embeds exactly what the code declares (regenerate with ``python -m deploybench.tasks.common.envspec``)."""
+    slug = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", spec(task_id).name).lower()
+    page = (DOCS / f"{slug}.md").read_text()
     assert _resolve(spec(task_id).env_spec).markdown() in page

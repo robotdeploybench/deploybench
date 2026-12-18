@@ -3,7 +3,7 @@
 from deploybench.tasks.artichoke import params
 from deploybench.tasks.artichoke.config import OFFICIAL_LEVEL, PACE_LEVELS, ArtichokeTaskConfig
 
-LABELS = {"medido", "de fuente", "derivado", "supuesto", "decisión"}
+LABELS = {"measured", "sourced", "derived", "assumed", "decision"}
 SOURCES = {"V", "TSRP", "CASE", "FES", "PGI", "GOM", "FR3", "R85", "YAM", "-", "MEN", "TSRP photo"}
 
 
@@ -16,7 +16,7 @@ def test_every_row_is_labelled_and_sourced():
         assert label in LABELS, (name, label)
         for token in (t.strip() for t in src.split(",")):
             assert token in SOURCES, (name, token)
-        if label in {"medido", "de fuente", "derivado"}:
+        if label in {"measured", "sourced", "derived"}:
             assert src != "-", f"{name}: a {label} value needs a source"
 
 

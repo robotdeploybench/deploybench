@@ -19,7 +19,6 @@ import deploybench  # noqa: E402
 from deploybench.cli import verify_run  # noqa: E402
 from deploybench.core.results import SCHEMA, read_run  # noqa: E402
 from deploybench.fingerprint import fingerprint, recorded_fingerprints  # noqa: E402
-from deploybench.tasks._control_utils import mat_to_quat  # noqa: E402
 from deploybench.tasks.camshaft import TASK_ID  # noqa: E402
 from deploybench.tasks.camshaft.config import CamshaftTaskConfig  # noqa: E402
 from deploybench.tasks.camshaft.env import CONTROL_DT, make_env  # noqa: E402
@@ -31,6 +30,7 @@ from deploybench.tasks.camshaft.scene import (  # noqa: E402
     robot_self_contacts,
 )
 from deploybench.tasks.camshaft.session import WALL_CLOCK_FIELDS, run_session, summary_line  # noqa: E402
+from deploybench.tasks.common.control import mat_to_quat  # noqa: E402
 
 pytestmark = [pytest.mark.mujoco]
 
@@ -537,8 +537,8 @@ def test_a_misplaced_shaft_can_physically_displace_another(env):
 
 
 def test_expert_compensates_a_skewed_grasp_in_both_racks(env):
-    from deploybench.tasks._control_utils import quat_matrix
     from deploybench.tasks.camshaft.expert import ScriptedExpert
+    from deploybench.tasks.common.control import quat_matrix
 
     obs, _ = env.reset(seed=0)
     expert = ScriptedExpert()
@@ -585,7 +585,7 @@ def test_shared_base_cannot_span_the_conveyor():
 @pytest.mark.slow
 def test_opposing_pandas_keep_serving_both_racks_after_the_second_refill(tmp_path):
     """Joint drift used to strand the empty arms at the stops around 180 s."""
-    from deploybench.scripts.audit_cycle import Audit
+    from deploybench.evaluation.audit_cycle import Audit
     from deploybench.tasks.camshaft.expert import ScriptedExpert
 
     expert = ScriptedExpert()

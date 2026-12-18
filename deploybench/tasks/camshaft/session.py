@@ -1,32 +1,20 @@
-"""Run one CamshaftTending-v0 work session: a controller drives the env for a fixed line time.
-
-The robot takes camshafts out of two racks and lays them on a slat conveyor that moves at its fixed
-pace and never waits; there is no horizon and no implicit reset.
-Latency mode is ``paused_world``: the world waits while the controller computes, and simulated
-time, controller latency and wall time are recorded separately (wall time never enters a metric).
-The run directory follows ``deploybench.core.results`` (``manifest.json``, ``events.jsonl``,
-``summary.json``); the summary is computed from the event log on disk only, so ``deploybench
-verify`` re-derives it exactly. Controllers are those of ``deploybench.tasks._runner``: ``"hold"``,
-``"deploybench.tasks.camshaft.baselines:RandomController"`` or any ``module:callable``.
-"""
+"""Session trace and terminal summary for camshaft."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from deploybench.tasks._runner import (
+from deploybench.tasks.camshaft import SPEC
+from deploybench.tasks.common.runner import (
     VIDEO_FPS,
     WALL_CLOCK_FIELDS,
     Controller,
     HoldController,
     controller_card,
+    fmt,
     make_controller,
+    session_runner,
 )
-from deploybench.tasks._session import fmt, session_runner
-from deploybench.tasks.camshaft import TASK_ID
-from deploybench.tasks.camshaft.config import CamshaftTaskConfig
-from deploybench.tasks.camshaft.metrics import summarize
-from deploybench.tasks.camshaft.protocol import PROTOCOL
 
 __all__ = [
     "VIDEO_FPS",
@@ -49,14 +37,7 @@ def _trace_line(env: Any, obs: dict) -> str:
     )
 
 
-run_session = session_runner(
-    task_id=TASK_ID,
-    protocol=PROTOCOL,
-    config_cls=CamshaftTaskConfig,
-    env_module="deploybench.tasks.camshaft.env",
-    summarize=summarize,
-    trace_line=_trace_line,
-)
+run_session = session_runner(SPEC, _trace_line)
 
 
 def summary_line(summary: dict[str, Any]) -> str:

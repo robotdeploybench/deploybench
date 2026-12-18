@@ -1,4 +1,4 @@
-"""The reward-integrity audit (``deploybench.scripts.audit_integrity``): the cheap probes must not pay, the positive
+"""The reward-integrity audit (``deploybench.evaluation.audit_integrity``): the cheap probes must not pay, the positive
 control must, and the measuring instruments must work (a probe that touches nothing proves nothing)."""
 
 import pytest
@@ -8,7 +8,7 @@ pytest.importorskip("mink")
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 
-from deploybench.scripts import audit_integrity as audit  # noqa: E402
+from deploybench.evaluation import audit_integrity as audit  # noqa: E402
 
 
 @pytest.mark.parametrize("task_id", list(audit.SPECS))

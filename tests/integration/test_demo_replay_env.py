@@ -1,4 +1,4 @@
-"""A recorded demo replayed from its actions reproduces the session (``deploybench.tasks._replay``)."""
+"""A recorded demo replayed from its actions reproduces the session (``deploybench.tasks.common.demos``)."""
 
 import json
 import shutil
@@ -17,7 +17,7 @@ def test_replay_reproduces_the_demo_and_renders_other_cameras(tmp_path):
     from PIL import Image
 
     from deploybench.cli import verify_run
-    from deploybench.scripts import record_demos, replay_demos
+    from deploybench.demonstrations import record_demos, replay_demos
 
     assert record_demos.main([TASK, "--out", str(tmp_path / "demo"), "--seconds", "6", "--no-images"]) == 0
     source = tmp_path / "demo" / "seed00000"
@@ -64,9 +64,8 @@ class _HoldsEveryThirdStep:
 
 
 def test_replay_holds_where_the_controller_held_and_flags_rounded_actions(tmp_path):
-    from deploybench.tasks._demos import DemoRecorder
-    from deploybench.tasks._replay import replay_demo
     from deploybench.tasks.artichoke.session import run_session
+    from deploybench.tasks.common.demos import DemoRecorder, replay_demo
 
     source = tmp_path / "demo"
     recorder = DemoRecorder(_HoldsEveryThirdStep(), source)

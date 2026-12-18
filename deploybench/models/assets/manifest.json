@@ -1,7 +1,7 @@
 {
   "asset_version": "deploybench.assets/1",
   "files": {
-    "README.md": "b2ba01c411106504674e3d9efbf6e45525ab1dfcb89e043c0eaaa36cafb0a6b5",
+    "README.md": "f4fb1d55bdb20e565bb6b201963b414b5a6078bd20b460a63e544152ba045799",
     "fixtures/artichoke_peeler/v0/metadata.json": "a21eb37784a761de049880cf50594260aee8a009d4f84a6d3b03adb640f1dc33",
     "fixtures/artichoke_peeler/v0/model.xml": "86c113e882968480effb94197377779746bb8a996b40b4f838cb1dc577bb1e6b",
     "fixtures/artichoke_peeler/v0/peeler_drum_vis.obj": "1536f520a5fe67dd530c195304f8dfb4b1bc6b6c175954efeb3b9b48019df5c4",

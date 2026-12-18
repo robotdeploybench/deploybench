@@ -15,10 +15,10 @@ pytest.importorskip("mink")
 from deploybench.cli import verify_run  # noqa: E402
 from deploybench.core.results import read_run  # noqa: E402
 from deploybench.models.fixtures.box_folding_jig import jig_top_z, pick_z, seat_z  # noqa: E402
-from deploybench.tasks._runner import level_config  # noqa: E402
 from deploybench.tasks.box_folding.env import make_env  # noqa: E402
 from deploybench.tasks.box_folding.expert_jig import JigExpert, make_expert  # noqa: E402
 from deploybench.tasks.box_folding.session import WALL_CLOCK_FIELDS, run_session  # noqa: E402
+from deploybench.tasks.common.runner import level_config  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

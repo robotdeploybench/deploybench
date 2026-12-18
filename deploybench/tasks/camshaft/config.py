@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass, field
 from deploybench.models.fixtures.camshaft_conveyor import ConveyorGeom
 from deploybench.models.fixtures.camshaft_rack import RackGeom
 from deploybench.models.scenes.camshaft_tending import LAYOUT
+from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 SIM_DT = 0.005  # physics step (s); control runs at 20 Hz. A firm, hard-pad grasp of a 1.1 kg shaft needs 5 ms (at 10 ms it rattles)
 
@@ -136,3 +137,22 @@ class CamshaftTaskConfig:
         """Slide position (distance travelled from the upstream end) at which a slat crosses the judging line."""
         c = self.conveyor
         return c.loop - c.pitch / 2 - self.line.judge_x
+
+
+# Frozen evaluation protocol
+PROTOCOL = standard_protocol(
+    "CamshaftTending-v0",
+    session_s=600.0,  # simulated line time per session (10 min; 60, 75 or 100 slats)
+    aggregation={
+        "fill_rate": "pooled slats, Wilson 95 % interval",
+        "loaded_per_min": MEAN_BOOTSTRAP,
+    },
+)
+
+# Every level is run with the same seeds and session length and reported on its own (never pooled or averaged).
+PROTOCOL["levels"] = {name: {"line.period_s": period} for name, period in PACE_LEVELS.items()}
+PROTOCOL["official_level"] = OFFICIAL_LEVEL
+PROTOCOL["warmup_s"] = WARMUP_S
+
+# Development revision. Earlier evidence belongs to the archived, pre-release definition.
+PROTOCOL["process_revision"] = "shaft-clear-spawn-contacts-supported-single-credit-2"

@@ -4,7 +4,7 @@ The benchmark scene holds only what the task needs (D-031): the floor, the singl
 (``models/assets/fixtures``), the optional robot station (a work table,
 ``models.fixtures.robot_table``), the artichoke pool (``models/assets/objects``) and the robot.
 Layout/cameras/rest poses come from the JSON scene blueprint under ``models/assets/scenes``. Process logic (index schedule, heap spawn and settling, judging,
-supply, assists) lives in :mod:`deploybench.tasks.artichoke.process`; this module only builds the
+supply, assists) lives in :mod:`deploybench.tasks.artichoke.dynamics`; this module only builds the
 model and resolves the names and poses the process needs.
 
 World frame:

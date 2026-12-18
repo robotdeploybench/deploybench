@@ -1,4 +1,4 @@
-"""How ``scripts.watch`` shows CamshaftTending-v0: the whole cell from the conveyor side, a scoreboard of the line.
+"""How ``sim.watch`` shows CamshaftTending-v0: the whole cell from the conveyor side, a scoreboard of the line.
 
 MuJoCo's passive viewer without camera insets (any robot card); the viewer camera looks across the conveyor at the
 robot and both racks, as the source clip does.
@@ -6,7 +6,7 @@ robot and both racks, as the source clip does.
 
 from __future__ import annotations
 
-from deploybench.tasks._view import ViewSpec
+from deploybench.tasks.common.envspec import ViewSpec
 
 
 def _on_event(event: dict, tally: dict[str, int]) -> str | None:

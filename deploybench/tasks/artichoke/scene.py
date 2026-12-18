@@ -30,9 +30,9 @@ from deploybench.models.scenes.peeler_workcell import (
     set_robot_rest,
 )
 from deploybench.sim.interface import Embodiment
-from deploybench.tasks._control_utils import quat_matrix
 from deploybench.tasks.artichoke.config import SIM_DT, ArtichokeTaskConfig
-from deploybench.tasks.artichoke.process import ProcessBindings, park_grid, shape_bindings
+from deploybench.tasks.artichoke.dynamics import ProcessBindings, park_grid, shape_bindings
+from deploybench.tasks.common.control import quat_matrix
 
 __all__ = [
     "CAMERAS",

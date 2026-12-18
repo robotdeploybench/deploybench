@@ -11,7 +11,7 @@ pytest.importorskip("mink")
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 
-from deploybench.scripts import audit_integrity as audit  # noqa: E402
+from deploybench.evaluation import audit_integrity as audit  # noqa: E402
 
 ART = audit.SPECS["ArtichokeLoading-v0"]
 

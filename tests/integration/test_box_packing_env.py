@@ -80,7 +80,7 @@ def test_physical_scene_builder_does_not_import_the_task_process():
     code = (
         "import sys; import deploybench.models.scenes.packing_workcell; "
         "assert not any(m in sys.modules for m in ("
-        "'deploybench.tasks.box_packing.process', 'deploybench.tasks.box_packing.env', "
+        "'deploybench.tasks.box_packing.dynamics', 'deploybench.tasks.box_packing.env', "
         "'deploybench.tasks.box_packing.session', 'deploybench.tasks.box_packing.config'))"
     )
     subprocess.run([sys.executable, "-c", code], check=True, capture_output=True, text=True)

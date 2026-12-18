@@ -15,7 +15,7 @@ from deploybench.cli import check_robot_choice, verify_run
 from deploybench.core.results import read_run
 from deploybench.observations import ALOHA_CAMERAS, YAM_CAMERAS, proprio
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._runner import controller_card, controller_steps, level_config, protocol_seconds
+from deploybench.tasks.common.runner import controller_card, controller_steps, level_config, protocol_seconds
 
 from .policy import decode
 

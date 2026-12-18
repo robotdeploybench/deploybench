@@ -19,7 +19,7 @@ from deploybench.embodiments import card_root_pose, get  # noqa: E402
 from deploybench.sim.interface import SimBackend  # noqa: E402
 from deploybench.sim.mujoco_backend import MujocoBackend  # noqa: E402
 from deploybench.tasks.artichoke.config import SIM_DT, ArtichokeTaskConfig  # noqa: E402
-from deploybench.tasks.artichoke.process import PeelerProcess  # noqa: E402
+from deploybench.tasks.artichoke.dynamics import PeelerProcess  # noqa: E402
 from deploybench.tasks.artichoke.scene import (  # noqa: E402
     REST_POSES,
     build_scene,

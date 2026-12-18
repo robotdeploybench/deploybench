@@ -1,4 +1,4 @@
-"""Write BoxFolding-v0's models into an asset library root (called by ``scripts.build_assets`` through ``TaskSpec.asset_builder``).
+"""Write BoxFolding-v0's models into an asset library root (called by ``models.build_assets`` through ``TaskSpec.asset_builder``).
 
 The robot station table is the same asset for every task (same layout numbers), so it is written by the shared part of
 the build, not here. The folding box model is the box generator's (``models/objects/folding_box.py``) with its default

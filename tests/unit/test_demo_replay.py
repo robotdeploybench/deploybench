@@ -5,8 +5,8 @@ import pytest
 
 from deploybench.core.results import ControllerCard, Protocol, RunManifest, RunWriter
 from deploybench.registry import _resolve, registered_tasks, spec
-from deploybench.tasks._replay import ReplayController, compare_runs, manifest_config
-from deploybench.tasks._runner import level_config
+from deploybench.tasks.common.demos import ReplayController, compare_runs, manifest_config
+from deploybench.tasks.common.runner import level_config
 
 
 def _run(path, *, events=(), actions=None, held=None, **arrays):

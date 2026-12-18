@@ -37,8 +37,9 @@ import numpy as np
 from deploybench.embodiments import catalog
 from deploybench.models.fixtures.camshaft_rack import ROD_R
 from deploybench.sim.ik import ArmIK
-from deploybench.tasks import _robotiq
-from deploybench.tasks._control_utils import (
+from deploybench.tasks.camshaft.dynamics import _axis_x
+from deploybench.tasks.common import robotiq
+from deploybench.tasks.common.control import (
     axis_angle_quat,
     heading_frame,
     quat_conj,
@@ -46,8 +47,7 @@ from deploybench.tasks._control_utils import (
     quat_mul,
     slerp_step,
 )
-from deploybench.tasks._expert import require_reference_robot
-from deploybench.tasks.camshaft.process import _axis_x
+from deploybench.tasks.common.controllers import require_reference_robot
 
 # Seed postures (degrees, joints 1-6 of the left arm; the right arm mirrors joints 1, 5 and 6), from sweeping the
 # IK over the rack sockets and the conveyor: the level grasp at the rack and the steep pose over the conveyor
@@ -464,14 +464,14 @@ class ScriptedExpert:
     def _finger_travel(self, arm: _Arm) -> float:
         """Sum of the two finger joint positions (m): twice the half-opening, ~0.029 on a journal."""
         if self.robotiq:
-            return _robotiq.opening(self.env, arm.name)
+            return robotiq.opening(self.env, arm.name)
         sim, side = self.env.sim, self.env.embodiment.prefix + arm.name
         return sim.joint_position(f"{side}/left_finger") + sim.joint_position(f"{side}/right_finger")
 
     def _half_command(self, arm: _Arm, half: float) -> float:
         """Gripper command (-1 open, +1 closed) for a finger travel of ``half`` metres per side."""
         if self.robotiq:
-            return _robotiq.command(half * 2)
+            return robotiq.command(half * 2)
         _, (open_, closed) = self.env._grippers[arm.index]
         return float(np.clip(2.0 * (half - open_) / (closed - open_) - 1.0, -1.0, 1.0))
 

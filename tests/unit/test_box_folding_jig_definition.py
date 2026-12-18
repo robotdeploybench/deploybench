@@ -8,10 +8,9 @@ from test_box_folding_process import UP, MockBackend
 
 from deploybench.models.fixtures.box_folding_jig import DEFAULTS, jig_top_z, pick_z, roller_centres, seat_z
 from deploybench.models.objects.folding_box import HINGES, PANELS, WALLS
-from deploybench.tasks._runner import level_config
-from deploybench.tasks.box_folding.config import SIM_DT, BoxFoldingConfig
-from deploybench.tasks.box_folding.process import BoxFoldingProcess, ProcessBindings
-from deploybench.tasks.box_folding.protocol import PROTOCOL
+from deploybench.tasks.box_folding.config import PROTOCOL, SIM_DT, BoxFoldingConfig
+from deploybench.tasks.box_folding.dynamics import BoxFoldingProcess, ProcessBindings
+from deploybench.tasks.common.runner import level_config
 
 
 def test_the_jig_follows_the_box():

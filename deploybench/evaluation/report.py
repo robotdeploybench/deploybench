@@ -7,12 +7,12 @@ from pathlib import Path
 
 from deploybench.experiments import _atomic, load
 from deploybench.fingerprint import digest
+from deploybench.reporting.views import render
 
 from .batch import controls, scan
 from .design import design, registry
 from .export import score, write
 from .protocol import OrderMonitor, fold_progress
-from .report_views import render
 
 ART = "ArtichokeLoading-v0"
 FOLD = "BoxFolding-v0"
@@ -21,7 +21,7 @@ FOLD = "BoxFolding-v0"
 def _replay_fold(folder, row, current):
     """Recover the secondary diagnostic for legacy recordings without inference."""
     from deploybench.registry import make
-    from deploybench.tasks._replay import ReplayController
+    from deploybench.tasks.common.demos import ReplayController
 
     from .orders import preview_config
     from .scene import scene_hash

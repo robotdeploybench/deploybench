@@ -25,7 +25,7 @@ from deploybench.models.scenes.packing_workcell import (
 )
 from deploybench.sim.interface import Embodiment
 from deploybench.tasks.box_packing.config import SIM_DT, BoxPackingTaskConfig
-from deploybench.tasks.box_packing.process import ProcessBindings, park_grid
+from deploybench.tasks.box_packing.dynamics import ProcessBindings, park_grid
 
 __all__ = [
     "CAMERAS",

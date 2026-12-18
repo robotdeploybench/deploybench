@@ -17,11 +17,11 @@ import mujoco
 import numpy as np
 
 from deploybench.sim.mujoco_backend import MujocoBackend
-from deploybench.tasks._control_utils import quat_matrix
-from deploybench.tasks._expert import require_reference_robot
+from deploybench.tasks.artichoke.config import PROTOCOL
+from deploybench.tasks.artichoke.dynamics import _quat_z_axis
 from deploybench.tasks.artichoke.expert import ExpertConfig, ScriptedExpert, tool_quat
-from deploybench.tasks.artichoke.process import _quat_z_axis
-from deploybench.tasks.artichoke.protocol import PROTOCOL
+from deploybench.tasks.common.control import quat_matrix
+from deploybench.tasks.common.controllers import require_reference_robot
 
 
 def _profiles():

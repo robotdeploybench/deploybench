@@ -15,7 +15,7 @@ from dream_ik.decode import rot6d_to_mat
 from deploybench.embodiments.catalog import ids_for_task
 from deploybench.policies.dream1.controller import DreamController
 from deploybench.registry import build
-from deploybench.tasks._control_utils import quat_matrix
+from deploybench.tasks.common.control import quat_matrix
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 CASES = [

@@ -20,7 +20,7 @@ pytest.importorskip("mink")
 from deploybench.embodiments import build, catalog  # noqa: E402
 from deploybench.embodiments.menagerie import model_path  # noqa: E402
 from deploybench.sim.ik import ArmIK  # noqa: E402
-from deploybench.tasks._control_utils import heading_frame, quat_conj, quat_mul  # noqa: E402
+from deploybench.tasks.common.control import heading_frame, quat_conj, quat_mul  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

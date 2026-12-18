@@ -31,7 +31,7 @@ pytest.importorskip("mink")
 
 from _state_probe import TASKS, env_state, make_env, obs_digest, pool_bodies  # noqa: E402
 
-from deploybench.tasks._runner import make_controller  # noqa: E402
+from deploybench.tasks.common.runner import make_controller  # noqa: E402
 
 pytestmark = [pytest.mark.mujoco]
 STEPS = 160  # 8 s of simulated time

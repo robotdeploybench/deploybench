@@ -52,7 +52,8 @@ def test_info_lists_only_compatible_mounts(task, expected, capsys):
     ],
 )
 def test_unsupported_mount_rejected_before_scene_or_output(task, robot, allowed, tmp_path):
-    from deploybench.scripts import audit_cycle, watch
+    from deploybench.evaluation import audit_cycle
+    from deploybench.sim import watch
 
     out = tmp_path / "run"
     args = [task, "--robot", robot, "--out", str(out)]

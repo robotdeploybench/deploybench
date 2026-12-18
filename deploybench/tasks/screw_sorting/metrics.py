@@ -25,7 +25,7 @@ from typing import Any
 
 from deploybench.metrics import rate_per_min, wilson_interval
 from deploybench.metrics.aggregate import pooled_rate, session_rate, single_task
-from deploybench.tasks._metrics_common import SessionLog
+from deploybench.tasks.common.metrics import SessionLog
 from deploybench.tasks.screw_sorting.params import HUMAN_REFERENCE
 
 METRICS_VERSION = "screw_sorting.metrics/3"

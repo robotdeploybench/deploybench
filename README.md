@@ -129,6 +129,9 @@ deploybench demos collect artichoke --seconds 3 --seeds 100:102 --out runs/sampl
 deploybench demos verify artichoke --out runs/sample
 ```
 
+The [demo generator](deploybench/scripts/demos.py) also runs as `python -m deploybench.scripts.demos`
+with the same arguments.
+
 See [Expert Dataset v1](docs/guide/expert-dataset.md) for validation, all six configurations
 and full collection runs. To keep demonstrations and inference available together, include
 `--extra expert` in the policy installation commands below.
@@ -150,6 +153,9 @@ Preview the tasks, prompts and seeds without loading the model or writing files.
 ```bash
 deploybench eval molmoact2 --dry-run
 ```
+
+The [evaluation runner](deploybench/scripts/eval.py) also runs as `python -m deploybench.scripts.eval`
+with the same arguments.
 
 Run all 100 episodes with the default settings.
 

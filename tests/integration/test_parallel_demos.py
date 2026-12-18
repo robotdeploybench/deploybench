@@ -75,7 +75,7 @@ def test_parallel_resume_and_rerender(tmp_path, monkeypatch):
     pytest.importorskip("mink")
     dataset = pytest.importorskip("lerobot.datasets.lerobot_dataset")
     from deploybench.cli import main
-    from deploybench.demonstrations import cli
+    from deploybench.scripts import demos
 
     task = "box_packing"
     cache = tmp_path / "traces"
@@ -127,7 +127,7 @@ def test_parallel_resume_and_rerender(tmp_path, monkeypatch):
         raise KeyboardInterrupt
 
     with monkeypatch.context() as patch:
-        patch.setattr(cli, "assemble", interrupt)
+        patch.setattr(demos, "assemble", interrupt)
         with pytest.raises(KeyboardInterrupt):
             main(command)
     work = out / ".box_packing.inprogress"

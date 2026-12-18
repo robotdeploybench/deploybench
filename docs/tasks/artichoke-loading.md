@@ -42,7 +42,7 @@ The default task is deliberately easier and more controlled than the plant:
 - **Definition:** fixed shares of the plant speed (1.10 s per hole, measured on video, n = 8). They were not tuned to any controller. L3 is rounded to a physics step (74.8 %). The plant speed itself is not a level.
 - **They are machine paces, not difficulty grades:** whether a slower plate is easier for a given controller is a result to measure.
 - **Same conditions** at every level: seeds, batch of 10 and 120 s sessions. Each level is reported on its own; `aggregate` refuses to pool them.
-- Run one with `--level`: `python -m deploybench.scripts.watch --level L3`, or `deploybench run ... --level L3`. Every `hole` event records `period_s`.
+- Run one with `--level`: `python -m deploybench.sim.watch --level L3`, or `deploybench run ... --level L3`. Every `hole` event records `period_s`.
 - Because `batch_yield` is bounded by 10 heads and the session is much longer than one pass, it may not separate the levels.
 
 ## Two setups
@@ -142,7 +142,7 @@ This reference describes intermittent plant operation. It has not been validated
 
 ## RL environment
 
-`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.artichoke.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("ArtichokeLoading-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks._envspec ArtichokeLoading-v0`) and a test keeps it equal.
+`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.artichoke.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("ArtichokeLoading-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks.common.envspec ArtichokeLoading-v0`) and a test keeps it equal.
 
 | Observation | Shape | Type | Unit | Meaning |
 |---|---|---|---|---|
@@ -197,7 +197,7 @@ deploybench verify runs/peeler-0
 ```
 
 ```bash
-MUJOCO_GL=egl python -m deploybench.scripts.record_demos ArtichokeLoading-v0 --out runs/demos/artichoke --seeds 0:2 --seconds 20
+MUJOCO_GL=egl python -m deploybench.demonstrations.record_demos ArtichokeLoading-v0 --out runs/demos/artichoke --seeds 0:2 --seconds 20
 ```
 
 Each seed gives a run that `deploybench verify` checks, plus `demo.npz` and `frames/`. Arrays under `privileged/` are simulator state and are not policy inputs unless the evaluation track allows them. A session includes failed attempts; use the event log to select successful placements.
@@ -205,7 +205,7 @@ Each seed gives a run that `deploybench verify` checks, plus `demo.npz` and `fra
 `demo.npz` keeps the actions in double precision and marks in `action_held` the steps where the controller returned `None`, so a demonstration can be replayed from its actions alone, for example to render other cameras:
 
 ```bash
-MUJOCO_GL=egl python -m deploybench.scripts.replay_demos runs/demos/artichoke/seed00000 --out runs/demos/artichoke_top --cameras top --size 640x480
+MUJOCO_GL=egl python -m deploybench.demonstrations.replay_demos runs/demos/artichoke/seed00000 --out runs/demos/artichoke_top --cameras top --size 640x480
 ```
 
 The replay is a run of its own, compared with its source step by step (`replay.json`). On the machine that recorded the demo it is identical. Demos recorded before 2026-12-11 hold single-precision actions and do not replay exactly; record them again.

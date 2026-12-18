@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import sys
 
-from deploybench.tasks import _card as card
+from deploybench.tasks.common import card
 
 # No human was timed: the video shows a robot. The only time scale is the speed overlay.
 HUMAN_REFERENCE = {
@@ -34,7 +34,7 @@ HUMAN_REFERENCE = {
         "none: the source shows a humanoid robot, not a person. One rack-to-bed transfer is visible, "
         "at least 4.8 s of video = at least 48 s of real time at the 10X overlay"
     ),
-    "label": "medido",
+    "label": "measured",
 }
 
 ROWS = [
@@ -46,7 +46,7 @@ ROWS = [
         "tending a camshaft line: take camshafts out of steel racks and lay them across the pockets of a slat conveyor",
         "-",
         "V",
-        "medido",
+        "measured",
         "the first ~4.8 s of the clip; later clips (a yellow cage with wheels and orange bins at 5X, bag and box "
         "handling at 2X) are other tasks and are not modelled",
     ),
@@ -57,7 +57,7 @@ ROWS = [
         "racks (supply) to conveyor",
         "-",
         "V",
-        "medido",
+        "measured",
         "the robot pulls a shaft upright out of a cage behind it, carries it hanging, turns and lays it in the "
         "empty pocket next to the filled ones; the run of filled pockets grows by one",
     ),
@@ -68,7 +68,7 @@ ROWS = [
         "10X overlay: real time = video time x 10",
         "-",
         "V",
-        "medido",
+        "measured",
         "the scene lasts ~4.8 s of video, i.e. ~48 s of real time",
     ),
     (
@@ -78,7 +78,7 @@ ROWS = [
         ">= 48 (one transfer seen; n = 1)",
         "s",
         "V",
-        "medido",
+        "measured",
         "no repeat is visible, so no cycle time can be read",
     ),
     (
@@ -89,7 +89,7 @@ ROWS = [
         "side (the robot's)",
         "-",
         "V",
-        "medido",
+        "measured",
         "empty pockets at one end, filled ones beyond; every shaft has its stepped end on the same side",
     ),
     (
@@ -99,7 +99,7 @@ ROWS = [
         "upright in tall blue steel cages with black liners, taken out upwards",
         "-",
         "V",
-        "medido",
+        "measured",
         "how they are held inside the cage is not resolvable; the stand modelled here is a decision",
     ),
     (
@@ -109,7 +109,7 @@ ROWS = [
         "not resolvable (the shafts already on the bed do not move between frames over 4 s of video = 40 s real)",
         "-",
         "V",
-        "medido",
+        "measured",
         "so the bed looks stationary or slower than ~1 pitch per 40 s; the moving line is a benchmark choice",
     ),
     (
@@ -119,7 +119,7 @@ ROWS = [
         "one hand around the part, part carried hanging; the other arm free",
         "-",
         "V",
-        "medido",
+        "measured",
         "grasp point and part count per trip are not resolvable",
     ),
     (
@@ -129,7 +129,7 @@ ROWS = [
         8.0,
         "s",
         "-",
-        "decisión",
+        "decision",
         "not measurable in the clip; 8 s (7.5/min) is the official level L2, a little faster than the scripted "
         "reference sustains (about one part every 9 s)",
     ),
@@ -140,7 +140,7 @@ ROWS = [
         "L1 10 s, L2 8 s (official, default), L3 6 s",
         "-",
         "-",
-        "decisión",
+        "decision",
         "same seeds and session length at every level, each reported on its own",
     ),
     (
@@ -150,7 +150,7 @@ ROWS = [
         "21.5 s",
         "-",
         "-",
-        "decisión",
+        "decision",
         "pockets that cross the judging line before a first part can be on them",
     ),
     (
@@ -160,7 +160,7 @@ ROWS = [
         0.075,
         "m",
         "V, TYP",
-        "supuesto",
+        "assumed",
         "spacing of the shafts is about twice their lobe width in the clip",
     ),
     (
@@ -170,7 +170,7 @@ ROWS = [
         14,
         "-",
         "-",
-        "decisión",
+        "decision",
         "1.05 m of chain",
     ),
     (
@@ -180,7 +180,7 @@ ROWS = [
         0.44,
         "m",
         "-",
-        "decisión",
+        "decision",
         "just past the reach of both arms: a pocket crossing it empty is missed, the line does not wait",
     ),
     (
@@ -190,7 +190,7 @@ ROWS = [
         0.54,
         "m",
         "TYP",
-        "supuesto",
+        "assumed",
         "a part is up to 0.50 m long",
     ),
     (
@@ -200,7 +200,7 @@ ROWS = [
         0.8535,
         "m",
         "-",
-        "decisión",
+        "decision",
         "46.5 mm under the station deck, so a part's axis is 20 mm below the robot's table plane",
     ),
     (
@@ -210,7 +210,7 @@ ROWS = [
         0.015,
         "m",
         "-",
-        "decisión",
+        "decision",
         "a part astride two pockets is not seated (pitch 75 mm)",
     ),
     (
@@ -220,7 +220,7 @@ ROWS = [
         0.030,
         "m",
         "-",
-        "decisión",
+        "decision",
         "both end journals in their pockets",
     ),
     (
@@ -230,10 +230,10 @@ ROWS = [
         0.006,
         "m",
         "-",
-        "decisión",
+        "decision",
         "in the V pockets",
     ),
-    ("judging", "Seated: axis to the pocket axis", "seat.tol_deg", 8.0, "deg", "-", "decisión", "across the line"),
+    ("judging", "Seated: axis to the pocket axis", "seat.tol_deg", 8.0, "deg", "-", "decision", "across the line"),
     (
         "judging",
         "Seated: collar end towards the robot side",
@@ -241,7 +241,7 @@ ROWS = [
         True,
         "-",
         "V",
-        "medido",
+        "measured",
         "all shafts on the clip's bed have their stepped end on the same side; a wrong end is mis-seated",
     ),
     (
@@ -251,10 +251,10 @@ ROWS = [
         (0.035, 0.055),
         "m",
         "TYP",
-        "supuesto",
+        "assumed",
         "length = 4 x 0.084 + tails = 0.416-0.466 m (typical 0.35-0.55 m)",
     ),
-    ("part", "Tail on the collar side", "part.tail_pos", (0.045, 0.075), "m", "TYP", "supuesto", ""),
+    ("part", "Tail on the collar side", "part.tail_pos", (0.045, 0.075), "m", "TYP", "assumed", ""),
     (
         "part",
         "Journal radius",
@@ -262,7 +262,7 @@ ROWS = [
         (0.0140, 0.0150),
         "m",
         "TYP",
-        "supuesto",
+        "assumed",
         "28-30 mm journals; lobes: base circle 33 mm, nose 45 mm, 12 mm thick, 8 lobes in pairs",
     ),
     (
@@ -272,10 +272,10 @@ ROWS = [
         1100.0,
         "g",
         "TYP",
-        "supuesto",
+        "assumed",
         "an assembled or hollow-cast shaft; scaled with length (about 1.0-1.15 kg)",
     ),
-    ("part", "Reference length for the mass", "part.l_ref", 0.45, "m", "TYP", "supuesto", ""),
+    ("part", "Reference length for the mass", "part.l_ref", 0.45, "m", "TYP", "assumed", ""),
     (
         "part",
         "Friction coefficient of the part",
@@ -283,7 +283,7 @@ ROWS = [
         0.5,
         "-",
         "-",
-        "supuesto",
+        "assumed",
         "oiled steel on plastic pockets; the gripper pad's own friction (1.0) applies at the jaws",
     ),
     (
@@ -293,7 +293,7 @@ ROWS = [
         30,
         "-",
         "-",
-        "decisión",
+        "decision",
         "free bodies: 14 slats + 2 racks x 5 sockets + spares",
     ),
     (
@@ -303,7 +303,7 @@ ROWS = [
         4,
         "-",
         "-",
-        "decisión",
+        "decision",
         "parts of one type are identical and share their model files; real lines run a few variants",
     ),
     (
@@ -313,7 +313,7 @@ ROWS = [
         5,
         "-",
         "-",
-        "decisión",
+        "decision",
         "one row along the open front of the cage, within the reach of the arm on that side",
     ),
     (
@@ -323,7 +323,7 @@ ROWS = [
         0.08,
         "m",
         "-",
-        "supuesto",
+        "assumed",
         "room for the open gripper between two standing parts",
     ),
     (
@@ -333,7 +333,7 @@ ROWS = [
         8.0,
         "deg",
         "-",
-        "decisión",
+        "decision",
         "released 0.1–1.1 degrees forward of the rods to settle against them, foot against a V stop",
     ),
     (
@@ -343,7 +343,7 @@ ROWS = [
         0.835,
         "m",
         "-",
-        "decisión",
+        "decision",
         "the middle journal of a standing part is about 1.07 m above the floor, where the arms reach a level grasp",
     ),
     (
@@ -353,7 +353,7 @@ ROWS = [
         2,
         "-",
         "-",
-        "decisión",
+        "decision",
         "its empty sockets are then refilled off-scene (the clip shows several cages; their exchange is not shown)",
     ),
     (
@@ -363,10 +363,10 @@ ROWS = [
         15.0,
         "s",
         "-",
-        "decisión",
+        "decision",
         "and only once no robot body is within the clearance of the rack's footprint and no stray part lies in it",
     ),
-    ("supply", "Refill clearance around a rack", "supply.clearance_m", 0.15, "m", "-", "decisión", ""),
+    ("supply", "Refill clearance around a rack", "supply.clearance_m", 0.15, "m", "-", "decision", ""),
     (
         "robot",
         "Robot",
@@ -374,7 +374,7 @@ ROWS = [
         "two i2rt YAM arms on the T-slot station",
         "-",
         "YAM",
-        "decisión",
+        "decision",
         "not the humanoid of the clip; arms reach ~0.67 m at table height",
     ),
     (
@@ -384,7 +384,7 @@ ROWS = [
         0.62,
         "m",
         "-",
-        "decisión",
+        "decision",
         "within the reach of both arms with the tool pitched 80 degrees",
     ),
     (
@@ -394,11 +394,11 @@ ROWS = [
         0.29,
         "m",
         "-",
-        "decisión",
+        "decision",
         "racks beside each other at the upstream end, one on each side of the line, one per arm (maintainer's layout; "
         "the clip's racks stand behind the humanoid)",
     ),
-    ("robot", "Rack centres (world y, negated: upstream)", "layout.rack_y", 0.88, "m", "-", "decisión", ""),
+    ("robot", "Rack centres (world y, negated: upstream)", "layout.rack_y", 0.88, "m", "-", "decision", ""),
     (
         "plant",
         "Plant surroundings in the benchmark scene",
@@ -407,7 +407,7 @@ ROWS = [
         "overhead services)",
         "-",
         "-",
-        "decisión",
+        "decision",
         "visual only (no collision), artistic, not measured; nothing sampled from the footage",
     ),
     (
@@ -417,7 +417,7 @@ ROWS = [
         "none",
         "-",
         "V",
-        "medido",
+        "measured",
         "geometry read from proportions only; appearance is artistic",
     ),
     (
@@ -427,7 +427,7 @@ ROWS = [
         "10 x 600 s, seeds 0-9",
         "-",
         "-",
-        "decisión",
+        "decision",
         "frozen in protocol.py; hidden seeds held by the maintainers",
     ),
 ]

@@ -12,8 +12,8 @@ pytest.importorskip("mink")
 
 from deploybench.embodiments import get  # noqa: E402
 from deploybench.sim.ik import ArmIK  # noqa: E402
-from deploybench.tasks._control_utils import heading_frame, quat_conj, quat_mul  # noqa: E402
 from deploybench.tasks.box_folding.config import BoxFoldingConfig  # noqa: E402
+from deploybench.tasks.common.control import heading_frame, quat_conj, quat_mul  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

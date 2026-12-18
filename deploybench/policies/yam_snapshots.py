@@ -75,9 +75,9 @@ def run(args):
             print(path)
         return
     if args.action == "check":
-        from deploybench.evaluation.check_yam import run_checks
+        from deploybench.evaluation.preflight import run_local_checks
 
-        run_checks(args.settings)
+        run_local_checks(args.settings)
         return
     for name in SNAPSHOTS if args.model == "all" else [args.model]:
         directory = snapshot(name, download=args.action == "download")

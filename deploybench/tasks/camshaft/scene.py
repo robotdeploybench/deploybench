@@ -27,7 +27,7 @@ from deploybench.models.scenes.camshaft_workcell import (
 )
 from deploybench.sim.interface import Embodiment
 from deploybench.tasks.camshaft.config import SIM_DT, CamshaftTaskConfig
-from deploybench.tasks.camshaft.process import ProcessBindings, park_grid, shape_bindings
+from deploybench.tasks.camshaft.dynamics import ProcessBindings, park_grid, shape_bindings
 
 __all__ = [
     "CAMERAS",

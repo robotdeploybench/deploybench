@@ -8,7 +8,7 @@ import pytest
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.tasks._control_utils import tool_quat  # noqa: E402
+from deploybench.tasks.common.control import tool_quat  # noqa: E402
 from deploybench.tasks.screw_sorting.env import CONTROL_DT, make_env  # noqa: E402
 from deploybench.tasks.screw_sorting.expert import gap_to_command, make_expert  # noqa: E402
 

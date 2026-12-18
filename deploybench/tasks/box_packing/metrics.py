@@ -19,8 +19,8 @@ from typing import Any
 
 from deploybench.metrics import rate_per_min, wilson_interval
 from deploybench.metrics.aggregate import session_rate
-from deploybench.tasks._metrics_common import SessionLog
 from deploybench.tasks.box_packing.params import HUMAN_REFERENCE
+from deploybench.tasks.common.metrics import SessionLog
 
 METRICS_VERSION = "box_packing.metrics/1"
 

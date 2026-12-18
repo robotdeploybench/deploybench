@@ -2,7 +2,7 @@
 
 If this fails you changed something that defines a task (config default or evidence card). Either
 revert it, or register the change as a NEW task version (``Name-v1``), add its fingerprint to
-``deploybench/tasks/fingerprints.json`` and record the change in the release notes. Never edit the
+the task package as ``FINGERPRINT`` and record the change in the release notes. Never edit the
 recorded fingerprint of a released version.
 """
 

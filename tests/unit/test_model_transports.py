@@ -14,8 +14,8 @@ from deploybench.agents.client import HttpChatClient, OpenAIResponsesClient, Pro
 from deploybench.agents.openrouter import LLMAgent
 from deploybench.agents.tools import chunk_from_tool_calls
 from deploybench.evaluation import adapters
+from deploybench.evaluation.adapters import LingBot
 from deploybench.evaluation.design import registry
-from deploybench.evaluation.lingbot import LingBot
 
 TASK = "BoxPacking-v0"
 GOAL = "Pack one layer."

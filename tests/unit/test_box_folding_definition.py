@@ -6,14 +6,13 @@ import sys
 
 import pytest
 
-from deploybench.tasks._envspec import ROBOT_FIELDS
 from deploybench.tasks.box_folding import TASK_ID, params
-from deploybench.tasks.box_folding.config import BoxFoldingConfig
+from deploybench.tasks.box_folding.config import PROTOCOL, BoxFoldingConfig
 from deploybench.tasks.box_folding.envspec import ENV_SPEC
 from deploybench.tasks.box_folding.metrics import aggregate_sessions, summarize
-from deploybench.tasks.box_folding.protocol import PROTOCOL
+from deploybench.tasks.common.envspec import ROBOT_FIELDS
 
-LABELS = {"medido", "de fuente", "derivado", "supuesto", "decisión"}
+LABELS = {"measured", "sourced", "derived", "assumed", "decision"}
 SOURCES = {"VID", "MEN", "BOX", "DEC", "-"}
 
 
@@ -30,7 +29,7 @@ def test_every_row_is_labelled_and_sourced():
         assert label in LABELS, (name, label)
         for token in (t.strip() for t in src.split(",")):
             assert token in SOURCES, (name, token)
-        if label in {"medido", "de fuente", "derivado"}:
+        if label in {"measured", "sourced", "derived"}:
             assert src != "-", f"{name}: a {label} value needs a source"
 
 
@@ -113,8 +112,8 @@ def test_definition_imports_pull_no_simulator():
     heavy = ("genesis", "torch", "trimesh", "mujoco", "mink")
     code = (
         "import sys, deploybench.tasks.box_folding.params, deploybench.tasks.box_folding.config, "
-        "deploybench.tasks.box_folding.metrics, deploybench.tasks.box_folding.protocol, "
-        "deploybench.tasks.box_folding.envspec, deploybench.tasks.box_folding.process, "
+        "deploybench.tasks.box_folding.metrics, "
+        "deploybench.tasks.box_folding.envspec, deploybench.tasks.box_folding.dynamics, "
         f"deploybench.tasks.box_folding.view; print(','.join(m for m in {heavy!r} if m in sys.modules))"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip()

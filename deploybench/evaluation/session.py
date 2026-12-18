@@ -13,8 +13,8 @@ from deploybench.fingerprint import digest
 from deploybench.policies import InvalidCommand
 from deploybench.registry import _resolve, spec
 from deploybench.report import production
-from deploybench.tasks._demos import DemoRecorder
-from deploybench.tasks._runner import make_controller
+from deploybench.tasks.common.demos import DemoRecorder
+from deploybench.tasks.common.runner import make_controller
 
 from . import adapters
 from .design import ORDER_PROFILES
@@ -102,8 +102,8 @@ def check_recording(folder):
     """Decode every frame and replay without a policy before admitting an order."""
     import imageio_ffmpeg
 
-    from deploybench.tasks._replay import replay_demo
-    from deploybench.tasks._runner import VIDEO_FPS
+    from deploybench.tasks.common.demos import replay_demo
+    from deploybench.tasks.common.runner import VIDEO_FPS
 
     _, events, _ = read_run(folder)
     frames = imageio_ffmpeg.read_frames(str(folder / "video.mp4"))

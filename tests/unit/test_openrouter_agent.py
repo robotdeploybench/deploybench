@@ -19,7 +19,7 @@ from deploybench.agents.tools import (
     parse_tool_arguments,
     pose_from_sensors,
 )
-from deploybench.tasks._runner import controller_card, make_controller
+from deploybench.tasks.common.runner import controller_card, make_controller
 
 
 def _sensors(*, n_arms: int = 1) -> dict:

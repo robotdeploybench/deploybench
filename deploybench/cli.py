@@ -178,56 +178,8 @@ def _run_sessions(args: argparse.Namespace, runner: str, chosen: dict):
         yield from pool.map(run, seeds)
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="deploybench", description="DeployBench command-line interface")
-    ap.add_argument("--version", action="version", version=f"deploybench {__version__}")
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list", help="list registered task IDs")
-    for name, hlp in (
-        ("info", "describe a task"),
-        ("card", "print the evidence card"),
-        ("check", "check the evidence card against the code defaults"),
-        ("fingerprint", "current vs recorded task fingerprint"),
-    ):
-        sub.add_parser(name, help=hlp).add_argument("task_id")
-    run = sub.add_parser("run", help="run sessions (hold controller by default)")
-    run.add_argument("task_id")
-    run.add_argument("--out", type=Path, required=True, help="run directory to create")
-    run.add_argument("--seconds", type=float, default=60.0, help="simulated machine time")
-    seeds = run.add_mutually_exclusive_group()
-    seeds.add_argument("--seed", type=int, help="single session seed (default 0)")
-    seeds.add_argument("--seeds", type=int, nargs="+", help="independent sessions under OUT/seedNNNNN")
-    run.add_argument("--workers", type=int, default=1, help="maximum concurrent processes for --seeds")
-    run.add_argument("--level", default=None, help="a level of the task's protocol, e.g. L1 (default: the task's)")
-    run.add_argument("--backend", choices=BACKENDS, default="mujoco", help="physics solver")
-    run.add_argument("--robot", help="robot card (see deploybench info <task-id> for compatible mounts)")
-    run.add_argument(
-        "--controller",
-        default=None,
-        help="hold (default), random, expert, expert_video (BoxFolding with ALOHA only) "
-        "or module:callable returning a controller",
-    )
-    run.add_argument(
-        "--development",
-        action="store_true",
-        help="allow an in-development task (the run is not a published reference result)",
-    )
-    from deploybench.core import MODES
-
-    run.add_argument("--policy", help="module:factory returning a policy with detached inputs")
-    run.add_argument("--camera", action="append", default=[], help="RGB camera for --policy (repeatable)")
-    run.add_argument("--state", action="store_true", help="declare privileged object state for --policy")
-    run.add_argument("--control-mode", choices=("joint_pos", "eef_delta_pose", "eef_abs_pose"), default="eef_abs_pose")
-    run.add_argument("--normalized", action="store_true", help="normalized arm-only policy actions")
-    run.add_argument("--latency", choices=MODES)
-    run.add_argument("--delay-ms", type=float, help="override measured inference delay for controlled experiments")
-    run.add_argument("--period-ticks", type=int, default=1)
-    run.add_argument("--max-age-ticks", type=int)
-    run.add_argument("--async-inference", action="store_true")
-    run.add_argument("--viewer", action="store_true", help="open the MuJoCo viewer")
-    run.add_argument("--realtime", action="store_true", help="pace the session to the wall clock")
-    run.add_argument("--video-camera", default=None, help="record video.mp4 from this scene camera")
-    run.add_argument("--trace", action="store_true", help="print the machine state every simulated second")
+def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
+    """Register single-task commands and expose their defaults to batch evaluation."""
     dream1 = sub.add_parser("dream1", help="run Dream-1 inference on a simulated bimanual robot")
     molmo = sub.add_parser("molmoact2", help="run local MolmoAct2 inference on simulated bimanual YAM")
     pi05 = sub.add_parser("pi05", help="run local OpenPI pi05_base inference on simulated bimanual YAM")
@@ -303,12 +255,72 @@ def main(argv: list[str] | None = None) -> int:
     source = dream1.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
     source.add_argument("--live-robot-id", help="Dedicated simulation station ID for Dream Live View")
-    demos = sub.add_parser("demos", help="validate experts, collect demonstrations or verify datasets")
-    sweep = sub.add_parser("eval", help="evaluate policies across all native YAM tasks")
-    policy_names = tuple(name for name, parser in sub.choices.items() if parser in (*local_policies, dream1))
-    sweep.add_argument("policies", nargs="+", choices=policy_names)
-    sweep.add_argument("--settings", type=Path, default=Path("configs/benchmark.yaml"))
-    sweep.add_argument("--dry-run", action="store_true", help="show the plan without loading models or writing files")
+    return {name: parser for name, parser in sub.choices.items() if parser in (*local_policies, dream1)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv and argv[0] == "demos":
+        from deploybench.scripts import demos
+
+        return demos.main(argv[1:])
+    if argv and argv[0] == "eval":
+        from deploybench.scripts import eval as sweep
+
+        return sweep.main(argv[1:])
+
+    ap = argparse.ArgumentParser(prog="deploybench", description="DeployBench command-line interface")
+    ap.add_argument("--version", action="version", version=f"deploybench {__version__}")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list", help="list registered task IDs")
+    for name, hlp in (
+        ("info", "describe a task"),
+        ("card", "print the evidence card"),
+        ("check", "check the evidence card against the code defaults"),
+        ("fingerprint", "current vs recorded task fingerprint"),
+    ):
+        sub.add_parser(name, help=hlp).add_argument("task_id")
+    run = sub.add_parser("run", help="run sessions (hold controller by default)")
+    run.add_argument("task_id")
+    run.add_argument("--out", type=Path, required=True, help="run directory to create")
+    run.add_argument("--seconds", type=float, default=60.0, help="simulated machine time")
+    seeds = run.add_mutually_exclusive_group()
+    seeds.add_argument("--seed", type=int, help="single session seed (default 0)")
+    seeds.add_argument("--seeds", type=int, nargs="+", help="independent sessions under OUT/seedNNNNN")
+    run.add_argument("--workers", type=int, default=1, help="maximum concurrent processes for --seeds")
+    run.add_argument("--level", default=None, help="a level of the task's protocol, e.g. L1 (default: the task's)")
+    run.add_argument("--backend", choices=BACKENDS, default="mujoco", help="physics solver")
+    run.add_argument("--robot", help="robot card (see deploybench info <task-id> for compatible mounts)")
+    run.add_argument(
+        "--controller",
+        default=None,
+        help="hold (default), random, expert, expert_video (BoxFolding with ALOHA only) "
+        "or module:callable returning a controller",
+    )
+    run.add_argument(
+        "--development",
+        action="store_true",
+        help="allow an in-development task (the run is not a published reference result)",
+    )
+    from deploybench.core import MODES
+
+    run.add_argument("--policy", help="module:factory returning a policy with detached inputs")
+    run.add_argument("--camera", action="append", default=[], help="RGB camera for --policy (repeatable)")
+    run.add_argument("--state", action="store_true", help="declare privileged object state for --policy")
+    run.add_argument("--control-mode", choices=("joint_pos", "eef_delta_pose", "eef_abs_pose"), default="eef_abs_pose")
+    run.add_argument("--normalized", action="store_true", help="normalized arm-only policy actions")
+    run.add_argument("--latency", choices=MODES)
+    run.add_argument("--delay-ms", type=float, help="override measured inference delay for controlled experiments")
+    run.add_argument("--period-ticks", type=int, default=1)
+    run.add_argument("--max-age-ticks", type=int)
+    run.add_argument("--async-inference", action="store_true")
+    run.add_argument("--viewer", action="store_true", help="open the MuJoCo viewer")
+    run.add_argument("--realtime", action="store_true", help="pace the session to the wall clock")
+    run.add_argument("--video-camera", default=None, help="record video.mp4 from this scene camera")
+    run.add_argument("--trace", action="store_true", help="print the machine state every simulated second")
+    policy_parsers = add_policy_parsers(sub)
+    sub.add_parser("demos", help="validate experts, collect demonstrations or verify datasets")
+    sub.add_parser("eval", help="evaluate policies across all native YAM tasks")
     verify = sub.add_parser("verify", help="recompute a run's summary from its event log")
     verify.add_argument("run_dir", type=Path)
     verify.add_argument("--archive-fingerprints", type=Path, help="check against a pinned historical task map")
@@ -323,31 +335,14 @@ def main(argv: list[str] | None = None) -> int:
     from deploybench.policies import yam_snapshots
 
     yam_snapshots.parser(sub)
-    argv = sys.argv[1:] if argv is None else list(argv)
-    if argv and argv[0] == "demos":
-        from deploybench.demonstrations import cli as demo_cli
-
-        demo_cli.add_arguments(demos)
     evaluation_parser(sub, include_options="evaluate" in argv)
     a = ap.parse_args(argv)
-    if a.cmd == "demos":
-        demo_cli.execute(a, demos)
-        return 0
     if a.cmd == "yam":
         try:
             yam_snapshots.run(a)
             return 0
         except (ValueError, RuntimeError, OSError, ImportError) as exc:
             ap.error(str(exc))
-    if a.cmd == "eval":
-        from deploybench.evaluation.inference import evaluate_policies
-
-        try:
-            return evaluate_policies(a, sub.choices)
-        except (ValueError, OSError, RuntimeError, ImportError) as exc:
-            ap.error(str(exc))
-        except KeyboardInterrupt:
-            return 130
     if a.cmd == "evaluate":
         from deploybench.evaluation.cli import evaluate
 
@@ -356,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
         except (ValueError, RuntimeError, OSError) as error:
             ap.error(str(error))
 
-    if a.cmd in policy_names:
+    if a.cmd in policy_parsers:
         from deploybench.embodiments.catalog import ids_for_task
 
         if a.task not in registered_tasks():
@@ -486,7 +481,7 @@ def main(argv: list[str] | None = None) -> int:
             view = _resolve(s.viewer)
             chosen["controller"] = view.level_experts.get(a.level, view.expert)
         if a.level is not None:
-            from deploybench.tasks._runner import level_config
+            from deploybench.tasks.common.runner import level_config
 
             try:
                 chosen["task_cfg"] = level_config(a.task_id, a.level)

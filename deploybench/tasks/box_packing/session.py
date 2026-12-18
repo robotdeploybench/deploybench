@@ -1,36 +1,20 @@
-"""Run one BoxPacking-v0 work session: a controller drives the env until the batch is packed.
-
-The station never waits and never hurries the robot; the session ends when the task is done or at the time limit, with no implicit reset.
-Latency mode is ``paused_world``: the world waits while the controller computes, and simulated
-time, controller latency and wall time are recorded separately (wall time never enters a metric).
-The run directory follows ``deploybench.core.results`` (``manifest.json``, ``events.jsonl``,
-``summary.json``); the summary is computed from the event log on disk only, so ``deploybench
-verify`` re-derives it exactly.
-
-Controllers have ``reset(env, obs)``, ``act(obs) -> action`` (see ``env`` for the action layout;
-``None`` holds the joint targets) and a ``state`` string whose changes are logged as ``controller``
-events. Built-in: ``"hold"`` (keeps the rest pose), and ``controllers:make_random`` (seeded random
-TCP targets) as a stress test of the runner. A ``"module:callable"`` string or any object with that
-interface plugs in a policy.
-"""
+"""Session trace and terminal summary for box_packing."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from deploybench.tasks._runner import (
+from deploybench.tasks.box_packing import SPEC
+from deploybench.tasks.common.runner import (
     VIDEO_FPS,
     WALL_CLOCK_FIELDS,
     Controller,
     HoldController,
     controller_card,
+    fmt,
     make_controller,
+    session_runner,
 )
-from deploybench.tasks._session import fmt, session_runner
-from deploybench.tasks.box_packing import TASK_ID
-from deploybench.tasks.box_packing.config import BoxPackingTaskConfig
-from deploybench.tasks.box_packing.metrics import summarize
-from deploybench.tasks.box_packing.protocol import PROTOCOL
 
 __all__ = [
     "VIDEO_FPS",
@@ -53,14 +37,7 @@ def _trace_line(env: Any, obs: dict) -> str:
     )
 
 
-run_session = session_runner(
-    task_id=TASK_ID,
-    protocol=PROTOCOL,
-    config_cls=BoxPackingTaskConfig,
-    env_module="deploybench.tasks.box_packing.env",
-    summarize=summarize,
-    trace_line=_trace_line,
-)
+run_session = session_runner(SPEC, _trace_line)
 
 
 def summary_line(summary: dict[str, Any]) -> str:

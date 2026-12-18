@@ -4,9 +4,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from deploybench.demonstrations.cli import seeds
 from deploybench.demonstrations.motion import transfer_motion
 from deploybench.demonstrations.rollout import rollout
+from deploybench.scripts.demos import seeds
 
 
 def test_training_seeds():

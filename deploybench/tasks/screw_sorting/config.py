@@ -17,6 +17,7 @@ from deploybench.models.fixtures.sorting_bin import BinGeom
 from deploybench.models.fixtures.workbench import BenchGeom
 from deploybench.models.objects.screws import SCREW_TYPES, ScrewType
 from deploybench.models.scenes.screw_sorting import LAYOUT
+from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 SIM_DT = 0.005  # physics step (s); control runs at 20 Hz. 4 mm parts need a finer step than the artichokes' 0.01 s
 
@@ -108,3 +109,21 @@ class ScrewSortingConfig:
         """World (x, y) of the middle of the compartment of type ``kind``."""
         j = self.compartment_of_kind(kind)
         return (self.layout.bin_x, self.layout.bin_y + self.bin.compartment_y(j))
+
+
+# Frozen evaluation protocol
+PROTOCOL = standard_protocol(
+    "ScrewSorting-v0",
+    session_s=180.0,  # time limit of one batch of 15 (about 45 s at the human pace)
+    aggregation={
+        "placed_fraction": "correct parts / batch parts, pooled, Wilson 95 % interval (headline)",
+        "success_rate": "sessions with the whole batch correct, Wilson 95 % interval",
+        "completion_s": "median over completed sessions, with their number",
+        "completion_with_latency_s": "median over completed sessions of completion_s plus controller compute time",
+        "controller_latency_ms_mean": "mean over sessions of the compute time per control step",
+        "accuracy": "pooled judged parts (correct / (correct + wrong)), Wilson 95 % interval",
+        "sorted_per_min": MEAN_BOOTSTRAP,
+    },
+)
+
+PROTOCOL["validation_revision"] = "released-compartment-retention-v2"

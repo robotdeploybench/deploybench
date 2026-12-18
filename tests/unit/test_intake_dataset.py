@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from deploybench.scripts import intake_dataset as intake
+from deploybench.analysis import intake_dataset as intake
 
 REPO = Path(__file__).resolve().parents[2]
 SHA = "a" * 40

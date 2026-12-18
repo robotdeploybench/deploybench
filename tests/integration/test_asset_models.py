@@ -109,7 +109,7 @@ def test_physical_scene_builder_does_not_import_task_process():
     code = (
         "import sys; import deploybench.models.scenes.peeler_workcell; "
         "assert not any(m in sys.modules for m in ("
-        "'deploybench.tasks.artichoke.process', 'deploybench.tasks.artichoke.env', "
+        "'deploybench.tasks.artichoke.dynamics', 'deploybench.tasks.artichoke.env', "
         "'deploybench.tasks.artichoke.session', 'deploybench.tasks.artichoke.config'))"
     )
     subprocess.run([sys.executable, "-c", code], check=True, capture_output=True, text=True)

@@ -2,7 +2,7 @@
 
 A generator edit that changes bytes without a parameter change would leave the packaged defaults (and
 any cached variant) stale; this test is the alarm. Rebuild with
-``python -m deploybench.scripts.build_assets --out <dir>`` and copy the result over
+``python -m deploybench.models.build_assets --out <dir>`` and copy the result over
 ``deploybench/models/assets`` when the change is deliberate.
 """
 
@@ -13,8 +13,8 @@ import pytest
 
 pytest.importorskip("mujoco")
 
+from deploybench.models.build_assets import build_assets  # noqa: E402
 from deploybench.models.library import ASSET_ROOT  # noqa: E402
-from deploybench.scripts.build_assets import build_assets  # noqa: E402
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 

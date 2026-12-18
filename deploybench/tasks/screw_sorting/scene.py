@@ -25,7 +25,7 @@ from deploybench.models.scenes.sorting_workcell import (
 )
 from deploybench.sim.interface import Embodiment
 from deploybench.tasks.screw_sorting.config import SIM_DT, ScrewSortingConfig
-from deploybench.tasks.screw_sorting.process import ProcessBindings, park_grid
+from deploybench.tasks.screw_sorting.dynamics import ProcessBindings, park_grid
 
 __all__ = [
     "CAMERAS",

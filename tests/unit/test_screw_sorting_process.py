@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from deploybench.tasks.screw_sorting.config import ScrewSortingConfig
-from deploybench.tasks.screw_sorting.process import (
+from deploybench.tasks.screw_sorting.dynamics import (
     REGION_BENCH,
     REGION_BOX,
     REGION_COMPARTMENT,

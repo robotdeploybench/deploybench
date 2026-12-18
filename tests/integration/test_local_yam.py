@@ -13,9 +13,9 @@ def test_local_yam_probe(monkeypatch):
     monkeypatch.setenv("MUJOCO_GL", "egl")
     for module in ("mujoco", "mink", "inspect_robots_yam", "yaml"):
         pytest.importorskip(module)
-    from deploybench.evaluation.check_yam import check
     from deploybench.evaluation.cli import read_settings
     from deploybench.evaluation.design import design
+    from deploybench.evaluation.preflight import check_local
     from deploybench.policies.molmoact2.local import LocalMolmo
 
     settings = read_settings(Path(__file__).resolve().parents[2] / "configs/molmoact2-yam.yaml")
@@ -30,7 +30,7 @@ def test_local_yam_probe(monkeypatch):
         return actions
 
     client.model = SimpleNamespace(predict=predict, generator=Mock())
-    result = check(plan, client, "BoxPacking-v0", 8)
+    result = check_local(plan, client, "BoxPacking-v0", 8)
     client.model.generator.manual_seed.assert_called_once_with(8)
     assert result["simulated_s"] == pytest.approx(1)
     assert result["first_target"][6::7] == [0, 1]
@@ -46,7 +46,7 @@ def test_local_yam_probe(monkeypatch):
 
     monkeypatch.setattr(adapters, "rgb", swapped)
     with pytest.raises(ValueError, match="camera order"):
-        check(plan, client, "BoxPacking-v0", 8)
+        check_local(plan, client, "BoxPacking-v0", 8)
 
 
 @pytest.mark.parametrize(
@@ -62,9 +62,9 @@ def test_open_track_chunk_at_native_horizon(name, key, steps, ticks, monkeypatch
     monkeypatch.setenv("MUJOCO_GL", "egl")
     for module in ("mujoco", "mink", "inspect_robots_yam", "yaml"):
         pytest.importorskip(module)
-    from deploybench.evaluation.check_yam import check
     from deploybench.evaluation.cli import read_settings
     from deploybench.evaluation.design import design
+    from deploybench.evaluation.preflight import check_local
     from deploybench.policies.yam_local import Client
 
     cfg = read_settings(Path(__file__).resolve().parents[2] / f"configs/{key}-yam.yaml")
@@ -74,6 +74,6 @@ def test_open_track_chunk_at_native_horizon(name, key, steps, ticks, monkeypatch
     raw[:, 6] = np.linspace(0, 1, steps)
     raw[:, 13] = 1 - raw[:, 6]
     channel.recv.side_effect = ["reset", raw]
-    evidence = check(plan, Client(name, channel), "BoxPacking-v0", 9)
+    evidence = check_local(plan, Client(name, channel), "BoxPacking-v0", 9)
     assert evidence["ticks"] == ticks and evidence["simulated_s"] == pytest.approx(ticks / 20)
     assert evidence["native_steps"] == steps and channel.send.call_count == 2

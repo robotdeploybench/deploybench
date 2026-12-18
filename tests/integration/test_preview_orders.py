@@ -20,7 +20,7 @@ from deploybench.evaluation.protocol import OrderMonitor, outcome
 from deploybench.evaluation.scene import scene_hash
 from deploybench.observations import YAM_CAMERAS
 from deploybench.registry import make
-from deploybench.tasks._runner import HoldController
+from deploybench.tasks.common.runner import HoldController
 
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")

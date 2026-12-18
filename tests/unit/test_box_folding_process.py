@@ -8,9 +8,9 @@ import pytest
 
 from deploybench.models.objects.folding_box import HINGES, PANELS, WALLS
 from deploybench.tasks.box_folding.config import SIM_DT, BoxFoldingConfig
+from deploybench.tasks.box_folding.dynamics import BoxFoldingProcess, ProcessBindings
 from deploybench.tasks.box_folding.envspec import ENV_SPEC
 from deploybench.tasks.box_folding.metrics import summarize
-from deploybench.tasks.box_folding.process import BoxFoldingProcess, ProcessBindings
 
 UP = np.array([1.0, 0.0, 0.0, 0.0])
 HALF_PI = math.pi / 2

@@ -5,7 +5,7 @@ floor, the slat conveyor (``models/assets/fixtures/camshaft_conveyor``), two sup
 (``camshaft_rack``), the generic robot station (``robot_table``), the camshaft pool
 (``objects/camshaft``), the robot and the plant hall (``camshaft_surround``). Layout, cameras and
 rest poses come from the JSON scene blueprint. Process logic (chain drive, rack supply, judging)
-lives in :mod:`deploybench.tasks.camshaft.process`.
+lives in :mod:`deploybench.tasks.camshaft.dynamics`.
 
 World frame: origin at the robot station (on the table top), +x towards the conveyor, z up; the
 floor is at ``cfg.floor_z`` = -table_h. The conveyor frame sits at (conveyor_x, conveyor_y,

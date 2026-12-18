@@ -8,11 +8,11 @@ import pytest
 
 from deploybench.cli import verify_run
 from deploybench.core.results import read_run
+from deploybench.demonstrations import record_demos, replay_demos
 from deploybench.embodiments.catalog import ids_for_task
+from deploybench.evaluation.audit_cycle import Audit
 from deploybench.registry import _resolve, registered_tasks, spec
-from deploybench.scripts import record_demos, replay_demos
-from deploybench.scripts.audit_cycle import Audit
-from deploybench.tasks._runner import HoldController
+from deploybench.tasks.common.runner import HoldController
 
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")

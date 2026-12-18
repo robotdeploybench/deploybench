@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from deploybench.tasks.artichoke.config import ArtichokeTaskConfig
-from deploybench.tasks.artichoke.process import PILE_SPACING, PeelerProcess
+from deploybench.tasks.artichoke.dynamics import PILE_SPACING, PeelerProcess
 
 
 def _reference(cfg, rng, n):

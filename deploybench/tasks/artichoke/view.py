@@ -1,8 +1,8 @@
-"""How ``scripts.watch`` shows ArtichokeLoading-v0: wrists and a zoomed top view, a scoreboard of holes."""
+"""How ``sim.watch`` shows ArtichokeLoading-v0: wrists and a zoomed top view, a scoreboard of holes."""
 
 from __future__ import annotations
 
-from deploybench.tasks._view import ViewSpec
+from deploybench.tasks.common.envspec import ViewSpec
 
 
 def _on_event(event: dict, tally: dict[str, int]) -> str | None:

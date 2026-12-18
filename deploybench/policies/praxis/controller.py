@@ -9,7 +9,7 @@ from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
 from deploybench.observations import YAM_CAMERAS
 from deploybench.policies import InvalidCommand
 from deploybench.policies.bimanual import GripperOpenings, render_views
-from deploybench.tasks._control_utils import quat_matrix
+from deploybench.tasks.common.control import quat_matrix
 
 from . import CHECKPOINT
 

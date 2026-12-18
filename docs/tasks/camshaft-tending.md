@@ -46,7 +46,7 @@ The overlay says the scene is shown at ten times real speed. Real durations are 
 
 ## RL environment
 
-`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.camshaft.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("CamshaftTending-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks._envspec CamshaftTending-v0`) and a test keeps it equal.
+`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.camshaft.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("CamshaftTending-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks.common.envspec CamshaftTending-v0`) and a test keeps it equal.
 
 | Observation | Shape | Type | Unit | Meaning |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ Artistic, **not measured**. Everything is drawn by code from fixed seeds; nothin
 - `objects/camshaft/v0/`: the 4 part numbers (`models/objects/camshaft.py`), each `model.xml`, two textured OBJ meshes and two maps; `catalog.json` maps the 30 pool names to them.
 - `scenes/camshaft_tending/v0/scene.json`: layout, cameras and robot rest poses.
 
-All come from `python -m deploybench.scripts.build_assets` (MIT, reproducible bytes, no Blender at runtime).
+All come from `python -m deploybench.models.build_assets` (MIT, reproducible bytes, no Blender at runtime).
 
 ## Native evaluation protocol
 
@@ -113,7 +113,7 @@ All come from `python -m deploybench.scripts.build_assets` (MIT, reproducible by
 | **L2 (official, default)** | 8 s | 7.5 | 9.4 mm/s | 72 | the headline figure |
 | L3 | 6 s | 10 | 12.5 mm/s | 97 | where does it break? |
 
-The paces are a benchmark decision, not a measurement of any plant. Run a level with `deploybench run CamshaftTending-v0 --level L1 --seconds 600 --development --controller ... --out DIR` or watch it with `python -m deploybench.scripts.watch --task CamshaftTending-v0 --level L3`. `paused_world`, the session is the unit; fill rate pooled over pockets with a Wilson interval, loaded per minute and assists per hour with a bootstrap over sessions. Hidden seeds are held by the maintainers. There is no human reference (see the card).
+The paces are a benchmark decision, not a measurement of any plant. Run a level with `deploybench run CamshaftTending-v0 --level L1 --seconds 600 --development --controller ... --out DIR` or watch it with `python -m deploybench.sim.watch --task CamshaftTending-v0 --level L3`. `paused_world`, the session is the unit; fill rate pooled over pockets with a Wilson interval, loaded per minute and assists per hour with a bootstrap over sessions. Hidden seeds are held by the maintainers. There is no human reference (see the card).
 
 ## Scripted expert
 
@@ -149,7 +149,7 @@ Across the three full development runs, a separate audit checked 360,000 physics
 
 **Earlier layout.** In the original design, the 1.1 kg part at the end of a level tool sank the arm 5 cm, so the planned lift never cleared the socket (sag correction); a straight lift jammed a cam shoulder under flat comb plates, which pressed the part 2.7 mm into the bay floor (round comb rods, a lower foot stop, a stiff contact on the rack's surfaces, tilt-out before lifting); the turn between the level rack grasp and the steep place pose hit joint limits and swung the parts into the racks' posts and the conveyor's covers (joint-space moves through an upright pose beside the conveyor end); and the shoulder flipped for sockets behind the arm's base (the sockets moved in front of it).
 
-Watch it with `python -m deploybench.scripts.watch --task CamshaftTending-v0`.
+Watch it with `python -m deploybench.sim.watch --task CamshaftTending-v0`.
 
 ## Known limitations and open questions
 

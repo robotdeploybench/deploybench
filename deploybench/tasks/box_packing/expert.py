@@ -35,10 +35,10 @@ from dataclasses import asdict, dataclass, replace
 import numpy as np
 
 from deploybench.embodiments.catalog import FRANKA_FR3_DUO_ROBOTIQ2F85, UR5E_PAIR
-from deploybench.tasks import _robotiq
-from deploybench.tasks._control_utils import mat_to_quat, quat_matrix, slerp_step, unit
-from deploybench.tasks._expert import require_reference_robot
 from deploybench.tasks.box_packing.env import BoxPackingEnv
+from deploybench.tasks.common import robotiq
+from deploybench.tasks.common.control import mat_to_quat, quat_matrix, slerp_step, unit
+from deploybench.tasks.common.controllers import require_reference_robot
 
 _UP = np.array([0.0, 0.0, 1.0])
 _DOWN = np.array([0.0, 0.0, -1.0])
@@ -140,9 +140,9 @@ class _Arm:
         bc = env.cfg.box
         self.robotiq = env.embodiment.id in (FRANKA_FR3_DUO_ROBOTIQ2F85.id, UR5E_PAIR.id)
         if self.robotiq:
-            self.approach = _robotiq.command(bc.width + 2 * cfg.approach_clearance)
-            self.hold = _robotiq.command(bc.width - 2 * cfg.squeeze)
-            self.let_go = _robotiq.command(bc.width + 2 * cfg.release_clearance)
+            self.approach = robotiq.command(bc.width + 2 * cfg.approach_clearance)
+            self.hold = robotiq.command(bc.width - 2 * cfg.squeeze)
+            self.let_go = robotiq.command(bc.width + 2 * cfg.release_clearance)
         else:
             self.approach = _gripper_cmd_for_half_opening(bc.width / 2 + cfg.approach_clearance)
             self.let_go = _gripper_cmd_for_half_opening(bc.width / 2 + cfg.release_clearance)

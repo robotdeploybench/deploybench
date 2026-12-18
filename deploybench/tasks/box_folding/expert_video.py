@@ -52,7 +52,6 @@ import math
 
 import numpy as np
 
-from deploybench.tasks._control_utils import heading_frame, mat_to_quat, slerp_step
 from deploybench.tasks.box_folding.expert import (
     LEFT,
     LOCK_ANGLE,
@@ -61,6 +60,7 @@ from deploybench.tasks.box_folding.expert import (
     _smooth,
     _tool_matrix,
 )
+from deploybench.tasks.common.control import heading_frame, mat_to_quat, slerp_step
 
 # (id, video start s, video end s, arm, what), STUDY2 section 3 (steps 12-13 and 15-16 are not performed: deviation 6)
 VIDEO_STEPS = (

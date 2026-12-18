@@ -84,10 +84,10 @@ Use a fresh directory for each task, robot, backend and seed.
 ```bash
 export MUJOCO_GL=egl
 out=runs/fr3-packing
-python -m deploybench.scripts.audit_cycle BoxPacking-v0 --robot franka_fr3_duo_robotiq2f85 \
+python -m deploybench.evaluation.audit_cycle BoxPacking-v0 --robot franka_fr3_duo_robotiq2f85 \
   --backend mujoco --seed 0 --seconds 200 --out "$out"
 deploybench verify "$out"
-python -m deploybench.scripts.review_contacts --strict "$out"
+python -m deploybench.evaluation.review_contacts --strict "$out"
 ```
 
 The recorder saves exact actions in `demo.npz` and compares replay arrays
@@ -113,7 +113,7 @@ The [YAM-5 checks](../experiment.md#offline-validation) use finite orders and
 the YAM mount throughout. The audit below uses native tasks and reference mounts.
 
 ```bash
-python -m deploybench.scripts.audit_integrity --seed 100 --seconds 30 \
+python -m deploybench.evaluation.audit_integrity --seed 100 --seconds 30 \
   --probes idle random random_task sweep collide thrash hold hold_tilt hold_edge hold_high tunnel \
   --json runs/integrity.json
 ```
@@ -134,7 +134,7 @@ diagnostic launches isolated parts and does not measure policy performance.
 ## Development sensitivity checks
 
 ```bash
-MUJOCO_GL=egl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m deploybench.scripts.sensitivity --out runs/sensitivity-dev
+MUJOCO_GL=egl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m deploybench.analysis.sensitivity --out runs/sensitivity-dev
 ```
 
 MuJoCo 4.0.1, seed 0, default mounts, bare folding bench and 20 Hz control.

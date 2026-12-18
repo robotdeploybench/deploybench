@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 
-from deploybench.scripts import visual_qa as qa
+from deploybench.analysis import visual_qa as qa
 
 
 def test_color_saturation_is_distinct_from_black_and_white():

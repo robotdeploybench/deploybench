@@ -32,27 +32,24 @@ import numpy as np
 
 from deploybench.appearance import Appearance
 from deploybench.embodiments import get
-from deploybench.sim import BACKENDS, make_backend
-from deploybench.tasks._robot_env import RobotControlMixin
+from deploybench.tasks.common.env import TaskEnv
+from deploybench.tasks.common.process import CHECK_DT as CONTROL_DT
 from deploybench.tasks.screw_sorting import TASK_ID
 from deploybench.tasks.screw_sorting.config import ScrewSortingConfig
+from deploybench.tasks.screw_sorting.dynamics import SortingProcess
 from deploybench.tasks.screw_sorting.envspec import ENV_SPEC
-from deploybench.tasks.screw_sorting.process import SortingProcess
 from deploybench.tasks.screw_sorting.scene import (
     build_scene,
     rest_pose,
-    robot_contacts,
-    set_robot_rest,
 )
 
-CONTROL_DT = 0.05  # s (20 Hz), the process's check cadence
 REFERENCE_ROBOT = "i2rt_yam_bimanual"  # two i2rt YAM arms on the robot station
 
 
-class ScrewSortingEnv(RobotControlMixin):
+class ScrewSortingEnv(TaskEnv):
     """One sorting station, one YAM pair, on the selected backend."""
 
-    metadata = {"render_modes": ["rgb_array"], "control_hz": round(1 / CONTROL_DT)}
+    reward_spec = ENV_SPEC.reward
 
     def __init__(
         self,
@@ -64,75 +61,26 @@ class ScrewSortingEnv(RobotControlMixin):
         control_mode: str = "eef_abs_pose",
         control_dt: float = CONTROL_DT,
     ) -> None:
-        if backend not in BACKENDS:
-            raise NotImplementedError(f"backend {backend!r} is not available yet (available: {', '.join(BACKENDS)})")
-        self.task_id = TASK_ID
-        self.cfg = task_cfg or ScrewSortingConfig()
+        super().__init__(TASK_ID, task_cfg or ScrewSortingConfig(), backend, render_size)
         if robot not in (None, REFERENCE_ROBOT):
             raise ValueError(f"{TASK_ID} supports only {REFERENCE_ROBOT}, got {robot!r}")
         self.embodiment = get(REFERENCE_ROBOT)
-        self.backend_name = backend
-        self.render_size = render_size
         emb = self.embodiment
         model, self.scene = build_scene(self.cfg, robot=emb, robot_rest=rest_pose(emb))
         if backend == "steel":
             # Resolve the 3 mm shank at 400 Hz without changing the 20 Hz
             # controller, settling duration or the judge's clock.
             model.opt.timestep *= 0.5
-        self.appearance = appearance or Appearance()
-        if appearance is not None:
-            appearance.apply(model)
-        self.sim = make_backend(backend, model, take_ownership=True)
-        self._events: list[dict] = []
-        self.process = SortingProcess(self.cfg, self.sim, self.scene.bindings, self._events.append, check_dt=CONTROL_DT)
+        self._start_sim(model, SortingProcess, appearance=appearance)
         self._init_robot(control_dt, control_mode)
-        self._seed: int | None = None
 
     # ----------------------------------------------------------------- Gymnasium-style API
-
-    def reset(self, seed: int | None = None, options: dict | None = None) -> tuple[dict, dict]:
-        """Robot to its rest pose, the batch settled in the box, the bin empty, clock at 0."""
-        self._seed = 0 if seed is None else int(seed)
-        self._events.clear()
-        self.sim.reset()
-        set_robot_rest(self.sim, self.scene)
-        self._reset_robot_commands()
-        self.process.reset(np.random.default_rng(self._seed))
-        info = {
-            "seed": self._seed,
-            "events": list(self._events),
-            "robot_contacts": robot_contacts(self.sim, self.scene),
-        }
-        self._events.clear()
-        return self._obs(), info
-
-    def step(self, action: np.ndarray | None) -> tuple[dict, float, bool, bool, dict]:
-        self._apply_action(action)
-        for _ in range(self._control_steps()):
-            self.process.physics_step()
-        events = list(self._events)
-        self._events.clear()
-        reward = ENV_SPEC.reward.of(events)
-        return self._obs(), reward, self.process.done, False, {"events": events}
-
-    def render(self, camera: str | None = None, width: int | None = None, height: int | None = None) -> np.ndarray:
-        w, h = width or self.render_size[0], height or self.render_size[1]
-        return self.sim.render(camera or self.scene.cameras[0], w, h)
-
-    def close(self) -> None:
-        self.sim.close()
 
     def _obs(self) -> dict:
         p = self.process
         snap = p.snapshot()
-        tcp = self.tcp_poses()
         return {
-            "time": p.time,
-            "robot_qpos": self.sim.robot_joint_positions(self.robot_joints),
-            "robot_qpos_cmd": self._q_cmd.copy(),
-            "tcp_pos": np.stack([v[0] for v in tcp.values()]),
-            "tcp_quat": np.stack([v[1] for v in tcp.values()]),
-            "gripper_cmd": self._gripper_cmd.copy(),
+            **self._robot_obs(),
             "screw_pos": snap.pos,
             "screw_quat": snap.quat,
             "screw_kind": np.asarray(self.scene.bindings.kinds),

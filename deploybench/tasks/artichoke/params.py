@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 import sys
 
-from deploybench.tasks import _card as card
+from deploybench.tasks.common import card
 
 # Human reference for this task: frame-accurate count on the plant video.
 HUMAN_REFERENCE = {
@@ -37,7 +37,7 @@ HUMAN_REFERENCE = {
     "range": (43.0, 55.0),
     "machine_holes_per_min": 54.8,  # index interval 1.095 s
     "method": "plant video, 25 fps, 9 index events verified frame by frame; 7-9 of 9 holes left filled",
-    "label": "medido",
+    "label": "measured",
 }
 
 ROWS = [
@@ -49,7 +49,7 @@ ROWS = [
         "Ferrara TSRP 16M",
         "-",
         "CASE, TSRP, V",
-        "de fuente",
+        "sourced",
         "identified: case history (same canner) + holed flat plate + intermittent motion + closed housing in V",
     ),
     (
@@ -59,13 +59,13 @@ ROWS = [
         16,
         "-",
         "TSRP",
-        "de fuente",
+        "sourced",
         "the video never shows the whole plate",
     ),
-    ("machine", "Hole pitch on the ring", None, 0.145, "m", "V", "medido", "112 px at ~1.3 mm/px; range 0.125-0.170"),
-    ("machine", "Hole ring radius", "geom.hole_ring_radius", 0.37, "m", "V, TSRP", "derivado", "16 x 0.145 / 2 pi"),
-    ("machine", "Plate radius", "geom.plate_radius", 0.44, "m", "-", "supuesto", "ring + 0.07 m"),
-    ("machine", "Plate thickness", "geom.plate_thickness", 0.012, "m", "-", "supuesto", ""),
+    ("machine", "Hole pitch on the ring", None, 0.145, "m", "V", "measured", "112 px at ~1.3 mm/px; range 0.125-0.170"),
+    ("machine", "Hole ring radius", "geom.hole_ring_radius", 0.37, "m", "V, TSRP", "derived", "16 x 0.145 / 2 pi"),
+    ("machine", "Plate radius", "geom.plate_radius", 0.44, "m", "-", "assumed", "ring + 0.07 m"),
+    ("machine", "Plate thickness", "geom.plate_thickness", 0.012, "m", "-", "assumed", ""),
     (
         "machine",
         "Hole opening (countersink ring) diameter",
@@ -73,7 +73,7 @@ ROWS = [
         0.092,
         "m",
         "V",
-        "medido",
+        "measured",
         "70-72 px; range 0.078-0.108",
     ),
     (
@@ -83,7 +83,7 @@ ROWS = [
         0.034,
         "m",
         "-",
-        "supuesto",
+        "assumed",
         "clearance for stems, below the smallest head diameter",
     ),
     (
@@ -93,7 +93,7 @@ ROWS = [
         0.053,
         "m",
         "-",
-        "supuesto",
+        "assumed",
         "assumed to centre the stem and recess roughly half the head; plant footage suggests 30-50 % protruding",
     ),
     (
@@ -103,7 +103,7 @@ ROWS = [
         0.90,
         "m",
         "V",
-        "medido",
+        "measured",
         "0.90 +- 0.07 (operator height 1.65-1.75 m assumed)",
     ),
     (
@@ -113,10 +113,10 @@ ROWS = [
         0.095,
         "m",
         "V",
-        "medido",
+        "measured",
         "visible drum band 95 mm (80-115)",
     ),
-    ("machine", "Tray lip height", "geom.tray_lip_h", 0.045, "m", "V", "medido", "lip-to-plate 0.14 m minus drum"),
+    ("machine", "Tray lip height", "geom.tray_lip_h", 0.045, "m", "V", "measured", "lip-to-plate 0.14 m minus drum"),
     (
         "machine",
         "Drum radius",
@@ -124,7 +124,7 @@ ROWS = [
         0.30,
         "m",
         "V, TSRP photo",
-        "derivado",
+        "derived",
         "holes sit just outside the drum",
     ),
     (
@@ -134,7 +134,7 @@ ROWS = [
         0.32,
         "m",
         "V, TSRP photo",
-        "derivado",
+        "derived",
         "inside the hole ring: the tray edge does not overhang the holes (vendor photo)",
     ),
     (
@@ -144,7 +144,7 @@ ROWS = [
         "fixed",
         "-",
         "V",
-        "medido",
+        "measured",
         "no rotation: <=1 px in 0.5 s, <=3 px in 2.5 s (Q-13 note: the user expected it to rotate)",
     ),
     (
@@ -154,12 +154,12 @@ ROWS = [
         0.345,
         "m",
         "-",
-        "decisión",
+        "decision",
         "maintainer: 0.300 m clear above the 0.045 m sill for robot access; video estimate was 0.145 m from tray floor",
     ),
-    ("machine", "Access slot half width", "geom.slot_half_w", 0.37, "m", "V", "supuesto", "from image proportions"),
-    ("machine", "Housing front (from plate axis)", "geom.housing_front_x", 0.31, "m", "V", "supuesto", ""),
-    ("machine", "Housing half width", "geom.housing_half_w", 0.50, "m", "V, TSRP", "supuesto", ""),
+    ("machine", "Access slot half width", "geom.slot_half_w", 0.37, "m", "V", "assumed", "from image proportions"),
+    ("machine", "Housing front (from plate axis)", "geom.housing_front_x", 0.31, "m", "V", "assumed", ""),
+    ("machine", "Housing half width", "geom.housing_half_w", 0.50, "m", "V, TSRP", "assumed", ""),
     (
         "machine",
         "Housing front panel height above the slot",
@@ -167,7 +167,7 @@ ROWS = [
         0.22,
         "m",
         "-",
-        "decisión",
+        "decision",
         "retain roof height while enlarging window",
     ),
     (
@@ -177,7 +177,7 @@ ROWS = [
         "0.50 / 0.70 / 0.60",
         "m",
         "TSRP",
-        "supuesto",
+        "assumed",
         "TSRP overall 1450 x 2070 x 2460 mm incl. control box",
     ),
     (
@@ -187,7 +187,7 @@ ROWS = [
         2.20,
         "s",
         "-",
-        "decisión",
+        "decision",
         "official level L2, 50 % of the plant speed; 1.70 rpm, 27.3 holes/min",
     ),
     (
@@ -197,7 +197,7 @@ ROWS = [
         "L1 4.40 / L2 2.20 / L3 1.47",
         "s",
         "V",
-        "decisión",
+        "decision",
         "25 / 50 / 75 % of the plant speed (D-040): 0.85 / 1.70 / 2.55 rpm, 13.6 / 27.3 / 40.8 holes/min; "
         "same seeds, batch and session length at every level, each reported on its own",
     ),
@@ -208,7 +208,7 @@ ROWS = [
         1.10,
         "s",
         "V",
-        "medido",
+        "measured",
         "n = 8 intervals, mean 1.095, SD 0.05 (TSRP spec 3,000/h = 1.2 s); 3.41 rpm",
     ),
     (
@@ -218,7 +218,7 @@ ROWS = [
         0.45,
         "s",
         "V",
-        "medido",
+        "measured",
         "optional indexed mode only: 0.40-0.48 (n = 6); dwell 0.65 s; continuous default has no dwell",
     ),
     (
@@ -228,7 +228,7 @@ ROWS = [
         "continuous",
         "-",
         "-",
-        "decisión",
+        "decision",
         "maintainer: constant rotation; optional 'indexed' preserves the video-derived dwell",
     ),
     (
@@ -238,7 +238,7 @@ ROWS = [
         "half a hole pitch after alignment",
         "-",
         "-",
-        "decisión",
+        "decision",
         "first at 1.10 s, then every 2.20 s; judge the departing hole before switching the loading target",
     ),
     (
@@ -248,10 +248,10 @@ ROWS = [
         "cycloidal",
         "-",
         "-",
-        "supuesto",
+        "assumed",
         "optional mode only; continuous mode has no dwell",
     ),
-    ("machine", "Index direction", None, "operator's left -> right", "-", "V", "medido", ""),
+    ("machine", "Index direction", None, "operator's left -> right", "-", "V", "measured", ""),
     (
         "machine",
         "Machine waits for the operator?",
@@ -259,10 +259,10 @@ ROWS = [
         "no",
         "-",
         "V",
-        "medido",
+        "measured",
         "plate moves with the hand still in the hole (6/6); empty holes leave on schedule (2/9)",
     ),
-    ("machine", "Holes from loading to discharge", "machine.discharge_steps", 8, "-", "-", "supuesto", ""),
+    ("machine", "Holes from loading to discharge", "machine.discharge_steps", 8, "-", "-", "assumed", ""),
     (
         "machine",
         "Index drive stiffness kp / kv / armature",
@@ -270,7 +270,7 @@ ROWS = [
         "4e5 / 8.5e3 / 40",
         "SI",
         "-",
-        "supuesto",
+        "assumed",
         "cam indexer, critically damped: < 0.05 deg error over the dwell; the robot cannot hold or drag the plate",
     ),
     (
@@ -280,7 +280,7 @@ ROWS = [
         "0.055-0.090",
         "m",
         "GOM, TSRP, PGI",
-        "de fuente",
+        "sourced",
         "TSRP accepts 35-100 mm; canning calibres 55-90 mm",
     ),
     (
@@ -290,7 +290,7 @@ ROWS = [
         0.068,
         "m",
         "PGI",
-        "supuesto",
+        "assumed",
         "PGI typical 60-70 mm; SD 8 mm assumed",
     ),
     (
@@ -300,10 +300,10 @@ ROWS = [
         115.0,
         "g",
         "PGI",
-        "de fuente",
-        "110-120 g at 60-70 mm; scaled with D^3 (supuesto)",
+        "sourced",
+        "110-120 g at 60-70 mm; scaled with D^3 (assumed)",
     ),
-    ("artichoke", "Head height / diameter", None, "1.00-1.15", "-", "-", "supuesto", "no source found"),
+    ("artichoke", "Head height / diameter", None, "1.00-1.15", "-", "-", "assumed", "no source found"),
     (
         "artichoke",
         "Stem length left on the head",
@@ -311,10 +311,10 @@ ROWS = [
         "0.015-0.040",
         "m",
         "PGI",
-        "supuesto",
+        "assumed",
         "PGI canning raw material: stem < 5 cm",
     ),
-    ("artichoke", "Friction coefficient", "artichoke.friction", 0.8, "-", "-", "supuesto", ""),
+    ("artichoke", "Friction coefficient", "artichoke.friction", 0.8, "-", "-", "assumed", ""),
     (
         "artichoke",
         "Seated orientation",
@@ -322,7 +322,7 @@ ROWS = [
         "head up, stem down",
         "-",
         "V",
-        "medido",
+        "measured",
         "acceptance optional (require_upright, Q-15)",
     ),
     (
@@ -332,7 +332,7 @@ ROWS = [
         0.25,
         "s",
         "-",
-        "decisión",
+        "decision",
         "a hole counts only if no robot body touched its head in the last 0.25 s before the deadline (else missed, event "
         "key held); holding one head over the moving hole was paid on about 45 of 49 deadlines before the gate; at 0.25 s "
         "the expert lost 11 of 31 loads, the ones it still touched; None or 0 disables",
@@ -344,7 +344,7 @@ ROWS = [
         10,
         "-",
         "-",
-        "decisión",
+        "decision",
         "closed batch for a controlled task (D-039); the plant and the vendor photo show a multi-layer heap",
     ),
     (
@@ -354,7 +354,7 @@ ROWS = [
         0,
         "-",
         "-",
-        "decisión",
+        "decision",
         "closed batch (D-039): lost and loaded heads are not replaced",
     ),
     (
@@ -364,7 +364,7 @@ ROWS = [
         0.19,
         "m",
         "-",
-        "decisión",
+        "decision",
         "within the arms' reach (the housing inlet at 0.08 m is deeper); used by the sustained setup",
     ),
     (
@@ -374,7 +374,7 @@ ROWS = [
         55.0,
         "deg",
         "-",
-        "decisión",
+        "decision",
         "the tray does not turn: the batch starts where the window gives access, from radius pile_r_min = 0.13 m out",
     ),
     (
@@ -384,7 +384,7 @@ ROWS = [
         0.13,
         "m",
         "-",
-        "decisión",
+        "decision",
         "world x <= 0.72 m, the scripted expert's picking depth; heads settling deeper are dropped again before t = 0",
     ),
     (
@@ -394,7 +394,7 @@ ROWS = [
         2.0,
         "1/s",
         "-",
-        "supuesto",
+        "assumed",
         "overhead conveyor + yellow sock (V); rate not measured",
     ),
     (
@@ -404,7 +404,7 @@ ROWS = [
         "two i2rt YAM arms (linear_4310 gripper) on the robot station, 0.61 m apart (Menagerie)",
         "-",
         "MEN, YAM",
-        "decisión",
+        "decision",
         "95 mm opening: heads > ~88 mm (~0.3 % of the caliber distribution) cannot be grasped",
     ),
     (
@@ -414,7 +414,7 @@ ROWS = [
         0.90,
         "m",
         "V",
-        "decisión",
+        "decision",
         "generic robot station: table flush with the machine deck at the loading-plate height, machine-side edge "
         "0.05 m from the cabinet, where the operator stands; robots mount on it per card",
     ),
@@ -425,7 +425,7 @@ ROWS = [
         0.92,
         "m",
         "-",
-        "decisión",
+        "decision",
         "only what the bases need: the YAM pair (0.61 m apart, 0.81 m over their base plates) plus 0.05 m each side",
     ),
     (
@@ -435,10 +435,10 @@ ROWS = [
         0.36,
         "m",
         "-",
-        "decisión",
+        "decision",
         "three flat 40 x 120 profiles with collision geometry for the deck, 40x40 legs and rails",
     ),
-    ("station", "Robot station table top thickness", "layout.table_t", 0.04, "m", "-", "decisión", ""),
+    ("station", "Robot station table top thickness", "layout.table_t", 0.04, "m", "-", "decision", ""),
     (
         "station",
         "Robot station machine-side edge to the cabinet front",
@@ -446,7 +446,7 @@ ROWS = [
         0.05,
         "m",
         "-",
-        "decisión",
+        "decision",
         "puts the station origin 0.85 m from the plate axis (layout.station_x_local), where the operator stands (V)",
     ),
     (
@@ -456,7 +456,7 @@ ROWS = [
         "2.0 rad/s",
         "-",
         "-",
-        "supuesto",
+        "assumed",
         "i2rt publishes no joint-speed limit for the YAM; 2.0 rad/s is a conservative cap",
     ),
     (
@@ -466,7 +466,7 @@ ROWS = [
         "yes",
         "-",
         "V",
-        "medido",
+        "measured",
         "the benchmark models ONE machine (reduced problem, D-027); every machine is the same task",
     ),
     (
@@ -476,7 +476,7 @@ ROWS = [
         "none",
         "-",
         "V",
-        "medido",
+        "measured",
         "not visible in V; vendor photos show an optional platform",
     ),
     (
@@ -486,7 +486,7 @@ ROWS = [
         "not modelled",
         "-",
         "-",
-        "decisión",
+        "decision",
         "walls, overhead conveyor and chutes, floor flume, crates, bins and neighbouring machines do not change "
         "the robot's task (D-031); supply is modelled at the housing inlet",
     ),
@@ -497,10 +497,10 @@ ROWS = [
         "~49 (43-55)",
         "1/min",
         "V",
-        "medido",
+        "measured",
         "7-9 of 9 holes filled in 9.9 s",
     ),
-    ("human", "Hand press on the seated artichoke", None, "0.74-1.2", "s", "V", "medido", ""),
+    ("human", "Hand press on the seated artichoke", None, "0.74-1.2", "s", "V", "measured", ""),
     (
         "fidelity",
         "Sim-to-real validation",
@@ -508,7 +508,7 @@ ROWS = [
         "visual comparison only",
         "-",
         "V",
-        "medido",
+        "measured",
         "side-by-side views vs plant video (compare_views.py); no real-robot anchor yet",
     ),
     (
@@ -518,10 +518,10 @@ ROWS = [
         "batch 10 x 120 s; sustained 10 x 600 s; seeds 0-9",
         "-",
         "-",
-        "decisión",
+        "decision",
         "frozen in protocol.py; hidden seeds held by the maintainers",
     ),
-    ("human", "Vendor rating, 1 operator", None, "3,000/h (50/min)", "-", "TSRP", "de fuente", ""),
+    ("human", "Vendor rating, 1 operator", None, "3,000/h (50/min)", "-", "TSRP", "sourced", ""),
 ]
 
 

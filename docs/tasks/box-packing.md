@@ -25,9 +25,7 @@ parameter in `deploybench card BoxPacking-v0` names its episode (`E164`, `E160`,
 What is in this repository: numbers and prose measured from the clips, and nothing else. No frame, crop or texture
 derived from the video pixels is stored (the footage lives in the git-ignored `datasets/` folder, see
 `datasets/arete_egocentric_sample/REVISION`), no factory, brand, text or person is reproduced, and the worker's hands
-are not modelled. The hand statistics are reproduced with
-`uv run --with pyarrow --with numpy python -m deploybench.scripts.egocentric_hands --episodes 164 160 163`
-(pyarrow is not a dependency of DeployBench).
+are not modelled.
 
 ## The real operation (episode 164)
 
@@ -75,7 +73,7 @@ full table with sources and labels.
 
 ## RL environment
 
-`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.box_packing.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("BoxPacking-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks._envspec BoxPacking-v0`) and a test keeps it equal.
+`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.box_packing.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("BoxPacking-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks.common.envspec BoxPacking-v0`) and a test keeps it equal.
 
 | Observation | Shape | Type | Unit | Meaning |
 |---|---|---|---|---|
@@ -160,8 +158,7 @@ with YAM, seeds 0, 1, 100 and 101 each finished with 48 retained boxes and zero 
 101 each lost one temporary credit before the box qualified again. These seeds informed development.
 
 **Earlier development result (not the protocol).** These are **not held-out seeds**: the policy was developed and debugged on
-seeds 0, 1, 100-103 and 300-302, among others it is reported on. Seeds 0, 1 and 300-305, one episode each,
-`MUJOCO_GL=egl python -m deploybench.scripts.box_packing_eval --seeds 0 1 300 301 302 303 304 305 --seconds 300`:
+seeds 0, 1, 100-103 and 300-302, among others it is reported on. Seeds 0, 1 and 300-305, one episode each with a 300-second limit.
 
 | | |
 |---|---|
@@ -275,7 +272,7 @@ check the final materials, shadows and print at working distance.
 `objects/product_box/v0` (with `physics.json`) and `scenes/box_packing/v0/scene.json` (layout, cameras, robot rest poses); the YAM station is the shared
 `fixtures/robot_table/v0`. They are reproduced by `models/fixtures/packing_bench.py` (with the clutter of `packing_props.py`),
 `shipping_carton.py`, `packing_hall.py`, `packing_paint.py` (shared painting
-helpers), `packing_mesh.py` (the drawn shapes) and `models/objects/product_box.py` through `scripts/build_assets.py` (byte-identical rebuilds were checked). The physical model is
+helpers), `packing_mesh.py` (the drawn shapes) and `models/objects/product_box.py` through `models/build_assets.py` (byte-identical rebuilds were checked). The physical model is
 composed in `models/scenes/packing_workcell.py`; `tasks/box_packing/scene.py` only adds parking slots and bindings.
 
 ## Cost
@@ -299,6 +296,6 @@ the wrist cameras were not timed again. Physics is unchanged.
   folded out of the robot's way instead).
 - Before the slower wrist withdrawal, housing contact with the side walls reached 0.41 mm on seed 0 and 0.37 mm on seed 1. The seed 0 regression checks clearance every physics step.
 - The expert is a first version: it re-grasps only flat strays within the 4 s rework window on both cards.
-- The viewer window (`python -m deploybench.scripts.watch --task BoxPacking-v0`) was not opened in the test
+- The viewer window (`python -m deploybench.sim.watch --task BoxPacking-v0`) was not opened in the test
   environment (headless runs and the camera insets' code path were).
 - The standard protocol pauses the simulation during inference.

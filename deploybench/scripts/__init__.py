@@ -1,1 +1,1 @@
-"""Utility scripts, run as modules: ``python -m deploybench.scripts.<name>``."""
+"""Expert demonstration generation and native policy evaluation."""

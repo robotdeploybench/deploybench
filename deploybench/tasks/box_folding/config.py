@@ -124,3 +124,25 @@ class BoxFoldingConfig:
             (lay.jig_x, lay.jig_y), (lay.feed_x, lay.feed_y),
             clearance=j.clearance, roller_r=j.roller_r, base_h=j.base_h, side_drop=j.side_drop,
         )  # fmt: skip
+
+
+# Frozen evaluation protocol
+PROTOCOL = {
+    "id": "BoxFolding-v0/standard",
+    "session_s": 300.0,  # simulated time per session: room for about four blanks at the clip's 20 s plus turnover and retries
+    "public_seeds": list(range(10)),
+    "hidden_seeds": "held by the maintainers (verified entries only)",
+    "latency_mode": "paused_world",
+    "validation_revision": "solid-flaps-retained-folds-v2",
+    "unit_of_analysis": "session",  # every session counts; no best-of-N
+    "aggregation": {
+        "folded_per_min": "mean over sessions, 95 % bootstrap interval resampling sessions",
+        "fold_rate": "pooled folded blanks over blanks that ended (folded or failed), Wilson 95 % interval",
+        "time_to_fold_s": "median over the folded blanks of all sessions",
+    },
+    "deviations_allowed": "none for leaderboard entries; research runs must declare them in the manifest",
+}
+
+# Tool-assisted setup: a folding jig and a blank feeder on the bench. Same seeds, session length and judge; its
+# results are reported on their own and never pooled with the bare bench (the default, without a level).
+PROTOCOL["levels"] = {"jig": {"jig.enabled": True}}

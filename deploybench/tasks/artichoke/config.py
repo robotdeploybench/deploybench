@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass, field
 
 from deploybench.models.fixtures.peeler import PeelerGeom
 from deploybench.models.scenes.artichoke_loading import LAYOUT
+from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 PLANT_INDEX_PERIOD_S = 1.10  # time per hole measured on the plant video (n = 8, SD 0.05 s)
 # The three plate speeds of the evaluation protocol, as time per hole (s). Fixed as shares of the plant speed
@@ -154,3 +155,30 @@ def cycloid(u: float) -> tuple[float, float]:
     """Cycloidal index law (position fraction, velocity fraction per unit u) for u in [0, 1]."""
     u = min(max(u, 0.0), 1.0)
     return u - math.sin(2 * math.pi * u) / (2 * math.pi), 1.0 - math.cos(2 * math.pi * u)
+
+
+# Frozen evaluation protocol
+PROTOCOL = standard_protocol(
+    "ArtichokeLoading-v0",
+    session_s=120.0,  # simulated machine time per session (~55 holes at 2.20 s for a batch of 10, retries included)
+    aggregation={
+        "batch_yield": "pooled batch heads, Wilson 95 % interval",
+        "fill_rate": "pooled holes, Wilson 95 % interval",
+        "loads_per_min": MEAN_BOOTSTRAP,
+    },
+)
+
+# Every level is run with the same seeds, batch and session length and reported on its own (never pooled or averaged).
+PROTOCOL["levels"] = {name: {"machine.index_period_s": period} for name, period in PACE_LEVELS.items()}
+PROTOCOL["official_level"] = OFFICIAL_LEVEL
+
+# Sustained setup (D-041): the same speeds with the chute resupplying, over a longer session
+for _name, _period in PACE_LEVELS.items():
+    PROTOCOL["levels"][f"{_name}-sustained"] = {
+        "machine.index_period_s": _period,
+        "artichoke.pile_target": SUSTAINED_PILE,
+    }
+PROTOCOL["level_session_s"] = {f"{name}-sustained": SUSTAINED_SESSION_S for name in PACE_LEVELS}
+
+# Development revision. Earlier evidence belongs to the archived, pre-release definition.
+PROTOCOL["process_revision"] = "head-centred-hull-spawn-single-credit-1"

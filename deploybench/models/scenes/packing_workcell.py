@@ -5,7 +5,7 @@ The benchmark scene holds only what the task needs (D-031): the floor, the packi
 robot station (``models.fixtures.robot_table``), the pool of product boxes
 (``models/assets/objects/product_box``) and the robot. Layout, cameras and rest poses come from the
 JSON scene blueprint ``models/assets/scenes/box_packing``. Process logic (supply, judging, assists)
-lives in :mod:`deploybench.tasks.box_packing.process`; this module only builds the model and
+lives in :mod:`deploybench.tasks.box_packing.dynamics`; this module only builds the model and
 resolves the names and poses the process needs.
 
 World frame: origin at the robot station (on its top surface), ``+x`` towards the bench, ``z`` up;

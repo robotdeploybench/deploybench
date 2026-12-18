@@ -458,7 +458,7 @@ To refresh the website from a complete local MuJoCo preview, run from
 the repository root and review the generated changes before publishing.
 
 ```bash
-python -m deploybench.evaluation.overview runs/reports/current
+python -m deploybench.reporting.overview runs/reports/current
 ```
 
 The export updates the charts and episode viewer and copies matched MP4s to

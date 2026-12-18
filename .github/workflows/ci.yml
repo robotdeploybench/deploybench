@@ -95,13 +95,13 @@ jobs:
       - name: Check the development contract and resume the stationary controller
         run: |
           source .venv/bin/activate
-          python -m deploybench.scripts.freeze --design examples/development.yaml --write runs/check/contract.json
+          python -m deploybench.evaluation.freeze --design examples/development.yaml --write runs/check/contract.json
           python -m pytest -q tests/integration/test_timing_session.py
           python -m deploybench.experiments examples/development.yaml --out runs/check/batch
           python -m deploybench.experiments examples/development.yaml --out runs/check/batch --resume
           python -m deploybench.report runs/check/batch --design examples/development.yaml \
             --pair immediate delayed --parquet --out runs/check/report
-          python -m deploybench.scripts.freeze --design examples/development.yaml --check runs/check/contract.json
+          python -m deploybench.evaluation.freeze --design examples/development.yaml --check runs/check/contract.json
 
   yam-5:
     if: github.event_name == 'push'

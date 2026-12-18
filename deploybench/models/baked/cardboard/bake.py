@@ -13,7 +13,7 @@ Writes three PNG files that are committed next to this script and read by ``mode
 
 Nothing here is measured on a real board except the colour, which follows a person-free crop of a photo of a kraft
 mailer blank (mean about 0.77, 0.66, 0.45 in sRGB under that photo's light; low evidence). No brand, text or print.
-The package never runs Blender: ``scripts.build_assets`` only reads the committed images. Blender 4.0, Cycles, CPU.
+The package never runs Blender: ``models.build_assets`` only reads the committed images. Blender 4.0, Cycles, CPU.
 """
 
 import math

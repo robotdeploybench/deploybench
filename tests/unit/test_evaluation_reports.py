@@ -9,10 +9,10 @@ import pytest
 from deploybench.cli import main
 from deploybench.evaluation import batch, report
 from deploybench.evaluation.design import design, preview_rules
-from deploybench.evaluation.overview import BRANDS, CHECKPOINTS, PARAMETERS, SIZE_NOTES, overview
 from deploybench.experiments import load
 from deploybench.policies.yam_local import LOCAL
 from deploybench.policies.yam_snapshots import SNAPSHOTS
+from deploybench.reporting.overview import BRANDS, CHECKPOINTS, PARAMETERS, SIZE_NOTES, overview
 
 
 @pytest.fixture
@@ -96,6 +96,8 @@ def test_live_publishes_and_offline_merges_without_charging(tmp_path, monkeypatc
         assert video.is_file() and not video.parent.readlink().is_absolute()
     assert "Mean progress 100.00%" in (current / name / "index.html").read_text()
     page = (current / "index.html").read_text()
+    assert 'href="overview.css"' in page
+    assert (current / "overview.css").stat().st_size > 0
     assert (
         page.index("Overall completion")
         < page.index("Performance by task")

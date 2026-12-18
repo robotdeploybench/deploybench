@@ -24,9 +24,9 @@ from dataclasses import asdict, dataclass
 import mujoco
 import numpy as np
 
-from deploybench.tasks._control_utils import slerp_step, tool_quat
-from deploybench.tasks._expert import require_reference_robot
-from deploybench.tasks.screw_sorting.process import REGION_BOX
+from deploybench.tasks.common.control import slerp_step, tool_quat
+from deploybench.tasks.common.controllers import require_reference_robot
+from deploybench.tasks.screw_sorting.dynamics import REGION_BOX
 
 # i2rt YAM linear_4310 gripper: pad separation = 2 x finger travel; travel 0.0475 m open, -0.005 closed
 _OPEN_TRAVEL, _CLOSED_TRAVEL = 0.0475, -0.005

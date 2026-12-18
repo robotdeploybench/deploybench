@@ -1,10 +1,10 @@
-"""How ``scripts.watch`` shows BoxFolding-v0: the front camera, the two wrists, a scoreboard of folded boxes.
+"""How ``sim.watch`` shows BoxFolding-v0: the front camera, the two wrists, a scoreboard of folded boxes.
 
 ``--level jig`` shows the tool-assisted setup with its own expert."""
 
 from __future__ import annotations
 
-from deploybench.tasks._view import ViewSpec
+from deploybench.tasks.common.envspec import ViewSpec
 
 
 def _on_event(event: dict, tally: dict[str, int]) -> str | None:

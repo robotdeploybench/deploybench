@@ -3,13 +3,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from deploybench.demonstrations import cli
 from deploybench.demonstrations.checkpoint import workspace
+from deploybench.scripts import demos
 
 
 def test_resume_after_interrupted_episode(tmp_path, monkeypatch):
     env = SimpleNamespace(sim=SimpleNamespace(dt=0.005), close=lambda: None)
-    monkeypatch.setattr(cli, "station", lambda *a, **kw: (env, object))
+    monkeypatch.setattr(demos, "station", lambda *a, **kw: (env, object))
     calls = []
 
     def rollout(task, env, expert, seed, *args, **kwargs):
@@ -18,7 +18,7 @@ def test_resume_after_interrupted_episode(tmp_path, monkeypatch):
             raise KeyboardInterrupt
         return dict(seed=seed, frames=3, successes=1, attempts=1, end="terminal")
 
-    monkeypatch.setattr(cli, "rollout", rollout)
+    monkeypatch.setattr(demos, "rollout", rollout)
     args = SimpleNamespace(
         task="box_folding",
         command="validate",
@@ -33,14 +33,14 @@ def test_resume_after_interrupted_episode(tmp_path, monkeypatch):
         pause_probability=0.4,
     )
     with pytest.raises(KeyboardInterrupt):
-        cli.run(args)
+        demos.run(args)
     work = tmp_path / ".box_folding.inprogress"
     assert (work / "000000/record.json").is_file()
     (work / ".partial/unfinished.mp4").write_bytes(b"bad")
     with pytest.raises(ValueError, match="different settings"):
-        cli.run(SimpleNamespace(**(vars(args) | {"fps": 20})))
-    cli.run(args)
-    cli.run(args)
+        demos.run(SimpleNamespace(**(vars(args) | {"fps": 20})))
+    demos.run(args)
+    demos.run(args)
     assert calls == [100, 101, 101, 102]
     root = tmp_path / args.task
     assert not work.exists()

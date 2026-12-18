@@ -1,6 +1,6 @@
 import pytest
 
-from deploybench.scripts import freeze
+from deploybench.evaluation import freeze
 
 
 def test_freeze_detects_changes(tmp_path, monkeypatch):

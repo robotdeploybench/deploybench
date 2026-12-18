@@ -7,7 +7,7 @@ import numpy as np
 from deploybench.policies import InvalidCommand
 from deploybench.policies.bimanual import render_views
 from deploybench.policies.yam import YamController
-from deploybench.tasks._control_utils import quat_matrix
+from deploybench.tasks.common.control import quat_matrix
 
 CAMERAS = {"overhead": "top", "wrist_l": "left", "wrist_r": "right"}
 HISTORY_TICKS = 20  # XDOF video offsets [-30, 0] at an assumed 30 Hz.

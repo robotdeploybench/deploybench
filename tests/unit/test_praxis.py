@@ -68,7 +68,7 @@ def test_cli(monkeypatch, tmp_path):
 def test_rig_geometry_resampling_and_validation():
     pytest.importorskip("scipy")
     from deploybench.policies.praxis.controller import VIEWS, Rig
-    from deploybench.tasks._control_utils import quat_matrix
+    from deploybench.tasks.common.control import quat_matrix
 
     rig = Rig(SimpleNamespace(robot_pos=[1, 2, 3], robot_quat=[1, 0, 0, 0]))
     obs = dict(tcp_pos=np.array([[1.0, 2.0, 3.0], [1.0, 2.0, 3.0]]), tcp_quat=np.tile([1, 0, 0, 0], (2, 1)))

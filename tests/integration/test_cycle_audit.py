@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from deploybench.scripts.audit_cycle import main
+from deploybench.evaluation.audit_cycle import main
 
 pytestmark = pytest.mark.mujoco
 

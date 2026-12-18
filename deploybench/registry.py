@@ -37,9 +37,9 @@ class TaskSpec:
     runner: str | None = None  # "module:callable" running a scripted-reference session
     summarizer: str | None = None  # "module:callable": event log -> summary (pure; used by verify)
     protocol: str | None = None  # "module:ATTR" frozen evaluation protocol (seeds, session length)
-    asset_builder: str | None = None  # "module:callable(root)" writing the task's models (``scripts.build_assets``)
+    asset_builder: str | None = None  # "module:callable(root)" writing the task's models (``models.build_assets``)
     aggregator: str | None = None  # "module:callable": session summaries -> pooled result (``deploybench aggregate``)
-    viewer: str | None = None  # "module:ATTR" ViewSpec of the shared viewer (``scripts.watch --task``)
+    viewer: str | None = None  # "module:ATTR" ViewSpec of the shared viewer (``sim.watch --task``)
     env_spec: str | None = None  # "module:ATTR" EnvSpec: observation, action, reward, termination (no simulator)
     assets: tuple[str, ...] = ()  # model-library directories the task uses (fingerprinted; empty = whole library)
     kwargs: dict[str, Any] = field(default_factory=dict)  # default keyword arguments

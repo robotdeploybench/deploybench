@@ -9,13 +9,13 @@ pass the retention check. A partial fold earns zero units. All YAM-5 systems als
 [task progress percentage](../experiment.md#box-folding-task-progress) for
 verified milestones. This diagnostic has no effect on ranking or termination.
 
-Watch the expert: `python -m deploybench.scripts.watch --task BoxFolding-v0`. Do not set `MUJOCO_GL=glfw`: the camera insets
+Watch the expert: `python -m deploybench.sim.watch --task BoxFolding-v0`. Do not set `MUJOCO_GL=glfw`: the camera insets
 then render so slowly that the window runs about 5 times slower than real time (measured on one laptop).
 
 ## YAM bare bench
 
 ```bash
-python -m deploybench.scripts.watch --task BoxFolding-v0 --robot i2rt_yam_bimanual
+python -m deploybench.sim.watch --task BoxFolding-v0 --robot i2rt_yam_bimanual
 ```
 
 The narrower YAM pads can lose the suspended blank. After the first side locks, the
@@ -90,7 +90,7 @@ straight down only 0.71, tool 60 degrees 0.92 (`tests/integration/test_box_foldi
 
 ## RL environment
 
-`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.box_folding.env:make_env(robot=None, task_cfg=None)`. The block below is generated from the code (`python -m deploybench.tasks._envspec BoxFolding-v0`) and a test keeps it equal. Crease and panel order: floor, end_pos, end_neg, front, back, lid, tuck (panels); end_pos, end_neg, front, back, lid, tuck (creases).
+`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.box_folding.env:make_env(robot=None, task_cfg=None)`. The block below is generated from the code (`python -m deploybench.tasks.common.envspec BoxFolding-v0`) and a test keeps it equal. Crease and panel order: floor, end_pos, end_neg, front, back, lid, tuck (panels); end_pos, end_neg, front, back, lid, tuck (creases).
 
 | Observation | Shape | Type | Unit | Meaning |
 |---|---|---|---|---|
@@ -186,7 +186,7 @@ The first hook attempt misses on most blanks (the pad lands on top of the wall);
 A second setup of the same task, to compare folding by dexterity on a bare bench with simple motions plus a fixture
 (the maintainer's proposal, 2026-12-07). Same blank, same seeds, same session length, same judge with one addition;
 **its results are never pooled with the bare bench.** Select it with `--level jig`
-(`deploybench run BoxFolding-v0 --level jig ...`, `python -m deploybench.scripts.watch --task BoxFolding-v0 --level jig`).
+(`deploybench run BoxFolding-v0 --level jig ...`, `python -m deploybench.sim.watch --task BoxFolding-v0 --level jig`).
 
 | Element | Model (`models/fixtures/box_folding_jig.py`) |
 |---|---|
@@ -204,7 +204,7 @@ of the side walls are still pushed over by the robot, and the robot still fetche
 **YAM.** Run the same fixture with the YAM mount and the registered jig expert.
 
 ```bash
-python -m deploybench.scripts.watch --task BoxFolding-v0 --robot i2rt_yam_bimanual --level jig
+python -m deploybench.sim.watch --task BoxFolding-v0 --robot i2rt_yam_bimanual --level jig
 ```
 
 The YAM bases sit closer to the feeder than on the bare bench. The overhead

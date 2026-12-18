@@ -9,7 +9,7 @@ pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 
 
 def test_expert_loads_holes_through_the_action_space_and_records_a_demo(tmp_path):
-    from deploybench.scripts.record_demos import main
+    from deploybench.demonstrations.record_demos import main
 
     assert main(["ArtichokeLoading-v0", "--out", str(tmp_path), "--seconds", "20", "--no-images"]) == 0
     run = tmp_path / "seed00000"

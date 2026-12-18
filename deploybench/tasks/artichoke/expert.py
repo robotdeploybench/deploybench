@@ -22,7 +22,8 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
-from deploybench.tasks._control_utils import (
+from deploybench.tasks.artichoke.grasp import GripperProbe
+from deploybench.tasks.common.control import (
     axis_angle_quat,
     heading_frame,
     quat_matrix,
@@ -30,8 +31,7 @@ from deploybench.tasks._control_utils import (
     slerp_step,
     unit,
 )
-from deploybench.tasks._expert import require_reference_robot
-from deploybench.tasks.artichoke.grasp import GripperProbe
+from deploybench.tasks.common.controllers import require_reference_robot
 
 # finger joint positions of the open linear_4310 gripper (the reference robot's)
 _OPEN_FINGERS = {"left_finger": 0.0475, "right_finger": 0.0475}

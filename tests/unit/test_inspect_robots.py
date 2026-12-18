@@ -214,7 +214,7 @@ def test_session_iterator_cleanup_and_delivery(fake, tmp_path):
 
 
 def test_native_dispatch_closes_on_client_failure(monkeypatch, tmp_path):
-    from deploybench.tasks import _runner
+    from deploybench.tasks.common import runner
 
     cleanup = Mock()
 
@@ -224,9 +224,9 @@ def test_native_dispatch_closes_on_client_failure(monkeypatch, tmp_path):
         finally:
             cleanup()
 
-    monkeypatch.setattr(_runner, "controller_steps", prompt)
+    monkeypatch.setattr(runner, "controller_steps", prompt)
     with pytest.raises(TimeoutError):
-        _runner.run_controller_session(tmp_path, 1, 0)
+        runner.run_controller_session(tmp_path, 1, 0)
     cleanup.assert_called_once()
 
 

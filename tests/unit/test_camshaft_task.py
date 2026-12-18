@@ -10,11 +10,10 @@ import deploybench
 from deploybench.fingerprint import fingerprint, recorded_fingerprints
 from deploybench.models.objects import camshaft
 from deploybench.tasks.camshaft import TASK_ID, params
-from deploybench.tasks.camshaft.config import CamshaftTaskConfig, LineConfig
+from deploybench.tasks.camshaft.config import PROTOCOL, CamshaftTaskConfig, LineConfig
 from deploybench.tasks.camshaft.metrics import summarize
-from deploybench.tasks.camshaft.protocol import PROTOCOL
 
-LABELS = {"medido", "de fuente", "derivado", "supuesto", "decisión"}
+LABELS = {"measured", "sourced", "derived", "assumed", "decision"}
 SOURCES = {"V", "TYP", "YAM", "-"}
 
 
@@ -33,7 +32,7 @@ def test_every_row_is_labelled_and_sourced():
         assert label in LABELS, (name, label)
         for token in (t.strip() for t in src.split(",")):
             assert token in SOURCES, (name, token)
-        if label in {"medido", "de fuente", "derivado"}:
+        if label in {"measured", "sourced", "derived"}:
             assert src != "-", f"{name}: a {label} value needs a source"
 
 
@@ -164,8 +163,8 @@ def test_camshaft_core_collision_spans_the_drawn_ends(tmp_path):
 
 
 def test_levels_warmup_and_no_pooling_across_paces():
-    from deploybench.tasks._runner import level_config, protocol_deviations
     from deploybench.tasks.camshaft.metrics import aggregate_sessions
+    from deploybench.tasks.common.runner import level_config, protocol_deviations
 
     assert [level_config(TASK_ID, k).line.period_s for k in ("L1", "L2", "L3")] == [10.0, 8.0, 6.0]
     with pytest.raises(ValueError):

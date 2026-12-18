@@ -35,14 +35,6 @@ import math
 import numpy as np
 
 from deploybench.models.fixtures.box_folding_jig import jig_top_z, pick_z, seat_z
-from deploybench.tasks._control_utils import (
-    axis_angle_quat,
-    heading_frame,
-    mat_to_quat,
-    quat_mul,
-    slerp_step,
-    unit,
-)
 from deploybench.tasks.box_folding.expert import (
     _RIDGE,
     BENCH_Z,
@@ -56,6 +48,14 @@ from deploybench.tasks.box_folding.expert import (
     _rz,
     _smooth,
     _tool_matrix,
+)
+from deploybench.tasks.common.control import (
+    axis_angle_quat,
+    heading_frame,
+    mat_to_quat,
+    quat_mul,
+    slerp_step,
+    unit,
 )
 
 PANEL_OF = {RIGHT: 1, LEFT: 2}  # the side wall each arm faces: end_pos (+x) for the right arm, end_neg for the left

@@ -101,7 +101,7 @@ def test_fr3_finishes_without_linkage_contact_or_rework(tmp_path, seed):
     from deploybench.cli import verify_run
     from deploybench.core.results import read_run
     from deploybench.embodiments.catalog import FRANKA_FR3_DUO_ROBOTIQ2F85
-    from deploybench.scripts.audit_cycle import Audit
+    from deploybench.evaluation.audit_cycle import Audit
     from deploybench.tasks.box_packing.session import run_session
 
     audit = Audit(make_expert(), tmp_path, poses=False)

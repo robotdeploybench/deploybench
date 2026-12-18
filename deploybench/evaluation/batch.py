@@ -17,7 +17,7 @@ from .session import episode, verify_attempts
 
 def _probes(root, task, seed, verify_only, robot, order_seconds, design_hash, backend):
     if not verify_only:
-        from deploybench.scripts.audit_integrity import SPECS, run_probe
+        from deploybench.evaluation.audit_integrity import SPECS, run_probe
 
     evidence = {}
     # A hinged blank has no loose parts for the sweep and grasp probes.

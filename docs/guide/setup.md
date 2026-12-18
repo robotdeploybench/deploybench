@@ -26,7 +26,7 @@ deploybench verify runs/box
 ```
 
 Expect zero boxes from this stationary controller. To see the scripted expert
-in a desktop window, run `python -m deploybench.scripts.watch --task BoxPacking-v0`.
+in a desktop window, run `python -m deploybench.sim.watch --task BoxPacking-v0`.
 See [policies](policies/README.md) for external controllers and model integrations.
 The [preview protocol](../experiment.md) uses separate workloads and settings.
 
@@ -125,8 +125,8 @@ and inspect [replays](../validation/demos.md). Freeze a private design before
 calibration, then check the same contract before each stage. To rehearse locally:
 
 ```bash
-python -m deploybench.scripts.freeze --design examples/development.yaml --write runs/contract.json
-python -m deploybench.scripts.freeze --design examples/development.yaml --check runs/contract.json
+python -m deploybench.evaluation.freeze --design examples/development.yaml --write runs/contract.json
+python -m deploybench.evaluation.freeze --design examples/development.yaml --check runs/contract.json
 ```
 
 For an independent study, use disjoint `development`, `calibration` and `held_out`

@@ -18,8 +18,8 @@ from deploybench.integrations.inspect_robots.bridge import DEFAULT_TASK, METRICS
 from deploybench.integrations.inspect_robots.policy import AgentPolicy
 from deploybench.observations import proprio
 from deploybench.registry import _resolve, spec
-from deploybench.tasks._runner import WALL_CLOCK_FIELDS, HoldController
 from deploybench.tasks.box_folding.expert import make_expert
+from deploybench.tasks.common.runner import WALL_CLOCK_FIELDS, HoldController
 
 pytestmark = [
     pytest.mark.mujoco,

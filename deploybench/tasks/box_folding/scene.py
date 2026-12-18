@@ -27,7 +27,7 @@ from deploybench.models.scenes.box_folding_workcell import (
 )
 from deploybench.sim.interface import Embodiment
 from deploybench.tasks.box_folding.config import SIM_DT, BoxFoldingConfig
-from deploybench.tasks.box_folding.process import ProcessBindings
+from deploybench.tasks.box_folding.dynamics import ProcessBindings
 
 __all__ = [
     "CAMERAS",

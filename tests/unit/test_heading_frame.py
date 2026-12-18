@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from deploybench.tasks._control_utils import heading_frame, mat_to_quat
+from deploybench.tasks.common.control import heading_frame, mat_to_quat
 
 
 @pytest.mark.parametrize("flip", [False, True])

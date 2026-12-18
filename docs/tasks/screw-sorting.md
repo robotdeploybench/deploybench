@@ -14,9 +14,7 @@ sensorised glove, a head camera (960 × 720) and a wrist camera (640 × 480) at 
 are **out of scope and not modelled (future work)**.
 
 Footage and anything cropped or derived from its pixels stays in the git-ignored `datasets/` folder and is never
-committed. The repository holds only numbers measured from the hand-tracking data (reproduce them with
-`uv run --extra datasets python -m deploybench.scripts.screw_study`; `pyarrow` and `pandas` are an optional extra, not
-core dependencies) and code-drawn models. No brand, lettering, person or workplace is reproduced; the worker and the glove
+committed. The repository holds only numbers measured from the hand-tracking data and code-drawn models. No brand, lettering, person or workplace is reproduced; the worker and the glove
 are not modelled.
 
 ## The real operation
@@ -78,7 +76,7 @@ MuJoCo uses `dt = 0.005 s`, implicitfast, elliptic cones with impratio 10, 5 nos
 
 ## RL environment
 
-`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.screw_sorting.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("ScrewSorting-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks._envspec ScrewSorting-v0`) and a test keeps it equal.
+`reset(seed) -> obs, info` and `step(action) -> obs, reward, terminated, truncated, info` of `deploybench.tasks.screw_sorting.env:make_env(robot=None, task_cfg=None)`. With the optional Gymnasium extra (`pip install "deploybench[gym]"`), `deploybench.gym.make("ScrewSorting-v0", robot=None)` gives the same environment with `observation_space` and `action_space`. Shapes use `n_arms` and `n_joints` of the robot card and the task's own sizes; the block below is generated from the code (`python -m deploybench.tasks.common.envspec ScrewSorting-v0`) and a test keeps it equal.
 
 | Observation | Shape | Type | Unit | Meaning |
 |---|---|---|---|---|
@@ -128,8 +126,8 @@ box, and a watchdog abandons any phase that stalls for 9 s. Controllers with no 
 `deploybench.tasks.screw_sorting.controllers:make_random`.
 
 ```bash
-python -m deploybench.scripts.watch --task ScrewSorting-v0                  # viewer: head camera and both wrists
-python -m deploybench.scripts.watch --task ScrewSorting-v0 --headless --seconds 60
+python -m deploybench.sim.watch --task ScrewSorting-v0                  # viewer: head camera and both wrists
+python -m deploybench.sim.watch --task ScrewSorting-v0 --headless --seconds 60
 ```
 
 Expert 0.8 rechecks how far the screw sits below the tool centre during transfer. A screw more than 8.5 mm below the centre is near the pad tips. The expert halves its carry and turn speeds for a shallow grip on the 10 mm screw and, on Steel, the 20 mm screw.

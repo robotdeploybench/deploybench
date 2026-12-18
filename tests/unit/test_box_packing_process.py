@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 from deploybench.tasks.box_packing.config import SIM_DT, BoxPackingTaskConfig
+from deploybench.tasks.box_packing.dynamics import PackingProcess, ProcessBindings, park_grid
 from deploybench.tasks.box_packing.metrics import summarize
-from deploybench.tasks.box_packing.process import PackingProcess, ProcessBindings, park_grid
 
 N_STEP_CHECK = 5  # one check every 5 physics steps (50 ms at dt = 0.01)
 ALONG_X = np.array([math.cos(-math.pi / 4), 0.0, 0.0, math.sin(-math.pi / 4)])  # local y -> world x
@@ -266,7 +266,7 @@ def test_the_process_does_not_import_a_simulator():
     import subprocess
     import sys
 
-    code = "import sys, deploybench.tasks.box_packing.process; assert 'mujoco' not in sys.modules"
+    code = "import sys, deploybench.tasks.box_packing.dynamics; assert 'mujoco' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True, capture_output=True, text=True)
 
 

@@ -26,8 +26,8 @@ from typing import Any
 
 from deploybench.metrics import rate_per_min, wilson_interval
 from deploybench.metrics.aggregate import pooled_rate, session_rate, single_task
-from deploybench.tasks._metrics_common import SessionLog
 from deploybench.tasks.artichoke.params import HUMAN_REFERENCE
+from deploybench.tasks.common.metrics import SessionLog
 
 METRICS_VERSION = "artichoke_loading.metrics/4"
 

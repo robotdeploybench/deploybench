@@ -5,7 +5,7 @@ from dream_ik.decode import mat_to_rot6d, rot6d_to_mat
 from scipy.spatial.transform import Rotation
 
 from deploybench.observations import YAM_CAMERAS
-from deploybench.tasks._control_utils import quat_matrix
+from deploybench.tasks.common.control import quat_matrix
 
 # Columns of the Dream TCP expressed in DeployBench TCP coordinates.
 # X follows the jaws (+Y), Z points toward the fingertips (+Z).

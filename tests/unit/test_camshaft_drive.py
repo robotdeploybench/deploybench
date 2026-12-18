@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from deploybench.tasks.camshaft.config import PACE_LEVELS, SIM_DT, CamshaftTaskConfig
-from deploybench.tasks.camshaft.process import ProcessBindings, TendingProcess
+from deploybench.tasks.camshaft.dynamics import ProcessBindings, TendingProcess
 
 
 @pytest.mark.parametrize("period", PACE_LEVELS.values())

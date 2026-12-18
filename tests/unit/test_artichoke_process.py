@@ -10,8 +10,7 @@ import pytest
 
 from deploybench.sim.interface import SimBackend
 from deploybench.tasks.artichoke.config import SIM_DT, ArtichokeTaskConfig, cycloid
-from deploybench.tasks.artichoke.metrics import summarize
-from deploybench.tasks.artichoke.process import (
+from deploybench.tasks.artichoke.dynamics import (
     PeelerProcess,
     ProcessBindings,
     ReleaseGate,
@@ -19,6 +18,7 @@ from deploybench.tasks.artichoke.process import (
     park_grid,
     shape_bindings,
 )
+from deploybench.tasks.artichoke.metrics import summarize
 
 PLATE = "peeler/spin"
 HEAD = 0.05  # m, stem cut -> head centre of every mock artichoke
@@ -205,7 +205,7 @@ def test_mock_satisfies_the_backend_interface():
 
 def test_process_module_is_simulator_free():
     code = (
-        "import sys, deploybench.tasks.artichoke.process; "
+        "import sys, deploybench.tasks.artichoke.dynamics; "
         "print(','.join(m for m in ('genesis', 'torch', 'trimesh', 'mujoco', 'mink') if m in sys.modules))"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip()

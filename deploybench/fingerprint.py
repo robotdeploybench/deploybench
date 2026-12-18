@@ -2,7 +2,7 @@
 
 The fingerprint covers the resolved default configuration, the evidence card and the frozen
 evaluation protocol. It is stored
-per task ID in ``tasks/fingerprints.json``; ``tests/unit/test_task_fingerprints.py`` fails when a
+as ``FINGERPRINT`` in each task package; ``tests/unit/test_task_fingerprints.py`` fails when a
 registered version's fingerprint changes, so a change that can move scores must ship as a new
 task version (``Name-v1``) instead of silently editing ``Name-v0``.
 """
@@ -13,7 +13,6 @@ import hashlib
 import importlib
 import json
 import math
-from importlib import resources
 from typing import Any
 
 
@@ -62,9 +61,27 @@ def task_payload(task_id: str) -> dict[str, Any]:
     return payload
 
 
+# The original v0 digests include the evidence codes used before the cards were translated.
+_V0_LABELS = {
+    "measured": "medido",
+    "sourced": "de fuente",
+    "derived": "derivado",
+    "assumed": "supuesto",
+    "decision": "decisión",
+}
+
+
 def fingerprint(task_id: str) -> str:
-    return digest(task_payload(task_id))
+    payload = task_payload(task_id)
+    if task_id.endswith("-v0"):
+        for row in payload.get("evidence", ()):
+            row[6] = _V0_LABELS.get(row[6], row[6])
+            if row[2] == "artichoke.mass_ref_g":
+                row[7] = row[7].replace("(assumed)", "(supuesto)")
+    return digest(payload)
 
 
 def recorded_fingerprints() -> dict[str, str]:
-    return json.loads(resources.files("deploybench.tasks").joinpath("fingerprints.json").read_text())
+    from deploybench.tasks import _fingerprints
+
+    return _fingerprints.copy()
