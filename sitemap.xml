@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/api/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/collection/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/contributing/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/evaluation/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/inference/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://robotdeploybench.github.io/deploybench/simulation/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+</urlset>

@@ -1,0 +1,194 @@
+/* DeployBench documentation */
+body[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #050505;
+  --md-default-fg-color: #f7f7f5;
+  --md-default-fg-color--light: #d7d7d7;
+  --md-default-fg-color--lightest: #2a2a2a;
+  --md-code-bg-color: #1a1a1a;
+  --md-typeset-a-color: #e86c6c;
+  --md-accent-fg-color: #ff8a8a;
+}
+
+body[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f7f7f5;
+  --md-default-fg-color: #111;
+  --md-default-fg-color--light: #555;
+  --md-default-fg-color--lightest: #d7d7d7;
+  --md-code-bg-color: #fff;
+  --md-typeset-a-color: #af0000;
+  --md-accent-fg-color: #8f0000;
+}
+
+body[data-md-color-scheme] {
+  --md-text-font: system-ui;
+  --md-typeset-color: var(--md-default-fg-color);
+  --md-code-fg-color: var(--md-default-fg-color);
+  --md-primary-fg-color: var(--md-default-bg-color);
+  --md-primary-bg-color: var(--md-default-fg-color);
+  --md-primary-bg-color--light: var(--md-default-fg-color--light);
+  --md-accent-fg-color--transparent: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.md-typeset h1, .md-typeset h2, .md-typeset h3 {
+  color: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.2;
+  margin-bottom: .5em;
+}
+
+.md-typeset h1 { font-size: clamp(30px, 4vw, 42px); }
+.md-typeset h2 { font-size: clamp(25px, 3vw, 32px); margin-top: 1em; }
+.md-typeset h3 { font-size: 24px; }
+.md-typeset a { text-decoration: underline; text-underline-offset: .15em; }
+.md-typeset table:not([class]) { font-size: 14px; }
+.md-code__button:not(:hover):not(:focus) { color: var(--md-default-fg-color--light); }
+.md-typeset img { border-radius: 12px; }
+.md-typeset img[src$="cover.webp"] { display: block; width: 100%; }
+
+body {
+  --page-width: 1456px;
+  --sidebar-width: clamp(284px, 23.6vw, 344px);
+  --toc-width: clamp(220px, 22vw, 320px);
+}
+.md-grid { max-width: var(--page-width); }
+.md-main__inner { margin-top: 0; }
+.md-header { box-shadow: none; }
+.md-header__inner { height: 48px; }
+.md-header__source { width: auto; }
+.md-header .md-logo, .md-source__repository { display: none; }
+.md-sidebar .md-sidebar__inner { padding: 0; }
+.md-nav { font-size: 14px; color: var(--md-default-fg-color--light); }
+.md-nav__link--active { font-weight: 600; }
+.docs-section {
+  padding: 20px 16px 6px;
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.md-nav--primary > .docs-brand {
+  display: block;
+  position: static;
+  background: transparent;
+  box-shadow: none;
+  padding: 30px 0;
+  height: auto;
+  color: var(--md-default-fg-color);
+  font-size: 26px;
+  line-height: 1.2;
+  text-align: center;
+}
+.docs-brand span {
+  display: block;
+  margin-top: 6px;
+  font-size: .75em;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+.docs-topbar, .docs-search { display: none; }
+
+@media screen and (min-width: 60em) {
+  .md-sidebar--secondary {
+    border-left: 1px solid var(--md-default-fg-color--lightest);
+    padding: 0;
+    height: auto;
+    width: var(--toc-width);
+  }
+  .md-sidebar--secondary .md-sidebar__scrollwrap { margin: 0; }
+  .md-nav--secondary .md-nav__title {
+    padding-block: 14px;
+    font-weight: 400;
+    color: var(--md-default-fg-color);
+    box-shadow: none;
+  }
+  .md-nav--secondary .md-nav__title::before { content: "☷"; margin-right: 6px; }
+  .md-nav--secondary .md-nav__link { margin: 0; padding: 7px 0; }
+  .md-nav--secondary .md-nav__link--active {
+    border-left: 3px solid currentColor;
+    margin-left: -.6rem;
+    padding-left: calc(.6rem - 3px);
+  }
+}
+
+/* Keep Material's native drawer and search on smaller screens. */
+@media screen and (min-width: 76.25em) {
+  .docs-topbar {
+    display: block;
+    padding: 8px 0;
+    background: var(--md-code-bg-color);
+  }
+  .docs-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 24px;
+    background: var(--md-code-bg-color);
+    color: var(--md-default-fg-color--light);
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .docs-search svg { width: 18px; height: 18px; }
+  .docs-search span { margin-left: auto; font-size: 11px; }
+  .docs-search kbd {
+    padding: 2px 5px;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 4px;
+  }
+  .docs-search:hover, .docs-search:focus-visible { border-color: currentColor; }
+  .docs-topbar .docs-search { margin-left: 46px; }
+  .md-search__inner {
+    position: fixed;
+    inset: 10vh 0 auto;
+    margin: auto;
+    z-index: 2;
+  }
+  #__search:not(:checked) ~ .md-header .md-search__inner {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Keep the sticky toolbar over the article, between the two sidebars. */
+  .md-header {
+    --gutter: max(0px, (100% - var(--page-width)) / 2);
+    margin-left: calc(var(--gutter) + var(--sidebar-width));
+    margin-right: calc(var(--gutter) + var(--toc-width));
+  }
+  .md-header__inner { padding: 0 40px 0 12px; }
+  .md-header__title { display: none; }
+  .md-header__option { order: 1; }
+  .md-header__button[for="__drawer"] { display: block; margin-right: auto; }
+  #__drawer:checked ~ .md-header { margin-left: var(--gutter); }
+  #__drawer:checked ~ .md-container .md-sidebar--primary { display: none; }
+  .md-content__inner { padding: 14px 30px 0 8px; }
+  .md-sidebar {
+    /* Override the inline offsets that Material sets below the header. */
+    top: 0 !important;
+    margin-top: -48px;
+  }
+  .md-sidebar--primary {
+    border-right: 1px solid var(--md-default-fg-color--lightest);
+    padding: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: 100% !important;
+    padding: 0 12px 0 22px;
+  }
+  .md-nav--primary > .docs-brand { font-size: 29px; }
+  .md-nav--primary .docs-search { width: calc(100% - 22px); margin: 0 auto; }
+  .docs-section { padding-left: 0; }
+  .md-nav--primary .md-nav__link { margin: 0; padding: 7px 0 7px 10px; }
+}
+
+@media screen and (max-width: 40em) {
+  .md-typeset table:not([class]) :is(th, td) { padding: 8px; min-width: 0; }
+  .md-typeset table:not([class]) td:first-child code { white-space: nowrap; }
+}
