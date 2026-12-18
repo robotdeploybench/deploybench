@@ -1,5 +1,12 @@
 # [![DeployBench (Factory) — Benchmarking robotic productivity. Overhead view of simulated industrial workcells from the closing shot of the project video.](docs/assets/deploybench.webp)](https://robotdeploybench.org)
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://robotdeploybench.github.io/deploybench/simulation/"><img src="https://img.shields.io/badge/Sim-MuJoCo_%26_Steel-4c8bf5.svg" alt="Simulators: MuJoCo and Newton Steel"></a>
+  <a href="https://robotdeploybench.github.io/deploybench/"><img src="https://img.shields.io/badge/Docs-GitHub_Pages-AF0000.svg" alt="DeployBench documentation on GitHub Pages"></a>
+  <a href="https://huggingface.co/collections/murobotics/deploybench-expert-dataset-v1-6b22dada06fe4207fd9f5344"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Datasets-FFD21E.svg" alt="Expert datasets on Hugging Face"></a>
+</p>
+
 **How much work can a robot finish within a task-specific deadline?** In DeployBench (Factory), a
 dual-arm YAM robot tackles five industrial tasks in MuJoCo or Newton Steel. Each work order
 allows ten times the expert's median completion time and a fixed supply of parts. A box that falls out of
@@ -10,13 +17,7 @@ The [published comparison](https://robotdeploybench.org) ranks models by
 [DeployBench Score](docs/evaluation.md#metrics) measures productivity
 relative to the scripted expert. A score of 100 matches the expert on average.
 
-<h2 align="center">
-  <a href="https://robotdeploybench.github.io/deploybench/">Documentation</a> |
-  <a href="https://robotdeploybench.github.io/deploybench/simulation/">Simulators</a> |
-  <a href="https://huggingface.co/collections/murobotics/deploybench-expert-dataset-v1-6b22dada06fe4207fd9f5344">Datasets</a> |
-  <a href="https://robotdeploybench.org/">Leaderboard</a> |
-  <a href="LICENSE">MIT License</a>
-</h2>
+<h2 align="center"><a href="https://robotdeploybench.org/">Leaderboard</a></h2>
 
 ## Quick start
 
