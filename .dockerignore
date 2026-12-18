@@ -5,6 +5,11 @@
 !LICENSE
 !deploybench/
 !deploybench/**
+!configs/policies/
+!configs/policies/**
+!docs/site/logos/
+!docs/site/logos/**
+!docs/site/overview.css
 !docs/site/fonts/
 !docs/site/fonts/**
 **/__pycache__/

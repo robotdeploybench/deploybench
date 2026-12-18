@@ -8,7 +8,7 @@ from pathlib import Path
 
 from deploybench.evaluation.design import design, registry
 from deploybench.observations import proprio
-from deploybench.policies.yam_local import LOCAL
+from deploybench.policies.open_track.local import LOCAL
 from deploybench.registry import _resolve, spec
 
 DOCS = Path(__file__).parents[2] / "docs"

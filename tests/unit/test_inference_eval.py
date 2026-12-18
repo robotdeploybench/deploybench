@@ -18,7 +18,7 @@ pytest.importorskip("yaml")
 
 
 def test_default_sweep(capsys):
-    names = ["molmoact2", "pi05", "groot", "praxis", "dream1"]
+    names = ["molmoact2", "pi05", "groot", "dream1"]
     assert main(["eval", *names, "--dry-run"]) == 0
     plans = json.loads(capsys.readouterr().out)
     assert [p["cmd"] for p in plans] == names
@@ -102,3 +102,16 @@ def test_failed_model_start_does_not_create_run(monkeypatch, tmp_path):
         main(["eval", "pi05", "--settings", str(path)])
     assert exc.value.code == 2
     assert not out.exists()
+
+
+def test_custom_g05_plan(tmp_path, monkeypatch, capsys):
+    from deploybench.policies import CHECKPOINTS, load_policy
+
+    path = tmp_path / "g05.yaml"
+    path.write_text("checkpoint: example/compatible-g05\nnum_steps: 7\nhorizon: 4\n")
+    monkeypatch.setitem(CHECKPOINTS, "g05", load_policy(path))
+    assert main(["eval", "g05", "--dry-run"]) == 0
+    (plan,) = json.loads(capsys.readouterr().out)
+    assert plan["checkpoint"] == "example/compatible-g05"
+    assert plan["revision"] == "main"
+    assert (plan["num_steps"], plan["horizon"]) == (7, 4)

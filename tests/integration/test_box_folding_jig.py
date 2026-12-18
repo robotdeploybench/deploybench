@@ -12,9 +12,9 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 mujoco = pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
+from deploybench.assets.fixtures.box_folding_jig.model import jig_top_z, pick_z, seat_z  # noqa: E402
 from deploybench.cli import verify_run  # noqa: E402
 from deploybench.core.results import read_run  # noqa: E402
-from deploybench.models.fixtures.box_folding_jig import jig_top_z, pick_z, seat_z  # noqa: E402
 from deploybench.tasks.box_folding.env import make_env  # noqa: E402
 from deploybench.tasks.box_folding.expert_jig import JigExpert, make_expert  # noqa: E402
 from deploybench.tasks.box_folding.session import WALL_CLOCK_FIELDS, run_session  # noqa: E402

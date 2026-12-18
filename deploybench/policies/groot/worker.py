@@ -23,7 +23,7 @@ def configure_xdof(policy):
             wrist["dim"] = np.array(9)
 
 
-def serve(channel, checkpoint, revision):
+def serve(channel, checkpoint, revision, embodiment_tag, num_steps):
     import torch
     from gr00t.policy.gr00t_policy import Gr00tPolicy
     from huggingface_hub import snapshot_download
@@ -36,7 +36,8 @@ def serve(channel, checkpoint, revision):
     else:
         path = snapshot_download(checkpoint, revision=revision or None, allow_patterns=["*.json", "*.safetensors"])
         revision = Path(path).name
-    policy = Gr00tPolicy(embodiment_tag="XDOF", model_path=path, device="cuda:0")
+    policy = Gr00tPolicy(embodiment_tag=embodiment_tag, model_path=path, device="cuda:0")
+    policy.model.action_head.num_inference_timesteps = int(num_steps)
     configure_xdof(policy)
     channel.send(revision)
     while True:

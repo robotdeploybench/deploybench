@@ -1,0 +1,38 @@
+{
+  ".gitattributes": [
+    1519,
+    "a6344aac8c09253b3b630fb776ae94478aa0275b"
+  ],
+  "README.md": [
+    1280,
+    "64ea59b54b194c9762a10a562dbd8d712db75e10"
+  ],
+  "config.json": [
+    2550,
+    "22d8d9c45875cae5717f68250a952576236a45a5"
+  ],
+  "model.safetensors": [
+    12576215296,
+    "340ca7e9c99605ce41212fd0bc08cb258d2962d910ebfc34ee15564f3cd28d55"
+  ],
+  "policy_postprocessor.json": [
+    571,
+    "2a1504c76368d3917b6731faddf93006c3ae567f"
+  ],
+  "policy_postprocessor_step_0_groot_action_unpack_unnormalize_v2.safetensors": [
+    10720,
+    "df8966df9dbfeb572de45955e84facf0946c6cd4f49f9ef7fa78c5a1fffab0f8"
+  ],
+  "policy_preprocessor.json": [
+    2215,
+    "6c5298558747d9776d9b6c79c3b516ee760ac57f"
+  ],
+  "policy_preprocessor_step_2_groot_n1_7_pack_inputs_v1.safetensors": [
+    10720,
+    "df8966df9dbfeb572de45955e84facf0946c6cd4f49f9ef7fa78c5a1fffab0f8"
+  ],
+  "train_config.json": [
+    7212,
+    "c009787530196568f83c46e2c6b97d04c6d8630b"
+  ]
+}

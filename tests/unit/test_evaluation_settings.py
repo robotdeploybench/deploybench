@@ -43,11 +43,10 @@ def test_yaml_default_selection_and_limits(tmp_path, monkeypatch, capsys):
             "pi0.5",
             "lingbot-vla-v2-6b",
             "gr00t-n1.7",
-            "praxis-1-yam-nvfp4",
         }
     )
     assert p["seeds"] == [0, 1, 3]
-    assert len(p["jobs"]) == 180 and sum(j["model"] == "expert" for j in p["jobs"]) == 15
+    assert len(p["jobs"]) == 165 and sum(j["model"] == "expert" for j in p["jobs"]) == 15
     assert all("args" not in t for t in p["tasks"].values())
     assert {k: t["seconds"] for k, t in p["tasks"].items()} == {
         "ArtichokeLoading-v0": 957.5,

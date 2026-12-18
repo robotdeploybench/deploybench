@@ -1,0 +1,50 @@
+{
+  "config.json": [
+    2071,
+    "0c6a8210fc314901ff442698001c41775e5400b2"
+  ],
+  "embodiment_id.json": [
+    2145,
+    "907dd5cd22ee3b17b24146d86090bfee694efd25"
+  ],
+  "experiment_cfg/dataset_statistics.json": [
+    4293095,
+    "1bd5eb7de6579e0ed0f1f6d77c80437a75602a12"
+  ],
+  "experiment_cfg/final_model_config.json": [
+    1523,
+    "cb20a2491506b9b361968ae3ecc2595d14718423"
+  ],
+  "experiment_cfg/final_processor_config.json": [
+    43389,
+    "39ee249308a68b7dec61bef531a50c1c3738bb9d"
+  ],
+  "model-00001-of-00002.safetensors": [
+    4990519232,
+    "8a1a1d8a33c99103c7c80c136073c5bb8bfe9ca8f7a970c93c033ea89742906d"
+  ],
+  "model-00002-of-00002.safetensors": [
+    1919980184,
+    "c3f61940deb2007ba1ad7743013b57f0f8462356151db9655175d7aca2d40661"
+  ],
+  "model.safetensors.index.json": [
+    104985,
+    "4761851d9515098ac203474f61221a26cd3a98b6"
+  ],
+  "processor_config.json": [
+    21137,
+    "aece333c65884ccb2fde6f7e7907fd25f659fd74"
+  ],
+  "statistics.json": [
+    4293096,
+    "15fea3895a0eec788853c53484dcb22561008976"
+  ],
+  "trainer_state.json": [
+    3228995,
+    "e7879c5be451f83dc5ecc5feb21955e29a68bf93"
+  ],
+  "wandb_config.json": [
+    200,
+    "d1ce6832670c1309478e08d8e580705db55a3ea8"
+  ]
+}

@@ -120,7 +120,7 @@ def metrics(model, calls, useful):
         usd=cost,
         budget_debit_usd=math.fsum(billed(x) for x in calls),
         usd_per_unit=cost / useful if useful and cost is not None else None,
-        gpu_request_s=sum(latency) if model.get("adapter") in ("yam-act", "praxis") and latency else None,
+        gpu_request_s=sum(latency) if model.get("adapter") == "yam-act" and latency else None,
         retries=sum("retry" in r for r in calls),
         backoff_s=math.fsum(r.get("backoff_s", 0) for r in calls),
         pacing_s=math.fsum(r.get("pacing_s", 0) for r in calls),

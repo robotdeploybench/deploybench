@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 # The core (registry, configs, evidence cards, metrics, protocols) is simulator-free on purpose.
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "pyyaml>=6.0"]
 
 [project.optional-dependencies]
 # MuJoCo backend. Robots come from MuJoCo Menagerie at a pinned commit
@@ -47,12 +47,12 @@ expert = [
 gym = ["gymnasium>=1.0"]
 llm = ["openai>=1.68", "inspect-robots-agent==0.30.0"]
 inspect-robots = ["inspect-robots==1.0.0", "inspect-robots-agent==0.30.0", "python-dotenv>=1.0"]
-evaluation = ["deploybench[inspect-robots,llm,mujoco,viz,dream]", "inspect-robots-yam==0.38.0", "pyyaml>=6.0", "openai>=3.69.0"]
+evaluation = ["deploybench[inspect-robots,llm,mujoco,viz,dream]", "inspect-robots-yam==0.38.0", "huggingface-hub>=0.34.2,<1", "pyyaml>=6.0", "openai>=3.69.0"]
 # OpenPI runs in its own pinned environment. This extra installs the simulator and preview.
+g05 = ["deploybench[mujoco,viz]", "huggingface-hub>=0.34.2,<1", "opencv-python-headless>=4.10"]
 pi05 = ["deploybench[mujoco,viz]", "opencv-python-headless>=4.10"]
 lingbot = ["deploybench[mujoco,viz]", "opencv-python-headless>=4.10"]
 groot = ["deploybench[mujoco,viz]", "opencv-python-headless>=4.10"]
-praxis = ["deploybench[mujoco,viz]", "opencv-python-headless>=4.10", "scipy>=1.10"]
 molmoact2 = [
     "deploybench[mujoco,viz]", "torch==2.8.0", "torchvision==0.23.0", "transformers>=4.57,<4.58",
     "accelerate>=1", "huggingface-hub>=0.34.2,<1", "einops>=0.7", "opencv-python-headless>=4.10",
@@ -81,7 +81,7 @@ newton = { git = "https://github.com/skild-ai/newton.git", rev = "06dd39d0aee603
 [tool.hatch.build.targets.sdist]
 include = [
     "/deploybench", "/tests", "/examples", "/configs/benchmark.yaml", "/configs/astra-box-packing.yaml", "/configs/claude-preview.yaml",
-    "/configs/*-yam.yaml",
+    "/configs/policies",
     "/docs/*.md", "/docs/guide", "/docs/validation", "/docs/performance", "/docs/tasks",
     "/docs/source_manifest.yaml", "/docs/evidence", "/docs/img", "/docs/index.html", "/docs/protocol.html",
     "/docs/site/fonts", "/docs/site/logos", "/docs/site/*.webp", "/docs/site/*.css", "/docs/site/*.js", "/docs/site/*.svg",
@@ -92,6 +92,8 @@ include = [
 packages = ["deploybench"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"pyproject.toml" = "deploybench/pyproject.toml"
+"configs/policies" = "deploybench/configs/policies"
 "docs/site/fonts" = "deploybench/fonts"
 "docs/site/logos" = "deploybench/reporting/assets/logos"
 "docs/site/overview.css" = "deploybench/reporting/assets/overview.css"
@@ -113,3 +115,272 @@ extend-exclude = ["runs"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E501"]
+
+
+# Each upstream project runs in an isolated interpreter. OpenPI and Isaac use their own uv.lock.
+[tool.deploybench.upstream]
+pi05 = "https://github.com/Physical-Intelligence/openpi.git@42f110d07f5b48fbb2d1bc266e513b643f49416f"
+groot = "https://github.com/NVIDIA/Isaac-GR00T.git@83485ee431d67abd90f3d7032e917df368bef05f"
+lingbot = "https://github.com/robbyant/lingbot-vla-v2.git@be969b8fd117fb70550c5d4bf4bc328211b5b1b6"
+g05 = "https://github.com/OpenGalaxea/GalaxeaVLA.git@89f2322b4ad016e192437adc1a2c253b05bab246"
+molmoact2 = "https://github.com/allenai/molmoact2"
+dream1 = "https://github.com/dreamlabs-co/dreamlabs/tree/main/dream_library"
+
+[tool.deploybench.lingbot]
+torch = ["--index", "https://download.pytorch.org/whl/cu128", "torch==2.8.0", "torchvision==0.23.0", "torchaudio==2.8.0"]
+requirements = "requirements.txt"
+extra = ["deepdiff", "draccus", "gymnasium"]
+isolated = ["lerobot==0.4.2", "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"]
+
+# Exact worker environments. Install separately with uv pip --no-deps because their CUDA stacks conflict.
+[tool.deploybench.workers]
+common = [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "colosseum-policy-server @ git+https://github.com/RoboColosseum/robocolosseum-policy-server.git@4b583dab20b227b271a93a17028f723f679fbbc0",
+    "einops==0.8.2",
+    "filelock==4.6.1",
+    "hf-xet==1.8.2",
+    "idna==3.22",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "mergedeep==1.3.4",
+    "mpmath==1.3.0",
+    "mypy-extensions==1.2.0",
+    "networkx==3.7",
+    "nvidia-cublas-cu12==12.8.4.1",
+    "nvidia-cuda-cupti-cu12==12.8.90",
+    "nvidia-cuda-nvrtc-cu12==12.8.93",
+    "nvidia-cuda-runtime-cu12==12.8.90",
+    "nvidia-cudnn-cu12==9.10.2.21",
+    "nvidia-cufft-cu12==11.3.3.83",
+    "nvidia-cufile-cu12==1.13.1.3",
+    "nvidia-curand-cu12==10.3.9.90",
+    "nvidia-cusolver-cu12==11.7.3.90",
+    "nvidia-cusparse-cu12==12.5.8.93",
+    "nvidia-cusparselt-cu12==0.7.1",
+    "nvidia-nccl-cu12==2.27.3",
+    "nvidia-nvjitlink-cu12==12.8.93",
+    "nvidia-nvtx-cu12==12.8.90",
+    "protobuf==6.33.6",
+    "psutil==7.2.2",
+    "python-dateutil==4.0.0",
+    "pyyaml==6.0.5",
+    "regex==2026.12.10",
+    "requests==2.34.2",
+    "safetensors==0.8.0",
+    "sympy==1.14.0",
+    "tokenizers==0.22.2",
+    "toml==0.10.2",
+    "tqdm==4.70.2",
+    "triton==3.4.0",
+    "typing-extensions==4.16.0",
+    "typing-inspect==0.9.0",
+    "tzdata==2026.6",
+    "urllib3==2.8.1",
+    "websockets==15.0.1",
+]
+galaxea = [
+    "absl-py==2.5.1",
+    "accelerate==1.8.1",
+    "antlr4-python3-runtime==4.9.3",
+    "arm-pytorch-utilities==0.5.0",
+    "asciitree==1.0.0",
+    "colorlog==6.12.0",
+    "contourpy==1.3.3",
+    "cycler==0.12.1",
+    "diffusers==0.29.0",
+    "dill==0.4.1",
+    "draccus==0.10.0",
+    "ema-pytorch==0.7.7",
+    "fasteners==0.20",
+    "fonttools==4.69.1",
+    "fsspec==2026.9.0",
+    "gitdb==4.0.12",
+    "gitpython==3.2.1",
+    "h5py==3.16.0",
+    "huggingface-hub==0.35.0",
+    "hydra-colorlog==1.2.0",
+    "hydra-core==1.3.2",
+    "importlib-metadata==10.2.0",
+    "kiwisolver==1.5.1",
+    "lazy-importer==0.1.0",
+    "loguru==0.8.0",
+    "lxml==6.2.1",
+    "matplotlib==3.11.2",
+    "msgpack==1.2.4",
+    "msgpack-numpy==0.4.8",
+    "numcodecs==0.16.6",
+    "numpy==1.26.4",
+    "omegaconf==2.3.1",
+    "opencv-python-headless==4.11.0.86",
+    "packaging==26.4",
+    "peft==0.18.0",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dotenv==1.2.4",
+    "pytorch-kinematics-ms==0.7.3",
+    "pytorch-seed==0.2.0",
+    "pyyaml-include==1.4.1",
+    "rootutils==1.0.7",
+    "scipy==1.15.3",
+    "setuptools==84.2.1",
+    "smmap==5.0.3",
+    "termcolor==3.4.0",
+    "timm==0.9.10",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "transformers==4.57.1",
+    "zarr==2.18.3",
+    "zipp==4.1.2",
+]
+lerobot = [
+    "absl-py==2.5.1",
+    "accelerate==1.16.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "av==15.1.0",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "cmake==4.1.3",
+    "datasets==4.8.5",
+    "decord==0.6.0",
+    "diffusers==0.39.0",
+    "dill==0.4.1",
+    "dm-tree==0.1.10",
+    "draccus==0.11.6",
+    "farama-notifications==0.0.6",
+    "frozenlist==1.8.0",
+    "fsspec==2026.2.0",
+    "glfw==2.11.1",
+    "gymnasium==1.4.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "huggingface-hub==1.33.0",
+    "imageio==2.38.2",
+    "imageio-ffmpeg==0.8.2",
+    "importlib-metadata==10.2.0",
+    "json-numpy==2.1.1",
+    "jsonlines==4.0.0",
+    "lazy-importer==0.1.0",
+    "lerobot @ git+https://github.com/huggingface/lerobot.git@8c920c4270460851cedd2737657584586d3dc66f",
+    "markdown-it-py==4.3.0",
+    "mdurl==0.1.2",
+    "multidict==7.3.0",
+    "multiprocess==0.70.19",
+    "numpy==2.2.6",
+    "opencv-python-headless==4.13.0.92",
+    "packaging==25.0",
+    "pandas==2.3.3",
+    "peft==0.22.0",
+    "pillow==12.3.0",
+    "propcache==0.5.4",
+    "pyarrow==26.0.1",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.0",
+    "pyopengl==4.0.0",
+    "pytz==2026.6",
+    "rich==15.0.0",
+    "scipy==1.18.1",
+    "setuptools==81.0.0",
+    "shellingham==1.5.4",
+    "termcolor==3.4.0",
+    "timm==1.0.32",
+    "torch @ https://download.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "torchcodec==0.11.1",
+    "torchvision @ https://download.pytorch.org/whl/cu128/torchvision-0.23.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "transformers==5.5.4",
+    "trimesh==5.2.2",
+    "typer==0.29.3",
+    "typing-inspection==0.4.5",
+    "wrapt==2.5.2",
+    "xxhash==4.1.0",
+    "yarl==1.25.1",
+    "zipp==4.1.2",
+]
+lingbot = [
+    "accelerate==1.16.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "av==19.1.0",
+    "blobfile==4.0.0",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "cwevals==0.0.1b3",
+    "datasets==3.6.0",
+    "deepdiff==8.6.2",
+    "deepmerge==4.0.1",
+    "dill==0.3.8",
+    "distro==1.9.0",
+    "draccus==0.10.0",
+    "farama-notifications==0.0.6",
+    "flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+    "frozenlist==1.8.0",
+    "fsspec==2025.3.0",
+    "glfw==2.11.1",
+    "gymnasium==1.4.0",
+    "h11==0.16.0",
+    "h5py==3.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "huggingface-hub==0.36.2",
+    "imageio==2.38.2",
+    "imageio-ffmpeg==0.8.2",
+    "json-numpy==2.1.1",
+    "jsonlines==4.0.0",
+    "lerobot==0.4.4",
+    "lxml==6.2.1",
+    "markdown-it-py==4.3.0",
+    "mdurl==0.1.2",
+    "msgpack==1.2.4",
+    "multidict==7.3.0",
+    "multiprocess==0.70.16",
+    "numpy==2.2.6",
+    "omegaconf==2.4.0",
+    "opencv-python-headless==4.11.0.86",
+    "opentelemetry-api==1.46.1",
+    "opentelemetry-exporter-otlp-proto-common==1.46.1",
+    "opentelemetry-proto==1.46.1",
+    "opentelemetry-sdk==1.46.1",
+    "opentelemetry-semantic-conventions==0.67b1",
+    "orderly-set==5.5.0",
+    "packaging==25.0",
+    "pandas==3.1.2",
+    "peft==0.15.2",
+    "pillow==13.0.0",
+    "platformdirs==4.15.1",
+    "propcache==0.5.4",
+    "pyarrow==26.0.1",
+    "pycryptodomex==3.24.2",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.0",
+    "pyopengl==4.0.0",
+    "pyyaml-include==1.4.1",
+    "qwen-vl-utils==0.0.11",
+    "rich==15.0.0",
+    "scipy==1.18.1",
+    "setuptools==84.2.1",
+    "sniffio==1.3.1",
+    "torch==2.8.0",
+    "torchcodec==0.7.0",
+    "torchdata==0.11.0",
+    "torchvision==0.23.0",
+    "transformers==4.57.3",
+    "trimesh==5.2.2",
+    "typing-inspection==0.4.5",
+    "wandb==0.31.3",
+    "xxhash==4.1.0",
+    "yarl==1.25.1",
+]

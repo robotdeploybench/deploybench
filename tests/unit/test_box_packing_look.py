@@ -7,7 +7,7 @@ import re
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures import packing_mesh as pm
+from deploybench.assets.geometry import packing_mesh as pm
 from deploybench.tasks.box_packing.config import BoxPackingTaskConfig
 
 GEOM = re.compile(r"<geom ([^>]*)/>")
@@ -118,7 +118,7 @@ def test_atlas_uv_gives_each_face_of_a_box_its_own_tile_and_tile_uv_repeats_per_
 
 
 def test_the_drawn_product_box_fills_its_collision_box_and_no_more():
-    from deploybench.models.objects import product_box as pb
+    from deploybench.assets.objects.product_box import model as pb
 
     cfg = BoxPackingTaskConfig().box
     tiles = {k: ((0.0, 0.0, 1.0, 1.0), 1 if k[0] != 1 else 2, 1) for a in range(3) for k in ((a, 1), (a, -1))}
@@ -135,8 +135,8 @@ def test_the_drawn_product_box_fills_its_collision_box_and_no_more():
 
 def test_hanger_slot_is_open_through_the_mesh():
     """A vertical ray sees through the slot, but not through the nose or either shoulder."""
-    from deploybench.models.library import ASSET_ROOT
-    from deploybench.models.objects import product_box as pb
+    from deploybench.assets.library import ASSET_ROOT
+    from deploybench.assets.objects.product_box import model as pb
 
     vertices, faces = _obj(ASSET_ROOT / "objects/product_box/v0/box_look.obj")
     triangles = vertices[faces, :2]
@@ -156,7 +156,7 @@ def test_hanger_slot_is_open_through_the_mesh():
 
 def test_the_drawn_bench_frame_stays_within_5_mm_of_the_boxes_that_collide(tmp_path):
     pytest.importorskip("PIL")
-    from deploybench.models.fixtures.packing_bench import bench_parameters, build_bench_asset
+    from deploybench.assets.fixtures.packing_bench.model import bench_parameters, build_bench_asset
 
     cfg = BoxPackingTaskConfig()
     lay = cfg.layout
@@ -196,7 +196,7 @@ def test_the_drawn_bench_frame_stays_within_5_mm_of_the_boxes_that_collide(tmp_p
 
 def test_the_drawn_carton_is_one_folded_sheet_on_its_collision_walls(tmp_path):
     pytest.importorskip("PIL")
-    from deploybench.models.fixtures import shipping_carton as sc
+    from deploybench.assets.fixtures.shipping_carton import model as sc
 
     cc = BoxPackingTaskConfig().carton
     p = sc.carton_parameters(cc.inner_x, cc.inner_y, cc.wall_h, cc.wall_t, cc.floor_t, cc.flap_m)

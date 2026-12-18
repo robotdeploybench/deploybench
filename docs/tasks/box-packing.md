@@ -197,7 +197,7 @@ clutter, which do not collide, nor within 1 mm of the folds of the carton.
 
 Nothing is drawn as a bare box or cylinder any more (2026-12-07). What collides is unchanged and, where a drawn part
 replaces it, hidden (geom group 3); what is seen is a drawn layer of meshes written by code
-(`models/fixtures/packing_mesh.py`: rounded boxes, chamfered cylinders, hollow rings, plates and prisms with their own
+(`assets/geometry/packing_mesh.py`: rounded boxes, chamfered cylinders, hollow rings, plates and prisms with their own
 normals, and texture coordinates either cut from an atlas or repeated per metre). Two tests keep the look honest:
 `tests/unit/test_box_packing_look.py` (the drawn box fills its collision box and no more; the drawn bench frame and the
 carton's corner folds stay within 5 mm of what collides) and `tests/integration/test_box_packing_layout.py` (in the
@@ -211,14 +211,14 @@ are design choices. The local VIGA and Blender review used three views of the co
 and shelf contents. MuJoCo renders from the same seed and cameras before and after the changes were used to
 check the final materials, shadows and print at working distance.
 
-- **Product box** — One mesh inside each collision box (`models/objects/product_box.py`). The charcoal sleeve
+- **Product box** — One mesh inside each collision box (`assets/objects/product_box/model.py`). The charcoal sleeve
   has rounded 1.2 mm folds and a pale cut edge. Its information panel faces up, with a white barcode sticker,
   a connector diagram, small symbols and rows of abstract print. The green end cap sits 1 mm inside the sleeve
   profile. A thin tab projects towards the operator, with a tapered opening that shows the layer below.
   The tab and opening are visual details. Contact still uses the full rectangular box, including the space
   under the tab. The six faces share a single atlas at 8 pixels per millimetre, and the sleep length stays
   pinned to the bare box value in `physics.json`.
-- **Carton:** large double-wall kraft carton (`models/fixtures/shipping_carton.py`), drawn as one folded sheet: walls
+- **Carton:** large double-wall kraft carton (`assets/fixtures/shipping_carton/model.py`), drawn as one folded sheet: walls
   and flaps 7 mm thick; the four vertical corners are folds, rounded outside to the board's thickness; each flap is
   joined to its wall by a scored fold that lies against the wall's outer face, so no flap floats beside its wall, and
   the wall tops wear the stretched liner of the fold. Only the free edges and the ends of the flaps are cut: they carry
@@ -239,7 +239,7 @@ check the final materials, shadows and print at working distance.
   painted steel frame, as the bench in the clips, is drawn on the places of its collision boxes: square tube with
   rounded corners, each leg on a levelling foot (a threaded stud, a lock nut and a black pad), a bolt head where each
   rail and apron meets a leg.
-- **Clutter** (`models/fixtures/packing_props.py`, part of the bench model, visual only): a hand tape dispenser lying
+- **Clutter** (`assets/geometry/packing_props.py`, part of the bench model, visual only): a hand tape dispenser lying
   on its side (a steel side plate, a roll of tape on an orange hub, a blue handle and blade guard), a sheet of red
   labels (generic emblems), a red and white label roll on its cardboard core, a blue desk fan near the right edge (base,
   neck, motor shell, white guard rim, the blades painted behind the guard), a taped-down pictorial guide to stacking,
@@ -255,7 +255,7 @@ check the final materials, shadows and print at working distance.
   labels and the gripper shadows on the carton (`packing_workcell.brighten`). The shadow map covers one cell extent
   to keep the edges of finger shadows sharp in the wrist cameras at 10–15 cm.
 - **Floor and backdrop:** bright blue epoxy with tyre marks, stains and yellow lane lines with a dark joint beside them;
-  the hall (`models/fixtures/packing_hall.py`) adds panel walls with seams and grime, steel racking in blue and orange
+  the hall (`assets/environments/packing_hall/model.py`) adds panel walls with seams and grime, steel racking in blue and orange
   drawn as racking is built (posts on anchored base plates, a pair of beams per bay with connector plates, a deck per
   bay between the posts), labelled kraft cartons, open blue baskets from a short list of sizes, and a pallet made
   of boards and blocks with four cartons. All backdrop geoms are visual only and at least 1.4 m from the arms.
@@ -268,12 +268,12 @@ check the final materials, shadows and print at working distance.
 
 ## Assets and scene configuration
 
-`deploybench/models/assets/` gains `fixtures/packing_bench/v0`, `fixtures/shipping_carton/v0`, `fixtures/packing_hall/v0`,
+`deploybench/assets/` gains `fixtures/packing_bench/v0`, `fixtures/shipping_carton/v0`, `fixtures/packing_hall/v0`,
 `objects/product_box/v0` (with `physics.json`) and `scenes/box_packing/v0/scene.json` (layout, cameras, robot rest poses); the YAM station is the shared
-`fixtures/robot_table/v0`. They are reproduced by `models/fixtures/packing_bench.py` (with the clutter of `packing_props.py`),
+`fixtures/robot_table/v0`. They are reproduced by `assets/fixtures/packing_bench/model.py` (with the clutter of `packing_props.py`),
 `shipping_carton.py`, `packing_hall.py`, `packing_paint.py` (shared painting
-helpers), `packing_mesh.py` (the drawn shapes) and `models/objects/product_box.py` through `models/build_assets.py` (byte-identical rebuilds were checked). The physical model is
-composed in `models/scenes/packing_workcell.py`; `tasks/box_packing/scene.py` only adds parking slots and bindings.
+helpers), `packing_mesh.py` (the drawn shapes) and `assets/objects/product_box/model.py` through `assets/build_assets.py` (byte-identical rebuilds were checked). The physical model is
+composed in `assets/scenes/box_packing/workcell.py`; `tasks/box_packing/scene.py` only adds parking slots and bindings.
 
 ## Cost
 

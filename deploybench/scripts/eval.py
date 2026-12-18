@@ -7,7 +7,6 @@ import re
 from argparse import ArgumentParser, Namespace
 from datetime import UTC, datetime
 from functools import partial
-from importlib import import_module
 from pathlib import Path
 
 from deploybench.cli import add_policy_parsers, verify_loaded_run
@@ -15,16 +14,8 @@ from deploybench.core.results import read_run
 from deploybench.experiments import load
 from deploybench.metrics import aggregate_sessions
 from deploybench.policies import CHECKPOINTS
+from deploybench.policies.registry import POLICIES, load_runner
 from deploybench.registry import registered_tasks
-
-OPTIONS = {
-    "molmoact2": (),
-    "pi05": ("openpi_python",),
-    "groot": ("groot_python", "checkpoint", "revision", "offline"),
-    "praxis": ("praxis_python", "revision", "offline"),
-    "lingbot": ("lingbot_python", "lingbot_root", "revision", "offline"),
-    "dream1": ("checkpoint",),
-}
 
 
 def _mapping(value, allowed, label):
@@ -63,16 +54,17 @@ def _plan(args, parsers):
     if not _string(out) or video not in (None, "top", "all") or backend not in ("mujoco", "steel"):
         raise ValueError("invalid out, save_video or backend")
     local = _mapping(cfg.get("local", {}), ("device", "horizon"), "local")
-    policies = _mapping(cfg.get("policies"), OPTIONS, "policies")
+    policies = _mapping(cfg.get("policies"), POLICIES, "policies")
     plans = []
     for name in args.policies:
         parser = parsers[name]
-        fields = list(OPTIONS[name])
-        if name != "dream1":
+        spec = POLICIES[name]
+        fields = list(spec.options)
+        if spec.max_horizon is not None:
             fields.extend(("device", "horizon"))
         overrides = _mapping(policies.get(name), fields, name)
         options = {key: parser.get_default(key) for key in fields}
-        if name != "dream1":
+        if spec.max_horizon is not None:
             options.update(local)
         options.update(overrides)
         for key, value in options.items():
@@ -89,6 +81,8 @@ def _plan(args, parsers):
             if not valid:
                 raise ValueError(f"invalid {name} {key}")
         source = CHECKPOINTS[name]
+        if "num_steps" in source:
+            options["num_steps"] = source["num_steps"]
         if options.get("checkpoint", source["checkpoint"]) == source["checkpoint"]:
             options.setdefault("checkpoint", source["checkpoint"])
             if "revision" in source and options.get("revision") is None:
@@ -102,7 +96,7 @@ def _plan(args, parsers):
                 backend=backend,
                 save_video=video,
                 prompts={task: prompts[task] for task in tasks},
-                robot="i2rt_yam_bimanual",
+                robot=spec.robot,
                 **options,
             )
         )
@@ -149,7 +143,7 @@ def evaluate_policies(args, parsers):
     os.environ.setdefault("MUJOCO_GL", "egl")
     for plan in plans:
         name = plan["cmd"]
-        runner = getattr(import_module(f"deploybench.policies.{name}.runner"), f"run_{name}")
+        runner = load_runner(name)
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         root = Path(plan["out"]) / f"{name}-{stamp}"
         policy = Namespace(

@@ -9,27 +9,14 @@ approximation for bimanual YAM. The evaluation registry has its own fine-tune.
 ## Install
 
 Use Linux, an NVIDIA GPU and Python 3.12. The tested GPU was an RTX A6000.
-Install FFmpeg 4–7 for Isaac's TorchCodec dependency. From the DeployBench
-root, create separate environments to keep simulator and model dependencies
-isolated. Skip the clone and subshell if you already have Isaac installed.
+Install FFmpeg 4–7 for Isaac's TorchCodec dependency. From the DeployBench root run:
 
 ```bash
-uv sync --locked --python 3.12 --extra groot
-git clone https://github.com/NVIDIA/Isaac-GR00T.git ../frameworks/Isaac-GR00T
-(
-  cd ../frameworks/Isaac-GR00T
-  git checkout 83485ee431d67abd90f3d7032e917df368bef05f
-  uv sync --locked --python 3.12
-)
-source .venv/bin/activate
-deploybench groot --help
+uv run --locked --python 3.12 --extra groot deploybench eval groot
 ```
 
-By default the worker uses `../frameworks/Isaac-GR00T/.venv/bin/python`
-relative to the current directory. Set `GROOT_PYTHON` or pass
-`--groot-python /path/to/Isaac-GR00T/.venv/bin/python` to override it.
-To keep other policies installed include their extras in the same DeployBench
-sync command, for example `--extra groot --extra pi05 --extra molmoact2`.
+DeployBench reuses an existing sibling Isaac-GR00T environment or installs
+the pinned upstream project on first use. Set `GROOT_PYTHON` for a custom interpreter.
 
 ## Record and review
 

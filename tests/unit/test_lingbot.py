@@ -9,12 +9,12 @@ import pytest
 from deploybench.cli import main
 from deploybench.policies import CHECKPOINTS, session
 from deploybench.policies.lingbot import CHECKPOINT, REVISION
-from deploybench.policies.lingbot.worker import METADATA
+from deploybench.policies.lingbot.worker import metadata
 
 
 def test_local_plan(capsys):
     pytest.importorskip("yaml")
-    names = ["molmoact2", "pi05", "groot", "lingbot", "praxis"]
+    names = ["molmoact2", "pi05", "groot", "lingbot"]
     assert main(["eval", *names, "--dry-run"]) == 0
     plans = json.loads(capsys.readouterr().out)
     assert [p["cmd"] for p in plans] == names
@@ -22,7 +22,7 @@ def test_local_plan(capsys):
         source = CHECKPOINTS[plan["cmd"]]
         assert plan["checkpoint"] == source["checkpoint"]
         assert plan.get("revision") == source.get("revision")
-    assert plans[1]["checkpoint"] == "gs://openpi-assets/checkpoints/pi05_base"
+    assert plans[1]["checkpoint"] == "wz7in/pi05_base"
     assert plans[3]["checkpoint"] == "robbyant/lingbot-vla-v2-6b"
 
 
@@ -31,7 +31,7 @@ def test_lingbot_worker(tmp_path, monkeypatch, managed):
     root = tmp_path
     (root / "deploy").mkdir()
     (root / "deploy/__init__.py").touch()
-    for filename in METADATA:
+    for filename in metadata(CHECKPOINTS["lingbot"]["robot_config"]):
         file = root / filename
         file.parent.mkdir(exist_ok=True, parents=True)
         file.touch()
@@ -65,6 +65,8 @@ class LingbotVLAv2Server:
         assert use_length == 30 and chunk_ret
         assert (Path(path) / 'model.safetensors').read_text() == 'base'
         assert (Path(path).parents[2] / 'lingbotvla_cli.yaml').is_file()
+        from types import SimpleNamespace
+        self.vla = SimpleNamespace(model=SimpleNamespace(config=SimpleNamespace()))
         self.n = 0
 
     def reset(self, robot):

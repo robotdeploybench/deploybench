@@ -1,10 +1,10 @@
 """Configuration of the screw-sorting task (simulator-free).
 
 The defaults are the values in the evidence card (``params.py``); ``params.check()`` verifies that
-the two agree. Fixture geometry lives in ``models.fixtures``; layout defaults come from the
+the two agree. Fixture geometry lives in ``assets.fixtures``; layout defaults come from the
 versioned JSON scene blueprint.
 
-World frame (the robot station's top surface, as in ``models.scenes.screw_sorting``): +x away from
+World frame (the robot station's top surface, as in ``assets.scenes.screw_sorting.blueprint``): +x away from
 the robot towards the bench, +y to the operator's left, z up; the bench top is at z = 0.
 """
 
@@ -12,11 +12,11 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from deploybench.models.fixtures.carton import CartonGeom
-from deploybench.models.fixtures.sorting_bin import BinGeom
-from deploybench.models.fixtures.workbench import BenchGeom
-from deploybench.models.objects.screws import SCREW_TYPES, ScrewType
-from deploybench.models.scenes.screw_sorting import LAYOUT
+from deploybench.assets.fixtures.carton.model import CartonGeom
+from deploybench.assets.fixtures.sorting_bin.model import BinGeom
+from deploybench.assets.fixtures.workbench.model import BenchGeom
+from deploybench.assets.objects.screws.model import SCREW_TYPES, ScrewType
+from deploybench.assets.scenes.screw_sorting.blueprint import LAYOUT
 from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 SIM_DT = 0.005  # physics step (s); control runs at 20 Hz. 4 mm parts need a finer step than the artichokes' 0.01 s

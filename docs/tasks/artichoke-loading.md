@@ -79,7 +79,7 @@ deploybench run ArtichokeLoading-v0 --development --level L2-sustained --seconds
 | Machine | minimal floor-standing base; deck with the plate cut-out; compact closed housing with a 0.74 m wide × 0.30 m high access window, flat lid and yellow warning sign |
 | Plate | 16 openings, each 92 mm across, tapering over 53 mm to a 34 mm stem passage. The plate turns continuously at 1.70 rpm (one hole every 2.20 s). |
 | Batch | 10 procedural artichokes (bracts, stem, base; caliber 55–90 mm, mass ∝ D³ at 115 g / 65 mm), settled during reset; no resupply |
-| YAM station | The aluminium frame supports a 0.92 × 0.36 m deck at 0.90 m, flush with the plate. Its nearest edge sits 0.05 m from the cabinet. Three 40 × 120 mm profiles rest on 40 × 40 mm legs with rails, gussets and levelling feet. The deck has collision geometry. The two slots per wide face are a visual choice in `models/fixtures/tslot.py`. |
+| YAM station | The aluminium frame supports a 0.92 × 0.36 m deck at 0.90 m, flush with the plate. Its nearest edge sits 0.05 m from the cabinet. Three 40 × 120 mm profiles rest on 40 × 40 mm legs with rails, gussets and levelling feet. The deck has collision geometry. The two slots per wide face are a visual choice in `assets/geometry/tslot.py`. |
 | Robot | Two I2RT YAM arms with 95 mm grippers, mounted 0.61 m apart |
 | Judging | each hole leaving the station is `loaded` / `missed` (/ `wrong_orientation` if upright is required), under the release gate below; spills and drops are assist events |
 | Scene | The scene includes the floor, machine, artichokes and selected robot with its mount. The surrounding plant is omitted. |
@@ -115,19 +115,19 @@ The visual reference is the local plant clip `datasets/reference_videos/Artichok
 
 ## Assets and scene configuration
 
-The portable asset library is packaged under `deploybench/models/assets/`:
+The portable asset library is packaged under `deploybench/assets/`:
 
 - `fixtures/artichoke_peeler/v0/`: the machine (`model.xml`, OBJ meshes and PNG signs).
-- `fixtures/robot_table/v0/`: the robot station table (`models/fixtures/robot_table.py`).
+- `fixtures/robot_table/v0/`: the robot station table (`assets/fixtures/robot_table/model.py`).
 - `objects/artichoke/v0/`: all 80 pool shapes, each with `model.xml`, `visual.obj`, `collision.obj`, `texture.png`, `physics.json` (the pinned MuJoCo sleep length) and physical-parameter metadata; `catalog.json` maps pool names to models.
 - `scenes/artichoke_loading/v0/scene.json`: layout, cameras and robot rest poses.
 
-The default scene loads these files without procedural generation. `models/fixtures/peeler.py`,
-`models/objects/artichoke.py` and `models/objects/artichoke_visual.py` reproduce them.
+The default scene loads these files without procedural generation. `assets/fixtures/artichoke_peeler/model.py`,
+`assets/objects/artichoke/model.py` and `assets/objects/artichoke/visual.py` reproduce them.
 Custom parameters use a separate cache under
 `$DEPLOYBENCH_CACHE/models/`. Robot assets remain external, from the pinned MuJoCo Menagerie.
 Task process logic, initialization, supply and judging stay in `tasks/artichoke/`.
-The physical model is composed in `models/scenes/peeler_workcell.py`, using the fixture/object
+The physical model is composed in `assets/scenes/artichoke_loading/workcell.py`, using the fixture/object
 directories declared by `scene.json`. `tasks/artichoke/scene.py` only supplies task parking slots
 and process bindings. Blueprint loading checks model references and camera/layout values before
 the simulator builds the scene.

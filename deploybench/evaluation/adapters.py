@@ -1,7 +1,6 @@
 """Reuse Inspect Robots' vision tools, bimanual /act protocol and Dream-1 SDK."""
 
 import base64
-import os
 from collections import deque
 from collections.abc import Mapping
 from time import monotonic
@@ -10,9 +9,9 @@ from types import SimpleNamespace
 import numpy as np
 
 from deploybench.agents.prompts import task_brief
+from deploybench.embodiments.yam import at_20hz
 from deploybench.observations import YAM_CAMERAS, proprio
 from deploybench.policies import InvalidCommand
-from deploybench.policies.yam import at_20hz
 
 
 class MeteredClient:
@@ -219,33 +218,9 @@ class YamAct:
         return self.queue.popleft()
 
 
-def praxis_worker(row, timeout_s):
-    from deploybench.policies.praxis import PYTHON, REVISION
-    from deploybench.policies.praxis.runner import load_model
-
-    return load_model(
-        os.getenv("PRAXIS_PYTHON", PYTHON), "cuda:0", row["options"].get("revision", REVISION), timeout_s=timeout_s
-    )
-
-
-def build(task, row, meter, stack, client=None, *, instruction=None, timeout_s=120, seed=0):
+def build(task, row, meter, stack, client=None, *, instruction=None, timeout_s=120):
     if not np.isfinite(timeout_s) or timeout_s <= 0:
         raise ValueError("expected a positive model timeout")
-    if row["adapter"] == "praxis":
-        from deploybench.policies.praxis import REVISION
-        from deploybench.policies.praxis.controller import PraxisController
-
-        opt = row["options"]
-        revision = opt.get("revision", REVISION)
-        if client is None:
-            client = stack.enter_context(praxis_worker(row, timeout_s))
-        return PraxisController(
-            lambda *args: meter(client.predict, *args),
-            task_brief(task) if instruction is None else instruction,
-            opt.get("chunk_ticks", row["chunk_ticks"]),
-            seed,
-            revision,
-        )
     if row["adapter"] == "yam-act":
         if row["options"].get("transport") == "local" and client is None:
             raise ValueError("local MolmoAct2 requires a loaded policy")

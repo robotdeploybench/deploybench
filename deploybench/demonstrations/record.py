@@ -4,8 +4,8 @@ from collections import defaultdict
 
 import numpy as np
 
+from deploybench.embodiments.bimanual import GripperOpenings
 from deploybench.observations import YAM_CAMERAS
-from deploybench.policies.bimanual import GripperOpenings
 
 from . import ROBOT, TASKS
 

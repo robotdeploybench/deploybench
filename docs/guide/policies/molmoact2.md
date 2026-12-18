@@ -80,7 +80,7 @@ six joint angles in radians and its gripper opening (0 closed, 1 open),
 left arm first. The [controller](../../../deploybench/policies/molmoact2/controller.py)
 uses `yam_dual_molmoact2` statistics from the checkpoint.
 
-The simulator pauses during inference. The shared [YAM adapter](../../../deploybench/policies/yam.py)
+The simulator pauses during inference. The shared [YAM adapter](../../../deploybench/embodiments/yam.py)
 interpolates 30 absolute targets at 30 Hz into 20 control ticks at 20 Hz,
 preserves the endpoint and converts gripper openings to signed closure.
 The default `--horizon 10` executes half a simulated second before requesting

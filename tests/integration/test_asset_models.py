@@ -13,10 +13,11 @@ import pytest
 
 mujoco = pytest.importorskip("mujoco")
 
-from deploybench.models.fixtures import peeler, robot_table  # noqa: E402
-from deploybench.models.library import ASSET_ROOT, check_assets  # noqa: E402
-from deploybench.models.objects import artichoke  # noqa: E402
-from deploybench.models.scenes.artichoke_loading import SCENE  # noqa: E402
+from deploybench.assets.fixtures.artichoke_peeler import model as peeler  # noqa: E402
+from deploybench.assets.fixtures.robot_table import model as robot_table  # noqa: E402
+from deploybench.assets.library import ASSET_ROOT, check_assets  # noqa: E402
+from deploybench.assets.objects.artichoke import model as artichoke  # noqa: E402
+from deploybench.assets.scenes.artichoke_loading.blueprint import SCENE  # noqa: E402
 from deploybench.registry import registered_tasks, spec  # noqa: E402
 from deploybench.tasks.artichoke.config import ArtichokeTaskConfig  # noqa: E402
 from deploybench.tasks.artichoke.scene import build_scene  # noqa: E402
@@ -107,7 +108,7 @@ def test_custom_object_parameters_are_exported_to_cache(tmp_path, monkeypatch):
 
 def test_physical_scene_builder_does_not_import_task_process():
     code = (
-        "import sys; import deploybench.models.scenes.peeler_workcell; "
+        "import sys; import deploybench.assets.scenes.artichoke_loading.workcell; "
         "assert not any(m in sys.modules for m in ("
         "'deploybench.tasks.artichoke.dynamics', 'deploybench.tasks.artichoke.env', "
         "'deploybench.tasks.artichoke.session', 'deploybench.tasks.artichoke.config'))"
@@ -116,7 +117,7 @@ def test_physical_scene_builder_does_not_import_task_process():
 
 
 def test_scene_uses_fixture_and_object_references_from_blueprint(tmp_path, monkeypatch):
-    from deploybench.models import library
+    from deploybench.assets import library
 
     root = tmp_path / "assets"
     shutil.copytree(ASSET_ROOT, root)

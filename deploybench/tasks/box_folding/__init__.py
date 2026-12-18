@@ -2,7 +2,7 @@
 
 Definition (simulator-free): ``config``, ``params`` (evidence card), ``config.PROTOCOL`` (frozen evaluation protocol),
 ``metrics`` (summary from the event log), ``envspec`` (observation, action, reward). Reusable models and their
-versioned assets live in ``deploybench.models``. The simulator implementation runs on the backend layer
+versioned assets live in ``deploybench.assets``. The simulator implementation runs on the backend layer
 (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 """
 
@@ -21,7 +21,7 @@ SPEC = task_spec(
     config="BoxFoldingConfig",
     requires=("mujoco", "mink"),
     status="in-development",  # until the scripted reference is reliable
-    asset_builder="build_assets",
+    asset_builder="deploybench.assets.scenes.box_folding.build:build_assets",
     assets=(
         "scenes/box_folding/v0",
         "fixtures/box_folding_bench/v0",

@@ -12,7 +12,7 @@ from deploybench.evaluation.cli import read_settings
 from deploybench.evaluation.design import design
 from deploybench.policies import InvalidCommand
 from deploybench.policies.molmoact2.local import CAMERAS, SPEC, LocalMolmo, check_normalization
-from deploybench.policies.yam_snapshots import SNAPSHOTS, snapshot, verify
+from deploybench.policies.open_track.snapshots import SNAPSHOTS, snapshot, verify
 
 
 def test_pinned_files(tmp_path, monkeypatch):
@@ -37,7 +37,7 @@ def test_pinned_files(tmp_path, monkeypatch):
 
 
 def test_open_track_profile():
-    cfg = read_settings(Path(__file__).resolve().parents[2] / "configs/molmoact2-yam.yaml")
+    cfg = read_settings(Path("calibration/molmoact2"))
     p = design(["molmoact2"], cfg)
     row = p["models"]["molmoact2"]
     assert row["checkpoint"] == SPEC["checkpoint"]
@@ -87,7 +87,7 @@ def test_yam_cli_offline_and_download(tmp_path, monkeypatch, capsys):
     from unittest.mock import Mock
 
     from deploybench.cli import main
-    from deploybench.policies.yam_snapshots import location
+    from deploybench.policies.open_track.snapshots import location
 
     monkeypatch.setenv("DEPLOYBENCH_CHECKPOINTS", str(tmp_path))
     spec = dict(SPEC, files={"weights": [3, hashlib.sha256(b"xyz").hexdigest()]})
@@ -112,7 +112,7 @@ def test_local_batch_loads_once_and_resets_per_episode(tmp_path, monkeypatch):
     from deploybench.evaluation import batch
     from deploybench.policies.molmoact2 import local
 
-    cfg = read_settings(Path(__file__).resolve().parents[2] / "configs/molmoact2-yam.yaml")
+    cfg = read_settings(Path("calibration/molmoact2"))
     plan = design(["molmoact2"], cfg)
     plan["models"]["molmoact2"]["blockers"] = []
     plan["software"]["git"]["dirty"] = False
@@ -143,12 +143,12 @@ def test_local_batch_loads_once_and_resets_per_episode(tmp_path, monkeypatch):
 def test_local_yam_profiles(name, key, steps, ticks, monkeypatch, tmp_path):
     from unittest.mock import Mock
 
-    from deploybench.policies.yam import at_20hz
-    from deploybench.policies.yam_local import Client
+    from deploybench.embodiments.yam import at_20hz
+    from deploybench.policies.open_track.local import Client
 
     monkeypatch.setenv("DEPLOYBENCH_CHECKPOINTS", str(tmp_path))
     monkeypatch.setenv("DEPLOYBENCH_YAM_ENV", str(tmp_path))
-    cfg = read_settings(Path(__file__).resolve().parents[2] / f"configs/{key}-yam.yaml")
+    cfg = read_settings(Path(f"calibration/{key}"))
     p = design([name], cfg)
     row = p["models"][name]
     assert not p["budget_warnings"]
@@ -191,7 +191,7 @@ def test_worker_runtime_routes(tmp_path, monkeypatch):
     import sys
     from unittest.mock import Mock
 
-    from deploybench.policies import yam_worker
+    from deploybench.policies.open_track import worker as yam_worker
 
     for key, cls in [("pi05", "Pi05"), ("groot", "Groot"), ("lingbot", "LingBot"), ("g05", "G05")]:
         factory = Mock()
@@ -218,7 +218,7 @@ def test_worker_runtime_routes(tmp_path, monkeypatch):
 
 def test_local_worker_setup_pins_and_reports(tmp_path, monkeypatch):
     from deploybench.evaluation.report import _validate
-    from deploybench.policies import yam_setup
+    from deploybench.policies.open_track import setup as yam_setup
 
     calls = []
 
@@ -234,9 +234,32 @@ def test_local_worker_setup_pins_and_reports(tmp_path, monkeypatch):
     yam_setup.install("groot", tmp_path)
     assert [a[1] for a in calls] == ["venv", "pip", "pip"]
     assert calls[-1][-1] == calls[1][-1]
-    assert "lerobot @ git+" in calls[1][-1].read_text()
-    cfg = read_settings(Path(__file__).resolve().parents[2] / "configs/g05-yam.yaml")
+    assert any(str(arg).startswith("lerobot @ git+") for arg in calls[1])
+    cfg = read_settings(Path("calibration/g05"))
     plan = design(["g0.5"], cfg)
     assert plan["models"]["g0.5"]["worker"] == yam_setup.worker_spec("g05")
     plan["ready_models"] = ["g0.5"]  # Simulate a reviewed cohort for the offline report.
     _validate(plan, design(["molmoact2"], dict(profile="preview")), False)
+
+
+@pytest.mark.parametrize("model", ["molmoact2", "pi05", "g05"])
+def test_infer_prepares_selected_profile(model, monkeypatch):
+    from unittest.mock import Mock
+
+    from deploybench.evaluation import preflight
+    from deploybench.policies.open_track import local, setup, snapshots
+
+    install, auxiliary, snapshot, check = (Mock() for _ in range(4))
+    monkeypatch.setattr(setup, "install", install)
+    monkeypatch.setattr(local, "auxiliary", auxiliary)
+    monkeypatch.setattr(snapshots, "snapshot", snapshot)
+    monkeypatch.setattr(preflight, "run_local_checks", check)
+    snapshots.run(SimpleNamespace(action="infer", model=model))
+    snapshot.assert_called_once_with(model, download=True)
+    check.assert_called_once_with(Path(f"calibration/{model}"))
+    if model == "molmoact2":
+        install.assert_not_called()
+        auxiliary.assert_not_called()
+    else:
+        install.assert_called_once_with(model, local.runtime_root())
+        auxiliary.assert_called_once_with(model, download=True)

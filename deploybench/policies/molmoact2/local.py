@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 from deploybench.policies import InvalidCommand
-from deploybench.policies.yam_snapshots import SNAPSHOTS, snapshot
+from deploybench.policies.open_track.snapshots import SNAPSHOTS, snapshot
 
 from . import NORM_TAG
 

@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 
 from deploybench import __version__, registered_tasks, spec
+from deploybench.assets.library import asset_identity, check_assets
 from deploybench.core.provenance import software
 from deploybench.fingerprint import digest, fingerprint, recorded_fingerprints
-from deploybench.models.library import asset_identity, check_assets
 from deploybench.registry import _resolve
 from deploybench.sim.interface import MENAGERIE_COMMIT
 

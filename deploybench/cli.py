@@ -180,35 +180,30 @@ def _run_sessions(args: argparse.Namespace, runner: str, chosen: dict):
 
 def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
     """Register single-task commands and expose their defaults to batch evaluation."""
-    dream1 = sub.add_parser("dream1", help="run Dream-1 inference on a simulated bimanual robot")
-    molmo = sub.add_parser("molmoact2", help="run local MolmoAct2 inference on simulated bimanual YAM")
-    pi05 = sub.add_parser("pi05", help="run local OpenPI pi05_base inference on simulated bimanual YAM")
+    from deploybench.policies import CHECKPOINTS
+    from deploybench.policies.registry import POLICIES
+
+    parsers = {name: sub.add_parser(name, help=spec.help) for name, spec in POLICIES.items()}
+    dream1 = parsers["dream1"]
+    pi05 = parsers["pi05"]
     pi05.add_argument(
         "--openpi-python",
-        default=os.getenv("OPENPI_PYTHON", "../frameworks/openpi/.venv/bin/python"),
+        default=os.getenv("OPENPI_PYTHON", "auto"),
         help="Python executable from the OpenPI checkout (or set OPENPI_PYTHON)",
     )
-    from deploybench.policies import CHECKPOINTS
-    from deploybench.policies.groot import CHECKPOINT
-
-    groot = sub.add_parser("groot", help="run NVIDIA GR00T N1.7 on simulated bimanual YAM")
+    groot = parsers["groot"]
+    checkpoint = CHECKPOINTS["groot"]["checkpoint"]
     groot.add_argument(
         "--groot-python",
-        default=os.getenv("GROOT_PYTHON", "../frameworks/Isaac-GR00T/.venv/bin/python"),
+        default=os.getenv("GROOT_PYTHON", "auto"),
         help="Isaac-GR00T Python executable (or set GROOT_PYTHON)",
     )
     groot.add_argument(
-        "--checkpoint", default=CHECKPOINT, help=f"XDOF checkpoint directory or Hub ID (default: {CHECKPOINT})"
+        "--checkpoint", default=checkpoint, help=f"XDOF checkpoint directory or Hub ID (default: {checkpoint})"
     )
     groot.add_argument("--revision", help="Hub commit or tag (pinned by default for the NVIDIA base checkpoint)")
     groot.add_argument("--offline", action="store_true", help="load GR00T and Cosmos from local files only")
-    from deploybench.policies.praxis import REVISION
-
-    praxis = sub.add_parser("praxis", help="run Runway Praxis-1 YAM NVFP4 on simulated bimanual YAM")
-    praxis.add_argument("--praxis-python", default=os.getenv("PRAXIS_PYTHON", "auto"))
-    praxis.add_argument("--revision", default=REVISION, help="Hub revision of runwayml/praxis-1-yam-nvfp4")
-    praxis.add_argument("--offline", action="store_true", help="use cached Praxis, Wan and Qwen weights only")
-    lingbot = sub.add_parser("lingbot", help="run RobbyAnt LingBot-VLA v2 6B on simulated bimanual YAM")
+    lingbot = parsers["lingbot"]
     lingbot.add_argument("--lingbot-python", default=os.getenv("LINGBOT_PYTHON", "auto"))
     lingbot.add_argument(
         "--lingbot-root",
@@ -217,8 +212,7 @@ def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
     )
     lingbot.add_argument("--revision", default=CHECKPOINTS["lingbot"]["revision"])
     lingbot.add_argument("--offline", action="store_true", help="use cached weights and YAM configuration only")
-    local_policies = (molmo, pi05, groot, praxis, lingbot)
-    for policy in (dream1, *local_policies):
+    for policy in parsers.values():
         policy.add_argument("--task", default="BoxPacking-v0")
         policy.add_argument("--seconds", type=float, help="simulation duration (default: until stopped)")
         policy.add_argument("--seed", type=int, default=0)
@@ -241,21 +235,27 @@ def add_policy_parsers(sub) -> dict[str, argparse.ArgumentParser]:
             help="save each episode under --out with top video (default) or all three camera views",
         )
         policy.add_argument("--episodes", type=int, default=1, help="number of episodes with consecutive seeds")
-    for policy in local_policies:
-        policy.add_argument("--robot", choices=["i2rt_yam_bimanual"], default="i2rt_yam_bimanual")
+    for name, policy in parsers.items():
+        spec = POLICIES[name]
+        limit = spec.max_horizon
+        if limit is None:
+            continue
+        policy.add_argument("--robot", choices=[spec.robot], default=spec.robot)
         policy.add_argument("--prompt", required=True)
         policy.add_argument("--device", default="cuda:0", help="CUDA device for inference")
-        limit = {groot: 27, praxis: 28}.get(policy, 20)
         policy.set_defaults(max_horizon=limit)
         policy.add_argument(
-            "--horizon", type=int, default=10, help=f"20 Hz ticks before replanning (1-{limit}, default 10)"
+            "--horizon",
+            type=int,
+            default=CHECKPOINTS[name]["horizon"],
+            help=f"20 Hz ticks before replanning (1-{limit})",
         )
     dream1.add_argument("--robot", help="compatible robot card (default: task reference)")
     dream1.add_argument("--checkpoint", default=CHECKPOINTS["dream1"]["checkpoint"])
     source = dream1.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
     source.add_argument("--live-robot-id", help="Dedicated simulation station ID for Dream Live View")
-    return {name: parser for name, parser in sub.choices.items() if parser in (*local_policies, dream1)}
+    return parsers
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -332,14 +332,14 @@ def main(argv: list[str] | None = None) -> int:
     asset_action.add_argument("--check", action="store_true", help="verify all files against the SHA-256 manifest")
     asset_action.add_argument("--export", type=Path, metavar="DIRECTORY", help="copy assets to a new directory")
     from deploybench.evaluation.cli import parser as evaluation_parser
-    from deploybench.policies import yam_snapshots
+    from deploybench.policies.open_track import snapshots
 
-    yam_snapshots.parser(sub)
+    snapshots.parser(sub)
     evaluation_parser(sub, include_options="evaluate" in argv)
     a = ap.parse_args(argv)
-    if a.cmd == "yam":
+    if a.cmd in {"open-track", "yam"}:
         try:
-            yam_snapshots.run(a)
+            snapshots.run(a)
             return 0
         except (ValueError, RuntimeError, OSError, ImportError) as exc:
             ap.error(str(exc))
@@ -353,6 +353,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd in policy_parsers:
         from deploybench.embodiments.catalog import ids_for_task
+        from deploybench.policies.registry import load_runner
 
         if a.task not in registered_tasks():
             ap.error(f"unknown task {a.task!r}")
@@ -364,7 +365,7 @@ def main(argv: list[str] | None = None) -> int:
             ap.error("--episodes must be positive")
         if a.episodes > 1 and a.seconds is None:
             ap.error("provide --seconds per episode when running multiple episodes")
-        if (a.save_video or a.cmd in ("groot", "praxis", "lingbot")) and not (a.viewer or a.camera_preview):
+        if (a.save_video or a.cmd in ("groot", "lingbot", "g05")) and not (a.viewer or a.camera_preview):
             os.environ.setdefault("MUJOCO_GL", "egl")
             a.nvidia = False
         if a.cmd != "dream1":
@@ -377,36 +378,30 @@ def main(argv: list[str] | None = None) -> int:
                     ap.error("provide a nonempty checkpoint and revision")
                 if a.revision and Path(a.checkpoint).is_dir():
                     ap.error("--revision requires a Hub checkpoint ID")
-            if a.cmd != "molmoact2":
-                if a.cmd in ("praxis", "lingbot") and not a.revision.strip():
-                    ap.error("provide a nonempty revision")
-                run_local = _resolve(f"deploybench.policies.{a.cmd}.runner:run_{a.cmd}")
-                if not a.device.startswith("cuda:") or not a.device[5:].isdecimal():
-                    ap.error("use --device cuda:N")
-                try:
-                    run_local(a)
-                except (OSError, RuntimeError) as exc:
-                    ap.error(str(exc))
-                return 0
-            try:
-                from deploybench.policies.molmoact2.runner import run_molmoact2
-            except ModuleNotFoundError as exc:
-                ap.error(f"Missing {exc.name}. Install with uv sync --locked --extra molmoact2")
-            run_molmoact2(a)
-            return 0
-        if a.live_robot_id and a.robot != "i2rt_yam_bimanual":
-            ap.error("Dream Live View requires YAM")
-        if not (a.prompt or a.live_robot_id or "").strip():
-            ap.error("provide a nonempty prompt or Live View station ID")
+            if a.cmd == "lingbot" and not a.revision.strip():
+                ap.error("provide a nonempty revision")
+            if a.cmd != "molmoact2" and (not a.device.startswith("cuda:") or not a.device[5:].isdecimal()):
+                ap.error("use --device cuda:N")
+        else:
+            if a.live_robot_id and a.robot != "i2rt_yam_bimanual":
+                ap.error("Dream Live View requires YAM")
+            if not (a.prompt or a.live_robot_id or "").strip():
+                ap.error("provide a nonempty prompt or Live View station ID")
         try:
-            from deploybench.policies.dream1.runner import run_dream1
+            runner = load_runner(a.cmd)
         except ModuleNotFoundError as exc:
-            ap.error(f"Missing {exc.name}. Install with uv sync --locked --extra mujoco --extra dream")
-        run_dream1(a)
+            extras = {"dream1": "--extra mujoco --extra dream", "molmoact2": "--extra molmoact2"}
+            if a.cmd not in extras:
+                raise
+            ap.error(f"Missing {exc.name}. Install with uv sync --locked {extras[a.cmd]}")
+        try:
+            runner(a)
+        except (OSError, RuntimeError) as exc:
+            ap.error(str(exc))
         return 0
 
     if a.cmd == "assets":
-        from deploybench.models.library import ASSET_ROOT, check_assets, export_assets
+        from deploybench.assets.library import ASSET_ROOT, check_assets, export_assets
 
         if a.check:
             problems = check_assets()

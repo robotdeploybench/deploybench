@@ -1,0 +1,4 @@
+checkpoint: allenai/MolmoAct2
+norm_tag: yam_dual_molmoact2
+num_steps: 10
+horizon: 10

@@ -36,7 +36,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from deploybench.models.objects.camshaft import JOURNAL_PITCH, LOBE_COLLISION_R, CamshaftShape
+from deploybench.assets.objects.camshaft.model import JOURNAL_PITCH, LOBE_COLLISION_R, CamshaftShape
 from deploybench.sim.interface import SimBackend
 from deploybench.tasks.camshaft.config import SIM_DT, CamshaftTaskConfig
 from deploybench.tasks.common.control import axis_angle_quat, mat_to_quat, quat_matrix, quat_mul

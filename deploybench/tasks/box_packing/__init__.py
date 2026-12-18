@@ -2,7 +2,7 @@
 
 Definition (simulator-free): ``config``, ``params`` (evidence card), ``config.PROTOCOL`` (frozen
 evaluation protocol), ``metrics`` (summary from the event log). Reusable models and their
-versioned assets live in ``deploybench.models``. The simulator implementation runs on the backend
+versioned assets live in ``deploybench.assets``. The simulator implementation runs on the backend
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 
 Source: a packing station in the Egocentric-10K factory footage (labels by Arete Robotics, Apache-2.0;
@@ -26,7 +26,7 @@ SPEC = task_spec(
     config="BoxPackingTaskConfig",
     requires=("mujoco", "mink"),
     status="in-development",  # dimensions are assumptions and the scripted reference is a first version
-    asset_builder="build_assets",
+    asset_builder="deploybench.assets.scenes.box_packing.build:build_assets",
     assets=(
         "scenes/box_packing/v0",
         "fixtures/packing_bench/v0",

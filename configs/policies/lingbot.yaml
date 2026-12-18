@@ -1,0 +1,4 @@
+checkpoint: robbyant/lingbot-vla-v2-6b
+robot_config: molmoact2_yam_abs
+num_steps: 10
+horizon: 10

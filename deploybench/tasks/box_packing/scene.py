@@ -1,6 +1,6 @@
 """Bind the reusable work-cell model to the box-packing process.
 
-Physical model construction lives in ``models.scenes.packing_workcell``. This adapter only supplies
+Physical model construction lives in ``assets.scenes.box_packing.workcell``. This adapter only supplies
 task parking positions and process bindings.
 """
 
@@ -12,8 +12,8 @@ from dataclasses import dataclass, field, fields
 import mujoco
 import numpy as np
 
-from deploybench.models.scenes.box_packing import CAMERAS, REST_POSES
-from deploybench.models.scenes.packing_workcell import (
+from deploybench.assets.scenes.box_packing.blueprint import CAMERAS, REST_POSES
+from deploybench.assets.scenes.box_packing.workcell import (
     SOLVER,
     SceneModel,
     build_model,

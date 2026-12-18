@@ -16,8 +16,8 @@ mujoco = pytest.importorskip("mujoco")
 
 import _folding_box_rig as rig  # noqa: E402
 
-from deploybench.models import library  # noqa: E402
-from deploybench.models.objects import folding_box as fb  # noqa: E402
+from deploybench.assets import library  # noqa: E402
+from deploybench.assets.objects.folding_box import model as fb  # noqa: E402
 
 pytestmark = [pytest.mark.mujoco, pytest.mark.slow]
 

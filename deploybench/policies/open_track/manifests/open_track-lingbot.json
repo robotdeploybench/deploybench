@@ -1,0 +1,90 @@
+{
+  ".gitattributes": [
+    1608,
+    "ee02bab6c10c052ea6e5cd8af5c73ac7f28afee0"
+  ],
+  "README.md": [
+    5191,
+    "2cd238e23d15cf6b5e7ff2c1bb24d07c607765a2"
+  ],
+  "assets/norm_stats/molmoact2_yam_abs.json": [
+    7305,
+    "37bc81c6320064265f2eeddd31496c5d85ee44e9"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/added_tokens.json": [
+    707,
+    "b54f9135e44c1e81047e8d05cb027af8bc039eed"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/chat_template.jinja": [
+    5292,
+    "124386803f142761528f710e77ae483f5f8c4fc4"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/config.json": [
+    4335,
+    "2cdad45c26c616fb319a5e321eca5e609c2a12ef"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/merges.txt": [
+    1671853,
+    "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00001-of-00006.safetensors": [
+    4947507248,
+    "88f1d964ff548d8f9eafe735767d9cce5b82bf6d415aa090380537e6413ad69a"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00002-of-00006.safetensors": [
+    4944315304,
+    "45699b0ee9ec362e0b180e447eb4b742cb163dce1d3fd404452dce57439c781a"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00003-of-00006.safetensors": [
+    4944315360,
+    "ebd62b6e0d2eed4bb2cc984df7e95db50e12a76d4883e9f2b1ed772da2afc66e"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00004-of-00006.safetensors": [
+    4992858968,
+    "f471c5581dc0b1f1bb71ca2d3abfa18325921c5b6440d501604f2780e4fdf351"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00005-of-00006.safetensors": [
+    4963062048,
+    "bf22d7221eb5dca5afdf765e2cff2f322b9568f7fac806b3d7e3adcfdcf77b07"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model-00006-of-00006.safetensors": [
+    711830844,
+    "ff731c1b75df5c514867777852f0d43c182c0fb422ae87deef5e59a390a33305"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/model.safetensors.index.json": [
+    207389,
+    "0c2e110c1ca2d3d4d3e97091ace15f8cbfe58b24"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/preprocessor_config.json": [
+    782,
+    "2fa6553554f69b4e3a6b742a75264ff9dff90ad0"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/special_tokens_map.json": [
+    613,
+    "ac23c0aaa2434523c494330aeb79c58395378103"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/tokenizer.json": [
+    11422654,
+    "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/tokenizer_config.json": [
+    5472,
+    "35d32052b3bc1bc9493b6cc3d8b0f22acf33dc83"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/video_preprocessor_config.json": [
+    817,
+    "e32b1d90356f74457edbfca27aa1e121dab7cdc7"
+  ],
+  "checkpoints/global_step_40000/hf_ckpt/vocab.json": [
+    2776833,
+    "4783fe10ac3adce15ac8f358ef5462739852c569"
+  ],
+  "configs/robot_configs/molmoact2_yam_abs.yaml": [
+    1626,
+    "a0a4804a1ddafbc4802104e650fcf01fce89ccd2"
+  ],
+  "lingbotvla_cli.yaml": [
+    6732,
+    "df374544bbf349d41402058834679d25fd9e847e"
+  ]
+}

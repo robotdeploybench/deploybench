@@ -131,7 +131,7 @@ def test_the_blank_rests_flat_on_the_bench_and_stays_put_while_the_arms_hold():
 
 def test_folding_the_creases_by_hand_engages_the_locks_and_is_judged_folded():
     """Physics + process: the snap locks hold the walls at 90 degrees, the judge sees an open box."""
-    from deploybench.models.objects.folding_box import HINGES
+    from deploybench.assets.objects.folding_box.model import HINGES
     from deploybench.tasks.box_folding.env import make_env
 
     env = make_env()

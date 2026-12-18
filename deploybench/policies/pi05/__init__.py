@@ -3,4 +3,5 @@
 from deploybench.policies import CHECKPOINTS
 
 CHECKPOINT = CHECKPOINTS["pi05"]["checkpoint"]
-CONFIG = "pi05_aloha"
+REVISION = CHECKPOINTS["pi05"]["revision"]
+CONFIG = CHECKPOINTS["pi05"]["config"]

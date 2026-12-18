@@ -6,7 +6,7 @@ from itertools import product
 
 from test_box_folding_process import Session
 
-from deploybench.models.objects.folding_box import FOLDED, HINGES, lock_rule
+from deploybench.assets.objects.folding_box.model import FOLDED, HINGES, lock_rule
 
 
 def test_all_pairs_of_crease_patterns_match_full_cascade():

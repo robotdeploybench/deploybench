@@ -1,0 +1,4 @@
+checkpoint: nvidia/GR00T-N1.7-3B
+embodiment_tag: XDOF
+num_steps: 4
+horizon: 10

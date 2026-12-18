@@ -1,6 +1,6 @@
 """Filesystem locations used by DeployBench.
 
-Default models ship read-only in ``deploybench/models/assets``. Non-default generated variants
+Default models ship read-only in ``deploybench/assets``. Non-default generated variants
 and downloaded third-party models are written to a cache directory, never into the installed
 package: ``$DEPLOYBENCH_CACHE`` if set, else ``$XDG_CACHE_HOME/deploybench``, else
 ``~/.cache/deploybench``.

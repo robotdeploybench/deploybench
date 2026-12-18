@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures import meshkit, tslot
+from deploybench.assets.geometry import meshkit, tslot
 
 
 def _volume(shape) -> float:

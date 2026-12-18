@@ -5,16 +5,18 @@ import os
 from contextlib import contextmanager
 from pathlib import Path
 
+from deploybench.embodiments.yam import YamControl
 from deploybench.policies import CHECKPOINTS
+from deploybench.policies.chunked import ChunkedController
 from deploybench.policies.local_worker import worker_channel
 from deploybench.policies.runtime import ensure_runtime
 from deploybench.policies.session import run_episodes
-from deploybench.policies.yam import YamController
 
 from . import CHECKPOINT
 
 
-class LingBotController(YamController):
+class LingBotController(ChunkedController):
+    control = YamControl
     name = "lingbot-vla-v2-6b-yam"
     action_hz = 30
     weights = CHECKPOINT
@@ -23,7 +25,8 @@ class LingBotController(YamController):
         self.version = model.revision
         super().__init__(model, prompt, horizon, preview)
         self.config.update({k: v for k, v in CHECKPOINTS["lingbot"].items() if k.startswith(("adapter", "processor"))})
-        self.config["robot_config"] = "molmoact2_yam_abs"
+        self.config["num_steps"] = CHECKPOINTS["lingbot"]["num_steps"]
+        self.config["robot_config"] = CHECKPOINTS["lingbot"]["robot_config"]
 
 
 class LingBotModel:

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures import aloha_surfaces as a
+from deploybench.assets.materials import aloha_surfaces as a
 
 
 def _check(img, shape):

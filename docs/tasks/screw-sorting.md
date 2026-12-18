@@ -175,7 +175,7 @@ states recorded before the upgrade (`tests/data/screw_sorting_physics_reference.
 head-geometry pinning of the artichoke task is not needed.
 
 - **Edges and overlaps:** drawn parts have eased edges (rounded boxes, eased slabs, bevelled boxes:
-  `models/fixtures/meshkit.py`, `sorting_shapes.py`, `aloha_props.Part.box(bevel=...)`), and no thing in the scene runs through
+  `assets/geometry/meshkit.py`, `sorting_shapes.py`, `aloha_props.Part.box(bevel=...)`), and no thing in the scene runs through
   another: `tests/integration/test_screw_sorting_layout.py` checks the compiled scene (bench, box, bin, station, robot at
   rest, parts, walls and every prop of the room; they may touch, not overlap by more than 0.5 mm) and
   `tests/unit/test_screw_sorting_look.py` checks that what is drawn stays with what collides. Two hidden collision shapes
@@ -205,7 +205,7 @@ head-geometry pinning of the artichoke task is not needed.
 - **Room:** sealed-concrete floor with trowel marks, stains and a yellow safety line; four plain painted walls (the overview
   camera sees them); two runs of racking (uprights on foot plates, braced side frames, beams, decks) with taped cartons
   and a few plastic totes, and a wooden pallet with a stack of cartons, all with eased edges
-  (`models/fixtures/workshop_props.py`). Nothing stands closer than 70 mm to an upright's centre line (two cartons used to
+  (`assets/environments/workshop/props.py`). Nothing stands closer than 70 mm to an upright's centre line (two cartons used to
   run 3 and 14 mm into uprights).
 - **Cameras:** `head` takes the source head camera's viewpoint (960 × 720): 0.78 m above the bench over the box, looking
   steeply down at the bin, which sits in the upper right of the image with the box at the bottom, tilted as in the source

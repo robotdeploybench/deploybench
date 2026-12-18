@@ -1,6 +1,6 @@
 """Bind the reusable work-cell model to the artichoke loading process.
 
-Physical model construction lives in ``models.scenes.peeler_workcell``. This adapter
+Physical model construction lives in ``assets.scenes.artichoke_loading.workcell``. This adapter
 only supplies task parking positions and process bindings. Existing public imports
 remain available for environments and downstream callers.
 """
@@ -13,8 +13,8 @@ from dataclasses import dataclass, field, fields
 import mujoco
 import numpy as np
 
-from deploybench.models.scenes.artichoke_loading import CAMERAS, REST_POSES
-from deploybench.models.scenes.peeler_workcell import (
+from deploybench.assets.scenes.artichoke_loading.blueprint import CAMERAS, REST_POSES
+from deploybench.assets.scenes.artichoke_loading.workcell import (
     PLATE_ARMATURE,
     PLATE_FORCE,
     PLATE_KP,

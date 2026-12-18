@@ -7,7 +7,7 @@ Sources (one line each, see ``docs/guide/development.md#add-a-task`` stage 0):
         The licence and provenance of the clip are not known to this repository; no frame, crop or texture derived
         from its pixels is stored, no text, logo or person is reproduced.
   MEN   MuJoCo Menagerie ``aloha/`` (Trossen Robotics, BSD-3-Clause) at MENAGERIE_COMMIT: arms, table size, frame
-  BOX   the box generator's own table (``models/objects/folding_box.PARAMETER_TABLE``): rows below named ``box.*``
+  BOX   the box generator's own table (``assets/objects/folding_box/model.PARAMETER_TABLE``): rows below named ``box.*``
   DEC   benchmark decision
 Labels: ``measured`` taken from the source (relative to the scene's known sizes, not metric ground truth),
 ``sourced`` taken from a model file, datasheet or standard, ``assumed`` estimated without a source, ``decision`` a benchmark choice,
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import sys
 
-from deploybench.models.objects.folding_box import PARAMETER_TABLE
+from deploybench.assets.objects.folding_box.model import PARAMETER_TABLE
 from deploybench.tasks.common import card
 
 # Human reference. The video has no human run: the lower bound is an assumption (a person folds a mailer-type blank

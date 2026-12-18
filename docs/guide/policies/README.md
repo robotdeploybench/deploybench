@@ -1,6 +1,44 @@
 # Connect a policy
 
-[Actions](#action-modes) · [Clocks](#clocks-and-action-delivery) · [Inspect Robots](#inspect-robots) · [YAM](#yam-adapter-check) · [Dream-1](#dream-1) · [MolmoAct2](molmoact2.md) · [OpenPI π0.5](pi05.md) · [GR00T N1.7](groot.md) · [LingBot](lingbot.md) · [Praxis-1 NVFP4](praxis.md)
+[Actions](#action-modes) · [Clocks](#clocks-and-action-delivery) · [Inspect Robots](#inspect-robots) · [YAM](#yam-adapter-check) · [Dream-1](#dream-1) · [MolmoAct2](molmoact2.md) · [OpenPI π0.5](pi05.md) · [GR00T N1.7](groot.md) · [LingBot](lingbot.md)
+
+## Native model inference
+
+Choose one model and run it from the repository root. For example, to test G0.5
+for one second of simulation, run
+
+```bash
+uv run --locked --python 3.12 --extra g05 deploybench g05 --seconds 1 --prompt "Pack the boxes." --out runs/g05-test
+```
+
+For a full sweep, use `uv run --locked --python 3.12 --extra g05 deploybench eval g05`.
+Replace both occurrences of `g05` with the desired model name. Add `--dry-run`
+to the sweep to inspect the plan without loading weights.
+
+| YAML | Upstream implementation | Checkpoint format |
+|---|---|---|
+| [g05](../../../configs/policies/g05.yaml) | [GalaxeaVLA](https://github.com/OpenGalaxea/GalaxeaVLA) via the [YAM adapter](https://github.com/RoboColosseum/robocolosseum-policy-server) | YAM continuous actions |
+| [pi05](../../../configs/policies/pi05.yaml) | [OpenPI](https://github.com/Physical-Intelligence/openpi) | JAX parameters and Trossen statistics |
+| [groot](../../../configs/policies/groot.yaml) | [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) | N1.7 with XDOF |
+| [lingbot](../../../configs/policies/lingbot.yaml) | [LingBot-VLA v2](https://github.com/robbyant/lingbot-vla-v2) | Base shards with YAM normalization |
+| [molmoact2](../../../configs/policies/molmoact2.yaml) | [MolmoAct2](https://github.com/allenai/molmoact2) via Transformers | Continuous actions with YAM statistics |
+
+Edit `checkpoint` to select a compatible Hugging Face repository. The runner downloads
+weights and supporting files automatically. Published defaults use known commits for
+reproducibility. Other IDs use the repository's main branch. The [Dream-1 file](../../../configs/policies/dream1.yaml)
+takes a remote service model ID and uses the [DreamLabs SDK](https://github.com/dreamlabs-co/dreamlabs/tree/main/dream_library).
+
+`num_steps` controls sampling iterations per prediction. `horizon` controls the number
+of simulation ticks executed from each prediction at 20 Hz. For example, setting
+`horizon: 5` requests a new prediction every 0.25 simulated seconds. A CLI
+`--horizon` or sweep override takes precedence over the YAML value.
+
+The root [pyproject.toml](../../../pyproject.toml) declares the extras, GitHub sources
+and worker dependencies. OpenPI and Isaac-GR00T install their own locked environments.
+LingBot installs its upstream project with model-specific CUDA packages.
+G0.5 uses an isolated Galaxea worker. MolmoAct2 loads the checkpoint's Transformers code.
+
+## Custom policy
 
 From a [Linux checkout](../setup.md), test a stationary policy with MuJoCo.
 This command makes no model requests.
@@ -127,14 +165,12 @@ normalization, action horizon and rate alongside the model revision.
   and Opus 5.5 require automatic tool choice and omit temperature. A missing tool costs
   one decision. For Neon and Grok confirm the [OpenRouter route](https://openrouter.ai/api/v1/models)
   accepts images and tools.
-- **[Praxis-1 NVFP4](praxis.md)** uses a local worker with three 416 × 260 RGB
-  views and measured grasp poses. It returns absolute Cartesian commands.
 - **YAM servers** use [Inspect Robots YAM](https://github.com/robocurve/inspect-robots-yam)
   to pack top, left and right RGB, then six absolute joint angles in radians and
   one opening (0 closed, 1 open) per arm, left first. The `/act` reply supplies
   an N × 14 array of absolute targets. DeployBench interpolates at 20 Hz, keeping
   the last target. Pin the trained `hz` independently of inference latency.
-- **MolmoAct2** supports [local Open Track inference](../yam-open.md) with
+- **MolmoAct2** supports [local calibration](../yam-open.md) with
   `transport: local`. The HTTP profile uses the [upstream server](https://github.com/allenai/molmoact2/blob/main/examples/yam/host_server_yam.py)
   and `yam_dual_molmoact2` normalization. Its `dt_ms` measures inference.
   The [model card](https://huggingface.co/allenai/MolmoAct2-BimanualYAM) lists
@@ -147,7 +183,7 @@ normalization, action horizon and rate alongside the model revision.
   origin. The adapter resets `molmoact2_yam_abs` on connection. Use one server
   per session. Both LingBot and MolmoAct2 use 30 rows at 30 Hz.
 - **π0.5, GR00T N1.7, LingBot and G0.5** have separate [local YAM profiles](../yam-open.md#isolated-workers)
-  with locked RoboColosseum checkpoints. G0.5 is available through its local profile only.
+  with locked RoboColosseum checkpoints. G0.5 also supports native inference.
   The default π0.5 and GR00T server profiles target unverified NUSMAGIC checkpoints.
   [LeRobot π0.5](https://huggingface.co/helen9975/pi05-molmoact-yam) and
   [Robocurve GR00T](https://huggingface.co/robocurve/gr00t-n1.7-yam-molmoact2)

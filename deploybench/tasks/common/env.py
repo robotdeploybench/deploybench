@@ -18,7 +18,7 @@ import mujoco
 import numpy as np
 
 from deploybench.appearance import Appearance
-from deploybench.models.scenes.robot_workcell import robot_contacts, set_robot_rest
+from deploybench.assets.robots.workcell import robot_contacts, set_robot_rest
 from deploybench.sim import BACKENDS, make_backend
 from deploybench.sim.ik import ArmIK
 from deploybench.sim.interface import Embodiment

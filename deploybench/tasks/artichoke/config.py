@@ -1,7 +1,7 @@
 """Configuration of the artichoke-loading task (simulator-free).
 
 The defaults are the values in the evidence card (``params.py``); ``params.check()`` verifies
-that the two agree. Machine geometry lives in ``models.fixtures.peeler.PeelerGeom``;
+that the two agree. Machine geometry lives in ``assets.fixtures.artichoke_peeler.model.PeelerGeom``;
 layout defaults come from the versioned JSON scene blueprint.
 """
 
@@ -10,8 +10,8 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass, field
 
-from deploybench.models.fixtures.peeler import PeelerGeom
-from deploybench.models.scenes.artichoke_loading import LAYOUT
+from deploybench.assets.fixtures.artichoke_peeler.model import PeelerGeom
+from deploybench.assets.scenes.artichoke_loading.blueprint import LAYOUT
 from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 PLANT_INDEX_PERIOD_S = 1.10  # time per hole measured on the plant video (n = 8, SD 0.05 s)

@@ -154,8 +154,6 @@ def episode(plan, job, folder, budget, client=None, *, expected_scene=None):
             model_opts = (
                 dict(instruction=plan["agent"]["goals"][task], timeout_s=plan["rules"]["timeout_s"]) if ordered else {}
             )
-            if plan["models"][name]["adapter"] == "praxis":
-                model_opts["seed"] = job["seed"]
             inner = adapters.build(
                 task, plan["models"][name], budget.meter(name, folder / "calls.jsonl"), stack, client, **model_opts
             )

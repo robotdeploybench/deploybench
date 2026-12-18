@@ -6,7 +6,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from deploybench.models.objects.folding_box import HINGES, PANELS, WALLS
+from deploybench.assets.objects.folding_box.model import HINGES, PANELS, WALLS
 from deploybench.tasks.box_folding.config import SIM_DT, BoxFoldingConfig
 from deploybench.tasks.box_folding.dynamics import BoxFoldingProcess, ProcessBindings
 from deploybench.tasks.box_folding.envspec import ENV_SPEC

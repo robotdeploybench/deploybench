@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
+from deploybench.assets import library
+from deploybench.assets.scenes.artichoke_loading.blueprint import CAMERAS, LAYOUT, REST_POSES
 from deploybench.cli import main
 from deploybench.embodiments import catalog
-from deploybench.models import library
-from deploybench.models.scenes.artichoke_loading import CAMERAS, LAYOUT, REST_POSES
 
 
 def test_packaged_library_is_complete_and_verified():
@@ -101,25 +101,20 @@ def test_cached_variant_is_rebuilt_when_a_generator_changes_without_a_parameter_
     assert 'model="build2"' in second.read_text()
 
 
-def test_generator_digest_covers_every_generator_source():
+@pytest.mark.parametrize("relative", ["fixtures/example/model.py", "geometry/helper.py", "materials/cardboard/edge.png"])
+def test_generator_digest_tracks_nested_sources_and_materials(tmp_path, monkeypatch, relative):
+    monkeypatch.setattr(library, "__file__", str(tmp_path / "library.py"))
+    source = tmp_path / relative
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"original")
     library.generator_digest.cache_clear()
-    here = library.ASSET_ROOT.parent
-    sources = [here / "library.py", *(p for d in ("fixtures", "objects") for p in (here / d).glob("*.py"))]
-    assert len(sources) > 10 and all(p.is_file() for p in sources)
-    assert len(library.generator_digest()) == 64
-
-
-def test_every_generated_asset_has_a_design_or_is_covered_by_the_generator_digest():
-    """Every ``resolve_model`` caller lives in ``models/fixtures`` or ``models/objects``, which the digest hashes."""
-    import re
-
-    here = library.ASSET_ROOT.parent
-    callers = [
-        p for p in here.rglob("*.py") if p != here / "library.py" and re.search(r"\bresolve_model\(", p.read_text())
-    ]
-    assert callers
-    for path in callers:
-        assert path.parent.name in {"fixtures", "objects"}, f"{path}: its edits would not invalidate the cache"
+    try:
+        original = library.generator_digest()
+        source.write_bytes(b"changed")
+        library.generator_digest.cache_clear()
+        assert library.generator_digest() != original
+    finally:
+        library.generator_digest.cache_clear()
 
 
 def test_export_is_portable_and_never_overwrites(tmp_path, monkeypatch):
@@ -131,6 +126,9 @@ def test_export_is_portable_and_never_overwrites(tmp_path, monkeypatch):
     destination = tmp_path / "export"
     assert library.export_assets(destination) == destination
     assert (destination / "model.xml").read_bytes() == (root / "model.xml").read_bytes()
+    assert library.check_assets(destination) == []
+    (destination / "extra.py").touch()
+    assert library.check_assets(destination) == ["extra.py: unrecorded"]
     with pytest.raises(FileExistsError):
         library.export_assets(destination)
 

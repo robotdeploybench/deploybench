@@ -2,7 +2,7 @@
 
 Definition (simulator-free): ``config``, ``params`` (evidence card), ``config.PROTOCOL`` (frozen
 evaluation protocol), ``metrics`` (summary from the event log). Reusable models and their
-versioned assets live in ``deploybench.models``. The simulator implementation runs on the backend
+versioned assets live in ``deploybench.assets``. The simulator implementation runs on the backend
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 
 Source: a human with a sensorised glove sorting screws (Hugging Face dataset ``aprilrobotics/sample``,
@@ -26,7 +26,7 @@ SPEC = task_spec(
     config="ScrewSortingConfig",
     requires=("mujoco", "mink", "trimesh"),
     status="in-development",  # until the scripted reference is reliable
-    asset_builder="deploybench.models.build_screw_sorting_assets:build_screw_sorting_assets",
+    asset_builder="deploybench.assets.scenes.screw_sorting.build:build_screw_sorting_assets",
     assets=(
         "scenes/screw_sorting/v0",
         "fixtures/sorting_bin/v0",

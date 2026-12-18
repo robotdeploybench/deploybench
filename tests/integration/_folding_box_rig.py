@@ -14,8 +14,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from deploybench.models.objects import folding_box as fb
-from deploybench.models.scenes.workcell_common import BASE_SOLVER, apply_solver
+from deploybench.assets.objects.folding_box import model as fb
+from deploybench.assets.scenes.workcell_common import BASE_SOLVER, apply_solver
 
 # rotation of the spatula frame (x across the crease, y away from it, z normal to the flap) in the parent frame
 _R0 = {

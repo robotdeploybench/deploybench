@@ -10,8 +10,8 @@ from deploybench.cli import main
 from deploybench.evaluation import batch, report
 from deploybench.evaluation.design import design, preview_rules
 from deploybench.experiments import load
-from deploybench.policies.yam_local import LOCAL
-from deploybench.policies.yam_snapshots import SNAPSHOTS
+from deploybench.policies.open_track.local import LOCAL
+from deploybench.policies.open_track.snapshots import SNAPSHOTS
 from deploybench.reporting.overview import BRANDS, CHECKPOINTS, PARAMETERS, SIZE_NOTES, overview
 
 
@@ -265,7 +265,7 @@ def test_reports_require_verified_preview(tmp_path, cohorts):
 
 def test_claude_and_local_policies_share_the_scored_preview(tmp_path, cohorts):
     create, _ = cohorts
-    names = {"claude-fable-5.2", "claude-opus-5.5", "praxis-1-yam-nvfp4", "lingbot-vla-v2-6b"}
+    names = {"claude-fable-5.2", "claude-opus-5.5", "lingbot-vla-v2-6b"}
     roots = [create(name, name) for name in sorted(names)]
     destination = tmp_path / "reports"
     report.publish(roots, destination)

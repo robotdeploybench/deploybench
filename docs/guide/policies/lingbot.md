@@ -16,8 +16,7 @@ BF16, Git, uv, and enough disk for the environment and about 25.5 GB of weights.
 From the DeployBench root, install the simulator and run the evaluation.
 
 ```bash
-uv sync --locked --python 3.12 --extra lingbot
-.venv/bin/deploybench eval lingbot
+uv run --locked --python 3.12 --extra lingbot deploybench eval lingbot
 ```
 
 On first use, DeployBench prepares the pinned upstream checkout and Python
@@ -44,21 +43,17 @@ The controller sends the overhead and both wrist views with 14 joint and
 gripper values. It resamples 30 absolute targets at 30 Hz to 20 simulation
 ticks and replans after 10 ticks by default.
 
-## Run LingBot and Praxis in Colab
+## Run LingBot in Colab
 
-In a GPU runtime with the DeployBench checkout, run this cell. Select a GPU
-with sufficient memory and check that it supports [Praxis NVFP4](praxis.md)
-before running both policies. Access to the Praxis checkpoint requires an
-authorized Hugging Face account. Provide its token through the environment
-as `HF_TOKEN`.
+In a GPU runtime with the DeployBench checkout, run this cell. Select a GPU with sufficient memory.
 
 ```bash
 %%bash
 set -e
 cd /content/deploybench
 python -m pip install uv
-uv sync --locked --python 3.12 --extra lingbot --extra praxis
-.venv/bin/deploybench eval lingbot praxis --settings configs/benchmark.yaml
+uv sync --locked --python 3.12 --extra lingbot
+.venv/bin/deploybench eval lingbot --settings configs/benchmark.yaml
 ```
 
 The default settings run 100 sessions per policy and write scores under

@@ -24,7 +24,7 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 mujoco = pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.models import library  # noqa: E402
+from deploybench.assets import library  # noqa: E402
 from deploybench.tasks.box_folding.env import make_env  # noqa: E402
 from deploybench.tasks.common.control import heading_frame  # noqa: E402
 
@@ -103,7 +103,7 @@ def test_appearance_does_not_change_physics_or_events(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("jig", [False, True])
 def test_bare_and_dressed_cells_have_identical_sleep_lengths_and_contacts(tmp_path, monkeypatch, jig):
-    from deploybench.models.scenes import box_folding_workcell
+    from deploybench.assets.scenes.box_folding import workcell as box_folding_workcell
     from deploybench.tasks.box_folding.config import BoxFoldingConfig
 
     def physics():

@@ -1,4 +1,9 @@
-# Local YAM Open Track
+# Reproduce the YAM calibration protocol
+
+For everyday inference and custom checkpoints, use [native inference](policies/README.md#native-model-inference).
+This guide covers the fixed RoboColosseum YAM calibration cases used for published comparisons.
+The name `open-track` comes from RoboColosseum’s evaluation track. A value such as
+`calibration/pi05` selects a built-in preset for that protocol.
 
 DeployBench runs [RoboColosseum's MolmoAct2 YAM checkpoint](https://huggingface.co/RoboColosseum/yam-molmoact2)
 directly on the simulation host. It follows the [reference YAM interface](https://github.com/RoboColosseum/robocolosseum-policy-server/blob/4b583dab20b227b271a93a17028f723f679fbbc0/docs/yam.md).
@@ -18,7 +23,7 @@ source .venv/bin/activate
 export MUJOCO_GL=egl
 export DEPLOYBENCH_CHECKPOINTS="$HOME/.cache/deploybench/checkpoints"
 deploybench yam download molmoact2
-python -m deploybench.evaluation.preflight --settings configs/molmoact2-yam.yaml
+python -m deploybench.evaluation.preflight --settings calibration/molmoact2
 ```
 
 The first command for simulation fetches the pinned MuJoCo Menagerie robot
@@ -27,12 +32,24 @@ assets on first use. For a disconnected host prepopulate them or point
 The preflight uses synthetic replies on all five tasks with seeds 8 and 9.
 It loads neither the weights nor a provider client.
 
+For a single command that prepares the runtime, downloads weights and runs ten
+calibration chunks, choose `molmoact2`, `pi05`, `groot`, `lingbot` or `g05`.
+
+```bash
+uv run --locked --python 3.12 --extra evaluation deploybench open-track infer pi05
+```
+
+For `open-track infer molmoact2`, include `--extra molmoact2` in the uv command.
+
+The [benchmark lock](../../configs/policies/hub.lock.json) records the reference weights.
+The following commands also support staging and offline verification separately.
+
 ## Weights and integrity
 
 Set `DEPLOYBENCH_CHECKPOINTS` to the same private directory for downloading
 and running. On shared storage, mount this directory on every host and keep
-each Python environment local. The [lock file](../../deploybench/policies/yam_snapshots.json)
-records the full Hub revision, relative paths, sizes and per-file checksums.
+each Python environment local. The [file manifests](../../deploybench/policies/open_track/manifests)
+record relative paths, sizes and per-file checksums.
 Verification reads all bytes and rejects missing, extra or altered files.
 Large files use SHA-256 and ordinary files use Git blob IDs. Network storage
 can make verification slow. Model Python code runs via Transformers
@@ -72,7 +89,7 @@ need network access on a new machine.
 
 ```bash
 model=pi05
-profile="configs/$model-yam.yaml"
+profile="calibration/$model"
 export DEPLOYBENCH_YAM_ENV="$HOME/.cache/deploybench/yam"
 unset HF_HUB_OFFLINE
 deploybench yam install "$model"
@@ -84,7 +101,7 @@ python -m deploybench.evaluation.preflight --settings "$profile" > "$model-echo.
 deploybench yam check --settings "$profile" > "$model-real.jsonl"
 ```
 
-`install` uses Git and uv with [pinned worker dependencies](../../deploybench/policies/yam_env).
+`install` uses Git and uv with [pinned worker dependencies](../../pyproject.toml).
 The worker imports the local runtime classes from the
 [pinned reference package](https://github.com/RoboColosseum/robocolosseum-policy-server/tree/4b583dab20b227b271a93a17028f723f679fbbc0).
 It communicates through a private pipe. No router, server, open port, or
@@ -100,8 +117,7 @@ per observation. Set `CUDA_VISIBLE_DEVICES` to choose the physical GPU.
 | lingbot | lingbot-vla-v2-6b | LingBot molmoact2_yam_abs statistics and Qwen3-VL-4B | 30 | 20 |
 | g05 | g0.5 | Galaxea continuous output with relative arm postprocessing and Qwen3.5-2B-Base | 32 | 21 |
 
-The [auxiliary lock](../../deploybench/policies/yam_aux.json) pins the base
-model and processors separately. The seven public Qwen3.5-2B-Base files
+The [benchmark lock](../../configs/policies/hub.lock.json) pins the base model and processors separately. The seven public Qwen3.5-2B-Base files
 match the corresponding hashes in OpenGalaxea/G05 at
 `e312be81e90c56a55bcb26b57429bd39a335b449`. The separate ModelScope
 configuration file is unused. GR00T needs about 6.9 GB of additional weights.
@@ -133,7 +149,7 @@ multiple large checkpoints simultaneously.
 
 ```bash
 export HF_HUB_OFFLINE=1
-deploybench evaluate --settings configs/molmoact2-yam.yaml --dry-run
+deploybench evaluate --settings calibration/molmoact2 --dry-run
 deploybench yam check > yam-check.jsonl
 ```
 
@@ -160,7 +176,7 @@ separate from scored cohorts.
 
 ## Score later
 
-The shipped [profile](../../configs/molmoact2-yam.yaml) keeps scoring disabled.
+The built-in calibration preset keeps scoring disabled.
 The model card does not specify a weight license. In a run-specific copy record
 the applicable terms under `models.molmoact2.license` and set `validated: true`
 only after confirming access and passing the checks. Keep the copy outside

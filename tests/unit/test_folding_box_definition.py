@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from deploybench.models.objects import folding_box as fb
+from deploybench.assets.objects.folding_box import model as fb
 
 FOLDED = math.pi / 2
 

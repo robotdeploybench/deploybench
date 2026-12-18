@@ -4,4 +4,4 @@ from deploybench.policies import CHECKPOINTS
 
 CHECKPOINT = CHECKPOINTS["molmoact2"]["checkpoint"]
 REVISION = CHECKPOINTS["molmoact2"]["revision"]
-NORM_TAG = "yam_dual_molmoact2"
+NORM_TAG = CHECKPOINTS["molmoact2"]["norm_tag"]

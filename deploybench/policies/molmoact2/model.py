@@ -5,6 +5,8 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
+from deploybench.policies import CHECKPOINTS
+
 from . import NORM_TAG
 
 
@@ -29,7 +31,7 @@ class MolmoModel:
             state=state,
             norm_tag=NORM_TAG,
             inference_action_mode="continuous",
-            num_steps=num_steps,
+            num_steps=CHECKPOINTS["molmoact2"]["num_steps"] if num_steps is None else num_steps,
             enable_cuda_graph=False,
             generator=self.generator,
         )

@@ -81,7 +81,7 @@ def test_scene_builds_with_a_light_free_body_count(env):
 @pytest.mark.parametrize("camera", ["front", "video1", "rack_close"])
 def test_stock_is_in_the_camera_frustum(env, camera):
     """Both ends of every stocked shaft must fit in the advertised view at reset."""
-    from deploybench.models.scenes.camshaft_tending import CAMERAS
+    from deploybench.assets.scenes.camshaft_tending.blueprint import CAMERAS
 
     obs, _ = env.reset(seed=0)
     m, d = env.sim.model, env.sim.data
@@ -139,7 +139,7 @@ def test_nothing_in_the_scene_runs_through_anything_else(env):
     each thing of the hall (columns, cabinets, shelving parts, bollards, walls). No two of different things overlap
     (a camshaft may touch the rack it stands in), nothing reaches below the floor, no floor line passes under
     anything that stands on the floor, and the robot at rest is clear of everything but its own mounts."""
-    from deploybench.models.fixtures.plant_surround import SurroundGeom, hall_layout
+    from deploybench.assets.environments.plant_surround.model import SurroundGeom, hall_layout
 
     env.reset(seed=0)
     m, d = env.sim.model, env.sim.data
@@ -441,7 +441,7 @@ def test_expert_runs_through_the_runner(tmp_path):
 def test_the_grippers_hold_firmly(env):
     """Dressed grippers with the firm grip: hard, overdamped pads whose contact starts a margin ahead of them,
     and a stiff coupling between the two fingers (``workcell_common.dress_grippers``)."""
-    from deploybench.models.scenes.workcell_common import FIRM_PAD_SOLREF, HARD_PAD_SOLIMP
+    from deploybench.assets.scenes.workcell_common import FIRM_PAD_SOLREF, HARD_PAD_SOLIMP
 
     m = env.sim.model
     for side in ("left", "right"):
@@ -515,7 +515,7 @@ def test_the_plant_surroundings_never_touch_the_physics(env):
 
 
 def test_parts_of_one_type_share_their_model_files():
-    from deploybench.models.scenes.camshaft_workcell import part_shapes
+    from deploybench.assets.scenes.camshaft_tending.workcell import part_shapes
 
     cfg = CamshaftTaskConfig()
     shapes = part_shapes(cfg)

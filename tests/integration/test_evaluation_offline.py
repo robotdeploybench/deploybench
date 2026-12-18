@@ -65,12 +65,7 @@ def test_native_recording(name, task, tmp_path, monkeypatch):
             usd_per_call=0.01,
             gpu_usd_hour=1,
         )
-        if row["adapter"] == "praxis":
-            from deploybench.evaluation.preflight import OfflineClient
-
-            client = OfflineClient(row, plan["agent"]["goals"][task])
-        else:
-            client = offline_client(row)
+        client = offline_client(row)
     job = dict(model=name, task=task, seed=0)
     plan["jobs"] = [job]
     budget, pending, rows = scan(plan, tmp_path)

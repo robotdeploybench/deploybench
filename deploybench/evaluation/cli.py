@@ -10,6 +10,8 @@ def read_settings(path: Path) -> dict:
     """Reuse the experiment loader's safe YAML and duplicate-key checks."""
     from deploybench.experiments import load
 
+    if path.parent == Path("calibration") and not path.suffix:
+        return calibration_settings(path.name)
     if path.suffix not in {".yaml", ".yml", ".json"}:
         raise ValueError("expected a YAML or JSON settings file")
     try:
@@ -21,10 +23,25 @@ def read_settings(path: Path) -> dict:
         raise ValueError(f"invalid or duplicate settings in {path}") from None
     if not isinstance(settings, dict) or not isinstance(settings.get("models", {}), dict):
         raise ValueError("expected settings object and model mapping")
-    settings.pop("inference", None)  # Separate native policy sweep, outside the preview protocol.
-    # Development profiles must be requested explicitly in the settings file.
+    if "checkpoint" in settings and "models" not in settings:
+        raise ValueError("Use deploybench eval MODEL for a policy YAML")
+    settings.pop("inference", None)
     settings.setdefault("profile", "preview")
     return settings
+
+
+def calibration_settings(key):
+    from deploybench.policies.open_track.snapshots import SNAPSHOTS
+
+    if key not in SNAPSHOTS:
+        raise ValueError(f"Unknown calibration model {key}")
+    spec = SNAPSHOTS[key]
+    name = spec.get("model_id", key)
+    max_calls = 21000 if key == "groot" else 11000
+    model = dict(
+        transport="local", validated=False, hz=30, gpu_usd_hour=0, max_calls=max_calls, max_usd=1, reserve_usd=0.01
+    )
+    return dict(profile="preview", max_attempts=1, max_calls=max_calls, max_usd=1, models={name: model})
 
 
 def parser(sub, *, include_options=True):

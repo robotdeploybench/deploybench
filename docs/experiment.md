@@ -11,7 +11,7 @@ access, pinned revisions, licenses and approved budgets. Report each protocol re
 | Phase | Environment seeds | Systems | Episodes | Use |
 |---|---|---|---:|---|
 | Calibration | 8, 9 | GPT-6.3 Astra, Dream-1, MolmoAct2 | 30 | Two runs per task per system across five tasks. Exclude from ranking. |
-| Scored preview | 0, 1, 3 | All eleven systems and the shared expert | 180 | Freeze settings first. Publish per-seed results. |
+| Scored preview | 0, 1, 3 | All ten systems and the shared expert | 165 | Freeze settings first. Publish per-seed results. |
 | Reserve | 2 and 4 through 7 | None scheduled | 0 | Future validation only. These are public seeds. |
 
 Each system runs once per task and seed. Calibration yields ten episodes per
@@ -250,7 +250,6 @@ identifies candidate weights. Confirm access, revision and license before use.
 | 8 | π0.5 · Physical Intelligence | `NUSMAGIC/pi05-MolmoAct2-YAM` per inventory | Access unconfirmed. [Other fine-tunes](guide/policies/README.md#yam-adapter-check) need separate entries. |
 | 9 | LingBot-VLA v2-6B · RobbyAnt | [helen9975/lingbot-vla-v2-6b-molmoact2-yam](https://huggingface.co/helen9975/lingbot-vla-v2-6b-molmoact2-yam) | Third-party YAM variant with a [WebSocket adapter](guide/policies/README.md#yam-adapter-check). Verify served weights. |
 | 10 | GR00T N1.7 · NVIDIA | [NUSMAGIC/GR00T-N1.7-MolmoAct2-YAM](https://huggingface.co/NUSMAGIC/GR00T-N1.7-MolmoAct2-YAM) | Access unconfirmed. Check embodiment tag, transforms and action head. |
-| 11 | Praxis-1 YAM NVFP4 · Runway | [runwayml/praxis-1-yam-nvfp4](https://huggingface.co/runwayml/praxis-1-yam-nvfp4) | [Local worker](guide/policies/praxis.md), gated weights, Cartesian poses at 15 Hz resampled to 20 Hz. Verify on compatible hardware. |
 
 ## Offline validation
 
@@ -260,7 +259,7 @@ to `main`. No credentials, learned weights or inference server are required.
 | Check | Expected evidence |
 |---|---|
 | [Expert and stationary controls](../tests/integration/test_preview_orders.py) | All 25 orders completed by the expert and zero units for all 25 stationary controls. Each pair starts from the same scene. |
-| [Adapter check](guide/policies/README.md#yam-adapter-check) | 110 synthetic decisions across eleven systems, five tasks and seeds 8 and 9. |
+| [Adapter check](guide/policies/README.md#yam-adapter-check) | 100 synthetic decisions across ten systems, five tasks and seeds 8 and 9. |
 | [Short calibration](../tests/integration/test_evaluation_offline.py) | 30 three-tick episodes with video, exact replay and per-seed export. No ranking. |
 
 The logs separate `YAM5_REFERENCE` (15 checks on seeds 0, 1 and 3) from
@@ -303,8 +302,7 @@ Use `--model` to select a system. The [registry](../deploybench/evaluation/desig
 records transports and provisional rates. Keep credentials in the ignored
 [`.env`](../.env.example). Astra uses OpenAI Responses. Both Claude models use Anthropic Messages directly
 (`ANTHROPIC_API_KEY`, low effort, automatic tool choice,
-no temperature). Neon and Grok use OpenRouter. Dream-1 uses its SDK. [Praxis](guide/policies/praxis.md) runs locally
-in an isolated Python environment. The remaining systems need compatible
+no temperature). Neon and Grok use OpenRouter. Dream-1 uses its SDK. The remaining systems need compatible
 [policy servers](guide/policies/README.md#yam-adapter-check).
 
 ### Claude Fable 5.2 and Opus 5.5
@@ -391,7 +389,7 @@ rankings and count it only once in calibration if the settings stay fixed.
    camera inputs, latency, stalls and cost. Calibration has no expert baseline.
 4. **Freeze the scored preview.** Use a clean commit, fixed prompts, assets,
    revisions and separate approved settings. Repeat the dry run without
-   `--calibration` for all eleven systems. Run `--controls` with the final settings
+   `--calibration` for ten systems. Run `--controls` with the final settings
    and a fresh output directory. [Export the report](#reports) and inspect
    `expert.json` after all 15 expert replays pass. With approval, replace
    `--controls` with `--live --resume` using the same settings and directory.

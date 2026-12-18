@@ -50,7 +50,7 @@ def task_payload(task_id: str) -> dict[str, Any]:
     if s.protocol:
         pmod, _, pattr = s.protocol.partition(":")
         payload["protocol"] = getattr(importlib.import_module(pmod), pattr)
-    from deploybench.models import library
+    from deploybench.assets import library
 
     manifest = library.ASSET_ROOT / "manifest.json"
     if manifest.exists():

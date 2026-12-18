@@ -9,8 +9,13 @@ from multiprocessing.connection import Connection
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-ROBOT = "molmoact2_yam_abs"
-METADATA = ["lingbotvla_cli.yaml", f"configs/robot_configs/{ROBOT}.yaml", f"assets/norm_stats/{ROBOT}.json"]
+
+def metadata(robot_config):
+    return [
+        "lingbotvla_cli.yaml",
+        f"configs/robot_configs/{robot_config}.yaml",
+        f"assets/norm_stats/{robot_config}.json",
+    ]
 
 
 def prepare(directory, source):
@@ -19,12 +24,13 @@ def prepare(directory, source):
     def fetch(key, revision, patterns):
         return Path(snapshot_download(source[key], revision=source[revision], allow_patterns=patterns)).resolve()
 
-    adapter = fetch("adapter", "adapter_revision", METADATA)
+    files = metadata(source["robot_config"])
+    adapter = fetch("adapter", "adapter_revision", files)
     processor = fetch("processor", "processor_revision", ["*.json", "*.txt", "*.jinja"])
     weights = fetch("checkpoint", "revision", ["*.safetensors", "model.safetensors.index.json"])
     # The base release has flat shards. Upstream looks three levels above hf_ckpt
     # for its YAML and resolves robot files relative to the working directory.
-    for filename in METADATA:
+    for filename in files:
         target = directory / filename
         target.parent.mkdir(parents=True, exist_ok=True)
         target.symlink_to((adapter / filename).resolve(strict=True))
@@ -47,6 +53,7 @@ def serve(channel, root, source):
         os.environ["QWEN3VL_PATH"] = str(processor)
         with chdir(directory):
             policy = LingbotVLAv2Server(str(model), use_length=30, chunk_ret=True)
+            policy.vla.model.config.num_steps = source["num_steps"]
             channel.send(revision)
             while True:
                 try:
@@ -55,7 +62,7 @@ def serve(channel, root, source):
                     return
                 if isinstance(request, int):
                     set_seed_everywhere(request)
-                    policy.reset(ROBOT)
+                    policy.reset(source["robot_config"])
                     channel.send("ready")
                 else:
                     channel.send(policy.infer(request)["action"])

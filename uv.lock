@@ -382,6 +382,7 @@ version = "0.1.0rc1"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },
+    { name = "pyyaml" },
 ]
 
 [package.optional-dependencies]
@@ -402,6 +403,7 @@ dream = [
 evaluation = [
     { name = "dreamlabs" },
     { name = "dreamlabs-client" },
+    { name = "huggingface-hub" },
     { name = "imageio" },
     { name = "imageio-ffmpeg" },
     { name = "inspect-robots" },
@@ -430,6 +432,17 @@ expert = [
     { name = "torch" },
     { name = "torchcodec" },
     { name = "torchvision" },
+    { name = "trimesh" },
+]
+g05 = [
+    { name = "huggingface-hub" },
+    { name = "imageio" },
+    { name = "imageio-ffmpeg" },
+    { name = "mink" },
+    { name = "mujoco" },
+    { name = "opencv-python-headless" },
+    { name = "pillow" },
+    { name = "pyyaml" },
     { name = "trimesh" },
 ]
 groot = [
@@ -505,18 +518,6 @@ pi05 = [
     { name = "pyyaml" },
     { name = "trimesh" },
 ]
-praxis = [
-    { name = "imageio" },
-    { name = "imageio-ffmpeg" },
-    { name = "mink" },
-    { name = "mujoco" },
-    { name = "opencv-python-headless" },
-    { name = "pillow" },
-    { name = "pyyaml" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "trimesh" },
-]
 steel = [
     { name = "mink" },
     { name = "mujoco" },
@@ -539,15 +540,17 @@ requires-dist = [
     { name = "deploybench", extras = ["mujoco"], marker = "extra == 'expert'" },
     { name = "deploybench", extras = ["mujoco"], marker = "extra == 'mjwarp'" },
     { name = "deploybench", extras = ["mujoco"], marker = "extra == 'steel'" },
+    { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'g05'" },
     { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'groot'" },
     { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'lingbot'" },
     { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'molmoact2'" },
     { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'pi05'" },
-    { name = "deploybench", extras = ["mujoco", "viz"], marker = "extra == 'praxis'" },
     { name = "dreamlabs", marker = "sys_platform == 'linux' and extra == 'dream'", specifier = ">=1.0,<2" },
     { name = "dreamlabs-client", marker = "sys_platform == 'linux' and extra == 'dream'", specifier = ">=1.0,<2" },
     { name = "einops", marker = "extra == 'molmoact2'", specifier = ">=0.7" },
     { name = "gymnasium", marker = "extra == 'gym'", specifier = ">=1.0" },
+    { name = "huggingface-hub", marker = "extra == 'evaluation'", specifier = ">=0.34.2,<1" },
+    { name = "huggingface-hub", marker = "extra == 'g05'", specifier = ">=0.34.2,<1" },
     { name = "huggingface-hub", marker = "extra == 'molmoact2'", specifier = ">=0.34.2,<1" },
     { name = "imageio", marker = "extra == 'viz'", specifier = ">=2.31" },
     { name = "imageio-ffmpeg", marker = "extra == 'viz'", specifier = ">=0.5" },
@@ -561,13 +564,14 @@ requires-dist = [
     { name = "mujoco-warp", marker = "extra == 'mjwarp'", specifier = "==4.0.1" },
     { name = "newton", marker = "extra == 'steel'", git = "https://github.com/skild-ai/newton.git?rev=06dd39d0aee6036c66aeb5358ba61ad798c594ec" },
     { name = "numpy", specifier = ">=1.24" },
+    { name = "pyyaml", specifier = ">=6.0" },
     { name = "openai", marker = "extra == 'evaluation'", specifier = ">=3.69.0" },
     { name = "openai", marker = "extra == 'llm'", specifier = ">=1.68" },
+    { name = "opencv-python-headless", marker = "extra == 'g05'", specifier = ">=4.10" },
     { name = "opencv-python-headless", marker = "extra == 'groot'", specifier = ">=4.10" },
     { name = "opencv-python-headless", marker = "extra == 'lingbot'", specifier = ">=4.10" },
     { name = "opencv-python-headless", marker = "extra == 'molmoact2'", specifier = ">=4.10" },
     { name = "opencv-python-headless", marker = "extra == 'pi05'", specifier = ">=4.10" },
-    { name = "opencv-python-headless", marker = "extra == 'praxis'", specifier = ">=4.10" },
     { name = "pandas", marker = "extra == 'datasets'", specifier = ">=2.0" },
     { name = "pillow", marker = "extra == 'mujoco'", specifier = ">=10.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=3.7" },
@@ -580,7 +584,6 @@ requires-dist = [
     { name = "pyyaml", marker = "extra == 'experiments'", specifier = ">=6.0" },
     { name = "pyyaml", marker = "extra == 'mujoco'", specifier = ">=6.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
-    { name = "scipy", marker = "extra == 'praxis'", specifier = ">=1.10" },
     { name = "torch", marker = "extra == 'expert'", specifier = "==2.8.0" },
     { name = "torch", marker = "extra == 'molmoact2'", specifier = "==2.8.0" },
     { name = "torchcodec", marker = "extra == 'expert'", specifier = "==0.7.0" },
@@ -589,7 +592,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'molmoact2'", specifier = ">=4.57,<4.58" },
     { name = "trimesh", marker = "extra == 'mujoco'", specifier = ">=4.0" },
 ]
-provides-extras = ["mujoco", "mjwarp", "steel", "experiments", "viz", "datasets", "expert", "gym", "llm", "inspect-robots", "evaluation", "pi05", "lingbot", "groot", "praxis", "molmoact2", "dream", "dev"]
+provides-extras = ["mujoco", "mjwarp", "steel", "experiments", "viz", "datasets", "expert", "gym", "llm", "inspect-robots", "evaluation", "g05", "pi05", "lingbot", "groot", "molmoact2", "dream", "dev"]
 
 [[package]]
 name = "diffusers"

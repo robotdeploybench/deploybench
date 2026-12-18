@@ -2,6 +2,44 @@
 
 [Add a task](#add-a-task) · [Run format](#results-format-deploybenchrun1) · [Analysis](#inspect-sessions-and-compare-predictions)
 
+## Add a robot
+
+1. Define an embodiment card under `deploybench/assets/robots/<robot>/`. Use
+   [YAM](../../deploybench/assets/robots/yam/card.py) as an example for joint names,
+   actuator limits, home pose and tool frames.
+2. Register the card in [the catalog](../../deploybench/embodiments/catalog.py).
+   Check `ids_for_task` and the workcell mount before enabling a task. Box Packing
+   includes every standard station card by default.
+3. For learned joint policies, implement [JointControl](../../deploybench/embodiments/control.py).
+   Bind the scene on reset, read measured state and convert model targets to control ticks.
+   [YamControl](../../deploybench/embodiments/yam.py) requires two arms at 20 Hz.
+   Demonstrations use a separate recording rate and store gripper openings after
+   all joints. Keep that layout independent of model input ordering.
+4. Test reset, camera names, gripper limits and a short rollout on each supported task.
+   Adding a card does not automatically adapt the YAM demonstration experts.
+
+## Add a local policy
+
+1. Add `configs/policies/<name>.yaml` with `checkpoint`, `num_steps` and `horizon`.
+   Pin the checkpoint in [hub.lock.json](../../configs/policies/hub.lock.json)
+   for reproducibility. Unknown checkpoints resolve to `main`.
+2. For joint targets, subclass [ChunkedController](../../deploybench/policies/chunked.py)
+   and set `control`, `name`, `weights`, `version` and `action_hz`. The default
+   model interface is `predict(images, state, prompt)`. Override `predict` for
+   model-specific encoding. See the [single-axis test](../../tests/unit/test_chunked_controller.py).
+3. Implement `run_<name>(args)` in `deploybench/policies/<name>/runner.py`.
+   Load the model once and pass a controller factory to `run_episodes`.
+   Register a [PolicySpec](../../deploybench/policies/registry.py) with the matching
+   robot ID and maximum horizon. Declare any extra flags in `add_policy_parsers`.
+4. Add the name under `inference.policies` in `configs/benchmark.yaml`.
+   Run `deploybench eval <name> --dry-run`, then test a short sweep with
+   a copy of the settings containing one seed and a short duration.
+
+The [Open Track](yam-open.md) package manages reference checkpoints, integrity
+checks and isolated workers for calibration. G0.5 also uses its worker for
+native evaluation. A new local policy only needs this package if it uses that
+runtime or participates in calibration.
+
 ## Add a task
 
 Use the [development environment](setup.md) and an existing workcell such as
@@ -26,7 +64,7 @@ Keep the task in development during validation.
 |---|---|
 | Registration | Declare `SPEC` in `deploybench/tasks/<name>/__init__.py`. [Discovery](../../deploybench/tasks/common/__init__.py) uses package conventions. |
 | Definition | Keep `config.py`, evidence in `params.py`, frozen seeds and durations in `config.PROTOCOL`, and the RL contract in `envspec.py` importable without a simulator. |
-| Geometry | Generate fixtures, objects and the scene blueprint from source. Reuse [workcell components](../../deploybench/models/scenes/workcell_common.py). Visual changes must preserve physics. |
+| Geometry | Generate fixtures, objects and the scene blueprint from source. Reuse [workcell components](../../deploybench/assets/scenes/workcell_common.py). Visual changes must preserve physics. |
 | Judging | Implement task rules in `dynamics.py` using [shared processes](../../deploybench/tasks/common/process.py). Derive summaries and aggregation from events in `metrics.py`. Keep training reward independent of scoring. |
 | Control | Subclass [TaskEnv](../../deploybench/tasks/common/env.py) and implement `_obs()` in `env.py`. Use the [shared session runner](../../deploybench/tasks/common/runner.py) and test each compatible robot. |
 | Expert | A scripted expert may inspect privileged state but must act through the action space. Disclose tuning seeds and report independent checks separately. |
@@ -55,8 +93,9 @@ unreleased tasks. Store the reviewed digest as `FINGERPRINT` next to `TASK_ID` i
 ```bash
 python -m deploybench.tasks.pallet_loading.params --check
 python -m deploybench.tasks.common.envspec PalletLoading-v0
-python -m deploybench.models.build_assets --out runs/assets-check
-diff -qr deploybench/models/assets runs/assets-check
+python -m deploybench.assets.build_assets --out runs/assets-check
+deploybench assets --export runs/assets-packaged
+diff -qr runs/assets-packaged runs/assets-check
 python -m deploybench.sim.watch --task PalletLoading-v0
 deploybench fingerprint PalletLoading-v0
 ```

@@ -34,8 +34,8 @@ from dataclasses import asdict, dataclass, replace
 
 import numpy as np
 
+from deploybench.assets.fixtures.camshaft_rack.model import ROD_R
 from deploybench.embodiments import catalog
-from deploybench.models.fixtures.camshaft_rack import ROD_R
 from deploybench.sim.ik import ArmIK
 from deploybench.tasks.camshaft.dynamics import _axis_x
 from deploybench.tasks.common import robotiq
@@ -247,7 +247,7 @@ class ScriptedExpert:
     def _seed(self, arm: _Arm, seed_deg: tuple[float, ...]) -> np.ndarray:
         """A seed posture for this arm (the right arm mirrors joints 1, 5 and 6 of the left arm's)."""
         if self.kuka:
-            from deploybench.models.scenes.camshaft_tending import REST_POSES
+            from deploybench.assets.scenes.camshaft_tending.blueprint import REST_POSES
 
             if seed_deg == PLACE_SEED:
                 return np.array([0.68 * arm.side, 0.81, -0.4 * arm.side, -1.53, 0.38 * arm.side, 0.88, 1.72 * arm.side])

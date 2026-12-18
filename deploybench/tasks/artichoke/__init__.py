@@ -2,7 +2,7 @@
 
 Definition (simulator-free): ``config``, ``params`` (evidence card), ``config.PROTOCOL`` (frozen
 evaluation protocol), ``metrics`` (summary from the event log). Reusable models and their
-versioned assets live in ``deploybench.models``. The simulator implementation runs on the backend
+versioned assets live in ``deploybench.assets``. The simulator implementation runs on the backend
 layer (``deploybench.sim``, MuJoCo) with robots from MuJoCo Menagerie.
 """
 
@@ -23,6 +23,7 @@ SPEC = task_spec(
     config="ArtichokeTaskConfig",
     requires=("mujoco", "mink", "trimesh"),
     status="in-development",  # until the scripted reference is reliable
+    asset_builder="deploybench.assets.scenes.artichoke_loading.build:build_assets",
     assets=(
         "scenes/artichoke_loading/v0",
         "fixtures/artichoke_peeler/v0",

@@ -33,7 +33,7 @@ The official leaderboard includes the baseline once and excludes all variants.
 - Every inference predicts 30 absolute targets over one simulated second.
   Inference pauses simulation. Cameras, prompts, model resets and the
   [order criteria](../experiment.md#work-orders) stay fixed.
-- At 20 Hz the [adapter](../../deploybench/policies/yam.py) interpolates
+- At 20 Hz the [adapter](../../deploybench/embodiments/yam.py) interpolates
   targets at native indices 1.5, 3, 4.5, …, 30 (one-based).
 - At 30 Hz all native targets are retained. In each 100 ms block they begin
   at physics steps 0, 7 and 13. Intervals are 35, 30 and 35 ms with at most

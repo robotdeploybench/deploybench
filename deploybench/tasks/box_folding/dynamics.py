@@ -4,7 +4,7 @@ The station is pull-driven: nothing moves unless the robot moves it. The process
 touches physics only through :class:`deploybench.sim.interface.SimBackend`, so the same rules run on MuJoCo or a
 mock:
 
-- one flat die-cut blank (the articulated box of ``models/objects/folding_box.py``: a free floor panel with six
+- one flat die-cut blank (the articulated box of ``assets/objects/folding_box/model.py``: a free floor panel with six
   creases) lies on the bench. At reset, and again ``blank.gap_s`` after every blank left the bench, it is placed flat
   with a seeded jitter of position, yaw and of the resting angle of every crease (cardboard memory);
 - the box generator's snap locks (an approximation of tabs and slots) are engaged by this process after every physics
@@ -39,8 +39,16 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from deploybench.models.fixtures.box_folding_jig import DEFAULTS as JIG_DEFAULTS
-from deploybench.models.objects.folding_box import FOLDED, HINGES, PANELS, WALLS, judge_fold, lock_rule, sample_pose
+from deploybench.assets.fixtures.box_folding_jig.model import DEFAULTS as JIG_DEFAULTS
+from deploybench.assets.objects.folding_box.model import (
+    FOLDED,
+    HINGES,
+    PANELS,
+    WALLS,
+    judge_fold,
+    lock_rule,
+    sample_pose,
+)
 from deploybench.sim.interface import SimBackend
 from deploybench.tasks.box_folding.config import BoxFoldingConfig
 from deploybench.tasks.common.process import CHECK_DT, Emit, TaskProcess

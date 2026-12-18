@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures.surfaces import noise
+from deploybench.assets.materials.surfaces import noise
 
 
 def _reference(rng, shape, cells):

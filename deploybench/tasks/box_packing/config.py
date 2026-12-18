@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass, field
 
-from deploybench.models.scenes.box_packing import LAYOUT
+from deploybench.assets.scenes.box_packing.blueprint import LAYOUT
 from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 # physics step (s); control runs at 20 Hz. At 0.01 s the contact time constant cannot go below 2 dt = 20 ms, and

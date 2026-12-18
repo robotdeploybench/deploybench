@@ -5,11 +5,11 @@ import shutil
 import numpy as np
 import pytest
 
-from deploybench.models.library import ASSET_ROOT
+from deploybench.assets.library import ASSET_ROOT
 
 mujoco = pytest.importorskip("mujoco")
 
-from deploybench.models.scenes.workcell_common import attach_pool_body  # noqa: E402
+from deploybench.assets.scenes.workcell_common import attach_pool_body  # noqa: E402
 
 pytestmark = pytest.mark.mujoco
 

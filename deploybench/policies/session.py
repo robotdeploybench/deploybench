@@ -56,7 +56,7 @@ def run_session(args, create_controller):
         if args.camera_preview:
             from deploybench.policies.camera_preview import CameraPreview
 
-            preview = CameraPreview(height={"groot": 240, "praxis": 200}.get(args.cmd, 176))
+            preview = CameraPreview(height={"groot": 240}.get(args.cmd, 176))
             stack.callback(preview.close)
         controller = create_controller(args, stack, preview)
 

@@ -1,8 +1,8 @@
 """Configuration of the camshaft-tending task (simulator-free).
 
 The defaults are the values in the evidence card (``params.py``); ``params.check()`` verifies
-that the two agree. Fixture geometry lives in ``models.fixtures.camshaft_conveyor.ConveyorGeom``
-and ``models.fixtures.camshaft_rack.RackGeom``; layout defaults come from the versioned JSON
+that the two agree. Fixture geometry lives in ``assets.fixtures.camshaft_conveyor.model.ConveyorGeom``
+and ``assets.fixtures.camshaft_rack.model.RackGeom``; layout defaults come from the versioned JSON
 scene blueprint.
 
 The direction of the work (read from the source clip): camshafts are taken out of two racks, where
@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from deploybench.models.fixtures.camshaft_conveyor import ConveyorGeom
-from deploybench.models.fixtures.camshaft_rack import RackGeom
-from deploybench.models.scenes.camshaft_tending import LAYOUT
+from deploybench.assets.fixtures.camshaft_conveyor.model import ConveyorGeom
+from deploybench.assets.fixtures.camshaft_rack.model import RackGeom
+from deploybench.assets.scenes.camshaft_tending.blueprint import LAYOUT
 from deploybench.tasks.common.protocol import MEAN_BOOTSTRAP, standard_protocol
 
 SIM_DT = 0.005  # physics step (s); control runs at 20 Hz. A firm, hard-pad grasp of a 1.1 kg shaft needs 5 ms (at 10 ms it rattles)

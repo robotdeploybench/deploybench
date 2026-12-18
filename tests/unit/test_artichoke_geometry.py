@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures.peeler import PeelerGeom, _arc, star_decompose
+from deploybench.assets.fixtures.artichoke_peeler.model import PeelerGeom, _arc, star_decompose
 from deploybench.tasks.artichoke.config import MachineConfig, cycloid
 
 
@@ -77,7 +77,7 @@ def test_default_continuous_schedule_starts_at_half_a_pitch():
 
 def test_machine_mjcf_builds(tmp_path):
     pytest.importorskip("PIL")
-    from deploybench.models.fixtures.peeler import machine_mjcf
+    from deploybench.assets.fixtures.artichoke_peeler.model import machine_mjcf
 
     xml = machine_mjcf(PeelerGeom(), tmp_path).read_text()
     assert xml.count('joint name="spin"') == 1
@@ -87,7 +87,7 @@ def test_machine_mjcf_builds(tmp_path):
 def test_housing_trim_has_no_mass_or_contacts():
     from xml.etree import ElementTree
 
-    from deploybench.models.fixtures.peeler import _housing_trim, _Mj
+    from deploybench.assets.fixtures.artichoke_peeler.model import _housing_trim, _Mj
 
     trim = _housing_trim(_Mj(), PeelerGeom())
     assert trim
@@ -99,7 +99,7 @@ def test_housing_trim_has_no_mass_or_contacts():
 
 def test_plate_and_deck_edges_face_the_clearance_gap():
     """Back-face culling must leave both vertical steel edges visible from the gap."""
-    from deploybench.models.fixtures.peeler import deck_visual_mesh, plate_visual_mesh
+    from deploybench.assets.fixtures.artichoke_peeler.model import deck_visual_mesh, plate_visual_mesh
 
     g = PeelerGeom()
     for (vertices, faces), sign in [(plate_visual_mesh(g, 0), 1), (deck_visual_mesh(g), -1)]:

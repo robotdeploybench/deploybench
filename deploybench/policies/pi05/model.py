@@ -5,9 +5,11 @@ from pathlib import Path
 
 import numpy as np
 
+from deploybench.policies import CHECKPOINTS
 from deploybench.policies.local_worker import worker_channel
+from deploybench.policies.runtime import ensure_runtime
 
-from . import CHECKPOINT, CONFIG
+from . import CHECKPOINT, CONFIG, REVISION
 
 CAMERAS = {"overhead": "cam_high", "wrist_l": "cam_left_wrist", "wrist_r": "cam_right_wrist"}
 
@@ -35,12 +37,17 @@ class Pi05Model:
 
 @contextmanager
 def load_model(python, device):
+    if python == "auto":
+        existing = Path("../frameworks/openpi/.venv/bin/python")
+        python = existing if existing.is_file() else ensure_runtime("pi05", False)[0]
     with worker_channel(
         python,
         device,
         Path(__file__).with_name("worker.py"),
         CHECKPOINT,
         CONFIG,
+        REVISION,
+        str(CHECKPOINTS["pi05"]["num_steps"]),
         name="OpenPI",
         flag="--openpi-python",
         extra_env={"XLA_PYTHON_CLIENT_PREALLOCATE": "false"},

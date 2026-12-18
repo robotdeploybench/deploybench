@@ -4,18 +4,21 @@ import os
 import shutil
 import subprocess
 import sys
+import tomllib
 from hashlib import sha256
+from pathlib import Path
 
 from deploybench.paths import cache_dir
 
+project = Path(__file__).resolve().parents[1] / "pyproject.toml"
+if not project.is_file():
+    project = project.parent.parent / "pyproject.toml"
+DEPENDENCIES = tomllib.loads(project.read_text())["tool"]["deploybench"]
 SOURCES = {
-    "lingbot": ("robbyant/lingbot-vla-v2", "be969b8fd117fb70550c5d4bf4bc328211b5b1b6"),
-    "praxis": ("runwayml/praxis-1-oss", "2042edf6f5512294f9242636ee1ce235153b96f0"),
+    key: url.removeprefix("https://github.com/").split(".git@")
+    for key, url in DEPENDENCIES["upstream"].items()
+    if ".git@" in url
 }
-FLASH_ATTN = (
-    "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/"
-    "flash_attn-2.8.3%2Bcu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
-)
 
 
 def offline_requested(offline):
@@ -28,32 +31,23 @@ def _install(name, uv, python, source):
     def install(*args, env=None):
         subprocess.run([*pip, *args], check=True, env=env)
 
-    if name == "lingbot":
-        install(
-            "--index",
-            "https://download.pytorch.org/whl/cu128",
-            "torch==2.8.0",
-            "torchvision==0.23.0",
-            "torchaudio==2.8.0",
+    if name in {"pi05", "groot"}:
+        env = {**os.environ, "UV_PROJECT_ENVIRONMENT": str(python.parents[1]), "GIT_LFS_SKIP_SMUDGE": "1"}
+        if name == "pi05":
+            subprocess.run(["git", "submodule", "update", "--init", "--recursive"], cwd=source, env=env, check=True)
+        subprocess.run(
+            [uv, "sync", "--locked", "--python", "3.11" if name == "pi05" else "3.12"], cwd=source, env=env, check=True
         )
-        install("-r", str(source / "requirements.txt"), "deepdiff", "draccus", "gymnasium")
-        # Use upstream's deployment pins without letting LeRobot replace Torch or NumPy.
-        install("--no-deps", "lerobot==0.4.2", str(source), FLASH_ATTN)
+    elif name == "lingbot":
+        deps = DEPENDENCIES[name]
+        install(*deps["torch"])
+        install("-r", str(source / deps["requirements"]), *deps["extra"])
+        install("--no-deps", *deps["isolated"], str(source))
         subprocess.run(
             [python, "-c", "import flash_attn; from deploy.lingbot_vla_v2_policy import LingbotVLAv2Server"],
             cwd=source,
             check=True,
         )
-    else:
-        install("--index", "https://download.pytorch.org/whl/cu130", "torch==2.13.0", "torchvision==0.28.0")
-        install("packaging", "ninja", "setuptools", "wheel")
-        install(
-            "--no-build-isolation",
-            "causal-conv1d==1.6.1",
-            env={**os.environ, "CAUSAL_CONV1D_FORCE_BUILD": "TRUE", "MAX_JOBS": "4"},
-        )
-        install(f"{source}[kernels,nvfp4,thor]", "flash-attn-4[cu13]==4.0.0b36", "huggingface-hub>=1.3")
-        install("--no-deps", "nvidia-cudnn-cu13==9.24.0.43")
 
 
 def ensure_runtime(name, offline, *, source_override=None, install_python=True):
@@ -95,7 +89,8 @@ def ensure_runtime(name, offline, *, source_override=None, install_python=True):
                 staging.rename(source)
             if needs_python:
                 ready.unlink(missing_ok=True)
-                subprocess.run([uv, "venv", "--clear", "--python", "3.12", python.parents[1]], check=True)
+                if name not in {"pi05", "groot"}:
+                    subprocess.run([uv, "venv", "--clear", "--python", "3.12", python.parents[1]], check=True)
                 _install(name, uv, python, source)
                 ready.touch()
         except subprocess.CalledProcessError as exc:

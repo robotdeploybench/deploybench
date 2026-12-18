@@ -18,7 +18,7 @@ def test_local_yam_probe(monkeypatch):
     from deploybench.evaluation.preflight import check_local
     from deploybench.policies.molmoact2.local import LocalMolmo
 
-    settings = read_settings(Path(__file__).resolve().parents[2] / "configs/molmoact2-yam.yaml")
+    settings = read_settings(Path("calibration/molmoact2"))
     plan = design(["molmoact2"], settings)
     client = LocalMolmo.__new__(LocalMolmo)
 
@@ -65,9 +65,9 @@ def test_open_track_chunk_at_native_horizon(name, key, steps, ticks, monkeypatch
     from deploybench.evaluation.cli import read_settings
     from deploybench.evaluation.design import design
     from deploybench.evaluation.preflight import check_local
-    from deploybench.policies.yam_local import Client
+    from deploybench.policies.open_track.local import Client
 
-    cfg = read_settings(Path(__file__).resolve().parents[2] / f"configs/{key}-yam.yaml")
+    cfg = read_settings(Path(f"calibration/{key}"))
     plan = design([name], cfg)
     channel = Mock()
     raw = np.zeros((steps, 14), dtype=np.float32)

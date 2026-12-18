@@ -75,21 +75,6 @@ class OfflineClient:
         ticks = self.row["options"].get("chunk_ticks", self.row["chunk_ticks"])
         return {"actions": np.tile(state, (round(hz * ticks / 20), 1)), "control_hz": hz, "dt_ms": 130}
 
-    def predict(self, inputs, prompt, seed):
-        from deploybench.policies.praxis.controller import SIDES, VIEWS
-        from deploybench.tasks.common.control import quat_matrix
-
-        if prompt != self.goal:
-            raise ValueError("incorrect Praxis instruction")
-        _check_views([inputs[key][0] for key in VIEWS.values()], self.row["input_wh"])
-        self.calls += 1
-        reply = {}
-        for side in SIDES:
-            pose = inputs[f"robot_state.{side}.ee_pose"][0].astype(float)
-            xyz_rot = np.r_[pose[:3], quat_matrix(pose[3:]).ravel()]
-            reply[side] = (np.tile(xyz_rot, (21, 1)), np.repeat(inputs[f"grip.{side}"], 21))
-        return reply
-
     def policy(self, config):
         if (
             config["checkpoint"] != self.row["checkpoint"]
@@ -115,15 +100,7 @@ class OfflineClient:
 
 def _check_chunk(row, policy, obs, action):
     ticks = row["options"].get("chunk_ticks", row["chunk_ticks"])
-    if row["adapter"] == "praxis":
-        chunk = np.asarray([action, *policy.rows]).reshape(ticks, 2, 8)
-        if (
-            not np.allclose(chunk[:, :, :3], obs["tcp_pos"], atol=1e-6)
-            or not np.allclose(abs((chunk[:, :, 3:7] * obs["tcp_quat"]).sum(axis=2)), 1, atol=1e-6)
-            or not np.all(abs(chunk[:, :, 7]) <= 1)
-        ):
-            raise ValueError("Praxis pose echo mismatch")
-    elif row["control_mode"] == "joint_pos":
+    if row["control_mode"] == "joint_pos":
         pending = policy.rows if row["adapter"] == "dream" else policy.queue
         chunk = np.asarray([action, *pending])
         if chunk.shape != (ticks, 14) or not np.isfinite(chunk).all() or np.any(abs(chunk[:, 6::7]) > 1):
@@ -170,7 +147,7 @@ def check_task(plan, task, seed):
 
 
 def check_local(plan, client, task, seed):
-    from deploybench.policies.bimanual import GripperOpenings
+    from deploybench.embodiments.bimanual import GripperOpenings
     from deploybench.policies.molmoact2.local import CAMERAS
 
     (row,) = plan["models"].values()
@@ -261,7 +238,7 @@ def check_local(plan, client, task, seed):
 
 
 def run_local_checks(settings):
-    from deploybench.policies.yam_local import local_client
+    from deploybench.policies.open_track.local import local_client
 
     cfg = read_settings(settings)
     names = list(cfg.get("models", {}))

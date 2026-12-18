@@ -19,8 +19,8 @@ observation, the action, the reward and the termination is declared in ``envspec
 from __future__ import annotations
 
 from deploybench.appearance import Appearance
+from deploybench.assets.scenes.box_folding.workcell import folding_mount
 from deploybench.embodiments import get
-from deploybench.models.scenes.box_folding_workcell import folding_mount
 from deploybench.tasks.box_folding import TASK_ID
 from deploybench.tasks.box_folding.config import BoxFoldingConfig
 from deploybench.tasks.box_folding.dynamics import BoxFoldingProcess

@@ -1,0 +1,38 @@
+{
+  "added_tokens.json": [
+    24,
+    "ff9246e420971b10c510b39a0de289132c2bf23f"
+  ],
+  "config.json": [
+    1027,
+    "b89393ba09b432265173f688b8a41a2c3c9e3e4c"
+  ],
+  "generation_config.json": [
+    137,
+    "6aae7ddfdfa0b117a9975bd2c4830d6222404131"
+  ],
+  "model.safetensors.index.json": [
+    62552,
+    "242066c3d4e40edee88fc0e11671a5fd89336663"
+  ],
+  "preprocessor_config.json": [
+    699,
+    "28cf2b54fa2e3de2f07c11fb13a29c6541ca913b"
+  ],
+  "special_tokens_map.json": [
+    607,
+    "0c18fdd94629ea652e2ef36ed9a422474ad0a8e8"
+  ],
+  "tokenizer.json": [
+    17549604,
+    "ef6773c135b77b834de1d13c75a4c98ab7a3684ffd602d1831e1f1bf5467c563"
+  ],
+  "tokenizer.model": [
+    4264023,
+    "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6"
+  ],
+  "tokenizer_config.json": [
+    39968,
+    "960dcec0bccc6e594d865eceb63c8078e164cfb2"
+  ]
+}

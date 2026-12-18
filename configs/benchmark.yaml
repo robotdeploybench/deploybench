@@ -49,9 +49,6 @@ models:
     transport: websocket
     hz: 30
   gr00t-n1.7: {validated: false}
-  praxis-1-yam-nvfp4:
-    validated: false
-    license: apache-2.0
 
 # deploybench eval <policy> ... uses native tasks and the inference runners.
 # One episode per seed per environment, in the order listed.
@@ -68,12 +65,12 @@ inference:
     CamshaftTending-v0: Load the camshafts onto the conveyor.
     ScrewSorting-v0: Sort the screws by length into the matching bins.
   # Each local policy can override device and horizon (20 Hz ticks).
-  local: {device: "cuda:0", horizon: 10}
-  # Defaults and pinned sources are in deploybench/policies/checkpoints.toml.
+  local: {device: "cuda:0"}
+  # Model defaults are in configs/policies/*.yaml.
   policies:
+    g05: {}
     molmoact2: {}
     pi05: {}  # optional openpi_python
     groot: {}  # optional groot_python, checkpoint, revision, offline
     lingbot: {}  # optional lingbot_python, lingbot_root, revision, offline
-    praxis: {}  # optional praxis_python, revision, offline
     dream1: {}

@@ -1,0 +1,102 @@
+{
+  ".gitattributes": [
+    1759,
+    "3e21065556e2702a15ee274ffaadaad9b95e2672"
+  ],
+  "README.md": [
+    8734,
+    "93255b2798c7e68ac383af748cba77c23380149c"
+  ],
+  "assets/MolmoAct2.svg": [
+    7616,
+    "4d627afa3187285b335a46bbfed2ad8ebfb1ef83"
+  ],
+  "assets/sample_left_rgb.png": [
+    215263,
+    "2908fecaae088cbd810c2ce9c2924ac7c305f8c3a961ddb85b9cf877f40efc2e"
+  ],
+  "assets/sample_right_rgb.png": [
+    254673,
+    "12c966772cd13bc857744b193e71efcbeb3df718c9f4ae9f7f71722a507c8445"
+  ],
+  "assets/sample_top_rgb.png": [
+    453259,
+    "3d42e26d70ab3ff71f7010bd1b9410b85ee107e66a80b1b24aa75e29053db6c9"
+  ],
+  "chat_template.jinja": [
+    3169,
+    "c1149ea803d36a1b379786becf193259356464b5"
+  ],
+  "config.json": [
+    4271,
+    "d0b5af6bb74933c4d53f9b1521aac6d7bdc81bd9"
+  ],
+  "configuration_molmoact2.py": [
+    20708,
+    "e17786c5b78cc08615847e86b134181d7c8c3223"
+  ],
+  "generation_config.json": [
+    116,
+    "bab1089d8a05e0cb6eaabb81f0d3c9b0783cb86d"
+  ],
+  "image_processing_molmoact2.py": [
+    22359,
+    "e28471c185d83f9c23e2e003b9162d6f73464721"
+  ],
+  "inference.py": [
+    25938,
+    "6da66f145d664029e6c42c3b77aea4631dd7e6a6"
+  ],
+  "model-00001-of-00005.safetensors": [
+    4919324120,
+    "af779f7c1f755ea6f4eb5e845347ce129dc5fa7bf36b09b225defc1eb1de7f64"
+  ],
+  "model-00002-of-00005.safetensors": [
+    4844690992,
+    "cb9d302e9030a66a6a1fd20e25e497c82a0e218840ec1528f4c4b40ab13b279e"
+  ],
+  "model-00003-of-00005.safetensors": [
+    4844691024,
+    "72b928892f060966cb660264ef98d3685c0fd9da53b3155608efdaa92daff9e1"
+  ],
+  "model-00004-of-00005.safetensors": [
+    4877619536,
+    "5c828fa227dc788e84e0383b49745073ac0cfe3b162cadec34189f291f54b95c"
+  ],
+  "model-00005-of-00005.safetensors": [
+    2282630240,
+    "9af4e86a0cc06747ca6e8d93ac900ed31370a07c23a7651118dca2f8618cb818"
+  ],
+  "model.safetensors.index.json": [
+    131529,
+    "63c7b98a522f73edb29ab0ad5bd34e6b422c6bf9"
+  ],
+  "modeling_molmoact2.py": [
+    190994,
+    "9c22ac3e5ad4b69ac723fb906053d096f394824a"
+  ],
+  "norm_stats.json": [
+    10244,
+    "ebcfbc17121400a589bd4075278af05cfaa7947d"
+  ],
+  "processing_molmoact2.py": [
+    17254,
+    "15b928f078032a2a491fcf75f3ac7625f3c01b6b"
+  ],
+  "processor_config.json": [
+    1853,
+    "5e7c55130e1c7a136124bfa2d9dbead2d606fb51"
+  ],
+  "tokenizer.json": [
+    11983605,
+    "d5395aefc9b1b7f0385d8c86a2f1775e5af81bdfbf9f2d97827ea37921d9f862"
+  ],
+  "tokenizer_config.json": [
+    782,
+    "b3b4200316d8af2cd1afeaa4890045d7cd33a145"
+  ],
+  "video_processing_molmoact2.py": [
+    37191,
+    "df17335f75f3f0ae045559946638994dd53556a5"
+  ]
+}

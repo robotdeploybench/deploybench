@@ -34,7 +34,7 @@ import math
 
 import numpy as np
 
-from deploybench.models.fixtures.box_folding_jig import jig_top_z, pick_z, seat_z
+from deploybench.assets.fixtures.box_folding_jig.model import jig_top_z, pick_z, seat_z
 from deploybench.tasks.box_folding.expert import (
     _RIDGE,
     BENCH_Z,

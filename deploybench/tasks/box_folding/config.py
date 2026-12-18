@@ -2,7 +2,7 @@
 
 The defaults are the values in the evidence card (``params.py``); ``params.check()`` verifies that the two agree.
 Layout defaults come from the versioned JSON scene blueprint, the box's dimensions and material from the box
-generator's own dataclass (:class:`deploybench.models.objects.folding_box.FoldingBoxParams`, simulator-free).
+generator's own dataclass (:class:`deploybench.assets.objects.folding_box.model.FoldingBoxParams`, simulator-free).
 
 Frame: the world origin is the centre of the bench top (z = 0), ``+x`` along the long side (the ALOHA arm bases face
 each other along it, left arm at x = -0.469), ``+y`` across the bench (away from the front camera), ``+z`` up; the
@@ -21,8 +21,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from deploybench.models.objects.folding_box import FoldingBoxParams
-from deploybench.models.scenes.box_folding import LAYOUT
+from deploybench.assets.objects.folding_box.model import FoldingBoxParams
+from deploybench.assets.scenes.box_folding.blueprint import LAYOUT
 
 SIM_DT = 0.005  # physics step (s); control runs at 20 Hz
 
@@ -63,7 +63,7 @@ class JudgeConfig:
 
 @dataclass
 class JigConfig:
-    """The tool-assisted setup: a folding jig and a blank feeder on the bench (``models/fixtures/box_folding_jig``).
+    """The tool-assisted setup: a folding jig and a blank feeder on the bench (``assets/fixtures/box_folding_jig/model``).
 
     The jig's opening follows the box's floor, its depth the wall height; the numbers here are the remaining choices.
     """
@@ -116,7 +116,7 @@ class BoxFoldingConfig:
 
     def jig_parameters(self) -> dict:
         """Parameters of the jig and feeder model for this box and layout (simulator-free)."""
-        from deploybench.models.fixtures.box_folding_jig import jig_parameters
+        from deploybench.assets.fixtures.box_folding_jig.model import jig_parameters
 
         b, lay, j = self.box, self.layout, self.jig
         return jig_parameters(

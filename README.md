@@ -163,32 +163,32 @@ Run all 100 episodes with the default settings.
 deploybench eval molmoact2
 ```
 
-### Multiple policies
+### Choose a policy
 
-After installing each policy's dependencies, pass their names together to run them
-sequentially. This example requires the [OpenPI setup](docs/guide/policies/pi05.md#install).
+Each model has one [YAML file](configs/policies). For example, [G0.5](configs/policies/g05.yaml) uses
 
-```bash
-deploybench eval molmoact2 pi05
+```yaml
+checkpoint: RoboColosseum/yam-g0.5
+num_steps: 10
+horizon: 10
 ```
 
-For all five local policies, set up the separate [OpenPI](docs/guide/policies/pi05.md)
-and [GR00T](docs/guide/policies/groot.md) environments first. DeployBench prepares
-the [LingBot](docs/guide/policies/lingbot.md) and [Praxis](docs/guide/policies/praxis.md)
-environments on first use. Praxis requires access to the gated weights and a
-supported NVFP4 GPU.
+To try a compatible fine-tune, change only `checkpoint` to its Hugging Face ID.
+`num_steps` controls sampling iterations. `horizon` sets how many 20 Hz simulation
+ticks to execute before asking the policy again. Preview the selection with
+`--dry-run` or start inference directly from the repository root.
 
 ```bash
-uv sync --locked --python 3.12 --extra molmoact2 --extra pi05 --extra groot --extra lingbot --extra praxis
-.venv/bin/deploybench eval molmoact2 pi05 groot lingbot praxis --dry-run
-.venv/bin/deploybench eval molmoact2 pi05 groot lingbot praxis
+uv run --locked --python 3.12 --extra g05 deploybench eval g05
+uv run --locked --python 3.12 --extra pi05 deploybench eval pi05
+uv run --locked --python 3.12 --extra groot deploybench eval groot
+uv run --locked --python 3.12 --extra lingbot deploybench eval lingbot
+uv run --locked --python 3.12 --extra molmoact2 deploybench eval molmoact2
 ```
 
-[Checkpoint sources](deploybench/policies/checkpoints.toml) specify the default
-Hub revisions and OpenPI's public Cloud Storage path. Each runner downloads
-missing files on first use and reuses its cache. The dry run prints the
-selected sources without contacting providers. The `inspect` entries belong
-to the separate server-based `evaluate` protocol.
+The first run installs the selected dependencies and downloads missing weights.
+The [policy guide](docs/guide/policies/README.md#native-model-inference) lists the
+original GitHub projects and requirements.
 
 The optional `dream1` policy calls a remote service and may
 incur charges. The separate `evaluate` preview and its API budgets do not apply to `eval`.
@@ -247,24 +247,15 @@ uses a third-party YAM mapping and statistics.
   --prompt "Pack the green boxes into the open carton." --out runs/lingbot
 ```
 
-For [Runway Praxis-1 YAM NVFP4](docs/guide/policies/praxis.md), obtain Hub access
-before running inference. The first run prepares the isolated environment and
-downloads the weights.
-
-```bash
-.venv/bin/deploybench praxis --task BoxPacking-v0 --seconds 15 --save-video all \
-  --prompt "Pack the boxes into the open carton" --out runs/praxis
-```
-
 ## Plan an evaluation
 
 **Status · 0.1.0rc1** — All five workcells support development runs.
 [YAM-5 checks](docs/experiment.md#offline-validation) run on each push to
 `main`. They cover five seeds per workcell with a scripted expert and a
-stationary robot, plus all eleven system interfaces with synthetic replies.
+stationary robot, plus all ten system interfaces with synthetic replies.
 Live inference is disabled in the supplied configuration. Enable a model only after
 checking its access and budget. The [published results](#results) include G0.5, which
-runs through a separate worker profile, and do not include Praxis-1.
+runs through a separate worker profile.
 
 From the repository root, inspect the [configuration](configs/benchmark.yaml)
 and preview the schedule without contacting providers or loading checkpoints.
@@ -274,15 +265,12 @@ deploybench evaluate --dry-run
 deploybench evaluate --calibration --dry-run
 ```
 
-For [local YAM Open Track inference](docs/guide/yam-open.md), use `deploybench yam download molmoact2`
-and `deploybench yam check` with the evaluation and molmoact2 extras. The local
-profile uses Inspect in process and needs no policy server. For π0.5, GR00T N1.7,
-LingBot-VLA v2 and G0.5 use the [isolated worker profiles](docs/guide/yam-open.md#isolated-workers).
-These profiles keep the default cohort unchanged.
+The [YAM calibration protocol](docs/guide/yam-open.md) reproduces the published
+benchmark with fixed checkpoints.
 
 Run the [offline adapter check](docs/guide/policies/README.md#yam-adapter-check) first.
 Live calibration uses 30 unranked episodes on seeds 8 and 9. The scored
-preview uses seeds 0, 1 and 3 for 165 model episodes and 15 shared expert episodes.
+preview uses seeds 0, 1 and 3 for 150 model episodes and 15 shared expert episodes.
 Check [readiness and budgets](docs/experiment.md#before-live-inference)
 before sending any requests.
 
@@ -295,7 +283,7 @@ per-model charts, video links, costs and CSV and JSON exports. Run
 
 - [Setup and simulation](docs/guide/setup.md) covers installation, containers and batch runs.
 - [Expert Dataset v1](docs/guide/expert-dataset.md) covers 30 Hz YAM demonstrations, expert validation and LeRobot v3 export.
-- [Policies](docs/guide/policies/README.md) covers controller interfaces, Inspect Robots, Dream-1, [MolmoAct2](docs/guide/policies/molmoact2.md), [OpenPI π0.5](docs/guide/policies/pi05.md), [GR00T](docs/guide/policies/groot.md), [LingBot](docs/guide/policies/lingbot.md) and [Praxis-1](docs/guide/policies/praxis.md).
+- [Policies](docs/guide/policies/README.md) covers controller interfaces, Inspect Robots, Dream-1, [MolmoAct2](docs/guide/policies/molmoact2.md), [OpenPI π0.5](docs/guide/policies/pi05.md), [GR00T](docs/guide/policies/groot.md) and [LingBot](docs/guide/policies/lingbot.md).
 - [Development](docs/guide/development.md) covers task creation, results and verification.
 - [Website](https://robotdeploybench.org) shows the results, task videos and [evaluation protocol](https://robotdeploybench.org/protocol.html). Its source is in [docs](docs/index.html). Videos are distributed separately.
 - [Robot checks](docs/validation/robots.md) and [performance measurements](docs/performance/README.md) document limitations and reproducibility.

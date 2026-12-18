@@ -127,7 +127,7 @@ def test_yam_molmo_latency_does_not_control_cadence():
 def test_dream_bad_action_and_transport_failure_are_distinct():
     dream = pytest.importorskip("dream")
     pytest.importorskip("cv2")
-    from deploybench.policies.dream1.yam import unpack_actions
+    from deploybench.policies.dream1.codec import unpack_actions
 
     with pytest.raises(adapters.InvalidCommand):
         unpack_actions(dict(q_l_chunk=[[0] * 6 + [3]], q_r_chunk=[[0] * 7]))

@@ -1,0 +1,4 @@
+checkpoint: wz7in/pi05_base
+config: pi05_aloha
+num_steps: 10
+horizon: 10

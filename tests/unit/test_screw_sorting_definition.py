@@ -7,8 +7,8 @@ import sys
 import pytest
 
 import deploybench
+from deploybench.assets.scenes.screw_sorting.blueprint import CAMERAS, LAYOUT, REST_POSES, SCENE
 from deploybench.fingerprint import fingerprint, recorded_fingerprints
-from deploybench.models.scenes.screw_sorting import CAMERAS, LAYOUT, REST_POSES, SCENE
 from deploybench.tasks.screw_sorting import TASK_ID, params
 from deploybench.tasks.screw_sorting.config import PROTOCOL, ScrewSortingConfig
 from deploybench.tasks.screw_sorting.metrics import summarize
@@ -136,9 +136,9 @@ def test_definition_modules_import_without_a_simulator():
         "import sys, deploybench; deploybench.registered_tasks(); "
         "import deploybench.tasks.screw_sorting.config, deploybench.tasks.screw_sorting.params, "
         "deploybench.tasks.screw_sorting.metrics, "
-        "deploybench.tasks.screw_sorting.dynamics, deploybench.models.objects.screws, "
-        "deploybench.models.fixtures.sorting_bin, deploybench.models.fixtures.carton, "
-        "deploybench.models.fixtures.workbench, deploybench.models.scenes.screw_sorting; "
+        "deploybench.tasks.screw_sorting.dynamics, deploybench.assets.objects.screws.model, "
+        "deploybench.assets.fixtures.sorting_bin.model, deploybench.assets.fixtures.carton.model, "
+        "deploybench.assets.fixtures.workbench.model, deploybench.assets.scenes.screw_sorting.blueprint; "
         "print(','.join(m for m in ('genesis','torch','trimesh','mujoco','mink') if m in sys.modules))"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip()

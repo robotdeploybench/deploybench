@@ -154,7 +154,7 @@ class Budget:
                 (details.get("cache_write_tokens_details") or {}).get("ttl_12h_tokens") or 0, integer=True, zero=True
             )
             cost = usage.get("cost")
-            if model["adapter"] in ("yam-act", "praxis"):
+            if model["adapter"] == "yam-act":
                 cost = options["gpu_usd_hour"] * elapsed / 3600
             elif model["adapter"] == "dream":
                 cost = options["usd_per_call"]

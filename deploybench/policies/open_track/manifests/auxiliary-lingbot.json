@@ -1,0 +1,42 @@
+{
+  "chat_template.json": [
+    5502,
+    "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+  ],
+  "config.json": [
+    1505,
+    "22be8bb79043d39840ca5e70d7a2dab80311602c"
+  ],
+  "generation_config.json": [
+    269,
+    "e116347d7ef42621c7a5957f82c015c38d939c1f"
+  ],
+  "merges.txt": [
+    1671839,
+    "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+  ],
+  "model.safetensors.index.json": [
+    64742,
+    "3b52de97496e2f4501dfa92a87642f60db3e22a1"
+  ],
+  "preprocessor_config.json": [
+    390,
+    "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+  ],
+  "tokenizer.json": [
+    7032403,
+    "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+  ],
+  "tokenizer_config.json": [
+    10868,
+    "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+  ],
+  "video_preprocessor_config.json": [
+    385,
+    "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+  ],
+  "vocab.json": [
+    2776833,
+    "4783fe10ac3adce15ac8f358ef5462739852c569"
+  ]
+}

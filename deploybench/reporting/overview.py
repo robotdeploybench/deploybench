@@ -397,7 +397,7 @@ def _api_costs(report, results):
     costs = {}
     for result in results:
         model = result["summary"]["model"]
-        if result["summary"]["adapter"] in ("yam-act", "praxis"):
+        if result["summary"]["adapter"] == "yam-act":
             continue
         calls = []
         for row in result["episodes"]:

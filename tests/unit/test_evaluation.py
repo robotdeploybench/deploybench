@@ -46,8 +46,8 @@ def test_matrix(capsys, monkeypatch, tmp_path):
     output = capsys.readouterr().out
     assert "secret-sentinel" not in output
     plan = json.loads(output)
-    assert len(plan["models"]) == 11
-    assert len(plan["jobs"]) == len({tuple(j.values()) for j in plan["jobs"]}) == 180
+    assert len(plan["models"]) == 10
+    assert len(plan["jobs"]) == len({tuple(j.values()) for j in plan["jobs"]}) == 165
     for model in plan["models"].values():
         assert model["blockers"]
         assert model["estimate"]["total"]["ticks"] == 108000
@@ -66,11 +66,11 @@ def test_score(plan):
     rows = fixtures(plan)
     seeds = plan["seeds"]
     board, tasks = score(plan["models"], rows, seeds)
-    assert len(tasks) == 60 and len(board) == 11
+    assert len(tasks) == 55 and len(board) == 10
     assert all(r["rank"] == 1 and r["score"] == 125 for r in board)
     rows[-1]["session_units_per_min"] = 0
     board, _ = score(plan["models"], rows, seeds)
-    assert board[-1]["rank"] == 11 and board[-1]["score"] == pytest.approx((4 * 125 + 62.5) / 5)
+    assert board[-1]["rank"] == 10 and board[-1]["score"] == pytest.approx((4 * 125 + 62.5) / 5)
     rows[-1]["session_units_per_min"] = None
     assert score(plan["models"], rows, seeds)[0][-1]["rank"] is None
     assert score(plan["models"], rows[:-1], seeds)[0][-1]["score"] is None
@@ -93,7 +93,7 @@ def test_all_exports(plan, tmp_path):
     )
     for f in out.iterdir():
         assert f.read_bytes() == (tmp_path / "b" / f.name).read_bytes()
-    assert len(list(csv.DictReader((out / "per_seed.csv").read_text().splitlines()))) == 180
+    assert len(list(csv.DictReader((out / "per_seed.csv").read_text().splitlines()))) == 165
     assert json.loads((out / "leaderboard.json").read_text())["origin"] == "synthetic-test"
 
 
@@ -231,7 +231,7 @@ def test_short_profiles(profile, n, steps, tmp_path):
 
 def test_short_profile_contract():
     p = design(list(registry()), {"profile": "launch"})
-    assert len(p["jobs"]) == 60
+    assert len(p["jobs"]) == 55
     assert p["models"]["dream-1"]["chunk_ticks"] == 48
     assert p["models"]["molmoact2"]["chunk_ticks"] == 20
     for settings in (

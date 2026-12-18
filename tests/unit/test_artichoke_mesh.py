@@ -12,9 +12,9 @@ import pytest
 
 pytest.importorskip("trimesh")
 
+from deploybench.assets.objects.artichoke.model import make_artichoke, sample_shapes, widest_width  # noqa: E402
+from deploybench.assets.objects.artichoke.visual import make_visual  # noqa: E402
 from deploybench.embodiments import get  # noqa: E402
-from deploybench.models.objects.artichoke import make_artichoke, sample_shapes, widest_width  # noqa: E402
-from deploybench.models.objects.artichoke_visual import make_visual  # noqa: E402
 from deploybench.tasks.artichoke.config import ArtichokeConfig  # noqa: E402
 from deploybench.tasks.artichoke.params import graspable_share  # noqa: E402
 

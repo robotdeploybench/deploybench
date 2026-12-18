@@ -1,0 +1,42 @@
+{
+  ".gitattributes": [
+    1519,
+    "a6344aac8c09253b3b630fb776ae94478aa0275b"
+  ],
+  ".hydra/config.yaml": [
+    17827,
+    "10b0fb91b43536b63d6d8ce4c4b92e7877044bbf"
+  ],
+  ".hydra/overrides.yaml": [
+    154,
+    "de7c8351f540baa84b14b90006b7f469ae1f2f50"
+  ],
+  "README.md": [
+    1148,
+    "b4e497222987fa73e71b0dafaedf07dfca38b71f"
+  ],
+  "action_tokenizer.pt": [
+    506886775,
+    "5088f64a5452a60bbc8cac90ee7d79c156f1d14540bc3139aa7060f862dddace"
+  ],
+  "configs/data/parts_meta/yam.yaml": [
+    631,
+    "69250974b85b699e6c5ed90ebfde9fd8dc46acef"
+  ],
+  "data_yam_full.yaml": [
+    4465,
+    "7f629b37c14de3bf309cbef9a8010e65375c0b10"
+  ],
+  "dataset_stats.json": [
+    227839,
+    "795f60ba8aad42e4d45cb0291c684b3a0607425d"
+  ],
+  "model.pt": [
+    11440487167,
+    "b7f5e1269a4bd822b329a55e641b4c01ee17a322afc8d115bcd1cb3371b3b23c"
+  ],
+  "task_yam_full.yaml": [
+    3123,
+    "21ee144642670c8152fc62381494b98c25025425"
+  ]
+}

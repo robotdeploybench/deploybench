@@ -1,6 +1,6 @@
 """Bind the screw-sorting work-cell model to the sorting process.
 
-Physical model construction lives in ``models.scenes.sorting_workcell``. This adapter only supplies the
+Physical model construction lives in ``assets.scenes.screw_sorting.workcell``. This adapter only supplies the
 parked positions and the process bindings (body names, types and sizes, robot bodies).
 """
 
@@ -12,7 +12,7 @@ from dataclasses import dataclass, field, fields
 import mujoco
 import numpy as np
 
-from deploybench.models.scenes.sorting_workcell import (
+from deploybench.assets.scenes.screw_sorting.workcell import (
     CAMERAS,
     REST_POSES,
     SortingSceneModel,

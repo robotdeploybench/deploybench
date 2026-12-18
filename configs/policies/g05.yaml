@@ -1,0 +1,3 @@
+checkpoint: RoboColosseum/yam-g0.5
+num_steps: 10
+horizon: 10

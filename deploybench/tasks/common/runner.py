@@ -207,7 +207,7 @@ def controller_steps(
     Yield (controller, observation) for each unscheduled command. Return the run directory,
     final observation and terminal flag.
     """
-    from deploybench.models.library import asset_identity
+    from deploybench.assets.library import asset_identity
     from deploybench.sim.interface import MENAGERIE_COMMIT
 
     if seconds is not None and (not np.isfinite(seconds) or seconds <= 0):

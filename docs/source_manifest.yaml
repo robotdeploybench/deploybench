@@ -107,11 +107,11 @@ assets:
         mjcf: aloha/aloha.xml
         license: BSD-3-Clause
   - name: workcells, fixtures, station geometry and parts for all five tasks
-    provided_by: DeployBench generators under deploybench/models
-    distribution: shipped in deploybench/models/assets with a SHA-256 manifest
+    provided_by: DeployBench generators under deploybench/assets
+    distribution: shipped in deploybench/assets with a SHA-256 manifest
     license: MIT
   - name: corrugated board texture masters
-    provided_by: deploybench/models/baked/cardboard/bake.py using Blender at build time
+    provided_by: deploybench/assets/materials/cardboard/bake.py using Blender at build time
     distribution: procedural PNG files supplied alongside their generator
     license: MIT
   - name: Space Grotesk

@@ -17,7 +17,7 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 mujoco = pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.models.fixtures import workshop_props  # noqa: E402
+from deploybench.assets.environments.workshop import props as workshop_props  # noqa: E402
 from deploybench.tasks.screw_sorting.env import CONTROL_DT, make_env  # noqa: E402
 from deploybench.tasks.screw_sorting.expert import make_expert  # noqa: E402
 

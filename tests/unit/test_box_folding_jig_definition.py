@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 from test_box_folding_process import UP, MockBackend
 
-from deploybench.models.fixtures.box_folding_jig import DEFAULTS, jig_top_z, pick_z, roller_centres, seat_z
-from deploybench.models.objects.folding_box import HINGES, PANELS, WALLS
+from deploybench.assets.fixtures.box_folding_jig.model import DEFAULTS, jig_top_z, pick_z, roller_centres, seat_z
+from deploybench.assets.objects.folding_box.model import HINGES, PANELS, WALLS
 from deploybench.tasks.box_folding.config import PROTOCOL, SIM_DT, BoxFoldingConfig
 from deploybench.tasks.box_folding.dynamics import BoxFoldingProcess, ProcessBindings
 from deploybench.tasks.common.runner import level_config
@@ -164,7 +164,7 @@ def test_what_is_drawn_stays_with_what_collides(tmp_path):
     volume a gripper could pass through, and hides none."""
     import re
 
-    from deploybench.models.fixtures.box_folding_jig import jig_mjcf
+    from deploybench.assets.fixtures.box_folding_jig.model import jig_mjcf
 
     cfg = BoxFoldingConfig()
     xml = jig_mjcf(tmp_path, cfg.jig_parameters()).read_text()
@@ -207,7 +207,7 @@ def test_the_jig_cannot_be_bypassed_by_folding_directly_on_the_bench():
 def test_side_roller_stagger_is_applied_to_both_brackets_and_contact(tmp_path):
     import xml.etree.ElementTree as ET
 
-    from deploybench.models.fixtures.box_folding_jig import jig_mjcf
+    from deploybench.assets.fixtures.box_folding_jig.model import jig_mjcf
 
     p = BoxFoldingConfig().jig_parameters()
     root = ET.parse(jig_mjcf(tmp_path, p))

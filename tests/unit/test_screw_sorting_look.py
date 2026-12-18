@@ -11,13 +11,13 @@ import pytest
 
 pytest.importorskip("PIL")  # the generators write their textures with Pillow
 
-from deploybench.models.fixtures import sorting_shapes as shapes  # noqa: E402
-from deploybench.models.fixtures import workshop_props  # noqa: E402
-from deploybench.models.fixtures.carton import CORNER_R, CartonGeom, carton_mjcf  # noqa: E402
-from deploybench.models.fixtures.room import STANDARD_ROOM  # noqa: E402
-from deploybench.models.fixtures.sorting_bin import BEAD_PROUD, BinGeom, bin_mjcf  # noqa: E402
-from deploybench.models.fixtures.workbench import BenchGeom, bench_mjcf  # noqa: E402
-from deploybench.models.objects import screws  # noqa: E402
+from deploybench.assets.environments.room import STANDARD_ROOM  # noqa: E402
+from deploybench.assets.environments.workshop import props as workshop_props  # noqa: E402
+from deploybench.assets.fixtures.carton.model import CORNER_R, CartonGeom, carton_mjcf  # noqa: E402
+from deploybench.assets.fixtures.sorting_bin.model import BEAD_PROUD, BinGeom, bin_mjcf  # noqa: E402
+from deploybench.assets.fixtures.workbench.model import BenchGeom, bench_mjcf  # noqa: E402
+from deploybench.assets.geometry import sorting_shapes as shapes  # noqa: E402
+from deploybench.assets.objects.screws import model as screws  # noqa: E402
 
 
 def _obj_vertices(path) -> np.ndarray:

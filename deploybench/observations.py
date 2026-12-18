@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from copy import deepcopy
 from typing import Any
 
+import numpy as np
+
 from deploybench.registry import _resolve, spec
 
 YAM_CAMERAS = {"overhead": "top", "wrist_l": "robot/left/wrist_cam", "wrist_r": "robot/right/wrist_cam"}
@@ -22,3 +24,12 @@ def proprio(task_id: str, observation: Mapping[str, Any]) -> dict[str, Any]:
         raise ValueError(f"{task_id} declares no observation layout")
     names = _resolve(layout).names(privileged=False)
     return {name: deepcopy(observation[name]) for name in names}
+
+
+def render_views(env, cameras, size, preview):
+    images = {f"video.{role}": env.render(camera, *size).copy() for role, camera in cameras.items()}
+    if any(frame.shape != (size[1], size[0], 3) or frame.dtype != np.uint8 for frame in images.values()):
+        raise ValueError("invalid camera frame")
+    if preview is not None:
+        preview.show(images)
+    return images

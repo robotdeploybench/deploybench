@@ -7,8 +7,8 @@ import json
 import pytest
 
 import deploybench
+from deploybench.assets.objects.camshaft import model as camshaft
 from deploybench.fingerprint import fingerprint, recorded_fingerprints
-from deploybench.models.objects import camshaft
 from deploybench.tasks.camshaft import TASK_ID, params
 from deploybench.tasks.camshaft.config import PROTOCOL, CamshaftTaskConfig, LineConfig
 from deploybench.tasks.camshaft.metrics import summarize
@@ -136,7 +136,7 @@ def test_rack_stand_geometry():
     """Sockets in one row across the open front, parts leaning back by the stand's lean, feet on the bay floor."""
     import math
 
-    from deploybench.models.fixtures.camshaft_rack import RackGeom
+    from deploybench.assets.fixtures.camshaft_rack.model import RackGeom
 
     g = RackGeom()
     xs = [g.slot_x(k) for k in range(g.n_slots)]
@@ -195,7 +195,7 @@ def test_nothing_in_the_hall_runs_through_anything_else():
 
     import numpy as np
 
-    from deploybench.models.fixtures.plant_surround import SurroundGeom, hall_layout
+    from deploybench.assets.environments.plant_surround.model import SurroundGeom, hall_layout
 
     geom = SurroundGeom()
     things, lines = hall_layout(geom)
@@ -339,12 +339,12 @@ def test_what_is_drawn_on_conveyor_and_rack_stays_with_what_collides(tmp_path, f
 
     pytest.importorskip("PIL")
     if fixture == "conveyor":
-        from deploybench.models.fixtures.camshaft_conveyor import ConveyorGeom, build_conveyor_asset
+        from deploybench.assets.fixtures.camshaft_conveyor.model import ConveyorGeom, build_conveyor_asset
 
         build_conveyor_asset(ConveyorGeom(), tmp_path)
         cases = [("conveyor", "trough_"), ("carrier00", "slat_")]
     else:
-        from deploybench.models.fixtures.camshaft_rack import RackGeom, build_rack_asset
+        from deploybench.assets.fixtures.camshaft_rack.model import RackGeom, build_rack_asset
 
         build_rack_asset(RackGeom(), tmp_path)
         cases = [("rack", "frame_")]
@@ -367,7 +367,7 @@ def test_what_is_drawn_on_conveyor_and_rack_stays_with_what_collides(tmp_path, f
 def test_two_racks_side_by_side_keep_their_guards_apart(tmp_path):
     """The cell stands two racks 20 mm apart: what is drawn on a rack stays within 7 mm of its frame's footprint."""
     pytest.importorskip("PIL")
-    from deploybench.models.fixtures.camshaft_rack import RackGeom, build_rack_asset
+    from deploybench.assets.fixtures.camshaft_rack.model import RackGeom, build_rack_asset
 
     g = RackGeom()
     build_rack_asset(g, tmp_path)

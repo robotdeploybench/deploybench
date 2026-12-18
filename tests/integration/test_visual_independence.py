@@ -22,9 +22,9 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.models import library  # noqa: E402
-from deploybench.models.objects.artichoke import ArtichokeShape, make_artichoke, write_reference_visual  # noqa: E402
-from deploybench.models.scenes import peeler_workcell  # noqa: E402
+from deploybench.assets import library  # noqa: E402
+from deploybench.assets.objects.artichoke.model import ArtichokeShape, make_artichoke, write_reference_visual  # noqa: E402
+from deploybench.assets.scenes.artichoke_loading import workcell as peeler_workcell  # noqa: E402
 from deploybench.tasks.artichoke.env import ArtichokeLoadingEnv  # noqa: E402
 from deploybench.tasks.artichoke.expert import make_expert  # noqa: E402
 

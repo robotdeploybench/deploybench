@@ -6,9 +6,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from deploybench.assets.scenes.camshaft_tending import blueprint as camshaft_tending
+from deploybench.assets.scenes.screw_sorting import blueprint as screw_sorting
 from deploybench.evaluation.design import PREVIEW_GOALS, TASKS, design, preview_seconds
 from deploybench.evaluation.orders import Progress, preview_config, progress, target
-from deploybench.models.scenes import camshaft_tending, screw_sorting
 from deploybench.observations import YAM_CAMERAS
 from deploybench.registry import _resolve, spec
 from deploybench.tasks.common.demos import manifest_config

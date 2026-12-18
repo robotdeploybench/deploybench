@@ -1,6 +1,6 @@
 """Bind the reusable work-cell model to the BoxFolding-v0 process.
 
-Physical model construction lives in ``models.scenes.box_folding_workcell``. This adapter only supplies the process
+Physical model construction lives in ``assets.scenes.box_folding.workcell``. This adapter only supplies the process
 bindings (names of the box's panels, creases and locks, the blank's spot, which robot body belongs to which arm).
 """
 
@@ -12,9 +12,9 @@ from dataclasses import dataclass, field, fields
 
 import mujoco
 
-from deploybench.models.objects.folding_box import FOLLOWERS, HINGES
-from deploybench.models.scenes.box_folding import CAMERAS, REST_POSES
-from deploybench.models.scenes.box_folding_workcell import (
+from deploybench.assets.objects.folding_box.model import FOLLOWERS, HINGES
+from deploybench.assets.scenes.box_folding.blueprint import CAMERAS, REST_POSES
+from deploybench.assets.scenes.box_folding.workcell import (
     PREFIX,
     SOLVER,
     SceneModel,

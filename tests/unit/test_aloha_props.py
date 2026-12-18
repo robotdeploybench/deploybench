@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures import aloha_props as p
-from deploybench.models.fixtures import box_folding_workshop as workshop
+from deploybench.assets.environments.box_folding_workshop import model as workshop
+from deploybench.assets.environments.box_folding_workshop import props as p
 
 
 def test_parts_are_valid_meshes():

@@ -37,7 +37,7 @@ class TaskSpec:
     runner: str | None = None  # "module:callable" running a scripted-reference session
     summarizer: str | None = None  # "module:callable": event log -> summary (pure; used by verify)
     protocol: str | None = None  # "module:ATTR" frozen evaluation protocol (seeds, session length)
-    asset_builder: str | None = None  # "module:callable(root)" writing the task's models (``models.build_assets``)
+    asset_builder: str | None = None  # "module:callable(root)" writing the task's models (``assets.build_assets``)
     aggregator: str | None = None  # "module:callable": session summaries -> pooled result (``deploybench aggregate``)
     viewer: str | None = None  # "module:ATTR" ViewSpec of the shared viewer (``sim.watch --task``)
     env_spec: str | None = None  # "module:ATTR" EnvSpec: observation, action, reward, termination (no simulator)

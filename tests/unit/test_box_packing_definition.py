@@ -126,9 +126,9 @@ def test_definition_imports_pull_no_simulator():
         "import sys, deploybench; deploybench.registered_tasks(); "
         "import deploybench.tasks.box_packing.config, deploybench.tasks.box_packing.params, "
         "deploybench.tasks.box_packing.metrics, "
-        "deploybench.tasks.box_packing.dynamics, deploybench.models.scenes.box_packing, "
-        "deploybench.models.fixtures.packing_bench, deploybench.models.fixtures.shipping_carton, "
-        "deploybench.models.objects.product_box; "
+        "deploybench.tasks.box_packing.dynamics, deploybench.assets.scenes.box_packing.blueprint, "
+        "deploybench.assets.fixtures.packing_bench.model, deploybench.assets.fixtures.shipping_carton.model, "
+        "deploybench.assets.objects.product_box.model; "
         f"print(','.join(m for m in {heavy!r} if m in sys.modules))"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip()

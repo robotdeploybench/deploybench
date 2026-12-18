@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from deploybench.models.library import ASSET_ROOT, asset_path
-from deploybench.models.scenes.artichoke_loading import SCENE, load_blueprint
+from deploybench.assets.library import ASSET_ROOT, asset_path
+from deploybench.assets.scenes.artichoke_loading.blueprint import SCENE, load_blueprint
 
 
 def _write(path, scene):

@@ -5,18 +5,18 @@ import sys
 from multiprocessing.connection import Connection
 
 import jax
+from huggingface_hub import snapshot_download
 from openpi.policies.policy_config import create_trained_policy
-from openpi.shared import download
 from openpi.training.config import get_config
 
 
-def serve(channel, checkpoint, config_name):
+def serve(channel, checkpoint, config_name, revision, num_steps):
     jax.devices("gpu")
     config = get_config(config_name)
-    # Cache separately because OpenPI training can leave a params-only directory.
-    params = download.maybe_download(f"{checkpoint}/params", token="anon")
-    download.maybe_download(f"{checkpoint}/assets/{config.data.assets.asset_id}", token="anon")
-    policy = create_trained_policy(config, params.parent)
+    directory = snapshot_download(
+        checkpoint, revision=revision, allow_patterns=["params/*", f"assets/{config.data.assets.asset_id}/*"]
+    )
+    policy = create_trained_policy(config, directory, sample_kwargs={"num_steps": int(num_steps)})
     channel.send((config.model.action_horizon, config.model.action_dim))
     while True:
         try:

@@ -6,7 +6,7 @@ from collections import defaultdict
 import mujoco
 import numpy as np
 
-from deploybench.policies.bimanual import GripperOpenings
+from deploybench.embodiments.bimanual import GripperOpenings
 
 
 class Trajectory:

@@ -1,6 +1,6 @@
 """Bind the reusable camshaft work-cell model to the tending process.
 
-Physical model construction lives in ``models.scenes.camshaft_workcell``. This adapter enables
+Physical model construction lives in ``assets.scenes.camshaft_tending.workcell``. This adapter enables
 shaft-to-shaft contacts and supplies the park slots and the process bindings.
 """
 
@@ -12,7 +12,7 @@ from dataclasses import dataclass, field, fields
 import mujoco
 import numpy as np
 
-from deploybench.models.scenes.camshaft_workcell import (
+from deploybench.assets.scenes.camshaft_tending.workcell import (
     CAMERAS,
     REST_POSES,
     SOLVER,

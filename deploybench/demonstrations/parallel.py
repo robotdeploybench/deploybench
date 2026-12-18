@@ -23,7 +23,7 @@ from .rollout import rollout
 def settings(args):
     root = Path(__file__).resolve().parents[1]
     source = hashlib.sha256()
-    for path in sorted(root.rglob("*.py")) + [root / "models/assets/manifest.json"]:
+    for path in sorted(root.rglob("*.py")) + [root / "assets/manifest.json"]:
         if path.is_file():
             source.update(path.relative_to(root).as_posix().encode())
             source.update(path.read_bytes())

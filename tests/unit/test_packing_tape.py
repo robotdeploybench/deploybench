@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from deploybench.models.fixtures import packing_paint as paint
+from deploybench.assets.materials import packing_paint as paint
 
 
 @pytest.mark.parametrize("rect", [(0.002, -0.01, 0.01, 0.012), (-1, -1, 0, 0), (2, 2, 3, 3)])

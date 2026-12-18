@@ -4,10 +4,13 @@ from collections import deque
 
 import numpy as np
 
-from deploybench.policies import InvalidCommand
-from deploybench.policies.bimanual import render_views
-from deploybench.policies.yam import YamController
+from deploybench.embodiments.yam import YamControl
+from deploybench.observations import render_views
+from deploybench.policies import CHECKPOINTS, InvalidCommand
+from deploybench.policies.chunked import ChunkedController
 from deploybench.tasks.common.control import quat_matrix
+
+from . import EMBODIMENT_TAG
 
 CAMERAS = {"overhead": "top", "wrist_l": "left", "wrist_r": "right"}
 HISTORY_TICKS = 20  # XDOF video offsets [-30, 0] at an assumed 30 Hz.
@@ -41,7 +44,8 @@ def joint_targets(actions):
     return np.concatenate(parts, axis=1)
 
 
-class GrootController(YamController):
+class GrootController(ChunkedController):
+    control = YamControl
     name = "groot-yam"
     action_hz = 30
 
@@ -49,7 +53,9 @@ class GrootController(YamController):
         self.weights = model.checkpoint
         self.version = model.revision
         super().__init__(model, prompt, horizon, preview)
-        self.config.update(embodiment_tag="XDOF", history_ticks=HISTORY_TICKS)
+        self.config.update(
+            num_steps=CHECKPOINTS["groot"]["num_steps"], embodiment_tag=EMBODIMENT_TAG, history_ticks=HISTORY_TICKS
+        )
 
     def reset(self, env, obs):
         super().reset(env, obs)
@@ -58,11 +64,11 @@ class GrootController(YamController):
     def act(self, obs):
         # Capture history on control ticks, even while executing queued actions.
         if not self.stop_requested:
-            self.frames.append(render_views(self.env, self.cameras, (320, 240), self.preview))
+            self.frames.append(render_views(self.env, self.robot.cameras, (320, 240), self.preview))
         return super().act(obs)
 
     def predict(self, obs):
         inputs = observation(
-            self.frames[0], self.frames[-1], obs, self.env.ik.arm_slices, self.grippers.read(), self.prompt
+            self.frames[0], self.frames[-1], obs, self.env.ik.arm_slices, self.robot.grippers.read(), self.prompt
         )
         return joint_targets(self.model.predict(inputs))

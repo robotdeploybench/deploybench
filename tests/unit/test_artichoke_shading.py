@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from deploybench.models.objects.artichoke_visual import _bract_shade
+from deploybench.assets.objects.artichoke.visual import _bract_shade
 
 
 def test_profile_is_sampled_once_per_bract_and_resolution():

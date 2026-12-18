@@ -8,11 +8,11 @@ from collections import deque
 import dream
 import numpy as np
 
+from deploybench.embodiments.bimanual import GripperOpenings
 from deploybench.embodiments.catalog import ALOHA_BIMANUAL, I2RT_YAM_BIMANUAL
-from deploybench.observations import ALOHA_CAMERAS
+from deploybench.observations import ALOHA_CAMERAS, render_views
 from deploybench.policies import InvalidCommand
-from deploybench.policies.bimanual import GripperOpenings, render_views
-from deploybench.policies.dream1.yam import CAMERAS, YAM, encode_jpeg, unpack_actions
+from deploybench.policies.dream1.codec import CAMERAS, YAM, encode_jpeg, unpack_actions
 
 
 class DreamController:

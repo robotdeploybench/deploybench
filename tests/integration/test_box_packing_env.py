@@ -14,9 +14,11 @@ pytest.importorskip("mink")
 
 import numpy as np  # noqa: E402
 
-from deploybench.models.fixtures import packing_bench, packing_hall, shipping_carton  # noqa: E402
-from deploybench.models.library import ASSET_ROOT, check_assets  # noqa: E402
-from deploybench.models.objects import product_box  # noqa: E402
+from deploybench.assets.environments.packing_hall import model as packing_hall  # noqa: E402
+from deploybench.assets.fixtures.packing_bench import model as packing_bench  # noqa: E402
+from deploybench.assets.fixtures.shipping_carton import model as shipping_carton  # noqa: E402
+from deploybench.assets.library import ASSET_ROOT, check_assets  # noqa: E402
+from deploybench.assets.objects.product_box import model as product_box  # noqa: E402
 from deploybench.tasks.box_packing.config import BoxPackingTaskConfig  # noqa: E402
 from deploybench.tasks.box_packing.env import CONTROL_DT, BoxPackingEnv, make_env  # noqa: E402
 from deploybench.tasks.box_packing.expert import make_expert  # noqa: E402
@@ -78,7 +80,7 @@ def test_custom_box_size_uses_the_cache_and_keeps_packaged_assets(monkeypatch, t
 
 def test_physical_scene_builder_does_not_import_the_task_process():
     code = (
-        "import sys; import deploybench.models.scenes.packing_workcell; "
+        "import sys; import deploybench.assets.scenes.box_packing.workcell; "
         "assert not any(m in sys.modules for m in ("
         "'deploybench.tasks.box_packing.dynamics', 'deploybench.tasks.box_packing.env', "
         "'deploybench.tasks.box_packing.session', 'deploybench.tasks.box_packing.config'))"
@@ -233,7 +235,7 @@ def test_box_visuals_do_not_change_the_physics(tmp_path, env):
     import re
     import shutil
 
-    from deploybench.models.scenes.workcell_common import sleep_length_of
+    from deploybench.assets.scenes.workcell_common import sleep_length_of
 
     shutil.copytree(ASSET_ROOT / "objects/product_box/v0", tmp_path / "box")
     text = (tmp_path / "box/model.xml").read_text()
@@ -254,7 +256,7 @@ def test_box_visuals_do_not_change_the_physics(tmp_path, env):
 
 
 def test_short_product_box_fits_its_sleeve_and_atlas(tmp_path):
-    from deploybench.models.objects.product_box import box_mjcf
+    from deploybench.assets.objects.product_box.model import box_mjcf
 
     path = box_mjcf(tmp_path, width=0.045, length=0.075, thickness=0.028, mass=0.1, friction=0.5)
     model = mujoco.MjModel.from_xml_path(str(path))

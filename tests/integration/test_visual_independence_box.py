@@ -26,7 +26,7 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 mujoco = pytest.importorskip("mujoco")
 pytest.importorskip("mink")
 
-from deploybench.models import library  # noqa: E402
+from deploybench.assets import library  # noqa: E402
 from deploybench.tasks.box_packing.env import BoxPackingEnv  # noqa: E402
 from deploybench.tasks.box_packing.expert import make_expert  # noqa: E402
 

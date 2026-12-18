@@ -12,16 +12,16 @@ from deploybench import experiments
 from deploybench.agents.client import OPENROUTER_OPTIONS
 from deploybench.agents.prompts import FIXED_HISTORY_TURNS, system_prompt, task_brief
 from deploybench.agents.tools import TOOLS, fixed_tools
+from deploybench.assets.library import asset_identity
 from deploybench.core.provenance import package_versions
 from deploybench.embodiments.catalog import I2RT_YAM_BIMANUAL
 from deploybench.fingerprint import digest
-from deploybench.models.library import asset_identity
 from deploybench.observations import YAM_CAMERAS
-from deploybench.policies import CHECKPOINTS, praxis
+from deploybench.policies import CHECKPOINTS
 from deploybench.policies.molmoact2 import NORM_TAG
-from deploybench.policies.yam_local import AUX, LOCAL, auxiliary, interpreter
-from deploybench.policies.yam_setup import worker_spec
-from deploybench.policies.yam_snapshots import SNAPSHOTS, location
+from deploybench.policies.open_track.local import AUX, LOCAL, auxiliary, interpreter
+from deploybench.policies.open_track.setup import worker_spec
+from deploybench.policies.open_track.snapshots import SNAPSHOTS, location
 
 from .protocol import progress_timeout
 
@@ -172,17 +172,6 @@ def registry(*, include_local=False):
             vram_gb=26 if name == "molmoact2" else None,
             status="weights unconfirmed" if name in ("pi0.5", "gr00t-n1.7") else "checkpoint identified",
         )
-    rows["praxis-1-yam-nvfp4"] = dict(
-        adapter="praxis",
-        checkpoint=praxis.CHECKPOINT,
-        source="https://huggingface.co/" + praxis.CHECKPOINT,
-        control_mode="eef_abs_pose",
-        chunk_ticks=20,
-        hz=15,
-        routed_precision="nvfp4",
-        max_context_chunks=0,
-        status="gated checkpoint, native NVFP4 required",
-    )
     rows["dream-1"] = dict(
         adapter="dream",
         checkpoint=CHECKPOINTS["dream1"]["checkpoint"],
@@ -199,14 +188,13 @@ def registry(*, include_local=False):
             robot=ROBOT,
             tasks=list(TASKS),
             cameras=list(YAM_CAMERAS),
-            input_wh={"praxis": [416, 260], "dream": [320, 176], "yam-act": [224, 224]}.get(adapter, [512, 384]),
+            input_wh={"dream": [320, 176], "yam-act": [224, 224]}.get(adapter, [512, 384]),
             proprioception="joint positions and measured openings"
             if row["control_mode"] == "joint_pos"
             else "registered proprio",
             gripper="absolute -1 open, +1 closed",
             pricing_date="2026-12-14" if "usd_per_million" in row else None,
         )
-    rows["praxis-1-yam-nvfp4"]["proprioception"] = "rig grasp-site poses and measured gripper closure"
     return rows
 
 
@@ -243,7 +231,7 @@ def estimate(row, options, durations=TASKS, seeds=NATIVE_SEEDS):
             if latency is not None and "sim_ticks_per_s" in options
             else None,
             gpu_hours=calls * latency / 3600
-            if latency is not None and row["adapter"] in ("yam-act", "praxis")
+            if latency is not None and row["adapter"] == "yam-act"
             else None,
             calls=calls,
             estimated_usd=None if per_call is None else calls * per_call,
@@ -351,7 +339,7 @@ def requirements(row, opt):
         ):
             raise ValueError("use a server origin without credentials")
     if row["adapter"] != "yam-act" and (
-        {"server", "hz"} & opt.keys() or ("gpu_usd_hour" in opt and row["adapter"] != "praxis")
+        {"server", "hz"} & opt.keys() or "gpu_usd_hour" in opt
     ):
         raise ValueError("server settings are only for YAM policies")
     if opt.get("hz", 30) > 1000 or opt.get("hz", 30) < 1:
@@ -383,13 +371,6 @@ def requirements(row, opt):
                     available = False
                 if not available:
                     missing.append(f"install {module}")
-    elif row["adapter"] == "praxis":
-        if opt.get("chunk_ticks", 20) > 28:
-            raise ValueError("Praxis horizon cannot exceed 28 ticks")
-        if "gpu_usd_hour" not in opt:
-            missing.append("gpu_usd_hour")
-        if not os.access(os.getenv("PRAXIS_PYTHON", praxis.PYTHON), os.X_OK):
-            missing.append("set PRAXIS_PYTHON to the Praxis interpreter")
     elif row["adapter"] == "dream":
         if "usd_per_call" not in opt:
             missing.append("usd_per_call")
@@ -526,7 +507,7 @@ def design(names, settings):
     for name in dict.fromkeys([*names, *settings.get("models", {})]):
         row = rows[name]
         opt = settings.get("models", {}).get(name, {})
-        source = CHECKPOINTS["praxis"] if name == "praxis-1-yam-nvfp4" else INSPECT.get(name, {})
+        source = INSPECT.get(name, {})
         local = isinstance(opt, dict) and opt.get("transport") == "local"
         if name == "g0.5" and not local:
             raise ValueError("G0.5 requires local transport")
@@ -566,7 +547,6 @@ def design(names, settings):
         if backend == "steel":
             needs += ["newton", "warp-lang"]
         needs += {
-            "praxis": ["scipy"],
             "dream": ["dreamlabs-client"],
             "yam-act": ["inspect-robots", "inspect-robots-yam"],
             "openrouter": ["inspect-robots-agent"],

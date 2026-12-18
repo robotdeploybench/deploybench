@@ -190,13 +190,9 @@ def run(plan, root: Path, *, resume=False, controls_only=False, workers=1):
             with ExitStack() as stack:
                 client = None
                 model = plan["models"][name]
-                if model["adapter"] == "praxis":
-                    from .adapters import praxis_worker
-
-                    client = stack.enter_context(praxis_worker(model, plan["rules"].get("timeout_s", 120)))
                 local = model["options"].get("transport") == "local"
                 if local:
-                    from deploybench.policies.yam_local import local_client
+                    from deploybench.policies.open_track.local import local_client
 
                     client = stack.enter_context(local_client(name))
                 for job, parent, folders in group:

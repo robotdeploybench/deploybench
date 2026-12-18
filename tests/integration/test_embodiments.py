@@ -242,7 +242,7 @@ def test_mount_puts_the_base_on_its_support(card):
 
 @pytest.mark.parametrize("side", ["left", "right"])
 def test_yam_mount_fasteners_seat_on_the_plate(side):
-    from deploybench.models.scenes.robot_workcell import mount_robot
+    from deploybench.assets.robots.workcell import mount_robot
 
     spec = mujoco.MjSpec()
     mount_robot(spec, catalog.I2RT_YAM_BIMANUAL, np.asarray(STATION_POS), np.asarray(STATION_QUAT))
