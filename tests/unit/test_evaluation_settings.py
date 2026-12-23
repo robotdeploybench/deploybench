@@ -36,6 +36,7 @@ def test_yaml_default_selection_and_limits(tmp_path, monkeypatch, capsys):
             "gpt-6.3-astra",
             "claude-fable-5.2",
             "claude-opus-5.5",
+            "claude-opus-5.6",
             "gemini-4-neon",
             "grok-4.7",
             "dream-1",
@@ -46,7 +47,7 @@ def test_yaml_default_selection_and_limits(tmp_path, monkeypatch, capsys):
         }
     )
     assert p["seeds"] == [0, 1, 3]
-    assert len(p["jobs"]) == 165 and sum(j["model"] == "expert" for j in p["jobs"]) == 15
+    assert len(p["jobs"]) == 180 and sum(j["model"] == "expert" for j in p["jobs"]) == 15
     assert all("args" not in t for t in p["tasks"].values())
     assert {k: t["seconds"] for k, t in p["tasks"].items()} == {
         "ArtichokeLoading-v0": 957.5,
@@ -78,6 +79,19 @@ def test_yaml_default_selection_and_limits(tmp_path, monkeypatch, capsys):
     assert filtered["models"] == {name: p["models"][name]}
     assert filtered["estimated_calls"] == 5178
     assert filtered["jobs"] == [j for j in p["jobs"] if j["model"] in ("expert", name)]
+
+
+def test_opus_56_pilot_is_separate_from_published_lineup(capsys):
+    name = "claude-opus-5.6"
+    plan = dry_run(capsys, "--model", name)
+    assert list(plan["models"]) == [name] and plan["ready_models"] == []
+    row = plan["models"][name]
+    assert row["checkpoint"] == row["options"]["revision"] == "claude-opus-5-6"
+    assert row["pricing_date"] == "2026-12-22"
+    assert row["chunk_ticks"] == 40 and row["options"]["max_tokens"] == 512
+    assert row["options"]["validated"] is False
+    assert row["options"]["max_calls"] == 30 and row["options"]["max_usd"] == 1
+    assert name not in read_settings(ROOT / "configs/yam5.yaml")["models"]
 
 
 @pytest.mark.parametrize("selector", [[], ["--all"], ["--model", "gpt-6.3-astra"]])

@@ -29,7 +29,7 @@ def test_preflight_covers_both_seeds_without_credentials(monkeypatch, capsys, tm
     assert len(rows) == 10 and all(row["synthetic_replies"] for row in rows)
     assert all(row["scene_hash"] == f"{row['task']}/{row['seed']}" for row in rows)
     assert [(name, row["task"], row["seed"]) for row in rows for name in row["checked"]] == checked
-    assert len(checked) == len(set(checked)) == 100
+    assert len(checked) == len(set(checked)) == 10 * len(registry())
     assert set(checked) == {(name, task, seed) for name in registry() for task in TASKS for seed in (8, 9)}
 
 

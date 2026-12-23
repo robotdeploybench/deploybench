@@ -261,7 +261,11 @@ aliases can change. The planning profile keeps validation disabled and uses
 a small spending cap. Historical jobs used separate budgets and up to three
 attempts for Neon, Grok and Dream-1. Repeating calls can produce different
 actions. The [development profile](../../configs/benchmark.yaml) includes
-Praxis instead of G0.5 and supports alternative transports.
+Praxis instead of G0.5 and supports alternative transports. It also includes
+Claude Opus 5.6 (`claude-opus-5-6`) for pilot testing. Inspect its plan with
+`deploybench evaluate --model claude-opus-5.6 --dry-run`. The pilot allows
+30 calls and US$1, with the same 512-token response limit as Opus 5.5.
+Opus 5.6 is outside the published lineup.
 
 ## Offline validation
 
@@ -312,7 +316,7 @@ The nested `inference.backend` setting applies to `deploybench eval` only.
 
 Use `--model` to select a system. The [registry](https://github.com/robotdeploybench/deploybench/blob/main/deploybench/evaluation/design.py)
 records transports and provisional rates. Keep credentials in the ignored
-[`.env`](https://github.com/robotdeploybench/deploybench/blob/main/.env.example). Astra uses OpenAI Responses. Both Claude models use Anthropic Messages directly
+[`.env`](https://github.com/robotdeploybench/deploybench/blob/main/.env.example). Astra uses OpenAI Responses. Claude models use Anthropic Messages directly
 (`ANTHROPIC_API_KEY`, low effort, automatic tool choice,
 no temperature). Neon and Grok use OpenRouter. Dream-1 uses its SDK. [Praxis](../../docs/inference.md#presets-and-checkpoints) runs locally
 in an isolated Python environment. The remaining systems need compatible

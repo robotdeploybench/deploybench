@@ -171,6 +171,7 @@ def test_lingbot_reset_and_stale_session_discard(monkeypatch):
     [
         ("claude-fable-5.2", "claude-fable-5-2", [8, 40]),
         ("claude-opus-5.5", "claude-opus-5-5", [4, 20]),
+        ("claude-opus-5.6", "claude-opus-5-6", [4, 20]),
     ],
 )
 def test_anthropic_native_vision_and_history(monkeypatch, name, checkpoint, rates):
@@ -184,7 +185,7 @@ def test_anthropic_native_vision_and_history(monkeypatch, name, checkpoint, rate
     with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
         client_from_env()
     monkeypatch.setenv("ANTHROPIC_API_KEY", "private-key")
-    if name == "claude-opus-5.5":
+    if name.startswith("claude-opus-"):
         monkeypatch.setenv("DEPLOYBENCH_AGENT_MODEL", checkpoint)
     row = registry()[name]
     if name == "claude-fable-5.2":
@@ -218,6 +219,7 @@ def test_anthropic_native_vision_and_history(monkeypatch, name, checkpoint, rate
         assert request.get_header("X-api-key") == "private-key" and not request.has_header("Authorization")
         assert send.call_args.kwargs["timeout"] == 17
         body = json.loads(request.data)
+        assert body["model"] == checkpoint
         assert body["max_tokens"] == (8192 if name == "claude-fable-5.2" else 512)
         assert body["system"] == "system" and body["output_config"] == {"effort": "low"}
         assert "temperature" not in body and "input_schema" in body["tools"][0]

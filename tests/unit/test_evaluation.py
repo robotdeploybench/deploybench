@@ -10,7 +10,7 @@ import pytest
 from deploybench.cli import main
 from deploybench.evaluation.adapters import at_20hz
 from deploybench.evaluation.batch import run
-from deploybench.evaluation.design import design, registry
+from deploybench.evaluation.design import CHAT, design, registry
 from deploybench.evaluation.export import metrics, score, write
 from deploybench.evaluation.meter import Budget, BudgetExceeded, charges
 
@@ -46,8 +46,8 @@ def test_matrix(capsys, monkeypatch, tmp_path):
     output = capsys.readouterr().out
     assert "secret-sentinel" not in output
     plan = json.loads(output)
-    assert len(plan["models"]) == 10
-    assert len(plan["jobs"]) == len({tuple(j.values()) for j in plan["jobs"]}) == 165
+    assert set(plan["models"]) == set(registry())
+    assert len(plan["jobs"]) == len({tuple(j.values()) for j in plan["jobs"]}) == 15 * (len(registry()) + 1)
     for model in plan["models"].values():
         assert model["blockers"]
         assert model["estimate"]["total"]["ticks"] == 108000
@@ -66,11 +66,12 @@ def test_score(plan):
     rows = fixtures(plan)
     seeds = plan["seeds"]
     board, tasks = score(plan["models"], rows, seeds)
-    assert len(tasks) == 55 and len(board) == 10
+    assert len(board) == len(plan["models"])
+    assert len(tasks) == 5 * (len(board) + 1)
     assert all(r["rank"] == 1 and r["score"] == 125 for r in board)
     rows[-1]["session_units_per_min"] = 0
     board, _ = score(plan["models"], rows, seeds)
-    assert board[-1]["rank"] == 10 and board[-1]["score"] == pytest.approx((4 * 125 + 62.5) / 5)
+    assert board[-1]["rank"] == len(board) and board[-1]["score"] == pytest.approx((4 * 125 + 62.5) / 5)
     rows[-1]["session_units_per_min"] = None
     assert score(plan["models"], rows, seeds)[0][-1]["rank"] is None
     assert score(plan["models"], rows[:-1], seeds)[0][-1]["score"] is None
@@ -93,7 +94,7 @@ def test_all_exports(plan, tmp_path):
     )
     for f in out.iterdir():
         assert f.read_bytes() == (tmp_path / "b" / f.name).read_bytes()
-    assert len(list(csv.DictReader((out / "per_seed.csv").read_text().splitlines()))) == 165
+    assert len(list(csv.DictReader((out / "per_seed.csv").read_text().splitlines()))) == len(plan["jobs"])
     assert json.loads((out / "leaderboard.json").read_text())["origin"] == "synthetic-test"
 
 
@@ -231,7 +232,7 @@ def test_short_profiles(profile, n, steps, tmp_path):
 
 def test_short_profile_contract():
     p = design(list(registry()), {"profile": "launch"})
-    assert len(p["jobs"]) == 55
+    assert len(p["jobs"]) == 5 * (len(registry()) + 1)
     assert p["models"]["dream-1"]["chunk_ticks"] == 48
     assert p["models"]["molmoact2"]["chunk_ticks"] == 20
     for settings in (
@@ -274,7 +275,7 @@ def test_pacing_and_accounting(monkeypatch, tmp_path):
     assert budget.usd[name] == pytest.approx(0.02)
 
 
-@pytest.mark.parametrize("name", ["gpt-6.3-astra", "claude-fable-5.2", "claude-opus-5.5", "gemini-4-neon", "grok-4.7"])
+@pytest.mark.parametrize("name", list(CHAT))
 def test_pilot_isolated(monkeypatch, tmp_path, name):
     from deploybench.evaluation import pilot
     from deploybench.evaluation.cli import DEFAULT_SETTINGS, read_settings

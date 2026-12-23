@@ -20,6 +20,7 @@ from .replays import viewer
 BRANDS = {
     "gpt-6.3-astra": ("GPT-6.3 Astra", "OpenAI", "#000000", "openai.png"),
     "claude-opus-5.5": ("Opus 5.5", "Anthropic", "#d97757", "anthropic.png"),
+    "claude-opus-5.6": ("Opus 5.6", "Anthropic", "#d97757", "anthropic.png"),
     "claude-fable-5.2": ("Fable 5.2", "Anthropic", "#d97757", "anthropic.png"),
     "gemini-4-neon": ("Gemini 4 Neon", "Google", "#4285f4", "google.png"),
     "grok-4.7": ("Grok 4.7", "SpaceXSI", "#000000", "spacexsi.png"),
@@ -43,6 +44,7 @@ ANNOUNCED = {
     "claude-fable-5.2": ("2026-11-09", "https://www.anthropic.com/claude/fable"),
     "grok-4.7": ("2026-09-21", "https://x.ai/news/grok-4-7"),
     "claude-opus-5.5": ("2026-09-22", "https://www.anthropic.com/claude/opus"),
+    "claude-opus-5.6": ("2026-12-21", "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"),
     "lingbot-vla-v2-6b": ("2026-07-08", "https://github.com/robbyant/lingbot-vla-v2"),
     "g0.5": ("2026-06-01", "https://github.com/OpenGalaxea/GalaxeaVLA"),
     "molmoact2": ("2026-05-05", "https://github.com/allenai/molmoact2"),
@@ -60,6 +62,7 @@ CHECKPOINTS = {
     "gemini-4-neon": ("google/gemini-4-neon", "Official, API"),
     "claude-fable-5.2": ("claude-fable-5-2", "Official, API"),
     "claude-opus-5.5": ("claude-opus-5-5", "Official, API"),
+    "claude-opus-5.6": ("claude-opus-5-6", "Official, API"),
     "grok-4.7": ("x-ai/grok-4.7", "Official, API"),
     "dream-1": ("dreamlabs/dream-1-beta", "Official, API"),
     "molmoact2": ("RoboColosseum/yam-molmoact2", "Official, copy of the Ai2 weights"),
@@ -93,6 +96,7 @@ SIZE_NOTES = {
     ),
     "claude-fable-5.2": "Not disclosed",
     "claude-opus-5.5": "Not disclosed",
+    "claude-opus-5.6": "Not disclosed",
     "dream-1": (
         "Not disclosed. Earlier model from its team: "
         '<a href="https://arxiv.org/abs/2602.15922">DreamZero, 14B</a> in 2026'

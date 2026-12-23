@@ -265,13 +265,15 @@ def test_reports_require_verified_preview(tmp_path, cohorts):
 
 def test_claude_and_local_policies_share_the_scored_preview(tmp_path, cohorts):
     create, _ = cohorts
-    names = {"claude-fable-5.2", "claude-opus-5.5", "lingbot-vla-v2-6b"}
+    names = {"claude-fable-5.2", "claude-opus-5.5", "claude-opus-5.6", "lingbot-vla-v2-6b"}
     roots = [create(name, name) for name in sorted(names)]
     destination = tmp_path / "reports"
     report.publish(roots, destination)
     rows = load(destination / "current/leaderboard.json")["rows"]
     assert {row["model"] for row in rows} == names
     assert all(row["episodes"] == 15 and row["score"] == 100 for row in rows)
+    page = (destination / "current/index.html").read_text()
+    assert "Opus 5.6" in page and "claude-opus-5-6" in page
 
 
 def test_reports_keep_steel_and_mujoco_separate(tmp_path, cohorts):

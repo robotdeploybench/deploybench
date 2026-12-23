@@ -96,11 +96,12 @@ ORDER_PROFILES = ("preview", "calibration")
 # A retry repeats one request, never an episode. Backoff consumes wall time only.
 RULES = dict(stall_s=30, motion_m=0.005, rotation_rad=0.05, timeout_s=120, retries=3, retry_wait_s=120)
 ROBOT = I2RT_YAM_BIMANUAL.id
-# Standard input/output USD per million tokens, 2026-12-14. Excludes discounts and special tiers.
+# Standard input/output USD per million tokens. Excludes discounts and special tiers.
 CHAT = {
     "gpt-6.3-astra": ("gpt-6.3-astra", 8, 40),
     "claude-fable-5.2": ("claude-fable-5-2", 8, 40),
     "claude-opus-5.5": ("claude-opus-5-5", 4, 20),
+    "claude-opus-5.6": ("claude-opus-5-6", 4, 20),
     "gemini-4-neon": ("google/gemini-4-neon", 3, 15),
     "grok-4.7": ("x-ai/grok-4.7", 2, 6),
 }
@@ -184,8 +185,9 @@ def registry(*, include_local=False):
         hz=20,
         status="offline SDK",
     )
-    for row in rows.values():
+    for name, row in rows.items():
         adapter = row["adapter"]
+        pricing_date = "2026-12-22" if name == "claude-opus-5.6" else "2026-12-14"
         row.update(
             robot=ROBOT,
             tasks=list(TASKS),
@@ -195,7 +197,7 @@ def registry(*, include_local=False):
             if row["control_mode"] == "joint_pos"
             else "registered proprio",
             gripper="absolute -1 open, +1 closed",
-            pricing_date="2026-12-14" if "usd_per_million" in row else None,
+            pricing_date=pricing_date if "usd_per_million" in row else None,
         )
     return rows
 

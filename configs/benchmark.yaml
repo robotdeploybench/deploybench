@@ -28,6 +28,16 @@ models:
     max_calls: 30
     max_usd: 5
     reserve_usd: 0.05
+  claude-opus-5.6:
+    revision: claude-opus-5-6
+    license: https://www.anthropic.com/legal/commercial-terms
+    validated: false
+    input_tokens: 3800
+    output_tokens: 350
+    max_tokens: 512
+    max_calls: 30
+    max_usd: 1
+    reserve_usd: 0.05
   gemini-4-neon:
     validated: false
     max_calls: 30
