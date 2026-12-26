@@ -173,7 +173,12 @@ def test_the_box_is_drawn_inside_its_collision_walls(tmp_path):
     assert corners == 2 and 0.0 < CORNER_R < g.wall
 
 
-def test_the_bench_top_is_drawn_inside_its_collision_box(tmp_path):
+def test_the_bench_top_is_drawn_inside_its_collision_box(tmp_path, monkeypatch):
+    from deploybench.assets.fixtures.workbench import model
+
+    # The collision test consumes XML and OBJ only. Leave the real mesh writer in place.
+    for name in ("bench_top", "plastic", "concrete", "plywood_edge"):
+        monkeypatch.setattr(model.tex, name, lambda *args, **kwargs: np.zeros((8, 8, 3)))
     g = BenchGeom()
     xml = bench_mjcf(tmp_path, g).read_text()
     geoms = _geoms(xml)

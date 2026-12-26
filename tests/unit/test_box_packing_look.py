@@ -154,14 +154,20 @@ def test_hanger_slot_is_open_through_the_mesh():
     assert covered(0.001, pb.TRAY_LENGTH + 0.002)
 
 
-def test_the_drawn_bench_frame_stays_within_5_mm_of_the_boxes_that_collide(tmp_path):
+def test_the_drawn_bench_frame_stays_within_5_mm_of_the_boxes_that_collide(tmp_path, monkeypatch):
     pytest.importorskip("PIL")
-    from deploybench.assets.fixtures.packing_bench.model import bench_parameters, build_bench_asset
+    from deploybench.assets.fixtures.packing_bench import model as bench
+
+    # Only XML and OBJ enter the distance checks. Full texture bytes are covered by
+    # tests/integration/test_asset_generators.py.
+    monkeypatch.setattr(bench, "TOP_PX", 64)
+    monkeypatch.setattr(bench.props, "PX", 64)
+    monkeypatch.setattr(bench, "_floor", lambda seed, size: np.zeros((8, 8, 3)))
 
     cfg = BoxPackingTaskConfig()
     lay = cfg.layout
-    build_bench_asset(
-        bench_parameters(
+    bench.build_bench_asset(
+        bench.bench_parameters(
             lay.bench_front, lay.bench_depth, lay.bench_width, lay.bench_t, lay.table_h, cfg.bench_zones()
         ),
         tmp_path,
@@ -194,10 +200,11 @@ def test_the_drawn_bench_frame_stays_within_5_mm_of_the_boxes_that_collide(tmp_p
         assert gap.max() < 0.045, (b["name"], gap.max())  # a leg's foot is its end: stud and pad, not tube
 
 
-def test_the_drawn_carton_is_one_folded_sheet_on_its_collision_walls(tmp_path):
+def test_the_drawn_carton_is_one_folded_sheet_on_its_collision_walls(tmp_path, monkeypatch):
     pytest.importorskip("PIL")
     from deploybench.assets.fixtures.shipping_carton import model as sc
 
+    monkeypatch.setattr(sc, "PX", 64)  # Keep the full geometry and draw smaller labels.
     cc = BoxPackingTaskConfig().carton
     p = sc.carton_parameters(cc.inner_x, cc.inner_y, cc.wall_h, cc.wall_t, cc.floor_t, cc.flap_m)
     sc.build_carton_asset(p, tmp_path)
