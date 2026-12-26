@@ -159,7 +159,7 @@ def test_steel_seeds_alternate_between_devices(tmp_path, monkeypatch):
             pass
 
         def submit(self, path, seed, config):
-            path.touch()
+            assert path is None
             log.append((self.device, seed))
             future = Future()
             future.set_result({"frames": 10, "seed": seed})
@@ -174,3 +174,25 @@ def test_steel_seeds_alternate_between_devices(tmp_path, monkeypatch):
     )
     assert sorted(log) == [(0, 100), (0, 102), (0, 104), (0, 106), (1, 101), (1, 103), (1, 105)]
     assert [json.loads((p / "record.json").read_text())["seed"] for p in paths] == list(range(100, 107))
+
+
+def test_parallel_validation_skips_unrequested_trajectories(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def validate(task, env, expert, seed, mode, limit, writer, **kwargs):
+        assert writer is None
+        return dict(seed=seed, frames=limit)
+
+    monkeypatch.setattr(parallel, "ProcessPoolExecutor", lambda workers, **kwargs: ThreadPoolExecutor(workers))
+    monkeypatch.setattr(parallel, "_station", lambda *_: (SimpleNamespace(sim=SimpleNamespace(dt=0.005)), object))
+    monkeypatch.setattr(parallel, "rollout", validate)
+    args = SimpleNamespace(workers=2, trajectories=None, seeds=range(100, 103))
+    config = dict(command="validate", task="box_packing", fps=30, backend="mujoco", mode="raw", limit_s=1)
+    paths = list(parallel.episodes(args, tmp_path, config, 0))
+    assert not (tmp_path / "trajectories").exists()
+    assert [json.loads((p / "record.json").read_text()) for p in paths] == [
+        dict(seed=seed, frames=30, episode_index=i, physics_dt=0.005, cameras={}) for i, seed in enumerate(args.seeds)
+    ]
+    # A completed checkpoint still resumes without replaying the expert.
+    monkeypatch.setattr(parallel, "rollout", lambda *_args, **_kwargs: pytest.fail("already validated"))
+    assert list(parallel.episodes(args, tmp_path, config, 0)) == paths

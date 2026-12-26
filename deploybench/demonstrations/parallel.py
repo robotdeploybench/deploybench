@@ -73,14 +73,17 @@ def _simulate(path, seed, config):
 
 
 def _trace(env, expert, path, seed, config, **provenance):
-    """Run one seed to completion and publish its trajectory, or reuse a matching file."""
-    from .trajectory import Trajectory, load
+    """Run one seed, recording replay data only for collection or an explicit cache."""
+    with ExitStack() as stack:
+        trace = None
+        if path is not None:
+            from .trajectory import Trajectory, load
 
-    with path.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        if path.exists():
-            return load(path, seed, config)[0]
-        trace = Trajectory(env)
+            lock = stack.enter_context(path.with_suffix(".lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.exists():
+                return load(path, seed, config)[0]
+            trace = Trajectory(env)
         start = perf_counter()
         record = rollout(
             config["task"],
@@ -95,7 +98,8 @@ def _trace(env, expert, path, seed, config, **provenance):
         )
         record["physics_dt"] = env.sim.dt
         record.update(provenance)
-        trace.save(path, record, config)
+        if trace is not None:
+            trace.save(path, record, config)
         print(f"Simulated seed {seed} in {perf_counter() - start:.2f}s", flush=True)
         return record
 
@@ -198,15 +202,18 @@ class _MujocoProducers:
 
 def episodes(args, work, config, goal):
     """Commit the shortest prefix reaching the target, even if later seeds finish first."""
-    cache = args.trajectories / args.task if args.trajectories else work / "trajectories"
-    cache.mkdir(parents=True, exist_ok=True)
+    collect = config["command"] == "collect"
+    cache = args.trajectories / args.task if args.trajectories else None
+    if collect and cache is None:
+        cache = work / "trajectories"
+    if cache is not None:
+        cache.mkdir(parents=True, exist_ok=True)
     excluded = {"command", "target_hours", "seed_start", "seed_stop", "renderer", "batch_size", "mjwarp", "warp"}
     simulation = {k: v for k, v in config.items() if k not in excluded}
     ctx = mp.get_context("spawn")
     with ExitStack() as stack:
         steel = config.get("backend") == "steel"
         producers = (_SteelProducers if steel else _MujocoProducers)(stack, args, simulation)
-        collect = config["command"] == "collect"
         devices = (args.devices or [None]) if collect else []
         renderers = [
             stack.enter_context(
@@ -228,7 +235,8 @@ def episodes(args, work, config, goal):
                 if job is None:
                     break
                 index, seed = job
-                path, trace = work / f"{index:06d}", cache / f"{seed}.npz"
+                path = work / f"{index:06d}"
+                trace = cache / f"{seed}.npz" if cache is not None else None
                 future = None if path.exists() else producers.submit(index, trace, seed, simulation)
                 pending.append((index, seed, path, trace, future))
             if not pending:
@@ -260,6 +268,6 @@ def _finish(job, keep):
     path, trace, done = job
     if done:
         done.result()
-    if not keep:
+    if not keep and trace is not None:
         trace.unlink(missing_ok=True)
     return path
