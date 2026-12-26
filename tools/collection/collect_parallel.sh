@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Run from the checkout root. Keep one renderer on the GPU and parallelize seeds.
+# To check progress from a second shell, redirect this run to a fresh log and use
+# python tools/validation/wait_for_log.py runs/collect.log --contains "Verified box_packing," --timeout 600
+# A milestone covers one task. Check the script exit status for the entire collection.
 set -euo pipefail
 export MUJOCO_GL=egl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false
