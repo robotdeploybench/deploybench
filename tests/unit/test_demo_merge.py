@@ -51,3 +51,24 @@ def test_rejects_incompatible_shards(tmp_path, joined, start, config, message):
     with pytest.raises(ValueError, match=message):
         merge.merge("box_packing", shards, tmp_path / "out")
     assert not joined and not (tmp_path / "out").exists()
+
+
+def test_episode_tables_load_on_demand_in_index_order(tmp_path):
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    from deploybench.demonstrations.checkpoint import _episodes
+
+    (tmp_path / "meta").mkdir()
+    pq.write_table(
+        pa.table({"episode_index": [1, 0], "data/chunk_index": [0, 0], "data/file_index": [1, 0]}),
+        tmp_path / "meta/episodes",
+    )
+    pq.write_table(pa.table({"index": [0]}), tmp_path / "0.parquet")
+    rows = iter(_episodes(tmp_path, {"data_path": "{file_index}.parquet"}, {}))
+    first, meta, _ = next(rows)
+    assert first["index"].to_pylist() == [0] and meta["episode_index"] == 0
+    # Reading the first episode must not need the next episode's data in memory.
+    pq.write_table(pa.table({"index": [1]}), tmp_path / "1.parquet")
+    second, meta, _ = next(rows)
+    assert second["index"].to_pylist() == [1] and meta["episode_index"] == 1
+    assert next(rows, None) is None

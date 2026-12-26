@@ -74,10 +74,11 @@ def assemble(work: Path, final: Path, records, cameras):
         for i in range(len(records)):
             part = work / f"{i:06d}"
             src = part / "lerobot"
-            found = _episodes(src, info, cameras)
-            if len(found) != 1:
+            episodes = _episodes(src, info, cameras)
+            found = next(episodes, None)
+            if found is None or next(episodes, None) is not None:
                 raise ValueError(f"Invalid checkpoint at {part}")
-            yield (*found[0], load_stats(src), part / "privileged/000000.npz")
+            yield (*found, load_stats(src), part / "privileged/000000.npz")
 
     _write(final, info, work / "000000/lerobot/meta/tasks.parquet", checkpoints(), records, cameras)
 
@@ -108,18 +109,16 @@ def join(roots, final: Path, records, cameras):
 
 
 def _episodes(src, info, cameras):
-    """Rows, metadata and video paths of every episode in one LeRobot v3 tree."""
+    """Read each episode table on demand, in index order, while merging a LeRobot v3 tree."""
     import pyarrow.parquet as pq
 
-    episodes = []
     for meta in pq.read_table(src / "meta/episodes").sort_by("episode_index").to_pylist():
         data = src / info["data_path"].format(chunk_index=meta["data/chunk_index"], file_index=meta["data/file_index"])
         videos = {}
         for key in cameras:
             place = {k: meta[f"videos/{key}/{k}"] for k in ("chunk_index", "file_index")}
             videos[key] = src / info["video_path"].format(video_key=key, **place)
-        episodes.append((pq.read_table(data), meta, videos))
-    return episodes
+        yield pq.read_table(data), meta, videos
 
 
 def _place(source, target):
