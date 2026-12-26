@@ -196,3 +196,28 @@ def test_parallel_validation_skips_unrequested_trajectories(tmp_path, monkeypatc
     # A completed checkpoint still resumes without replaying the expert.
     monkeypatch.setattr(parallel, "rollout", lambda *_args, **_kwargs: pytest.fail("already validated"))
     assert list(parallel.episodes(args, tmp_path, config, 0)) == paths
+
+
+@pytest.mark.parametrize(
+    "count,expected",
+    [(1, [(0, 1)]), (5, [(0, 3), (1, 2)]), (100, [(0, 8), (1, 8)])],
+)
+def test_steel_auto_sizes_each_device_for_its_seeds(monkeypatch, count, expected):
+    from contextlib import ExitStack, nullcontext
+
+    from deploybench.demonstrations import steel_pool
+
+    allocations = []
+
+    def pool(config, episode, worlds, workers, *, device):
+        allocations.append((device, worlds))
+        return nullcontext()
+
+    monkeypatch.setattr(steel_pool, "SteelPool", pool)
+    monkeypatch.setattr(steel_pool, "gpu_name", lambda device: "test")
+    monkeypatch.setattr(steel_pool, "free_memory", lambda device: dict(vram=2400, ram=45000))
+    args = SimpleNamespace(workers=4, worlds="auto", devices=[0, 1], seeds=range(100, 100 + count))
+    with ExitStack() as stack:
+        producers = parallel._SteelProducers(stack, args, {"task": "box_packing", "fps": 30})
+        assert allocations == expected
+        assert producers.capacity == sum(worlds for _, worlds in expected)

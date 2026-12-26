@@ -162,16 +162,21 @@ class _SteelProducers:
         from .steel_pool import PLANNERS, SteelPool, auto_worlds, check_memory, default_workers, free_memory, gpu_name
 
         devices = args.devices or [None]
+        if args.worlds == "auto":
+            devices = devices[: len(args.seeds)]
         # CPU processes and host memory are shared by the engines of all selected GPUs.
         workers = max(1, (args.workers or default_workers()) // len(devices))
         self.pools = []
         self.capacity = 0
-        for device in devices:
+        for i, device in enumerate(devices):
             worlds = args.worlds
             free = dict(free_memory(device), planner=config["task"] in PLANNERS)
             free["ram"] //= len(devices) - len(self.pools)
             if worlds == "auto":
-                worlds = auto_worlds(workers, **free)
+                # submit() assigns every nth seed to this device. Each idle lane
+                # would still compile a station and reserve solver memory.
+                assigned = len(args.seeds[i :: len(devices)])
+                worlds = min(assigned, auto_worlds(workers, **free))
                 print(f"Selected {worlds} Steel worlds and {min(workers, worlds)} CPU processes", flush=True)
             check_memory(worlds, workers, **free)
             self.capacity += worlds
