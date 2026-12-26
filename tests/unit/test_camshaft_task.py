@@ -147,8 +147,13 @@ def test_rack_stand_geometry():
     assert -g.depth / 2 < foot[1] < 0.0 and g.deck_h < foot[2] < g.deck_h + 0.002
 
 
-def test_camshaft_core_collision_spans_the_drawn_ends(tmp_path):
-    pytest.importorskip("PIL")  # builds the asset (Pillow, extra `mujoco`)
+@pytest.fixture
+def unpainted_camshaft(monkeypatch):
+    # Geometry checks read XML and OBJ only. The reproducibility test still paints both copies.
+    monkeypatch.setattr(camshaft, "_write_textures", lambda shape, directory: None)
+
+
+def test_camshaft_core_collision_spans_the_drawn_ends(tmp_path, unpainted_camshaft):
     """A part stands on its end in the rack: the core's collision cylinder ends where the drawn shaft ends."""
     import xml.etree.ElementTree as ET
 
@@ -307,12 +312,11 @@ def _distance(points, solids):
     return best
 
 
-def test_the_drawn_camshaft_stays_with_what_collides(tmp_path):
+def test_the_drawn_camshaft_stays_with_what_collides(tmp_path, unpainted_camshaft):
     """Every drawn vertex of a camshaft lies within 3 mm of a collision cylinder (a cam's nose reaches 2.5 mm beyond
     its cylinder, by design), the shapes that collide are cylinders only, and the meshes stay light."""
     import xml.etree.ElementTree as ET
 
-    pytest.importorskip("PIL")
     for shape in camshaft.sample_shapes(4, 5, (0.035, 0.055), (0.045, 0.075), (0.014, 0.015)):
         directory = tmp_path / str(shape.phase_seed)
         camshaft.build_camshaft_asset(shape, 1.1, 0.5, directory)
