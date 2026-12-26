@@ -176,6 +176,32 @@ def test_steel_seeds_alternate_between_devices(tmp_path, monkeypatch):
     assert [json.loads((p / "record.json").read_text())["seed"] for p in paths] == list(range(100, 107))
 
 
+@pytest.mark.parametrize("backend", ["mujoco", "steel"])
+def test_cached_validation_needs_no_simulation_pool(tmp_path, monkeypatch, backend):
+    import numpy as np
+
+    pytest.importorskip("mujoco")
+
+    def unexpected(*args):
+        pytest.fail("a cache hit should not start a solver")
+
+    for name in ("_MujocoProducers", "_SteelProducers"):
+        monkeypatch.setattr(parallel, name, unexpected)
+    cache = tmp_path / "cache" / "box_packing"
+    cache.mkdir(parents=True)
+    config = dict(task="box_packing", backend=backend, fps=30)
+    record = dict(seed=100, frames=2, physics_dt=0.005)
+    np.savez(cache / "100.npz", config=json.dumps(config), record=json.dumps(record), qpos=np.zeros((2, 3)))
+    args = SimpleNamespace(task="box_packing", trajectories=cache.parent, seeds=range(100, 101))
+    work = tmp_path / "work"
+    work.mkdir()
+    with pytest.raises(ValueError, match="Trajectory mismatch"):
+        list(parallel.episodes(args, work, dict(config, command="validate", fps=20), 0))
+    paths = list(parallel.episodes(args, work, dict(config, command="validate"), 0))
+    assert json.loads((paths[0] / "record.json").read_text()) == dict(record, episode_index=0, cameras={})
+    assert (cache / "100.npz").exists()
+
+
 def test_parallel_validation_skips_unrequested_trajectories(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
 
