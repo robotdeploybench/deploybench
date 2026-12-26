@@ -205,6 +205,15 @@ class _MujocoProducers:
         return self.pool.submit(_simulate, path, seed, config)
 
 
+def _cached_record(trace, seed, config):
+    """Validate the complete archive without starting a simulation worker."""
+    from .trajectory import load
+
+    with trace.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH)
+        return load(trace, seed, config)[0]
+
+
 def episodes(args, work, config, goal):
     """Commit the shortest prefix reaching the target, even if later seeds finish first."""
     collect = config["command"] == "collect"
@@ -218,7 +227,8 @@ def episodes(args, work, config, goal):
     ctx = mp.get_context("spawn")
     with ExitStack() as stack:
         steel = config.get("backend") == "steel"
-        producers = (_SteelProducers if steel else _MujocoProducers)(stack, args, simulation)
+        start = partial(_SteelProducers if steel else _MujocoProducers, stack, args, simulation)
+        producers = None if args.trajectories else start()
         devices = (args.devices or [None]) if collect else []
         renderers = [
             stack.enter_context(
@@ -235,30 +245,36 @@ def episodes(args, work, config, goal):
         seeds = iter(enumerate(args.seeds))
         frames = 0
         while not collect or frames < goal:
-            while len(pending) < producers.capacity + 1:
+            while not pending or (producers is not None and len(pending) < producers.capacity + 1):
                 job = next(seeds, None)
                 if job is None:
                     break
                 index, seed = job
                 path = work / f"{index:06d}"
                 trace = cache / f"{seed}.npz" if cache is not None else None
-                future = None if path.exists() else producers.submit(index, trace, seed, simulation)
+                future = None
+                if not path.exists() and not (args.trajectories and trace.exists()):
+                    if producers is None:
+                        producers = start()
+                    future = producers.submit(index, trace, seed, simulation)
                 pending.append((index, seed, path, trace, future))
             if not pending:
                 break
             index, seed, path, trace, future = pending.popleft()
-            if future is None:
+            done = None
+            if future is None and path.exists():
                 frames += json.loads((path / "record.json").read_text())["frames"]
-                done = None
-            elif not collect:
-                result = future.result()
-                with staging(path) as tmp:
-                    write_json(tmp / "record.json", dict(result, episode_index=index, cameras={}))
-                done = None
             else:
-                frames += future.result()["frames"]
-                device_pool = renderers[index % len(renderers)]
-                done = device_pool.submit(_export, path, trace, index, seed, simulation, args.renderer, args.batch_size)
+                result = future.result() if future is not None else _cached_record(trace, seed, simulation)
+                if collect:
+                    frames += result["frames"]
+                    device_pool = renderers[index % len(renderers)]
+                    done = device_pool.submit(
+                        _export, path, trace, index, seed, simulation, args.renderer, args.batch_size
+                    )
+                else:
+                    with staging(path) as tmp:
+                        write_json(tmp / "record.json", dict(result, episode_index=index, cameras={}))
             rendering.append((path, trace, done))
             if len(rendering) >= max(1, 2 * len(renderers)):
                 yield _finish(rendering.popleft(), args.trajectories)
