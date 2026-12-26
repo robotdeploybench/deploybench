@@ -16,15 +16,24 @@ from pathlib import Path
 import numpy as np
 
 
-def noise(rng: np.random.Generator, shape: tuple[int, int], cells: tuple[int, int]) -> np.ndarray:
+def noise(
+    rng: np.random.Generator,
+    shape: tuple[int, int],
+    cells: tuple[int, int],
+    *,
+    region: tuple[slice, slice] | None = None,
+) -> np.ndarray:
     """Smooth value noise in [-1, 1]; ``cells`` (rows, cols) sets the feature size."""
     (h, w), (cy, cx) = shape, cells
     g = rng.uniform(-1.0, 1.0, (cy + 1, cx + 1))
     y, x = np.linspace(0, cy, h, endpoint=False), np.linspace(0, cx, w, endpoint=False)
+    if region is not None:
+        # Crop after the full grid draw and linspace so a patch is bit-identical to a slice.
+        y, x = y[region[0]], x[region[1]]
     iy, ix = y.astype(int), x.astype(int)
     fy, fx = y - iy, x - ix
     fy, fx = (fy * fy * (3 - 2 * fy))[:, None], (fx * fx * (3 - 2 * fx))[None, :]
-    if cy <= h:
+    if cy <= len(y):
         # Interpolate each lattice row once. Indexing makes private copies for the vertical blend.
         rows = g[:, ix] * (1 - fx) + g[:, ix + 1] * fx
         a, b = rows[iy], rows[iy + 1]

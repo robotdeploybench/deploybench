@@ -15,6 +15,7 @@ import numpy as np
 from deploybench.assets.materials import surfaces
 
 FACE_PX = 512  # side of the square images of a cube texture
+_DUST_M = 0.0012  # band along the edge of a tape strip
 
 noise = surfaces.noise  # re-exported for the packing generators
 mix = surfaces.mix
@@ -73,18 +74,34 @@ def worn_mat(seed: int, size: int, base=(0.050, 0.265, 0.255)) -> np.ndarray:
 
 def tape_strip(img: np.ndarray, uu, vv, rect, colour, rng: np.random.Generator, opacity: float = 0.85) -> np.ndarray:
     """A worn strip of tape (or the residue of one) over ``rect`` = (u0, v0, u1, v1) in metres."""
-    distance = rect_distance(uu, vv, *rect)
+    out = img.copy()
+    _blend_tape(out, uu, vv, rect, colour, rng, opacity, np.s_[:, :])
+    return out
+
+
+def tape_strip_on_plane(img: np.ndarray, uu, vv, rect, colour, rng: np.random.Generator, opacity: float = 0.85) -> None:
+    """Paint in place on a plane_coords grid, including the dust just outside the tape."""
+    u0, v0, u1, v1 = rect
+
+    def span(axis, lo, hi):
+        indices = np.flatnonzero((lo - axis < _DUST_M) & (axis - hi < _DUST_M))
+        return slice(indices[0], indices[-1] + 1) if indices.size else slice(0, 0)
+
+    region = span(vv[:, 0], v0, v1), span(uu[0], u0, u1)
+    _blend_tape(img, uu, vv, rect, colour, rng, opacity, region)
+
+
+def _blend_tape(img, uu, vv, rect, colour, rng, opacity, region):
+    distance = rect_distance(uu[region], vv[region], *rect)
     inside = distance == 0
-    # Keep the same noise coordinates and RNG draws, but only blend pixels covered by the tape.
-    coarse = noise(rng, uu.shape, (40, 40))[inside]
-    fine = noise(rng, uu.shape, (120, 120))[inside]
+    # Even an empty patch must consume both noise grids for the next strip.
+    coarse = noise(rng, uu.shape, (40, 40), region=region)[inside]
+    fine = noise(rng, uu.shape, (120, 120), region=region)[inside]
     wear = smooth(0.2, 0.9, coarse + 0.5 * fine)
     alpha = opacity * (1 - 0.6 * wear)[:, None]
-    out = img.copy()
-    out[inside] = img[inside] * (1 - alpha) + np.broadcast_to(colour, img.shape)[inside] * alpha
-    edge = (distance < 0.0012) & ~inside  # dust caught along the edge
-    out[edge] *= 0.7
-    return out
+    patch = img[region]
+    patch[inside] = patch[inside] * (1 - alpha) + np.broadcast_to(colour, img.shape)[region][inside] * alpha
+    patch[(distance < _DUST_M) & ~inside] *= 0.7
 
 
 def kraft(seed: int, size: int, flutes: int = 40) -> np.ndarray:

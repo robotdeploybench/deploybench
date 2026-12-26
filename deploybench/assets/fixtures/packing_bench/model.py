@@ -74,7 +74,7 @@ def _top(front: float, depth: float, width: float, zones: dict) -> np.ndarray:
             # what is left of an old tape marking: a yellow strip along the outer side, torn short
             v_out = sign * (sy + dy / 2 + 0.035)
             strip = (rect[0] + 0.02, min(v_out, v_out + sign * 0.016), rect[2] - 0.05, max(v_out, v_out + sign * 0.016))
-            img = paint.tape_strip(img, uu, vv, strip, (0.92, 0.78, 0.14), rng)
+            paint.tape_strip_on_plane(img, uu, vv, strip, (0.92, 0.78, 0.14), rng)
     if c:
         cx, cy, ox, oy = c
         rect = (cx - ox / 2, cy - oy / 2, cx + ox / 2, cy + oy / 2)
@@ -85,7 +85,7 @@ def _top(front: float, depth: float, width: float, zones: dict) -> np.ndarray:
         v0 = rng.uniform(-width / 2 + 0.03, width / 2 - 0.10)
         long = rng.uniform(0.04, 0.09)
         dims = (long, 0.024) if rng.random() < 0.5 else (0.024, long)
-        img = paint.tape_strip(img, uu, vv, (u0, v0, u0 + dims[0], v0 + dims[1]), (0.40, 0.50, 0.46), rng, 0.45)
+        paint.tape_strip_on_plane(img, uu, vv, (u0, v0, u0 + dims[0], v0 + dims[1]), (0.40, 0.50, 0.46), rng, 0.45)
     # the far edge collects dirt
     far = np.exp(-np.clip(front + depth - uu, 0, None) / 0.03)
     img *= (1 - 0.18 * far)[..., None]
